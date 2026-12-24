@@ -1,11 +1,12 @@
 {
  "filters": [
   "F115W",
-  "F277W",
-  "F444W"
+  "IR F110W",
+  "MegaCam u.MP9302"
  ],
- "rule, one filter alone": 0.665,
- "rule, three filters": 0.305,
- "one sharp image": 0.42,
- "last solve, one of two passes": 1.545
+ "rule, one filter alone": 0.532,
+ "rule, three filters": 0.256,
+ "one sharp image": 0.166,
+ "last solve, with this image": 0.117,
+ "from a record to the sky": 0.072
 }

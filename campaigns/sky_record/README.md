@@ -1,12 +1,12 @@
 # Sky record: one small record per band, a small API on top, and a learned rule
 
-The record and its small API are in `torchsky.experimental.record`. This folder holds what tests them on real data, and
-the learned rule. It keeps every number of the proposal "One Sky and the torchsky API: what limits us, and a stronger
-design" (21 December 2026) checkable.
+The record and its small API are in `torchsky.experimental.record`, and the learned rule in
+`torchsky.experimental.learned`. This folder holds what trains the rule, and what tests both on real data. It keeps every
+number of the proposal "One Sky and the torchsky API: what limits us, and a stronger design" (21 December 2026) checkable.
 
 | File | What it holds |
 | --- | --- |
-| `many_fields/` | The learned rule on the library's record: it learned from 99 public NIRCam fields, and 18 others test it |
+| `many_fields/` | The training and the tests of the learned prior of the library: it learned from 197 public fields of JWST, Hubble, CFHT and WISE. 45 others test it, 11 of them from Euclid |
 | `tasks_smacs.py`, `tasks_smacs_today.py` | Everyday tasks on nine full JWST exposures, with the library's record and with torchsky's current functions |
 | `exactness.py` | Chi-square differences between skies on the same exposures, from the pixels and from the record |
 | `two_epochs.py`, `two_epochs_motion.py`, `two_epochs_picture.py` | What changed and what moved in a deep field in a year, with the library's record |
@@ -24,63 +24,68 @@ design" (21 December 2026) checkable.
 3. **Exact solves with the blur**, about the rule's sky. A second small network says how much of their step to take, and
    how large the error of the final sky is.
 
-From exposures to one sky, in `many_fields/`:
+From exposures to one sky:
 
 ```python
-rule = Learned(load("rule.pt"), light, unit)  # per band: the photon noise of light, and the noise of one exposure
-first, sky, record, seen = finish(exposures, [], target, rule, load_sure("sure.pt"))
+from torchsky.experimental.learned import Learned
+from torchsky.experimental.record import gather, infer
+
+sky = infer(gather(exposures, target), Learned())
+sky = infer(gather(exposures, target, sky=sky), Learned())  # once more, for bright sources
 ```
 
 ## The rule of the many fields
 
-It learned from 99 public fields of JWST, 53 of them with Hubble images too, and was tested on 18 others: blank sky, nebulae,
-spiral galaxies, star clusters, galaxy clusters, nuclei, a dwarf galaxy and the Galactic centre. With the last solve, its sky
-has less squared error than the best classical one in 736 of 816 cases, a case being one filter of one field in one class of
-brightness. The median ratio of the two errors is 0.56. `many_fields/README.md` has the tables, says how the rule is trained,
-and what still fails.
+It learned from 197 public fields: 100 of JWST with the filters of Hubble and MegaCam where there are some, 49 of MegaCam alone
+and 48 of WISE. It was tested on 45 others, 11 of them of Euclid, a telescope that the training never saw. With the last solve,
+its sky has less squared error than the best classical one in 1,316 of 1,542 cases, a case being one filter of one field in one
+class of brightness. The median ratio of the two errors is 0.60 for JWST and Hubble, 0.75 for MegaCam, 0.72 for WISE and 0.44
+for Euclid. `many_fields/README.md` has the tables, says how the rule is trained, and what still fails.
 
 It was also held against the older models of this folder, on places that it never read.
 
-**The One Sky box.** From the JWST exposures that One Sky's best fit had, it predicts the six held-out ones better: 1.029
-[1.012, 1.044] against 1.081 [1.064, 1.097], where 1 is noise alone. The paired difference is -0.052 [-0.057, -0.047], and each
-of the six is better. It took 48 seconds on two processor cores, and the fit 400 GPU-minutes. The table under
+**The One Sky box.** From the JWST exposures that One Sky's best fit had, it predicts the six held-out ones better: 1.013
+[0.997, 1.028] against 1.081 [1.064, 1.097], where 1 is noise alone. The paired difference is -0.068 [-0.073, -0.063], and each
+of the six is better. Its two passes took 63 seconds on four processor cores, and the fit 400 GPU-minutes. The table under
 "The One Sky box" below has all methods.
 
 **The three fields of the first rule.** Squared error of F277W in units of the noise of one exposure, by signal-to-noise
-per cell (`many_fields_on_first_fields.json`). The last solve is that of the first rule, so only the rules differ:
+per cell (`many_fields_on_first_fields.json`). The final sky is that of the library's two lines above:
 
 | Field | Exposures | Sky | below 1 | 1 to 3 | 3 to 10 | 10 to 50 | 50 to 200 | above 200 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SMACS 0723 | 1 | Best classical sky | 0.0415 | 0.155 | 0.689 | 5.63 | 78.1 | 1,570 |
+| SMACS 0723 | 1 | Best classical sky | 0.0415 | 0.155 | 0.689 | 5.51 | 66.2 | 1,190 |
 | SMACS 0723 | 1 | First rule and solve | 0.0281 | 0.131 | 0.618 | 5.11 | 63.6 | 1,300 |
-| SMACS 0723 | 1 | Rule of many fields, alone | 0.0245 | 0.109 | 0.578 | 5.28 | 75.2 | 1,960 |
-| SMACS 0723 | 1 | Rule of many fields, and solve | 0.034 | 0.11 | 0.552 | 4.89 | 59.5 | 1,180 |
-| SMACS 0723 | 4 | Best classical sky | 0.016 | 0.041 | 0.089 | 0.535 | 12.2 | 483 |
+| SMACS 0723 | 1 | Final sky of the library | 0.0192 | 0.0966 | 0.536 | 4.83 | 56.6 | 1,090 |
+| SMACS 0723 | 1 | The same, with four exposures of F444W | 0.0137 | 0.088 | 0.409 | 3.61 | 40.4 | 859 |
+| SMACS 0723 | 4 | Best classical sky | 0.016 | 0.041 | 0.089 | 0.273 | 4.5 | 116 |
 | SMACS 0723 | 4 | First rule and solve | 0.00767 | 0.0331 | 0.0662 | 0.15 | 1.36 | 28.5 |
-| SMACS 0723 | 4 | Rule of many fields, alone | 0.00667 | 0.0252 | 0.052 | 0.182 | 5.29 | 196 |
-| SMACS 0723 | 4 | Rule of many fields, and solve | 0.00814 | 0.022 | 0.0481 | 0.117 | 1.3 | 29 |
+| SMACS 0723 | 4 | Final sky of the library | 0.00635 | 0.023 | 0.0461 | 0.111 | 1.25 | 30.9 |
 | NGDEEP | 1 | Best classical sky | 0.0747 | 0.26 | 0.473 | 1.27 | 13.3 | 592 |
 | NGDEEP | 1 | First rule and solve | 0.0378 | 0.249 | 0.447 | 0.95 | 7.57 | 448 |
-| NGDEEP | 1 | Rule of many fields, alone | 0.0298 | 0.22 | 0.42 | 1.19 | 13.2 | 743 |
-| NGDEEP | 1 | Rule of many fields, and solve | 0.0643 | 0.209 | 0.339 | 0.804 | 6.3 | 400 |
-| NGDEEP | 4 | Best classical sky | 0.0319 | 0.0964 | 0.147 | 0.39 | 2.31 | 300 |
+| NGDEEP | 1 | Final sky of the library | 0.0538 | 0.181 | 0.345 | 0.8 | 4.79 | 374 |
+| NGDEEP | 1 | The same, with four exposures of F444W | 0.0249 | 0.161 | 0.297 | 0.75 | 4.29 | 393 |
+| NGDEEP | 4 | Best classical sky | 0.0319 | 0.0964 | 0.147 | 0.301 | 1.22 | 239 |
 | NGDEEP | 4 | First rule and solve | 0.0173 | 0.0863 | 0.117 | 0.252 | 1.39 | 77.6 |
-| NGDEEP | 4 | Rule of many fields, alone | 0.014 | 0.0782 | 0.115 | 0.292 | 2.35 | 183 |
-| NGDEEP | 4 | Rule of many fields, and solve | 0.0223 | 0.0689 | 0.1 | 0.233 | 1.79 | 88.6 |
-| Stephan's Quintet | 1 | Best classical sky | 0.0646 | 0.158 | 0.501 | 1.29 | 7.17 | 1,050 |
+| NGDEEP | 4 | Final sky of the library | 0.0201 | 0.0669 | 0.1 | 0.225 | 1.02 | 125 |
+| Stephan's Quintet | 1 | Best classical sky | 0.0646 | 0.158 | 0.501 | 1.29 | 6.25 | 371 |
 | Stephan's Quintet | 1 | First rule and solve | 0.0287 | 0.113 | 0.419 | 1.35 | 10.3 | 751 |
-| Stephan's Quintet | 1 | Rule of many fields, alone | 0.0202 | 0.102 | 0.418 | 1.52 | 15.9 | 1,410 |
-| Stephan's Quintet | 1 | Rule of many fields, and solve | 0.0546 | 0.131 | 0.412 | 1.18 | 6.98 | 440 |
-| Stephan's Quintet | 3 | Best classical sky | 0.0342 | 0.0747 | 0.185 | 0.421 | 3.11 | 652 |
+| Stephan's Quintet | 1 | Final sky of the library | 0.0215 | 0.0988 | 0.39 | 1.08 | 5.68 | 401 |
+| Stephan's Quintet | 1 | The same, with three exposures of F444W | 0.0198 | 0.0863 | 0.356 | 1.05 | 5.8 | 493 |
+| Stephan's Quintet | 3 | Best classical sky | 0.0342 | 0.0747 | 0.185 | 0.384 | 1.02 | 60.2 |
 | Stephan's Quintet | 3 | First rule and solve | 0.0145 | 0.0569 | 0.148 | 0.442 | 2.17 | 79 |
-| Stephan's Quintet | 3 | Rule of many fields, alone | 0.0105 | 0.0513 | 0.15 | 0.487 | 3.6 | 403 |
-| Stephan's Quintet | 3 | Rule of many fields, and solve | 0.0216 | 0.0549 | 0.144 | 0.386 | 1.35 | 36.9 |
+| Stephan's Quintet | 3 | Final sky of the library | 0.0102 | 0.0493 | 0.136 | 0.347 | 0.433 | -11.9 |
 
-- With the solve, it has less error than the first rule in 26 of the 30 cases above signal-to-noise 1, though the first
-  rule learned from these three fields.
-- It has less error than the best classical sky in all 36 cases.
-- In blank sky the solve adds noise. In `many_fields/` a small network decides how much of the solve to take (`sure.py`).
-  It was not used here.
+- It has less error than the best classical sky in 35 of 36 cases. The median ratio of the two is 0.65.
+- It also has less than the first rule in 32 of the 36, though the first rule learned from these three fields. The median
+  ratio is 0.81.
+- Three or four exposures of F444W make the sky of one F277W exposure better in 15 of 18 cases. The errors with them are
+  0.46 to 1.05 times those without them in the first two fields, with a median of 0.82. In Stephan's Quintet the ratio
+  is 0.87 to 0.97 below a signal-to-noise ratio of 50, and 1.02 and 1.23 above it.
+- An error below zero is lost in the scatter of this estimate.
+- The best classical sky is picked afterwards for every entry, from six coadds and from positive fits of up to 640 steps
+  (`rule_scripts/classical_fits.py`). Before 23 December this table had fits of at most 40 steps. That is too few for
+  bright pixels, so the lead of the rules there looked too large.
 
 ## The record
 
@@ -89,47 +94,53 @@ that cover a square of 49 arcseconds.
 
 | Check | Pixels, or today's function | Library's record |
 | --- | --- | --- |
-| Change of chi-square, 200 new points | 334,738 | 334,702 (gathered without a sky: 334,690) |
-| Change of chi-square, everything moved by 0.6 milliarcseconds | 12,794 | 12,411 (gathered without a sky: 11,786) |
-| Change of chi-square, 1% ripple of all fluxes | 696 | 669 (gathered without a sky: 2,032) |
-| One chi-square of that square | 10.8 s | 0.050 s |
-| Coadd of the nine exposures | 151 s (`torchsky.map.coadd`) | 33.7 s to gather once, then 6.8 s |
-| 18 sources solved together | 1.69 s (`torchsky.catalogs.profile_crowded_field`) | 0.30 s; the fluxes differ by 0.04 sigma, with a scatter of 0.19 |
-| 135 sources, in the crowded middle of the field | 14.1 s | 0.33 s; 0.08 sigma, with a scatter of 0.23 |
-| All 28,662 peaks above signal-to-noise 10 solved together | not run | 36 s |
+| Change of chi-square, 200 new points | 334,738 | 334,722 (gathered without a sky: 334,690) |
+| Change of chi-square, everything moved by 0.6 milliarcseconds | 12,794 | 12,393 (gathered without a sky: 11,786) |
+| Change of chi-square, 1% ripple of all fluxes | 696 | 684 (gathered without a sky: 2,032) |
+| One chi-square of that square | 4.4 s | 0.020 s |
+| Coadd of the nine exposures | 67.4 s (`torchsky.map.coadd`) | 22.9 s to gather once, then 3.0 s |
+| 18 sources solved together | 0.78 s (`torchsky.catalogs.profile_crowded_field`) | 0.14 s; the fluxes differ by 0.05 sigma, with a scatter of 0.23 |
+| 137 sources, in the crowded middle of the field | 5.74 s | 0.19 s; 0.08 sigma, with a scatter of 0.22 |
+| All 28,808 peaks above signal-to-noise 10 solved together | not run | 19 s |
 
-On one core, in millions per second: 1.1 pixels gathered, 0.21 cells of one band for the rule with three bands together (0.48 with
-one band alone), and 0.19 cells for the last solve (`speed_one_core.json`).
+On one core, in millions per second: 1.1 pixels gathered, 0.21 cells of one band for the rule with three bands together
+(0.48 with one band alone), and 0.19 cells for the last solve (`speed_one_core.json`).
 
 **What changed in a year.** Two visits of the NGDEEP parallel field, 2 February 2023 and 1 February 2024, each gathered into
 one record per filter, and subtracted with `Record.change`. Six exposures per visit and filter, a square of 76 arcseconds. The
-archive positions of the visits differ by 0.69 arcseconds in F277W, which `calibrate` solves. The list of known transients
-(Transient Name Server, reported by the NGDEEP team) was read after the first search.
+archive positions of the visits differ by 0.69 arcseconds in F277W, which `calibrate` solves. `whiten` takes out the noise that
+exposures share on the detector, and the script the drift of the readout. Where the sky is empty the change then scatters by
+1.20 times the stated noise in F277W and 1.13 times in F356W, and that scatter counts as the noise below. It was 1.61 and 1.54
+times with the exposures as they come. The list of known transients (Transient Name Server, reported by the NGDEEP team) was
+read after the first search.
 
 | Source | Reported magnitude | Change in F277W: magnitude, signal-to-noise | Change in F356W | Distance from the reported place |
 | --- | --- | --- | --- | --- |
-| AT 2024aihq | 25.92 (F200W) | 26.21, 322 | 26.33, 210 | 0.04 arcsec |
-| AT 2024aihy | 27.89 (F200W) | 28.11, 60 | 28.01, 45 | 0.02 |
-| AT 2024aiia | 28.12 (F200W) | 28.21, 52 | 28.14, 40 | 0.04 |
-| AT 2024aihz | 29.39 (F200W) | 28.70, 34 | 28.71, 24 | 0.02 |
-| AT 2024aihu | 28.81 (F200W) | 28.90, 28 | 29.46, 12 | 0.05 |
-| AT 2023aefb, faded | 29.04 (F200W) | 29.89, -11 | 29.37, -13 | 0.03 |
-| AT 2023aefa, faded | 29.88 (F277W) | 29.93, -11 | not found | 0.04 |
-| Nucleus at 53.237256, -27.815225 | not on the list | 28.51, 41 | 28.25, 36 |  |
-| Nucleus at 53.249599, -27.818848 | not on the list | 24.93, 1,116 | 24.47, 1,204 |  |
+| AT 2024aihq | 25.92 (F200W) | 26.22, 197 | 26.34, 149 | 0.04 arcsec |
+| AT 2024aihy | 27.89 (F200W) | 28.10, 43 | 28.02, 35 | 0.02 |
+| AT 2024aiia | 28.12 (F200W) | 28.20, 36 | 28.17, 28 | 0.04 |
+| AT 2024aihz | 29.39 (F200W) | 28.71, 23 | 28.69, 18 | 0.02 |
+| AT 2024aihu | 28.81 (F200W) | 28.93, 21 | 29.39, 11 | 0.05 |
+| AT 2023aefb, faded | 29.04 (F200W) | 29.94, -7 | 29.40, -10 | 0.03 |
+| AT 2023aefa, faded | 29.88 (F277W) | 29.97, -8 | 29.85, -7 | 0.04 |
+| Nucleus at 53.237256, -27.815225 | not on the list | 28.49, 28 | 28.25, 28 |  |
+| Nucleus at 53.249598, -27.818849 | not on the list | 25.00, 110 | 24.47, 143 |  |
 
-- Signal alone does not select them. 1,547 places change by more than 8 sigma in F277W and 889 in F356W, mostly in the
-  spikes of bright stars and the cores of bright galaxies. Seven changes in F277W are explained by a point source to more
-  than 60%: the five new transients and the two nuclei. All seven repeat in F356W. The two that faded are too faint for this cut.
-- A point source explains 98% of the brightest new transient in F277W and 99% in F356W, and 91% and 92% of the second nucleus.
-- **The core of a bright galaxy rose by 9%.** The second nucleus of the table has 4.4 microjansky in F277W and 6.3 in F356W,
-  and gained 8.7% and 9.4%. The flux of the 102 compact sources above 50 nJy scatters by 1.1% and 1.0% between the visits. The 7 Ms
-  Chandra catalogue (HEASARC, `chandfs7ms`) has no source within 12 arcseconds of it, or within 18 arcseconds of the first.
-- **Two stars moved.** At 53.247195, -27.810858 (335 nJy in F277W, 232 in F356W): 16.6 milliarcseconds east and 5.0 south.
-  At 53.246310, -27.810789 (159 and 377 nJy): 15.8 east and 5.0 south. The two filters differ by 0.1 and 0.7. The stars are 2.8
+- Signal alone does not select them. 658 places change by more than 8 sigma in F277W and 402 in F356W, mostly in the spikes of
+  bright stars and the cores of bright galaxies. Eight changes in F277W are explained by a point source to more than 60%: the
+  five new transients, the two nuclei, and the core of a saturated star, where the old visit has almost no valid pixels. The
+  first seven repeat in F356W, and the star does not. The two that faded are too faint for this cut. A change below 8 sigma was
+  measured at the place that the other filter gives.
+- A point source explains 98% of the brightest new transient in F277W and 99% in F356W, and 82% and 84% of the second nucleus.
+- **The core of a bright galaxy rose by 9%.** The second nucleus of the table has 4.4 microjansky in F277W and 6.2 in F356W,
+  and gained 8.3% and 9.6%. The flux of the 108 compact sources above 50 nJy scatters by 1.2% and 1.0% between the visits.
+  The 7 Ms Chandra catalogue (HEASARC, `chandfs7ms`) has no source within 12 arcseconds of it, or within 18 arcseconds of
+  the first.
+- **Two stars moved.** At 53.247195, -27.810857 (337 nJy in F277W, 232 in F356W): 16.4 milliarcseconds east and 4.8 south.
+  At 53.246310, -27.810789 (160 and 379 nJy): 15.9 east and 4.7 south. The two filters differ by 0.8 at both. The stars are 2.8
   arcseconds apart and move together, so they are probably a pair.
-- Half of the 66 sources above 100 nJy that a point source explains to 95% moved by less than 0.6 milliarcseconds. Apart from
-  the two stars, none moved by more than 3.9.
+- Half of the 69 sources above 100 nJy that a point source explains to 95% moved by less than 0.6 milliarcseconds. Apart from
+  the two stars, none moved by more than 4.4.
 - The prototype gave the same sources, with fluxes up to 11% lower: it took the blur table as it is, and the library scales it
   to a sum of one (1.065 before, in F356W).
 
@@ -162,7 +173,9 @@ F277W, by signal-to-noise per cell:
 | Rule alone | 7 | 0.006 | 0.031 | 0.057 | 0.226 | 7.79 | 245 |
 | Rule and solve | 7 | 0.005 | 0.023 | 0.041 | 0.071 | 2.43 | 29.9 |
 
-The coadd's smoothing and the deconvolution's number of iterations were picked afterwards, per class, to favour them.
+The coadd's smoothing and the deconvolution's number of iterations were picked afterwards, per class, to favour them. At most
+40 iterations were tried, which is too few for bright pixels. With up to 640 the deconvolution has 0.273, 4.50 and 116 from
+four exposures in the last three classes, and 5.51, 66.2 and 1,190 from one.
 `results/strip_scores.json` holds every setting, with the paired changes and their 68% intervals:
 
 - With F444W and HST F160W added, F277W from four exposures changes by -4.1%, -4.2%, -4.3%, -2.9%, -1.6% and -1.0% from
@@ -188,6 +201,10 @@ exposure are cross-fitted. One Sky's own prediction also cross-fits a blur code 
 | Rule and solve, 0.8 CPU-minutes | 1.068 [1.048, 1.084] | -0.013 [-0.019, -0.008] | 1.045 | 1.018 | 1.155 | 3.588 |
 | Rule of many fields, 0.7 CPU-minutes | 1.081 [1.058, 1.104] | +0.001 [-0.015, +0.014] | 1.011 | 0.963 | 1.230 | 9.648 |
 | Rule of many fields and solve, 1.6 CPU-minutes | 1.029 [1.012, 1.044] | -0.052 [-0.057, -0.047] | 1.013 | 0.969 | 1.102 | 3.670 |
+| `Learned` of torchsky, two passes, 4.2 CPU-minutes | 1.013 [0.997, 1.028] | -0.068 [-0.073, -0.063] | 1.010 | 0.959 | 1.067 | 2.616 |
+
+The two rows of the rule of many fields are its first version, from 99 fields of JWST and Hubble. The last row is the prior
+that comes with torchsky, from four telescopes (`box_library.py`).
 
 **What remains at bright pixels is not the blur of each exposure.** With one, three or five blur numbers cross-fitted
 per held-out exposure, the score is 1.074, 1.075 and 1.073 instead of 1.068. Pixels at signal-to-noise 5 to 50 get
@@ -257,10 +274,11 @@ signal. The baseline is the other band's sky times one flux ratio per class, pic
 | Stephan's Quintet | F277W from F444W | Trained longer on the first field | 0.54 | 0.22 | 0.23 | 0.34 | 0.55 |
 | Stephan's Quintet | F277W from F444W | Trained on three fields | 0.34 | 0.18 | 0.20 | 0.28 | 0.51 |
 
-- One band alone, the first weights have less squared error than the best classical sky in 20 of the 24 cases above. The four
-  others are bright structure in the galaxy group. There the last solve trusts the rule too much. With `beta` 0.12 and `scale` 4 in
-  `polish.py` instead of 0.03 and 1, the error from one exposure changes by -4.7%, +3.1%, -3.7%, -12.7% and -4.7% in the classes
-  above signal-to-noise 1 (`other_field_group_solve_width.json`).
+- One band alone, the first weights have less squared error than the best classical sky in 20 of the 24 cases above. The
+  four others are bright structure in the galaxy group. There the last solve trusts the rule too much. With `beta` 0.12
+  and `scale` 4 in `polish.py` instead of 0.03 and 1, the error from one exposure changes by -4.7%, +3.1%, -3.7%, -12.7%
+  and -4.7% in the classes above signal-to-noise 1 (`other_field_group_solve_width.json`). Against positive fits of up
+  to 640 iterations three more cases are lost at bright pixels, one in NGDEEP and two in the group.
 - F444W raises the error of F277W on a new field by up to 6% with the first weights, by up to 17% after more training on the
   first field, and by 1% at most after training on all three (above signal-to-noise 1).
 - On the cluster's own strip, the weights trained on three fields are at most 5% worse and up to 12% better than the first ones.
@@ -308,9 +326,9 @@ From a torchsky checkout next to this repository:
 OMP_NUM_THREADS=2 pixi run -e test -- pytest -q ../torchsky-harness/campaigns/sky_record/many_fields
 ```
 
-The steps on real data, in order. Those in `rule_scripts/` take `SKY_RECORD_DATA`, a folder with the public `_cal.fits` files of JWST program
-2736 (visits 02101, 02103 and 02105, NIRCam long-wave), the `_flt.fits` files of the HST bands, and the STScI
-point-spread tables.
+The steps on real data, in order. Those in `rule_scripts/` take `SKY_RECORD_DATA`, a folder with the public `_cal.fits`
+files of JWST program 2736 (visits 02101, 02103 and 02105, NIRCam long-wave), the `_flt.fits` files of the HST bands, and
+the STScI point-spread tables.
 
 | Step | Scripts |
 | --- | --- |
@@ -325,4 +343,5 @@ point-spread tables.
 | A band with no exposure | In `rule_scripts/colour/`: `pre.py`, `train_colour.py`, `eval_colour.py` |
 | Two epochs of a deep field | `two_epochs.py` per filter, then `two_epochs_motion.py` and `two_epochs_picture.py`. They read the public `_cal.fits` files of program 2079: visits 004002 and 001002 (F277W), 004003 and 001003 (F356W), module b |
 | Many fields | See `many_fields/README.md` |
-| The rule of the many fields, on the three fields above | `new_rule.py`: the regions, exposures, last solve and scores of the first rule. The new one never saw any of the three |
+| The rule of the many fields, on the three fields above | `fields_library.py`: the library's line, twice, on the regions and exposures of the first rule. `new_rule.py`: the same for any file with weights, with the last solve of the first rule. `classical_fits.py`: long positive fits. The new rule never saw any of the three |
+| The rule of the many fields, in the One Sky box | `box_library.py`: the library's line, twice. Then `box_score.py` |

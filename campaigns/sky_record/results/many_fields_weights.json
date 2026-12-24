@@ -1,20 +1,20 @@
 {
- "what": "The weights behind the results on many fields. The files are not in Git; these are their places and checksums.",
+ "what": "The weights behind the results on many fields, and where they come from. The training files are not in Git; these are their places and checksums.",
+ "in torchsky": "src/torchsky/_data/learned_sky.npz holds both networks in single precision. networks.py makes it from the two files below.",
  "rule": {
-  "path": "/arc/projects/astroai/torchsky/onesky/many_fields/trained/rule32h-0.pt",
-  "bytes": 770699,
-  "sha256": "1b94303ad7bcd408bb1b984e3f52c768b80bf90454f40b27b5dce90a93d795fe",
-  "use": "the weights under 'mean', a running mean over the training; learned.load reads them",
-  "weights": 44283,
-  "width": 32,
-  "code": "one_rule.py of commit 42da51f"
+  "path": "/arc/projects/astroai/torchsky/onesky/many_fields/trained/trial_last.pt",
+  "bytes": 187130,
+  "sha256": "e809aff15a27e4f88285912007948e990721d847bf983b7222256a4fa0fd218e",
+  "use": "the weights under 'mean', a running mean over the training, and under 'told' the range of instruments that it knows; networks.load reads them",
+  "weights": 44297,
+  "width": 32
  },
  "small network after the last solve": {
-  "path": "/arc/projects/astroai/torchsky/onesky/many_fields/trained/rule32h-0.sure.pt",
-  "bytes": 22185,
-  "sha256": "3672c478ee70b1ccbfa49f8eae65dbc8689e47f989120f7dc66872e20d85f5aa",
-  "weights": 4802,
-  "code": "sure.py of commit 42da51f"
+  "path": "/arc/projects/astroai/torchsky/onesky/many_fields/trained/trial_last.sure.pt",
+  "bytes": 20973,
+  "sha256": "6073a1910acaf0c7db5f0a2a4c5b00c3c4d4828fa2f72fa86b7dbddffeb0c767",
+  "weights": 4514,
+  "examples": "20.8 million pixels of the 197 training fields, from sure.py collect with six members of 264 draws"
  },
  "training of the rule": [
   {
@@ -40,7 +40,25 @@
    "fields": "99, JWST and Hubble",
    "sessions": "6 of 8 cores",
    "structure": "one part of the prior dropped, which did nothing"
+  },
+  {
+   "steps": 9535,
+   "fields": "99, JWST and Hubble",
+   "sessions": "6 of 8 cores",
+   "structure": "a prior of spectra, and a colour of its own for every filter"
+  },
+  {
+   "steps": 10080,
+   "fields": "99, JWST and Hubble",
+   "sessions": "3 of 8 cores",
+   "structure": "the same, with sizes on the sky that are wrong on purpose"
+  },
+  {
+   "steps": 10505,
+   "fields": "197: 100 of JWST with the filters of Hubble and MegaCam, 49 of MegaCam alone, 48 of WISE",
+   "sessions": "5 of 8 cores",
+   "structure": "the same"
   }
  ],
- "kept aside": "Of the 106 training fields the rule learned from 99. The other 7 (f002, f033, f053, f110, f127, f128, f174) followed the training. The 18 test fields were not read before the final test."
+ "kept aside": "12 fields followed the later trainings: f002, f033, f053, f127, f128 and f174 of JWST, Hubble and MegaCam, the wide MegaCam fields f002g, f053g, f128g and f174g, and w04 and w07 of WISE. The first trainings had f110 kept aside too. 45 fields test the rule: 18 of JWST and Hubble, 6 wide ones of MegaCam, 10 of WISE and 11 of Euclid."
 }

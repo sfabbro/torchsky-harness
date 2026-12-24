@@ -1,10 +1,13 @@
 """What changed in a year: two records of one deep field, subtracted (NGDEEP, NIRCam long-wave module b).
 
-The exposures of both epochs are calibrated against one sky, each epoch is gathered into one record about that sky, and
-the change between the two records is searched for point sources.
+The exposures of both epochs are calibrated against one sky, lose the noise that they share on the pixels of the
+detector and the drift of the readout, and are gathered into one record per epoch about that sky. The change between the
+two records is searched for point sources. Signal-to-noise ratios count the scatter of the change where the sky is empty
+as the noise.
 
-usage: two_epochs.py CAL_DIR EPSF_FILE BAND OUT.json THREADS OLD_VISIT NEW_VISIT RA DEC SIZE
-with visits such as jw02079004002 and jw02079001002, and a square of SIZE arcsec around RA, DEC (degrees)."""
+usage: two_epochs.py CAL_DIR EPSF_FILE BAND OUT.json THREADS OLD_VISIT NEW_VISIT RA DEC SIZE [as-they-come]
+with visits such as jw02079004002 and jw02079001002, and a square of SIZE arcsec around RA, DEC (degrees). The last word
+leaves the shared noise and the drift in."""
 
 from __future__ import annotations
 
@@ -22,19 +25,24 @@ sys.path.insert(0, str(Path(__file__).parent))
 from tasks_smacs import PITCH, nircam_blur, open_nircam
 from torch import Tensor
 from torch.nn import functional as F
+from torchsky.experimental.learned import Learned
 from torchsky.experimental.record import (
     Exposure,
-    Positive,
     Record,
+    Response,
     Sky,
     calibrate,
     gather,
     infer,
     predict,
+    whiten,
 )
 from torchsky.map import Target
 
 CORE = 9  # cells around a source in which a point source is compared with the change
+SURE = 8.0  # standard deviations of a change that counts
+PART = 512  # columns of the detector that one amplifier reads
+LATTICE = 40  # cells between the places that tell the scatter of an empty sky
 JANSKY = 1e6 * (math.pi / 180 / 3600) ** 2  # one MJy/sr times one arcsec^2
 
 
@@ -56,6 +64,13 @@ def square(ra: float, dec: float, size: float) -> Target:
     return Target(header | {"CDELT1": -PITCH / 3600, "CDELT2": PITCH / 3600})
 
 
+def opened(path: Path, response: Response, band: str) -> Exposure:
+    """An exposure that knows how much noise each unit of light adds."""
+    e = open_nircam(path, response, band)
+    data, photons = (torchfits.read(str(path), hdu=i).float()[e.keep] for i in (1, 5))
+    return replace(e, photon=photons.median() / data.median())
+
+
 def empty(e: Exposure) -> Exposure:
     """An exposure that adds its blur to a record and no value."""
     return replace(e, mask=torch.zeros_like(e.keep))
@@ -68,8 +83,53 @@ def without_hits(e: Exposure, sky: Sky, sigma: float = 6.0) -> Exposure:
         F.max_pool2d(model[None, None], 3, 1, 1)[0, 0]
         + F.max_pool2d(-model[None, None], 3, 1, 1)[0, 0]
     )
-    room = sigma * (e.variance + (0.05 * model) ** 2 + (0.25 * steep) ** 2).sqrt()
+    noise = e.variance + e.photon * model.clamp(min=0)
+    room = sigma * (noise + (0.05 * model) ** 2 + (0.25 * steep) ** 2).sqrt()
     return replace(e, mask=e.keep & ((e.data - model).abs() < room))
+
+
+def steady(e: Exposure, sky: Sky) -> Exposure:
+    """Take out the drift of the readout: what 512 pixels of a row have in common beyond the sky, then the same for columns.
+
+    The power of these means by frequency across the lines tells the drift from the noise of the pixels, and a Wiener
+    filter takes it. Wide structure goes with it. Both epochs have one sky, so no point source that changed is lost."""
+    model = predict(sky, e)
+    left = torch.where(e.keep, e.data - model, 0.0).nan_to_num()
+    noise = (e.variance + e.photon * model.clamp(min=0)).nan_to_num(nan=math.inf)
+    weight = torch.where(e.keep & (model < 3 * noise.sqrt()), 1 / noise, 0.0)
+    pulls = (left * weight.sqrt()).abs()
+    usual = 1.4826 * pulls[weight > 0].median()
+    weight, data = torch.where(pulls < 4 * usual, weight, 0.0), e.data
+    for turned in (False, True):
+        r, w = (m.T if turned else m for m in (left, weight))
+        lines = len(r)
+        total, size = (m.reshape(lines, -1, PART).sum(2) for m in (r * w, w))
+        seen, root = size > 0.1 * size.median(), size.clamp(min=1e-12).sqrt()
+        waves = torch.fft.rfft(torch.where(seen, total / root, 0.0), dim=0)
+        power = waves.abs().square().sum(1) / seen.sum()
+        edges = torch.logspace(0, math.log10(len(power)), 12).round().long().unique()
+        ring = torch.bucketize(torch.arange(len(power)), edges, right=True)
+        mean = torch.zeros(len(edges) + 1).index_add_(0, ring, power)
+        mean /= torch.bincount(ring, minlength=len(mean)).clamp(min=1)
+        waves = waves * (1 - usual**2 / mean[ring].clamp(min=usual**2))[:, None]
+        drift = torch.where(seen, torch.fft.irfft(waves, n=lines, dim=0) / root, 0.0)
+        drift = drift.repeat_interleave(PART, 1)
+        drift = drift.T if turned else drift
+        data, left = data - drift, left - drift
+    return replace(e, data=data)
+
+
+def scatter(change: Record, sky: Sky, band: str) -> float:
+    """The scatter of a change in units of its stated noise, at places on a lattice where the sky is empty."""
+    o = torch.arange(LATTICE, change.target.shape[0] - LATTICE, LATTICE)
+    y, x = (m.flatten() for m in torch.meshgrid(o, o, indexing="ij"))
+    found = change.measure(
+        band, *change.target.wcs.pixel_to_world(x.double(), y.double())
+    )
+    dark = sky.mean[0, 0][y, x] * PITCH**2 < 0.3 * found.error
+    pulls = (found.flux / found.error)[dark & torch.isfinite(found.error)]
+    low, high = pulls.quantile(torch.tensor([0.1587, 0.8413], dtype=pulls.dtype))
+    return float(high - low) / 2
 
 
 def stamps(record: Record, x: Tensor, y: Tensor, half: int) -> tuple[Tensor, Tensor]:
@@ -102,15 +162,16 @@ def most(data: Tensor, weight: Tensor) -> Tensor:
     return torch.einsum("nqp,npqr,nrp->n", data, inverse, data)
 
 
-def changes(change: Record, band: str) -> list[dict[str, float]]:
-    """The point sources among the changes, and how much of the change around each is one."""
+def changes(change: Record, band: str, noise: float) -> list[dict[str, float]]:
+    """The point sources among the changes, and how much of the change around each is one. ``noise`` is the scatter of
+    an empty sky, over the stated one."""
     half, n = change.kernel.shape[-1] // 2, change.target.shape[0]
     cut = slice(half - CORE, half + CORE + 1)
     o = torch.arange(-CORE, CORE + 1.0)
     core = (torch.hypot(o[:, None], o) < CORE).flatten()
     rows = []
     for sign in (1, -1):
-        found = change.detect(band, 8.0, negative=sign < 0)
+        found = change.detect(band, SURE * noise, negative=sign < 0)
         x, y = change.target.wcs.world_to_pixel(found["ra_deg"], found["dec_deg"])
         inside = (torch.minimum(x, y) > half + 1) & (torch.maximum(x, y) < n - half - 2)
         x, y = x[inside], y[inside]
@@ -126,7 +187,7 @@ def changes(change: Record, band: str) -> list[dict[str, float]]:
         columns = {
             "ra_deg": (found["ra_deg"][inside], 6),
             "dec_deg": (found["dec_deg"][inside], 6),
-            "snr": (sign * found["snr"][inside], 1),
+            "snr": (sign * found["snr"][inside] / noise, 1),
             "change_nJy": (flux * PITCH**2 * JANSKY * 1e9, 2),
             "ab_magnitude": (
                 -2.5 * torch.log10(flux.abs() * PITCH**2 * JANSKY / 3631),
@@ -160,52 +221,55 @@ def main(
     threads: str,
     old: str,
     new: str,
-    *place: str,
+    ra: str,
+    dec: str,
+    size: str,
+    *how: str,
 ) -> None:
     torch.set_num_threads(int(threads))
     t = time.time()
-    target, epochs = square(*map(float, place)), {}
+    target, epochs = square(float(ra), float(dec), float(size)), {}
     for name in (old, new):
         paths = sorted(Path(folder).glob(f"{name}_*_nrcblong_cal.fits"))
         paths = [p for p in paths if torchfits.read_header(str(p), 0)["FILTER"] == band]
-        epochs[name] = [open_nircam(p, nircam_blur(table), band) for p in paths]
-    print(
-        {k: len(v) for k, v in epochs.items()},
-        "exposures opened",
-        round(time.time() - t),
-        "s",
-        flush=True,
-    )
+        epochs[name] = [opened(p, nircam_blur(table), band) for p in paths]
+    count = {k: len(v) for k, v in epochs.items()}
+    print(count, "exposures opened", round(time.time() - t), "s", flush=True)
 
     # the telescope had another roll: the first sky needs the blur of both epochs to be compared with both
-    rough = infer(gather([*epochs[new], empty(epochs[old][0])], target), Positive(15))
+    rough = infer(gather([*epochs[new], empty(epochs[old][0])], target), Learned())
     shifts = {}
     for k, v in epochs.items():
         epochs[k], shifts[k] = calibrate(v, rough)
-        print(
-            k,
-            "shifts (arcsec)",
-            shifts[k]["dx_arcsec"].numpy().round(4),
-            shifts[k]["dy_arcsec"].numpy().round(4),
-        )
-    sky = infer(gather(epochs[old] + epochs[new], target), Positive(30))
-    epochs = {k: [without_hits(e, sky) for e in v] for k, v in epochs.items()}
-    records = {k: gather(v, target) for k, v in epochs.items()}
-    sky = infer(records[old] + records[new], Positive(40))
+        for way in ("dx_arcsec", "dy_arcsec"):
+            print(k, way, shifts[k][way].numpy().round(4))
+    everything = epochs[old] + epochs[new]
+    sky, share = infer(gather(everything, target), Learned()), None
     print("one sky", round(time.time() - t), "s", flush=True)
+    if "as-they-come" not in how:
+        everything, share = whiten(everything, sky)
+        print("shared", share.diagonal().numpy().round(3), round(time.time() - t), "s")
+        everything = [steady(e, sky) for e in everything]
+    everything = [without_hits(e, sky) for e in everything]
+    epochs = {old: everything[: count[old]], new: everything[count[old] :]}
+    sky = infer(gather(everything, target, sky=sky), Learned())
     records = {k: gather(v, target, sky=sky) for k, v in epochs.items()}
     change = records[new].change(records[old], sky)
-    print("change", round(time.time() - t), "s", flush=True)
+    noise = scatter(change, sky, band)
+    print("change", round(time.time() - t), "s; scatter", round(noise, 3), flush=True)
 
-    rows = changes(change, band)
+    rows = changes(change, band, noise)
     for r in rows[:12]:
         print(r)
-    print(len(rows), "changes above 8 sigma", round(time.time() - t), "s")
+    print(len(rows), f"changes above {SURE:g} sigma", round(time.time() - t), "s")
     table_ = {
         k: {c: v[c].tolist() for c in ("dx_arcsec", "dy_arcsec", "gain")}
         for k, v in shifts.items()
     }
-    write(out, "changes", rows, {"band": band, "calibration": table_})
+    about = {"band": band, "scatter": round(noise, 3), "calibration": table_}
+    if share is not None:
+        about["shared"] = [round(float(s), 3) for s in share.diagonal()]
+    write(out, "changes", rows, about)
     torch.save(
         {"records": records, "sky": sky, "change": change}, Path(out).with_suffix(".pt")
     )

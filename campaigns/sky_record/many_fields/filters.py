@@ -1,108 +1,28 @@
-"""The filters of JWST's NIRCam, and of ACS and WFC3 on Hubble."""
+"""The filters of JWST's NIRCam, of ACS and WFC3 on Hubble, of MegaCam at CFHT, of WISE and of Euclid.
 
-# Filter: pivot wavelength and width (micron).
-FILTERS = {
-    "F070W": (0.704, 0.128),
-    "F090W": (0.901, 0.194),
-    "F115W": (1.154, 0.225),
-    "F140M": (1.404, 0.142),
-    "F150W": (1.501, 0.318),
-    "F150W2": (1.671, 1.227),
-    "F162M": (1.626, 0.168),
-    "F164N": (1.644, 0.020),
-    "F182M": (1.845, 0.238),
-    "F187N": (1.874, 0.024),
-    "F200W": (1.990, 0.461),
-    "F210M": (2.093, 0.205),
-    "F212N": (2.120, 0.027),
-    "F250M": (2.503, 0.181),
-    "F277W": (2.786, 0.672),
-    "F300M": (2.996, 0.318),
-    "F322W2": (3.247, 1.339),
-    "F323N": (3.237, 0.038),
-    "F335M": (3.365, 0.347),
-    "F356W": (3.563, 0.787),
-    "F360M": (3.621, 0.372),
-    "F405N": (4.055, 0.046),
-    "F410M": (4.092, 0.436),
-    "F430M": (4.280, 0.228),
-    "F444W": (4.421, 1.024),
-    "F460M": (4.624, 0.228),
-    "F466N": (4.654, 0.054),
-    "F470N": (4.707, 0.051),
-    "F480M": (4.834, 0.303),
-    "ACS F435W": (0.433, 0.104),
-    "ACS F475W": (0.475, 0.146),
-    "ACS F502N": (0.502, 0.006),
-    "ACS F550M": (0.558, 0.055),
-    "ACS F555W": (0.536, 0.119),
-    "ACS F606W": (0.592, 0.234),
-    "ACS F625W": (0.631, 0.144),
-    "ACS F658N": (0.658, 0.008),
-    "ACS F660N": (0.660, 0.004),
-    "ACS F775W": (0.769, 0.153),
-    "ACS F814W": (0.805, 0.251),
-    "ACS F850LP": (0.903, 0.123),
-    "UVIS F218W": (0.223, 0.033),
-    "UVIS F225W": (0.237, 0.047),
-    "UVIS F275W": (0.271, 0.041),
-    "UVIS F280N": (0.283, 0.004),
-    "UVIS F336W": (0.335, 0.051),
-    "UVIS F343N": (0.344, 0.025),
-    "UVIS F373N": (0.373, 0.005),
-    "UVIS F390M": (0.390, 0.020),
-    "UVIS F390W": (0.392, 0.089),
-    "UVIS F395N": (0.396, 0.009),
-    "UVIS F410M": (0.411, 0.017),
-    "UVIS F438W": (0.433, 0.061),
-    "UVIS F467M": (0.468, 0.020),
-    "UVIS F469N": (0.469, 0.005),
-    "UVIS F475W": (0.477, 0.134),
-    "UVIS F487N": (0.487, 0.006),
-    "UVIS F502N": (0.501, 0.007),
-    "UVIS F547M": (0.545, 0.065),
-    "UVIS F555W": (0.531, 0.157),
-    "UVIS F606W": (0.589, 0.219),
-    "UVIS F621M": (0.622, 0.061),
-    "UVIS F625W": (0.624, 0.146),
-    "UVIS F631N": (0.630, 0.006),
-    "UVIS F645N": (0.645, 0.008),
-    "UVIS F656N": (0.656, 0.002),
-    "UVIS F657N": (0.657, 0.012),
-    "UVIS F658N": (0.658, 0.003),
-    "UVIS F665N": (0.666, 0.013),
-    "UVIS F673N": (0.677, 0.012),
-    "UVIS F680N": (0.688, 0.037),
-    "UVIS F689M": (0.688, 0.068),
-    "UVIS F763M": (0.761, 0.071),
-    "UVIS F775W": (0.765, 0.118),
-    "UVIS F814W": (0.804, 0.157),
-    "UVIS F845M": (0.844, 0.079),
-    "UVIS F850LP": (0.918, 0.119),
-    "UVIS F953N": (0.953, 0.010),
-    "IR F098M": (0.986, 0.157),
-    "IR F105W": (1.055, 0.265),
-    "IR F110W": (1.153, 0.443),
-    "IR F125W": (1.249, 0.285),
-    "IR F126N": (1.259, 0.015),
-    "IR F127M": (1.274, 0.069),
-    "IR F128N": (1.283, 0.016),
-    "IR F130N": (1.301, 0.016),
-    "IR F132N": (1.319, 0.016),
-    "IR F139M": (1.384, 0.064),
-    "IR F140W": (1.392, 0.384),
-    "IR F153M": (1.532, 0.069),
-    "IR F160W": (1.537, 0.268),
-    "IR F164N": (1.640, 0.021),
-    "IR F167N": (1.664, 0.021),
+Their wavelengths and widths, in micron, are those that come with torchsky (``FILTERS``)."""
+
+from torchsky.experimental.learned import FILTERS
+
+# Side of a pixel (arcsec) of the two channels of NIRCam, of Hubble's cameras, of MegaCam, of WISE and of Euclid.
+PIXEL = {
+    "short": 0.031,
+    "long": 0.063,
+    "ACS": 0.05,
+    "UVIS": 0.04,
+    "IR": 0.128,
+    "MegaCam": 0.186,
+    "WISE": 2.75,
+    "WISE W4": 5.5,
+    "Euclid": 0.3,
+    "Euclid VIS": 0.1,
 }
-
-# Side of a pixel (arcsec) of the two channels of NIRCam, and of Hubble's cameras.
-PIXEL = {"short": 0.031, "long": 0.063, "ACS": 0.05, "UVIS": 0.04, "IR": 0.128}
 
 
 def camera(band: str) -> str:
-    """The camera of a filter, as in ``PIXEL``. Hubble's filters carry it in their name."""
+    """The camera of a filter, as in ``PIXEL``. Outside JWST the filters carry it in their name."""
+    if band in PIXEL:
+        return band
     if " " in band:
         return band.split()[0]
     return "long" if FILTERS[band][0] > 2.35 else "short"
@@ -113,5 +33,22 @@ def is_long(band: str) -> bool:
     return camera(band) == "long"
 
 
+def telescope(band: str) -> str:
+    """The telescope of a filter: JWST, Hubble, CFHT, WISE or Euclid."""
+    others = {"ACS": "Hubble", "UVIS": "Hubble", "IR": "Hubble", "MegaCam": "CFHT"}
+    first = band.split()[0]
+    return first if first in ("WISE", "Euclid") else others.get(first, "JWST")
+
+
 def is_hubble(band: str) -> bool:
-    return camera(band) in ("ACS", "UVIS", "IR")
+    return telescope(band) == "Hubble"
+
+
+def is_ground(band: str) -> bool:
+    """Whether the air blurs the exposures of a filter, each in its own way."""
+    return telescope(band) == "CFHT"
+
+
+def is_placed(band: str) -> bool:
+    """Whether the archive has placed the exposures of a filter by their stars, better than a small field could."""
+    return telescope(band) in ("WISE", "Euclid")

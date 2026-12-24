@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 import math
+import time
 import urllib.request
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
 import torch
 import torchfits
 from torch import Tensor
+from torch.nn import functional as F
 from torchsky.experimental.record import Exposure
 
 BLOCK = 64  # pixels; the background of an exposure is the tenth percentile of the medians of such blocks
@@ -38,6 +40,19 @@ def fetch(url: str, path: Path) -> None:
     part.rename(path)
 
 
+def patiently[T](ask: Callable[[], T], tries: int = 5, wait: float = 10.0) -> T:
+    """What ``ask`` returns, asked again after ``wait`` seconds, then twice as many, if a server is busy."""
+    for k in range(tries - 1):
+        try:
+            return ask()
+        except OSError as error:
+            # it is not there, or not for us; a busy server may well say 400
+            if getattr(error, "code", None) in (401, 403, 404, 410):
+                raise
+            time.sleep(wait * 2**k)
+    return ask()
+
+
 def fetch_first(urls: Sequence[str], path: Path) -> Path:
     """The path of a file, downloaded from the first address that has it if it is not there."""
     errors = []
@@ -60,6 +75,11 @@ def read_table(url: str, path: Path) -> Tensor:
     table = torchfits.read(str(path)).float()
     # some tables have lines of -0.1 along the border between two chips
     return torch.where(table < -0.05, 0.0, table).mean(0, keepdim=True)
+
+
+def grow(m: Tensor) -> Tensor:
+    """The marked values and their neighbours."""
+    return F.max_pool2d(m.float()[None, None], 3, 1, 1)[0, 0] > 0
 
 
 def background(data: Tensor, keep: Tensor) -> float:
