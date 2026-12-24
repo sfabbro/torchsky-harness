@@ -11,9 +11,11 @@ from pathlib import Path
 
 import torch
 import torchfits
+from filters import FILTERS
 from torch import Tensor
 from torch.nn import functional as F
-from torchsky.experimental.record import Exposure
+from torchsky.experimental.record import Exposure, Response
+from torchsky.experimental.render import PSFModes
 
 BLOCK = 64  # pixels; the background of an exposure is the tenth percentile of the medians of such blocks
 
@@ -73,8 +75,30 @@ def read_table(url: str, path: Path) -> Tensor:
     if not path.exists():
         fetch(url, path)
     table = torchfits.read(str(path)).float()
-    # some tables have lines of -0.1 along the border between two chips
-    return torch.where(table < -0.05, 0.0, table).mean(0, keepdim=True)
+    # some tables have lines of -0.1 along the border between two chips, and one of F410M holds a third too much light
+    table = torch.where(table < -0.05, 0.0, table)
+    return (table / table.sum((-1, -2), keepdim=True)).mean(0, keepdim=True)
+
+
+def mixed(
+    band: str, shares: dict[str, float], read: Callable[[str], Tensor]
+) -> Response:
+    """The blur of a filter from the public tables of some, each stretched by the ratio of the wavelengths."""
+    total = torch.zeros(1)
+    for near, share in shares.items():
+        table, wider = read(near), FILTERS[band][0] / FILTERS[near][0]
+        if wider != 1:
+            o = torch.linspace(-1, 1, table.shape[-1]) / wider
+            grid = torch.stack(torch.meshgrid(o, o, indexing="ij")[::-1], -1)[None]
+            table = F.grid_sample(
+                table[None],
+                grid,
+                mode="bicubic",
+                align_corners=True,
+                padding_mode="zeros",
+            )[0]
+        total = total + share * table / table.sum()
+    return Response(PSFModes(total, oversample=4, pixel_integrated=True))
 
 
 def grow(m: Tensor) -> Tensor:

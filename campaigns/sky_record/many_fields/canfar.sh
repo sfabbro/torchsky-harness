@@ -6,20 +6,28 @@
 #                                          writes OUT/prepared, with links to the fields of BASE that Hubble did not see
 #   canfar.sh ground SET BASE OUT          the same with MegaCam's filters
 #   canfar.sh train SET NAME ARGS...       train.py; writes trained/NAME.pt
-#   canfar.sh sure SET NAME PART ARGS...   sure.py collect; writes trained/NAME.rows/PART.pt
+#   canfar.sh sure SET NAME PART ARGS...   sure.py collect; writes trained/NAME.rows/PART.pt, and with NAME.sure.pt also
+#                                          trained/NAME.blocks/PART.pt for sums.py
 #   canfar.sh learn SET NAME               sure.py learn, from all these rows; writes trained/NAME.sure.pt
-#   canfar.sh hidden SET NAME PART ARGS... hidden.py collect, with NAME.sure.pt; writes trained/NAME.hidden/PART.pt
+#   canfar.sh squares SET NAME             sums.py learn, from all these blocks; writes trained/NAME.squares.pt
+#   canfar.sh reads SET NAME PART ARGS...  reads.py make, with the stated errors of these networks; writes
+#                                          trained/NAME.reads/PART.pt
+#   canfar.sh hidden SET NAME PART ARGS... hidden.py collect, with NAME.sure.pt; writes trained/NAME.hidden/PART.pt and
+#                                          trained/NAME.blocks/hidden-PART.pt
 #   canfar.sh score SET NAME PART ARGS...  score.py, with the stated errors of the last step if they are there; writes
 #                                          trained/NAME.scores/PART.json
 #   canfar.sh picture SET NAME PART ARGS...  picture.py, in the same way; writes trained/NAME.scores/PART.png
 #   canfar.sh patch SET NAME ARGS...       patch.py skies, for a patch of sky larger than a field; several sessions share the
 #                                          work, and can begin while fields are still prepared; writes trained/NAME.skies/SET/
 #   canfar.sh dates SET NAME OLD ARGS...   dates.py places, for SET with the same patch on a later date than OLD, whose
-#                                          skies are there; shared in the same way; writes trained/NAME.skies/SET/
-#   canfar.sh report SET NAME              dates.py report, when this is done for all places: what the later date confirms,
-#                                          and what changed; writes trained/NAME.skies/SET.map/changes.json
+#                                          skies are there; shared in the same way; writes trained/NAME.skies/OLD-to-SET/
+#   canfar.sh report OLD-to-SET NAME       dates.py report, when this is done for all places: what the later date confirms,
+#                                          and what changed; writes trained/NAME.skies/OLD-to-SET.map/changes.json
+#   canfar.sh curves SET NAME OLD ARGS...  dates.py curves, after the report: the clear changes on every visit; shared in
+#                                          the same way; writes trained/NAME.skies/OLD-to-SET.curves/
 #   canfar.sh map SET NAME BANDS ARGS...   patch.py join and tiles, when all skies are there: one map per filter, and a
 #                                          picture of it; writes trained/NAME.skies/SET.map/
+#   canfar.sh noise SET NAME ARGS...       noise.py, for the training fields; writes a file .noise beside each
 #   canfar.sh pattern SET NAME PART ARGS...  pattern.py survey, which needs no rule; writes trained/NAME.scores/PART.json
 #   canfar.sh clean SET OUT ARGS...        pattern.py clean; writes the fields without the pattern of the detectors to
 #                                          OUT/prepared
@@ -114,7 +122,7 @@ case $JOB in
   prepare) step=prepare.py ;;
   add) step=add_hubble.py ;;
   ground) step=add_ground.py ;;
-  train | learn | sure | hidden | score | picture | patch | dates | map | pattern | clean) step= ;;
+  train | learn | sure | squares | reads | hidden | score | picture | patch | dates | report | curves | map | noise | pattern | clean) step= ;;
   *) echo "no job $JOB" && exit 1 ;;
 esac
 if [ -n "$step" ]; then
@@ -135,7 +143,7 @@ else
   shift
   mkdir -p "$FIELDS"
   [ "$JOB" = clean ] || mkdir -p "$RULE.rows" "$RULE.hidden" "$RULE.scores" "$RULE.skies/$SET"
-  [ "$JOB" = learn ] || link
+  case $JOB in learn | squares | report | curves | map) ;; *) link ;; esac
 fi
 case $JOB in
   train)
@@ -146,11 +154,23 @@ case $JOB in
   sure)
     part=${1:?a name for the rows}
     shift
+    [ -e "$RULE.sure.pt" ] && set -- --sure "$RULE.sure.pt" --blocks "$RULE.blocks/$part.pt" "$@"
     exec "$python" sure.py collect "$FIELDS" "$RULE.pt" "$RULE.rows/$part.pt" "$WORK/blur" "$@"
+    ;;
+  squares) exec "$python" sums.py learn "$RULE.squares.pt" "$RULE.blocks"/[!h]*.pt ;; # not those of hidden.py
+  reads)
+    part=${1:?a name for the sums}
+    shift
+    mkdir -p "$RULE.reads"
+    for net in sure squares; do
+      [ -e "$RULE.$net.pt" ] && set -- "--$net" "$RULE.$net.pt" "$@"
+    done
+    exec "$python" reads.py make "$FIELDS" "$RULE.pt" "$RULE.reads/$part.pt" "$WORK/blur" "$@"
     ;;
   hidden)
     part=${1:?a name for the rows}
     shift
+    set -- --blocks "$RULE.blocks/hidden-$part.pt" "$@"
     exec "$python" hidden.py collect "$FIELDS" "$RULE.pt" "$RULE.sure.pt" "$RULE.hidden/$part.pt" "$WORK/blur" "$@"
     ;;
   score)
@@ -172,11 +192,16 @@ case $JOB in
   dates)
     old=${1:?the set of the first date}
     shift
-    exec "$python" dates.py places "$ROOT"/{$old,$SET}.json "$ROOT"/{$old,$SET}/prepared "$RULE.skies/$old" "$RULE.pt" "$RULE.sure.pt" "$RULE.skies/$SET" "$WORK/blur" "$@"
+    exec "$python" dates.py places "$ROOT"/{$old,$SET}.json "$ROOT"/{$old,$SET}/prepared "$RULE.skies/$old" "$RULE.pt" "$RULE.sure.pt" "$RULE.skies/$old-to-$SET" "$WORK/blur" "$@"
     ;;
   report)
     mkdir -p "$RULE.skies/$SET.map"
     exec "$python" dates.py report "$RULE.skies/$SET" "$RULE.skies/$SET.map/changes.json"
+    ;;
+  curves)
+    old=${1:?the set of the first date}
+    shift
+    exec "$python" dates.py curves "$ROOT"/{$old,$SET}.json "$ROOT"/{$old,$SET}/prepared "$RULE.pt" "$RULE.sure.pt" "$RULE.skies/$old-to-$SET.map/changes.json" "$RULE.skies/$old-to-$SET.curves" "$WORK/blur" "$@"
     ;;
   map)
     bands=${1:?three filters, from blue to red}
@@ -190,6 +215,7 @@ case $JOB in
     done
     exit
     ;;
+  noise) exec "$python" noise.py "$FIELDS" "$RULE.pt" "$RULE.sure.pt" "$WORK/blur" "$@" ;;
   pattern)
     part=${1:?a name for the result}
     shift

@@ -1,6 +1,6 @@
 {
  "what": "The weights behind the results on many fields, and where they come from. The training files are not in Git; these are their places and checksums.",
- "in torchsky": "src/torchsky/_data/learned_sky.npz holds both networks in single precision. networks.py makes it from the two files below.",
+ "in torchsky": "src/torchsky/_data/learned_sky.npz holds all networks in single precision, the first two since version 0.7.0. networks.py makes it from the files below.",
  "rule": {
   "path": "/arc/projects/astroai/torchsky/onesky/many_fields/trained/trial_last.pt",
   "bytes": 187130,
@@ -15,6 +15,13 @@
   "sha256": "6073a1910acaf0c7db5f0a2a4c5b00c3c4d4828fa2f72fa86b7dbddffeb0c767",
   "weights": 4514,
   "examples": "20.8 million pixels of the 197 training fields, from sure.py collect with six members of 264 draws"
+ },
+ "small network for the errors of sums": {
+  "path": "/arc/projects/astroai/torchsky/onesky/many_fields/trained/trial_last.squares.pt",
+  "bytes": 6165,
+  "sha256": "c600eebb0fe9ee9f083758cf7c22e5b07a12af6a939c1fad37ebc4882bcd3d0d",
+  "weights": 721,
+  "examples": "blocks of 2, 4, 8 and more cells of the 197 training fields, from sure.py collect with --blocks"
  },
  "training of the rule": [
   {

@@ -181,8 +181,18 @@ def short(band: str) -> str:
     return band.split()[1]
 
 
-def blur(band: str, folder: Path) -> Response:
-    """The public blur of a filter, the mean over the detectors.
+def turned(file: str) -> bool:
+    """Whether a cutout is of a detector that is mounted upside down, as half of those of the infrared camera are."""
+    number = int(file.split("[")[1].rstrip("]"))
+    return "_NIR_" in file and number % 4 > 1  # DET31, DET41, DET32 and so on
+
+
+def blur(band: str, folder: Path, turn: bool = False) -> Response:
+    """The public blur of a filter, the mean over the detectors, or how those see it that are ``turned``.
+
+    The blur of the infrared camera has three corners, which half of the detectors see upside down. So their tables are
+    turned before the mean is taken. The table of one detector alone comes from few stars, and explains the exposures
+    less well than the mean does.
 
     That of the visible camera has one value per pixel, less than its blur needs, and is brought to more by the sum of
     sines and cosines through them."""
@@ -198,10 +208,14 @@ def blur(band: str, folder: Path) -> Response:
             terms = torchfits.read(str(path), hdu=k)["PSF_MASK"]
             tables.append(terms.reshape(-1, n, n)[0].double())
         else:
-            tables.append(torchfits.read(str(path), hdu=k).double())
+            table = torchfits.read(str(path), hdu=k).double()
+            here = torchfits.read_header(str(path), k)["EXTNAME"]
+            tables.append(table.flip(0, 1) if here[3] in "34" else table)
     table, fine = torch.stack(tables).mean(0), FINE[name]
     if name == "VIS":
         table, fine = finer(table, FINER), FINER
+    if turn:
+        table = table.flip(0, 1)
     # in units of the light of a source per pixel
     table = table / table.sum() * fine**2
     return Response(

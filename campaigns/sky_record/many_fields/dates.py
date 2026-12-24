@@ -8,6 +8,8 @@ usage: dates.py places OLD.json NEW.json OLD_DIR NEW_DIR SKIES_DIR RULE.pt SURE.
            writes the sky of both dates, in the form that ``patch.py join`` reads, and tables; several can share the work
        dates.py report OUT_DIR OUT.json
            all tables together: how many sources are real, whether the errors of their fluxes hold, and the changes
+       dates.py curves OLD.json NEW.json OLD_DIR NEW_DIR RULE.pt SURE.pt CHANGES.json OUT_DIR SCRATCH_DIR
+           the fluxes of the clear changes on every visit; several can share the work
 """
 
 from __future__ import annotations
@@ -23,7 +25,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from networks import load, load_sure, passes
+from networks import fitted, load, load_sure, passes
 from patch import STEP, WINDOW, cells_per_step, kept, window
 from score import coadd, only, open_field
 from torch import Tensor
@@ -37,19 +39,39 @@ from torchsky.experimental.record import (
     _curvature,
     _curve,
     gather,
+    infer,
 )
 
 # the light of a usual faint galaxy, which weighs the filters when all of them look for a source together
 COLOUR = {"Euclid VIS": 0.4, "Euclid Y": 0.8, "Euclid J": 0.9, "Euclid H": 1.0}
+# FWHM of the blur with the pixel, in arcsec
+WIDTH = {"Euclid VIS": 0.21, "Euclid Y": 0.39, "Euclid J": 0.44, "Euclid H": 0.50}
 LEAST = 1e-6  # of the largest weight, below which a cell holds nothing but rounding
 NEAR = 1.0  # arcsec; the brightest peak within it stands for all
 FOUND = 4.0  # standard deviations of a source that goes into the table
 CHANGED = 5.0  # and of a change
 AGREE = 3.0  # standard deviations that each half of the exposures must show of it
-SHARE = 0.1  # of the brightest light so near, below which differences of blur and pointing can look like a change
+BLANK, BRIGHT = (
+    0.3,
+    100,
+)  # structure of the light over the noise, below and above which one of them says it all
+SOME = 20_000  # cells of a field that tell each of them
 CHANCE = 1000  # places at random per field, which tell how often noise is confirmed
+HALVES = "first", "second"
 STAMP = 24  # cells on each side of a change that are kept to look at
+# What is left of a bright star has both signs, and comes in crowds. A change is clear if the visible camera shows it with
+# this signal-to-noise ratio, nothing else in a disc around it reaches half of that, and few others are near.
+CLEARLY, DISC, FEW, AROUND = (
+    7.0,
+    22,
+    8,
+    15.0,
+)  # the disc in cells, the last one in arcsec
+ALONE = 1.0  # arcsec around a clear change where no other source is measured beside it
 CLEAR = 10.0  # standard deviations that a source shows on the second date, for a test of the errors of its flux
+# Every source is measured as a point on each date, and then what it has there beyond the common sky. A flux and its error
+# follow each other.
+FLUXES = "point before", "point after", "before", "after"
 SNR = 1, 3, 10, 30, 100, 300, 1e9  # borders of the classes of that test
 
 
@@ -130,6 +152,10 @@ def halves(path: Path, field: dict) -> dict[str, list[list[Exposure]]]:
     return out
 
 
+def every(dates: list[dict[str, list[list[Exposure]]]]) -> list[Exposure]:
+    return [e for date in dates for hs in date.values() for h in hs for e in h]
+
+
 def compare(
     halves: list[list[list[Exposure]]],
     sky: Sky,
@@ -138,8 +164,8 @@ def compare(
     """What one filter shows of a sky that fits both dates: the matched filter of each date, of the change between them and
     of the change in each half of the exposures, ``(2, H, W)`` each, and the coadd of each date.
 
-    Also the fluxes of sources ``at`` known places with their errors, on the first date and on the second, ``(4, N)``. If
-    no places are given, those that the second date shows clearly are taken. The first date then has no part in the choice."""
+    Also the fluxes of sources ``at`` known places with their errors, ``(8, N)`` in the order of ``FLUXES``. If no places
+    are given, those that the second date shows clearly are taken. The first date then has no part in the choice."""
     parts = [[gather(h, sky.target, sky=sky) for h in date] for date in halves]
     old, new = (a + b for a, b in parts)
     (band,), after = sky.bands, filtered(new)
@@ -150,10 +176,10 @@ def compare(
         # ``detect`` counts the background too, on which noise can look like a source
         clear = ratio(after)[0, y, x] > CLEAR
         at = at[0][clear], at[1][clear]
-    fluxes = [r.measure(band, *at) for r in (old, new)]
+    fluxes = [r.measure(band, *at, sky=s) for s in (None, sky) for r in (old, new)]
     left = [[filtered(r.residual(sky)) for r in date] for date in parts]
     maps = {
-        "change": filtered(new.change(old, sky)),
+        "change": between(*(filtered(r.residual(sky)) for r in (new, old))),
         "first half": between(left[1][0], left[0][0]),
         "second half": between(left[1][1], left[0][1]),
         "before": filtered(old),
@@ -173,9 +199,13 @@ def one_place(
     bands = [b for b in first if b in second]
     step = cells_per_step(min(first[b].fwhm for b in bands))
     target, cell = window(about, step), STEP / step
-    dates = [halves(p, f) for p, f in ((old, first), (new, second))]
-    exposures = [e for b in bands for d in dates for h in d[b] for e in h]
-    (*_, sky) = passes(exposures, target, prior)
+    both = (old, first), (new, second)
+    dates = [halves(p, {b: field[b] for b in bands}) for p, field in both]
+    (sky,) = passes(every(dates), target, prior, 1)
+    dates = [
+        {b: [fitted(h, sky) for h in hs] for b, hs in date.items()} for date in dates
+    ]
+    sky = infer(gather(every(dates), target, sky=sky), prior)
     # one filter after the other, for the sake of memory
     found, fluxes, at = [], [], None
     for b in sky.bands:
@@ -183,7 +213,7 @@ def one_place(
         found.append(m)
         fluxes.append(f)
     maps = {name: torch.stack([f[name] for f in found]).cpu() for name in found[0]}
-    del exposures, first, second, dates, found
+    del first, second, both, dates, found
     size = target.shape[0]
     inner = slice((size - step) // 2, (size + step) // 2)
     cells = torch.stack(target.wcs.world_to_pixel(*at)).cpu()
@@ -224,10 +254,11 @@ def one_place(
     images = [m / unit for m in plain] + [ratio(tuple(maps["change"].unbind(1)))]
     snr = {n: ratio(pair(n)) for n in ("change", "first half", "second half")}
     flux = {n: pair(n) for n in ("change", "before", "after")}
+    error = {n: cell**2 * w.clamp(min=1e-30) ** -0.5 for n, (_, w) in flux.items()}
     flux = {n: cell**2 * s / w.clamp(min=1e-30) for n, (s, w) in flux.items()}
     r = int(NEAR / cell)
     light = torch.maximum(flux["before"], flux["after"])[None]
-    flux["brightest"] = F.max_pool2d(light, 2 * r + 1, 1, r)[0]
+    flux["brightest"] = F.max_pool2d(light, 2 * r + 1, 1, r)[0]  # so near
     rows, stamps = [], []
     for k, band in enumerate(sky.bands):
         for sign in (1, -1):
@@ -239,16 +270,23 @@ def one_place(
                 row = {"band": band, "ra": float(ra[n]), "dec": float(dec[n])}
                 row |= {f"{q} snr": m[:, i, j].tolist() for q, m in snr.items()}
                 row |= {f"{q} flux": m[:, i, j].tolist() for q, m in flux.items()}
+                row |= {f"{q} error": m[:, i, j].tolist() for q, m in error.items()}
                 rows.append(row)
                 near = [slice(c - STAMP, c + STAMP + 1) for c in (i, j)]
                 near = [
                     slice(s.start + inner.start, s.stop + inner.start) for s in near
                 ]
                 stamps.append(torch.stack([m[:, *near] for m in images]).half())
+    noise = error["change"].flatten(1)
+    noise = noise / (usual := noise.median(1).values[:, None])
     return out | {
         "tables": tables,
-        # (B, 4, N): flux and error on the first date, and the same on the second
-        "fluxes": torch.stack(fluxes)[..., mine].float(),
+        "sources": torch.stack(at)[:, mine],  # degrees
+        "fluxes": torch.stack(fluxes)[..., mine].float(),  # (B, 8, N)
+        # in the middle of the field: the signal-to-noise ratio of the change, and the error of its flux
+        "change": snr["change"].half(),
+        "noise": noise.view(snr["change"].shape).half(),
+        "usual noise": usual[:, 0].float(),
         "changes": rows,
         # the coadds of both dates in units of the error of the sky, and the signal-to-noise ratio of the change
         "stamps": torch.stack(stamps) if stamps else torch.zeros(0),
@@ -300,22 +338,99 @@ def real(value: np.ndarray, sure: np.ndarray, most: float) -> tuple[int, float]:
     return int(sure[: good[-1] + 1].sum()), float(value[good[-1]])
 
 
-def credible(row: dict, k: int) -> bool:
-    """Whether both halves of the exposures show a change in filter ``k``, which a different blur cannot explain."""
-    sign = 1 if row["change snr"][k] > 0 else -1
-    least = min(sign * row[f"{h} half snr"][k] for h in ("first", "second"))
-    return (
-        least > AGREE and abs(row["change flux"][k]) > SHARE * row["brightest flux"][k]
+def structure(sky: Tensor, width: float) -> Tensor:
+    """How much of the flux of a point source fitted at every cell of a sky ``(H, W)`` a small error of the blur or of the
+    pointing can move: the slope and the curvature of the light over the width of the blur, whose FWHM is ``width`` cells.
+    It is half the flux in the middle of a star, and little in the middle of a wide galaxy."""
+    s = width / 2.355
+    o = torch.arange(-math.ceil(4 * s), math.ceil(4 * s) + 1)
+    g = torch.exp(-0.5 * (o / s) ** 2)
+    g = g / g.sum()
+    m, r = (sky - sky.median())[None, None], len(o) // 2
+    m = F.conv2d(F.pad(m, (r, r, r, r), mode="replicate"), g[None, None, None])
+    m = 4 * math.pi * s**2 * F.conv2d(m, g[None, None, :, None])
+    round_about = m.new_tensor([[0.0, 1, 0], [1, -4, 1], [0, 1, 0]])[None, None]
+    m = F.pad(m, (1, 1, 1, 1), mode="replicate")
+    curve = F.conv2d(m, round_about)[0, 0]
+    down = (m[0, 0, 2:, 1:-1] - m[0, 0, :-2, 1:-1]) / 2
+    along = (m[0, 0, 1:-1, 2:] - m[0, 0, 1:-1, :-2]) / 2
+    return torch.sqrt((s * down) ** 2 + (s * along) ** 2 + (s**2 * curve / 2) ** 2)
+
+
+def ratios(part: dict) -> Tensor:
+    """The structure of the light over the error of the change, in the middle of a field, ``(B, h, w)``."""
+    step, cell = part["step"], STEP / part["step"]
+    edge = (part["sky"].shape[-1] - step) // 2
+    out = []
+    for k, band in enumerate(part["bands"]):
+        light = cell**2 * structure(part["sky"][k], WIDTH[band] / cell)
+        noise = part["noise"][k].float() * part["usual noise"][k]
+        out.append(light[edge : edge + step, edge : edge + step] / noise)
+    return torch.stack(out)
+
+
+def spread(values: Tensor) -> float:
+    """The robust standard deviation of values around zero."""
+    return 1.4826 * float(values.abs().median()) if len(values) else 0.0
+
+
+def allowances(parts: Sequence[dict]) -> dict[str, tuple[float, float]]:
+    """By how much the noise of the change is larger than stated, and which share of the structure of the light the blur and
+    the pointing get wrong, for every filter. Blank sky tells the one and bright light the other. Changes are too few to
+    matter for either."""
+    found = {}
+    draw = torch.Generator().manual_seed(0)
+    for part in parts:
+        over = ratios(part)
+        for k, band in enumerate(part["bands"]):
+            change = part["change"][k].float()
+            for name, on in ("blank", over[k] < BLANK), ("bright", over[k] > BRIGHT):
+                snr, by = change[on], over[k][on]
+                some = torch.randint(max(1, len(snr)), (SOME,), generator=draw)
+                some = some[: len(snr)]
+                found.setdefault((band, name), []).append(
+                    torch.stack([snr[some], by[some]])
+                )
+    out = {}
+    for band in parts[0]["bands"]:
+        (blank, _), (snr, by) = (
+            torch.cat(found[band, name], 1) for name in ("blank", "bright")
+        )
+        noise = spread(blank)
+        share = spread(snr / by)
+        rest = noise * float((1 / by).median()) if len(by) else 0.0
+        out[band] = noise, max(0.0, share**2 - rest**2) ** 0.5
+    return out
+
+
+def credible(row: dict, k: int, noise: float, share: float) -> bool:
+    """Whether a peak of the change in filter ``k`` is more than the noise and a wrong blur can make, and both halves of
+    the exposures show it. ``noise`` and ``share`` are the allowances of this filter."""
+    snr = row["change snr"][k]
+    least = min(math.copysign(1, snr) * row[f"{h} half snr"][k] for h in HALVES)
+    return least > AGREE and abs(snr) > CHANGED * math.hypot(noise, share * row["over"])
+
+
+def objects(part: dict, allowed: dict[str, tuple[float, float]]) -> list[dict]:
+    """One entry for every place of a field that changed, whatever the number of filters that show it, the clearest one
+    first."""
+    rows, bands, step = part["changes"], part["bands"], part["step"]
+    if not rows:
+        return []
+    ra, dec = (torch.tensor([r[c] for r in rows]).double() for c in ("ra", "dec"))
+    edge = (part["sky"].shape[-1] - step) // 2
+    x, y = (
+        (p.round().long() - edge).clamp(0, step - 1)
+        for p in window(part["about"], step).wcs.world_to_pixel(ra, dec)
     )
-
-
-def objects(rows: list[dict], bands: Sequence[str]) -> list[dict]:
-    """One entry for every place that changed, whatever the number of filters that show it, the clearest one first."""
-    good = [
-        r | {"stamp": n}
-        for n, r in enumerate(rows)
-        if credible(r, bands.index(r["band"]))
-    ]
+    over, good = ratios(part), []
+    for n, r in enumerate(rows):
+        k = bands.index(r["band"])
+        # the light may be brightest beside the peak
+        near = [slice(max(0, int(c) - 2), int(c) + 3) for c in (y[n], x[n])]
+        r = r | {"stamp": n, "over": float(over[k][*near].max())}
+        if credible(r, k, *allowed[r["band"]]):
+            good.append(r)
     out: list[dict] = []
     for r in sorted(good, key=lambda r: -max(map(abs, r["change snr"]))):
         for q in out:
@@ -329,12 +444,131 @@ def objects(rows: list[dict], bands: Sequence[str]) -> list[dict]:
     return out
 
 
-def hold(flux: np.ndarray) -> dict[str, dict]:
-    """Whether the stated errors cover the difference between the fluxes ``(4, N)`` of two dates, by the signal-to-noise
-    ratio that the first date should have by the light on the second."""
-    old, old_error, new, new_error = flux[:, np.isfinite(flux).all(0)]
-    pull = (new - old) / np.hypot(old_error, new_error)
-    snr, out = new / old_error, {}
+def clear(changes: Sequence[dict], stamps: Sequence[Tensor]) -> list[bool]:
+    """Which changes are no remainders of a bright star, of a cosmic ray or of the background."""
+    ra, dec = (np.array([o[c] for o in changes]) for c in ("ra", "dec"))
+    y, x = np.mgrid[-STAMP : STAMP + 1, -STAMP : STAMP + 1]
+    disc, beside = np.hypot(x, y) < DISC, np.hypot(x, y) > 9
+    out = []
+    for o, stamp in zip(changes, stamps, strict=True):
+        snr, halves = o["change snr"][0], [o[f"{h} half snr"][0] for h in HALVES]
+        m = np.nan_to_num(stamp[2, 0].float().numpy()) * math.copysign(1, snr)
+        other = max(-m[disc].min(), m[disc & beside].max())
+        across = (ra - o["ra"]) * math.cos(math.radians(o["dec"]))
+        near = int((3600 * np.hypot(across, dec - o["dec"]) < AROUND).sum()) - 1
+        # a half without any value says nothing
+        apart = abs(halves[0] - halves[1]) / 2**0.5 if all(halves) else 0.0
+        good = abs(snr) >= CLEARLY and other < abs(snr) / 2 and near < FEW
+        out.append(bool(good and apart < 4 + abs(snr) / 4))
+    return out
+
+
+def curves(a: argparse.Namespace) -> None:
+    """What every clear change shows on every visit: its flux as a point, and what of it is not in the sky of all visits.
+
+    With ``--others`` the sources that did not change are measured too, with negative numbers: they show whether the visits
+    agree at all."""
+    prior = Learned(rule=load(a.rule, a.device), sure=load_sure(a.sure, a.device))
+    old, new = (json.loads(p.read_text()) for p in (a.old, a.new))
+    where, target_of = (
+        {f["target"]: f["name"] for f in new},
+        {f["name"]: f["target"] for f in old},
+    )
+    changes = [
+        o | {"number": n}
+        for n, o in enumerate(json.loads(a.changes.read_text())["changes"])
+        if o["clear"]
+    ]
+    a.out = a.out / a.part
+    a.out.mkdir(parents=True, exist_ok=True)
+    for name in sorted({o["place"] for o in changes}):
+        if a.names and name not in a.names.split(","):
+            continue
+        try:
+            (a.out / f"{name}.taken").mkdir()
+        except FileExistsError:
+            continue  # another session has it
+        start = time.time()
+        (about, first), (_, second) = (
+            open_field(p, a.scratch, a.device)
+            for p in (
+                a.old_fields / f"{name}.pt",
+                a.new_fields / f"{where[target_of[name]]}.pt",
+            )
+        )
+        bands = [b for b in first if b in second]
+        target = window(about, cells_per_step(min(first[b].fwhm for b in bands)))
+        every_one = {b: [*first[b].exposures, *second[b].exposures] for b in bands}
+        flat = [e for es in every_one.values() for e in es]
+        (sky,) = passes(flat, target, prior, 1)
+        every_one = {b: fitted(es, sky) for b, es in every_one.items()}
+        sky = infer(
+            gather([e for es in every_one.values() for e in es], target, sky=sky), prior
+        )
+        mine = [o for o in changes if o["place"] == name]
+        at = torch.tensor([[o["ra"], o["dec"]] for o in mine], dtype=torch.float64).T
+        if a.others:
+            sharp = min(bands, key=lambda b: first[b].fwhm)
+            found = gather(every_one[sharp], target).detect(sharp, a.others)
+            more = torch.stack([found["ra_deg"], found["dec_deg"]]).to(at)
+            scale = at.new_tensor([[math.cos(math.radians(float(at[1, 0])))], [1.0]])
+            far = torch.cdist((more * scale).T, (at * scale).T).amin(1) > ALONE / 3600
+            mine += [
+                {"number": -1 - k, "ra": ra, "dec": dec}
+                for k, (ra, dec) in enumerate(more[:, far].T.tolist())
+            ]
+            at = torch.cat([at, more[:, far]], 1)
+        at = at.to(sky.mean.device)
+        rows = []
+        for b, es in every_one.items():
+            one = only(sky, b)
+            days = sorted({round(e.time_mjd, 6) for e in es})
+            firsts = [d for d, c in zip(days, [-math.inf, *days]) if d - c > a.apart]
+            for k, day in enumerate(firsts):
+                until = firsts[k + 1] if k + 1 < len(firsts) else math.inf
+                some = [e for e in es if day - 1e-3 <= e.time_mjd < until - 1e-3]
+                r = gather(some, target, sky=one)
+                for way, given in ("point", None), ("beyond", one):
+                    f = r.measure(b, *at, sky=given)
+                    rows += [
+                        {
+                            "number": o["number"],
+                            "ra": o["ra"],
+                            "dec": o["dec"],
+                            "band": b,
+                            "way": way,
+                            "mjd": sum(e.time_mjd for e in some) / len(some),
+                            "exposures": len(some),
+                            "flux": float(f.flux[n]),
+                            "error": float(f.error[n]),
+                        }
+                        for n, o in enumerate(mine)
+                    ]
+        part = a.out / f"{name}.part"
+        part.write_text(json.dumps(rows, indent=1))
+        part.rename(a.out / f"{name}.json")
+        print(name, len(mine), "changes", round(time.time() - start), "s", flush=True)
+
+
+def pulls(flux: np.ndarray) -> tuple[np.ndarray, dict[str, np.ndarray]]:
+    """The signal-to-noise ratio that the first date should have by the light on the second, and the difference between both
+    dates over its stated error for both ways to measure it, from fluxes ``(8, N)`` as in ``FLUXES``."""
+    flux = flux[:, np.isfinite(flux).all(0)]
+    of = dict(zip(FLUXES, zip(flux[::2], flux[1::2], strict=True), strict=True))
+
+    def apart(before: str, after: str) -> np.ndarray:
+        (old, old_error), (new, new_error) = of[before], of[after]
+        return (new - old) / np.hypot(old_error, new_error)
+
+    return of["point after"][0] / of["point before"][1], {
+        "as points": apart("point before", "point after"),
+        "beyond the common sky": apart("before", "after"),
+    }
+
+
+def hold(snr: np.ndarray, pull: np.ndarray) -> dict[str, dict]:
+    """Whether stated errors cover the differences, by the signal-to-noise ratio of the source."""
+    out = {}
     for low, high in itertools.pairwise(SNR):
         p = pull[(snr >= low) & (snr < high)]
         if len(p) < 100:
@@ -369,17 +603,23 @@ def report(a: argparse.Namespace) -> None:
         print(name, out["sources"][name])
     out["fluxes"] = {}
     for k, band in enumerate(parts[0]["bands"]):
-        out["fluxes"][band] = hold(
-            torch.cat([p["fluxes"][k] for p in parts], 1).double().numpy()
-        )
-        print(band, *out["fluxes"][band].items(), sep="\n  ")
+        flux = torch.cat([p["fluxes"][k] for p in parts], 1).double().numpy()
+        snr, ways = pulls(flux)
+        out["fluxes"][band] = {way: hold(snr, pull) for way, pull in ways.items()}
+        for way, table in out["fluxes"][band].items():
+            print(f"{band}, {way}", *table.items(), sep="\n  ")
+    out["allowances"] = allowed = allowances(parts)
+    print("noise over stated, and share of the light that a wrong blur moves:", allowed)
     out["changes"], stamps = [], []
     for p in parts:
-        for o in objects(p["changes"], p["bands"]):
+        for o in objects(p, allowed):
             stamps.append(p["stamps"][o.pop("stamp")].clone())
             out["changes"].append(o | {"place": p["about"]["name"]})
+    for o, good in zip(out["changes"], clear(out["changes"], stamps), strict=True):
+        o["clear"] = good
     every = sum(len(p["changes"]) for p in parts)
     print("chance", out["chance"], "peaks", every, "changes", len(out["changes"]))
+    print(sum(o["clear"] for o in out["changes"]), "of them clear")
     a.file.write_text(json.dumps(out, indent=1))
     if stamps:  # in the same order, for a look at them
         torch.save(torch.stack(stamps), a.file.with_suffix(".pt"))
@@ -402,6 +642,25 @@ def main() -> None:
     q.set_defaults(run=report)
     q.add_argument("out", type=Path)
     q.add_argument("file", type=Path)
+    q = what.add_parser("curves")
+    q.set_defaults(run=curves)
+    for name in ("old", "new", "old_fields", "new_fields", "rule", "sure", "changes"):
+        q.add_argument(name, type=Path)
+    q.add_argument("out", type=Path)
+    q.add_argument("scratch", type=Path)
+    q.add_argument("--apart", type=float, default=0.1, help="days between two visits")
+    q.add_argument("--part", default="", help="a folder of OUT for the results")
+    q.add_argument(
+        "--others",
+        type=float,
+        default=0.0,
+        metavar="SNR",
+        help="all other sources above it too",
+    )
+    q.add_argument(
+        "--names", default="", help="places, separated by commas, if not all"
+    )
+    q.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = p.parse_args()
     if "scratch" in a:
         for folder in (a.out, a.scratch):

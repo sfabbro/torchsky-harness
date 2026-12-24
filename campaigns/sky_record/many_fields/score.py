@@ -42,7 +42,7 @@ from pathlib import Path
 
 import torch
 from batches import POINTS, SIDE, UNUSED, corners_of, read_field, within
-from cameras import blur
+from cameras import own_blurs
 from filters import FILTERS, PIXEL, camera, telescope
 from megacam import blurred_by
 from networks import load, load_sure, own_sky, passes, read, some
@@ -146,10 +146,16 @@ def open_field(
     }
     for name, b in d["bands"].items():
         if "table" in b:
-            table = blurred_by(b["table"])
+            own = [blurred_by(b["table"])]
         else:
-            table = blur(name, about["detector"], scratch)
-        table = Response(replace(table.psf, modes=table.psf.modes.to(device)))
+            starts = b["start"].tolist() if "start" in b else ()
+            own = own_blurs(name, b["files"], about["detector"], scratch, starts)
+        if len(own) not in (1, len(b["data"])):
+            raise ValueError(f"{path.name} does not hold the files of {name}")
+        # exposures with one blur share one object, which saves work
+        there = {
+            id(r): Response(replace(r.psf, modes=r.psf.modes.to(device))) for r in own
+        }
         sigma, exposures, everything = b["sigma"], [], []
         light = float(b["light"].mean()) / sigma
         for k in range(len(b["data"])):
@@ -168,9 +174,10 @@ def open_field(
                     image(b["data"]) * sigma,
                     variance,
                     Lattice(place, WCS(header)),
-                    table,
+                    there[id(own[k % len(own)])],
                     name,
                     (weight > 0) & (weight < UNUSED),
+                    time_mjd=float(b["start"][k]) if "start" in b else None,
                     photon=variance * light,
                 )
             )
@@ -200,6 +207,12 @@ def square(
 
 def _step(target: Target) -> float:
     return target.header["CDELT2"] * 3600
+
+
+def wanted(band: str, which: str | None) -> bool:
+    """Whether a filter is among those that ``which`` names, by the telescope or one by one."""
+    names = (which or telescope(band)).split(",")
+    return telescope(band) in names or band.replace(" ", "_") in names
 
 
 def covering(f: Filter, target: Target, least: float = 0.6) -> list[int]:
@@ -703,7 +716,8 @@ def main() -> None:
     )
     p.add_argument(
         "--telescope",
-        help="score the filters of this one alone; those of others still help the rule",
+        help="score the filters of this one alone, or only those named here, such as Euclid_Y,Euclid_H; "
+        "the others still help the rule",
     )
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = p.parse_args()
@@ -740,7 +754,7 @@ def main() -> None:
                 checks = {
                     b: Check(field[b], halves[b], target, field[b].one / given**0.5)
                     for b in bands
-                    if all(halves[b]) and a.telescope in (None, telescope(b))
+                    if all(halves[b]) and wanted(b, a.telescope)
                 }
                 if not checks:
                     continue

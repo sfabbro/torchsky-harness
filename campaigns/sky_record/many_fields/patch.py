@@ -25,13 +25,13 @@ import euclid
 import torch
 import torchfits
 from filters import FILTERS
-from networks import load, load_sure, passes
+from networks import fitted, load, load_sure, passes
 from prepare import grid
 from score import SHARP, coadd, open_field
 from torch import Tensor
 from torch.nn import functional as F
 from torchsky.experimental.learned import FWHM, Learned, widen
-from torchsky.experimental.record import Sky, gather
+from torchsky.experimental.record import Sky, gather, infer
 from torchsky.map import Target
 from torchsky.wcs import WCS
 
@@ -137,7 +137,9 @@ def one_sky(path: Path, prior: Learned, scratch: Path, device: str) -> dict:
     step = cells_per_step(min(f.fwhm for f in field.values()))
     target = window(about, step)
     exposures = [e for f in field.values() for e in f.exposures]
-    (*_, sky) = passes(exposures, target, prior)
+    (first,) = passes(exposures, target, prior, 1)
+    exposures = [e for f in field.values() for e in fitted(f.exposures, first)]
+    sky = infer(gather(exposures, target, sky=first), prior)
     plain = coadd(gather(exposures, target), WINDOW).mean[:, 0]
     return kept(about, step, sky, plain)
 
@@ -337,8 +339,8 @@ def main() -> None:
     q.add_argument("--files", default="webp")
     q.add_argument("--quality", type=int, default=82)
     a = p.parse_args()
-    for name in ("out", "scratch"):
-        if name in a and not getattr(a, name).suffix:
+    if a.run is not fields:  # all others write into folders
+        for name in {"out", "scratch"} & vars(a).keys():
             getattr(a, name).mkdir(parents=True, exist_ok=True)
     a.run(a)
 

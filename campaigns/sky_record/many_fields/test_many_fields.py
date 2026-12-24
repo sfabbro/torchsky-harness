@@ -5,6 +5,9 @@ import gzip
 import io
 import json
 import math
+import re
+import shutil
+import sys
 import tempfile
 from dataclasses import replace
 from pathlib import Path
@@ -14,20 +17,25 @@ from urllib.error import HTTPError
 import archive
 import dates
 import euclid
+import filters
 import hidden
 import hubble
+import law
 import limits
 import megacam
 import networks
+import noise
 import numpy as np
 import patch
 import pattern
 import points
 import prepare
 import pytest
+import reads
 import score
 import stars
 import summary
+import sums
 import sure
 import torch
 import torchfits
@@ -36,8 +44,18 @@ import wise
 from add_ground import FAR, OFF, apart, frames
 from archive import Opened, patiently
 from batches import Draw, Fields, knots, lay, loose, nodes, spline
-from cameras import exposure_file, open_exposure, visit
-from networks import load, load_sure, own_sky, passes, read, some
+from cameras import exposure_file, open_exposure, own_blurs, visit
+from networks import (
+    fitted,
+    levelled,
+    load,
+    load_squares,
+    load_sure,
+    own_sky,
+    passes,
+    read,
+    some,
+)
 from prepare import (
     FRAME,
     FULL,
@@ -50,14 +68,17 @@ from prepare import (
     moved,
     pack,
 )
+from torchsky.experimental import _sums
 from torchsky.experimental.learned import (
     ABOUT,
     FWHM,
     NUMBERS,
     Learned,
     Rule,
+    Squares,
     Sure,
     down,
+    last_solve,
 )
 from torchsky.experimental.record import (
     Exposure,
@@ -156,7 +177,10 @@ def field(tmp_path_factory):
     seen = {"moved_arcsec": [0.0] * 6, "moved_again_arcsec": {}, "noise": [1.0] * 6}
     torch.save({"about": about, "size": SIZE, "bands": bands}, folder / "made.pt")
     (folder / "made.json").write_text(
-        json.dumps(about | {"report": dict.fromkeys(bands, seen)})
+        json.dumps(
+            about
+            | {"report": {b: seen | {"files": list(exposures[b][1])} for b in bands}}
+        )
     )
     return folder, exposures
 
@@ -968,6 +992,138 @@ def test_the_pixels_beside_a_cosmic_ray_do_not_count(band, name, tmp_path):
     assert lost == (beside if name == "VIS" else {(50, 60)}) | {(80, 90)}
 
 
+def test_the_upside_down_detectors_of_euclid_see_the_blur_upside_down(
+    field, tmp_path, monkeypatch
+):
+    """The blur of the infrared camera has three corners, which are lost if all tables are taken as they are."""
+    o = torch.arange(25.0) - 12
+    three = torch.cos(3 * torch.atan2(o[:, None] + 0 * o, o + 0 * o[:, None]))
+    r2 = o[:, None] ** 2 + o**2
+    upright = torch.exp(-r2 / 18) * (1 + three * (r2 / 200).clamp(max=0.1))
+    names = [f"DET{row}{column}" for column in (1, 2) for row in (1, 2, 3, 4)]
+    headers = [{}] + [{"EXTNAME": f"{name}.PSF"} for name in names]
+    tables = [upright.flip(0, 1) if name[3] in "34" else upright for name in names]
+    path = tmp_path / euclid.BLURS["H"].rsplit("/", 1)[1]
+    hdus = map(torchfits.TensorHDU, [torch.zeros(1), *tables], headers)
+    torchfits.write(str(path), torchfits.HDUList(list(hdus)))
+    # in the exposures too, the detectors come in this order
+    files = [f"EUC_NIR_W-CAL-IMAGE_H-100-0_x[{k}][0:96]" for k in range(8)]
+    found = own_blurs("Euclid H", files, "", tmp_path)
+    for blur, one in zip(found, tables, strict=True):
+        mine = blur.psf.modes[0]
+        torch.testing.assert_close(mine / mine.sum(), one / one.sum())
+        assert blur.psf.oversample == euclid.FINE["H"]
+    assert len({id(blur) for blur in found}) == 2  # which saves work
+    monkeypatch.setattr(euclid, "blur", lambda *a: a)
+    files = [f"EUC_VIS_SWL-DET-000100-00-1-0_x[{k}][0:96]" for k in range(8)]
+    seen = own_blurs("Euclid VIS", files, "", tmp_path)
+    assert seen == [("Euclid VIS", tmp_path, False)] * 8
+    # each exposure of a field gets its own
+    kinds = {b: [Response(table(w)) for w in (2.0, 2.5)] for b in FILTERS}
+    monkeypatch.setattr(
+        score,
+        "own_blurs",
+        lambda b, files, *_: [kinds[b][int(f[-1]) % 2] for f in files],
+    )
+    _, opened = score.open_field(field[0] / "made.pt", None, "cpu")
+    for band, f in opened.items():
+        for k, e in enumerate(f.exposures):
+            assert e.response is f.exposures[k % 2].response
+            assert torch.equal(e.response.psf.modes, kinds[band][k % 2].psf.modes)
+    monkeypatch.setattr(score, "own_blurs", lambda b, *_: kinds[b])
+    with pytest.raises(ValueError, match="does not hold the files"):
+        score.open_field(field[0] / "made.pt", None, "cpu")
+
+
+def test_a_filter_without_a_table_gets_a_mix_of_its_neighbours(tmp_path):
+    """Its blur is as wide as its wavelength says. ACS has tables for the time before its repair and after it."""
+
+    def write(name: str, width: float) -> None:
+        o = torch.arange(101.0) - 50
+        one = torch.exp(-(o[:, None] ** 2 + o**2) / (2 * width**2))
+        torchfits.write(
+            str(tmp_path / f"STDPSF_{name}.fits"), torch.stack([one, 3 * one])
+        )
+
+    def width(blur: Response) -> float:
+        m, o = blur.psf.modes[0], torch.arange(101.0) - 50
+        return float((m.sum(0) * o**2).sum() / m.sum()) ** 0.5
+
+    for near in ("F277W", "F356W"):
+        write(f"NRCBL_{near}", 4.0 * filters.FILTERS[near][0])
+    (mixed,) = own_blurs("F335M", ["a", "b"], "NRCB1", tmp_path, [6e4, 6e4])
+    assert width(mixed) == pytest.approx(4.0 * filters.FILTERS["F335M"][0], rel=0.01)
+    write("ACSWFC_F606W", 6.0)
+    write("ACSWFC_F606W_SM4", 7.0)
+    files = ["a_flc.fits", "b_flc.fits", "c_flc.fits"]
+    old, new, last = own_blurs("ACS F606W", files, "", tmp_path, [5.3e4, 5.6e4, 6e4])
+    assert new is last
+    assert [width(b) for b in (old, new)] == pytest.approx([6.0, 7.0], rel=0.01)
+
+
+def test_a_first_sky_tells_the_noise_and_the_pointing_of_its_exposures(field):
+    """Exposures that state too little noise get what there is, with one factor for all of a filter. One that points a
+    little beside the others is moved back, and so is one whose pointing is no header."""
+    for (target, clean, _), low in zip(field[1].values(), (0.6, 1.5), strict=True):
+        few = [replace(e, variance=e.variance * low) for e in clean.values()][:3]
+        (sky,) = passes(few, target, Learned(), 1)
+        for e, now in zip(few, levelled(few, sky), strict=True):
+            assert float(now.variance.mean()) == pytest.approx(0.04, rel=0.06)
+            assert now.data is e.data and now.keep.equal(e.keep)
+    off = 0.008
+    few[1] = prepare.moved(few[1], 0.0, off)
+    few[2] = replace(
+        few[2], wcs=SimpleNamespace(pixel_to_world=WCS(few[2].wcs).pixel_to_world)
+    )
+    nothing = replace(few[0], mask=torch.zeros_like(few[0].keep))
+    (sky,) = passes(few, target, Learned(), 1)
+    x = torch.tensor([200.0]).double()
+    first, second, third, none = fitted([*few, nothing], sky)
+    here = [WCS(dict(e.wcs)) for e in (few[1], second)]
+    north = [float(w.pixel_to_world(x, x)[1]) * 3600 for w in here]
+    assert north[0] - north[1] == pytest.approx(off, abs=0.4 * off)
+    for before, e in (few[0], first), (few[2], third):
+        a, b = (
+            getattr(q.wcs, "pixel_to_world", None) or WCS(q.wcs).pixel_to_world
+            for q in (before, e)
+        )
+        assert abs(float(a(x, x)[1] - b(x, x)[1])) * 3600 < 0.4 * off
+        assert float(e.variance.mean()) == pytest.approx(0.04, rel=0.06)
+    assert none.wcs is nothing.wcs and fitted([], sky) == []
+
+
+def test_the_noise_of_a_field_is_written_beside_it(field, tmp_path, monkeypatch):
+    """The field may lie in another folder, with a link where it is read. What is there already stays. The light of a
+    source adds the same noise as before."""
+    here, there, scratch = (tmp_path / n for n in ("links", "prepared", "blur"))
+    here.mkdir(), there.mkdir()
+    for path in field[0].iterdir():
+        shutil.copy(path, there)
+        (here / path.name).symlink_to(there / path.name)
+    monkeypatch.setattr(noise, "load", lambda *_: None)
+    monkeypatch.setattr(noise, "load_sure", lambda *_: None)
+    monkeypatch.setattr(noise, "Learned", lambda **_: Learned())
+    monkeypatch.setattr(noise, "CELLS", 300)
+    monkeypatch.setattr(
+        score, "own_blurs", lambda b, *_: [Response(table(FILTERS[b][1]))]
+    )
+    before = score.open_field(here / "made.pt", scratch, "cpu")[1]
+    words = ["noise.py", str(here), "rule.pt", "sure.pt", str(scratch)]
+    monkeypatch.setattr(sys, "argv", words)
+    noise.main()
+    out = there / "made.noise"
+    found = json.loads(out.read_text())
+    assert found == {b: pytest.approx(1.0, rel=0.06) for b in FILTERS}
+    out.write_text(json.dumps({"F277W": 1.5}))
+    noise.main()
+    assert json.loads(out.read_text()) == {"F277W": 1.5}
+    after = score.open_field(here / "made.pt", scratch, "cpu")[1]
+    for b, more in {"F150W": 1.0, "F277W": 1.5}.items():
+        old, new = before[b].exposures[0], after[b].exposures[0]
+        torch.testing.assert_close(new.variance, old.variance * more)
+        torch.testing.assert_close(new.photon, old.photon)
+
+
 def test_a_blur_with_few_values_gets_the_ones_between():
     """Waves with at least two values each are known everywhere, and this blur has hardly any that are shorter."""
 
@@ -1185,7 +1341,9 @@ def test_the_stored_weights_keep_their_scale(field):
 @pytest.fixture
 def opened(field, monkeypatch):
     """The made field as ``score.py`` opens it, with the blur that its exposures have."""
-    monkeypatch.setattr(score, "blur", lambda b, *_: Response(table(FILTERS[b][1])))
+    monkeypatch.setattr(
+        score, "own_blurs", lambda b, *_: [Response(table(FILTERS[b][1]))]
+    )
     return score.open_field(field[0] / "made.pt", None, "cpu")
 
 
@@ -1320,6 +1478,10 @@ def test_fields_take_turns_if_memory_does_not_take_them_all(
         (tmp_path / f"{name}.json").write_text(json.dumps({"test": name == "f"}))
         (tmp_path / f"{name}.pt").touch()
     team = [train.Growing(tmp_path, {"e"}, 6, most=2, member=k) for k in range(2)]
+    # there are never more than two, so nobody waits for a third one
+    slow = train.Growing(tmp_path, {"e"}, 10**9, most=2)
+    slow.wait(3)
+    assert len(slow.fields) == 2
     there: list[set] = [set(), set()]
     for _ in range(300):
         nap(0.001)
@@ -1447,6 +1609,17 @@ def test_every_sky_is_scored_with_the_filters_that_made_it(opened, monkeypatch):
     }
 
 
+def test_filters_are_wanted_by_their_telescope_or_one_by_one():
+    names = "Euclid VIS", "Euclid Y", "F150W"
+    for which, kept in (
+        (None, names),
+        ("Euclid", names[:2]),
+        ("Euclid_Y", names[1:2]),
+        ("JWST,Euclid_VIS", names[::2]),
+    ):
+        assert tuple(b for b in names if score.wanted(b, which)) == kept
+
+
 def test_the_classical_skies_of_some_filters_do_not_need_the_others(
     opened, monkeypatch
 ):
@@ -1474,7 +1647,9 @@ def test_the_skies_from_the_exposures_as_they_were_have_the_same_checks(
     field, tmp_path, monkeypatch
 ):
     """Twice the same field: with and without the pattern the final sky and its errors are the same."""
-    monkeypatch.setattr(score, "blur", lambda b, *_: Response(table(FILTERS[b][1])))
+    monkeypatch.setattr(
+        score, "own_blurs", lambda b, *_: [Response(table(FILTERS[b][1]))]
+    )
     for name, net in (("load", Rule), ("load_sure", Sure)):
         net = net(8).eval().requires_grad_(False)
         monkeypatch.setattr(score, name, lambda *_, net=net: net)
@@ -1754,25 +1929,28 @@ def test_the_rule_reads_what_the_exposures_say_of_a_filter(opened):
         torch.testing.assert_close(e.photon, f.light * e.variance)
 
 
-def test_the_file_for_torchsky_holds_both_networks(opened, tmp_path):
+def test_the_file_for_torchsky_holds_all_networks(opened, tmp_path):
     about, filters = opened
     torch.manual_seed(0)
-    net, small = Rule(8), Sure(8)
+    net, small, squares = Rule(8), Sure(8), Squares()
     with torch.no_grad():
-        for p in (*net.parameters(), *small.parameters()):
+        for p in (*net.parameters(), *small.parameters(), *squares.parameters()):
             p.add_(0.01 * torch.randn_like(p))
     told = torch.tensor([[-2.0] * ABOUT, [9.0] * ABOUT])
     torch.save(
         {"width": 8, "mean": train.weights(net), "told": told}, tmp_path / "rule.pt"
     )
     torch.save({"hidden": 8, "net": small.state_dict()}, tmp_path / "sure.pt")
-    paths = tmp_path / "rule.pt", tmp_path / "sure.pt"
-    networks.pack(tmp_path / "both.npz", *paths)
-    saved = dict(np.load(tmp_path / "both.npz"))
+    torch.save(squares.state_dict(), tmp_path / "squares.pt")
+    paths = [tmp_path / f"{k}.pt" for k in ("rule", "sure", "squares")]
+    networks.pack(tmp_path / "all.npz", *paths)
+    saved = dict(np.load(tmp_path / "all.npz"))
     assert np.array_equal(saved["rule.known"], told)
-    count = sum(p.numel() for m in (net, small) for p in m.parameters())
-    assert sum(v.size for v in saved.values()) == count + 2 * ABOUT
-    prior = Learned(rule=load(paths[0]), sure=load_sure(paths[1]))
+    count = sum(p.numel() for m in (net, small, squares) for p in m.parameters())
+    assert sum(v.size for v in saved.values()) == count + 2 * ABOUT + 2 * 3
+    prior = Learned(
+        rule=load(paths[0]), sure=load_sure(paths[1]), squares=load_squares(paths[2])
+    )
     target = score.square(about, 0.03, 4.0, (1.0, -2.0))
     exposures = [e for f in filters.values() for e in f.exposures[:3]]
     one, two = passes(exposures, target, prior)
@@ -1792,8 +1970,10 @@ def test_a_filter_without_exposures_is_told_by_the_others(field, opened, tmp_pat
     a = argparse.Namespace(
         **paths, fields=field[0], scratch=None, device="cpu", names="made", dev=""
     )
-    a.draws, a.member, a.of, a.seed = 3, 0, 1, 0
+    a.draws, a.member, a.of, a.seed, a.blocks = 3, 0, 1, 0, tmp_path / "b" / "own.pt"
     hidden.collect(a)
+    beside = torch.load(a.blocks, weights_only=True)
+    assert beside and all(sorted(r["given"])[0] == 0 for r in beside)
     rows = torch.load(paths["out"], weights_only=True)
     seen = {}
     for draw in sure.draws(a, hide=True):
@@ -1808,6 +1988,186 @@ def test_a_filter_without_exposures_is_told_by_the_others(field, opened, tmp_pat
         assert r["others"].shape == (1, len(hidden.WIDTHS), count)
         assert r["left"].shape == (2, count) and bool((r["information"] > 0).all())
         assert r["place"].shape == (8, count)
+
+
+def test_a_block_brings_the_mean_error_of_its_light(opened, monkeypatch):
+    monkeypatch.setattr(sums, "MOST", 10**6)  # all blocks
+    about, filters = opened
+    torch.manual_seed(0)
+    target = score.square(about, 0.04, 8.0, (1.0, -2.0))
+    made = {"F150W": [0, 1], "F277W": []}  # one filter has no exposures
+    exposures = [filters["F150W"].exposures[k] for k in made["F150W"]]
+    exposures += [score.empty(e) for f in filters.values() for e in f.exposures]
+    record = gather(exposures, target)
+    solved = last_solve(read(Rule(8).eval().requires_grad_(False), record), record)
+    sky = networks.final_sky(solved, Sure(8).requires_grad_(False))
+    checks = {
+        b: score.Check(filters[b], ([2, 3], [4, 5]), target, float(u))
+        for b, u in zip(sky.bands, solved.seen.unit, strict=True)
+    }
+    draw = SimpleNamespace(made=made, name="made", number=7)
+    y, x = (torch.arange(n) / n for n in target.shape)
+    wave = torch.sin(3 * x) * y[:, None]
+    wrong = replace(
+        sky, mean=sky.mean + 9 * solved.seen.unit[:, None, None, None] * wave
+    )
+    one, other = (sums.blocks(draw, solved, s, checks) for s in (sky, wrong))
+    assert [r["side"] for r in one] == [2, 4, 8, 16, 32, 64]
+    for r, w in zip(one, other, strict=True):
+        assert r["bands"] == ["F150W", "F277W"] and r["given"] == [2, 0]
+        assert r["lead"] == 0 and not r["again"] and r["draw"] == 7
+        assert r["kept"].shape[:2] == (2, len(sums.KEPT))
+        on = r["enough"]
+        assert on.shape == (2, r["kept"].shape[-1]) and bool(on.any(0).all())
+        # beside the stars the halves differ by their noise, and that of a mean is known
+        off = (r["left"][:, 0] - r["left"][:, 1])[on]
+        error2 = (1 / r["information"]).sum(1)[on]
+        if len(off) > 100:
+            assert float((off**2 / error2).median()) == pytest.approx(0.455, abs=0.15)
+        # what is added to the light of a block is missing in what the sky leaves there
+        first, then = (m["at"].argsort() for m in (r, w))
+        assert torch.equal(r["at"][first], w["at"][then])
+        light, left = (
+            w[k][..., then].float() - r[k][..., first].float() for k in ("kept", "left")
+        )
+        light, on = light[:, sums.KEPT.index("light")], on[:, first]
+        torch.testing.assert_close(left.mean(1)[on], -light[on], rtol=0.05, atol=0.3)
+
+
+def made_up_errors(rows: int, count: int, shape: float) -> tuple[torch.Tensor, ...]:
+    """For rows of examples whose errors have a common size, which differs from row to row: the row of each, its error, and
+    the information of both halves that see it."""
+    row = torch.arange(rows).repeat_interleave(count)
+    more = torch.distributions.Gamma(shape, shape).sample((rows,))[row] ** -0.5
+    return row, more * torch.randn(len(row)), torch.full((2, len(row)), 4.0)
+
+
+def seen_by_halves(error: torch.Tensor, information: torch.Tensor) -> torch.Tensor:
+    return error + torch.randn_like(information) / information.sqrt()
+
+
+def test_the_factor_that_a_stated_variance_needs():
+    """A row in ten has far larger errors than the others, which must not decide."""
+    torch.manual_seed(0)
+    row, error, information = made_up_errors(600, 12, 2.0)
+    left = seen_by_halves(1.5 * error, information)
+    for stated in (0.3, 1.5**2, 8.0):
+        found = law.factor(
+            torch.full_like(error, stated), left.prod(0), information, row
+        )
+        assert found == pytest.approx(1.5**2 / stated, rel=0.15)
+
+
+def test_a_network_learns_the_errors_of_blocks(tmp_path, capsys):
+    """Blocks whose real variance is three times that of the plain formula, more so if they are wide."""
+    torch.manual_seed(0)
+    entries = []
+    for draw in range(300):
+        side, count = 2 ** (1 + draw % 5), 24
+        plain = 1 / (1 / 0.5 + 0.2 * side**2)
+        light = (2 + 0.5 * torch.rand(1, count)) * plain**0.5
+        kept = torch.stack([light, torch.full_like(light, 0.5), 0 * light + 0.2], 1)
+        _, error, information = made_up_errors(1, count, 3.0)
+        information = information / plain
+        error = error * (plain * 1.5 * side**0.4) ** 0.5
+        entries.append(
+            {
+                "side": side,
+                "fwhm": [2.0],
+                "kept": kept,
+                "left": seen_by_halves(error, information)[None],
+                "information": information[None],
+                "enough": torch.ones(1, count, dtype=torch.bool),
+                "bands": ["F150W"],
+                "given": [1],
+                "again": True,
+                "field": "made",
+            }
+        )
+    path = tmp_path / "blocks.pt"
+    torch.save(entries, path)
+    a = argparse.Namespace(out=tmp_path / "squares.pt", blocks=[path], steps=250)
+    sums.learn(a)
+    sums.judge(argparse.Namespace(squares=a.out, blocks=[path], least=5))
+    lines = capsys.readouterr().out.splitlines()[-5:]
+    network, plain, _ = torch.tensor(
+        [[float(v) for v in line.split()[-3:]] for line in lines]
+    ).T
+    assert bool(((network > 0.6) & (network < 1.6)).all()), network
+    assert bool((plain[1:] > 1.7 * network[1:]).all())
+
+
+def test_the_light_that_a_sky_leaves_in_an_aperture(field, opened):
+    """A sky that is too bright everywhere: both halves find its error in every sum, beside their noise."""
+    _, filters = opened
+    target, _, truth = field[1]["F277W"]
+    f, off, n = filters["F277W"], 0.3, target.shape[0]
+    variance = torch.full((1, n, n), 0.04)
+    squares, side = [], n
+    for level in range(1, 6):
+        side = -(-side // 2)
+        squares.append(torch.full((1, side, side), 0.04 * 0.7**level))
+    sky = Sky(
+        target,
+        ("F277W",),
+        truth[None, None] + off,
+        variance,
+        gather(f.exposures, target).kernel,
+        _sums.parts(variance, squares),
+    )
+    held = reads.Held(score.Check(f, ([4], [5]), target, 0.05), sky, "F277W")
+    torch.manual_seed(0)
+    size = held.step * n
+    middle = 3 + (size - 6) * torch.rand(300, 2, dtype=torch.float64)
+    for kind, radius in (("aperture", 0.7), ("aperture", 0.25), ("shape", 0.7)):
+        light, *left, one, two, stated, alone, share = held(kind, radius, middle)
+        # one exposure for each half: its pixels are turned, and miss some of the squares
+        assert float(share.min()) > 0.75 and float(share.mean()) > 0.8
+        seen = share.mean()
+        z2 = (left[0] - left[1]) ** 2 / (one + two)
+        assert float(z2.median()) == pytest.approx(0.455, abs=0.12)
+        if kind == "aperture":
+            area = math.pi * radius**2
+            assert float(-torch.stack(left).mean()) == pytest.approx(
+                off * area * float(seen), rel=0.06
+            )
+            assert bool((stated > 2 * alone).all())
+
+            def inside(east, north, radius=radius):
+                return (torch.hypot(east, north) < radius).double()
+
+            places = target.wcs.pixel_to_world(*(middle / held.step - 0.5).T)
+            whole, error = sky.sum("F277W", *places, inside, radius)
+            more = (stated.sqrt() / error).median(), (light / whole).median()
+            for ratio in more:  # what misses is missing in both
+                assert float(ratio) == pytest.approx(float(seen), rel=0.05)
+
+
+def test_sums_over_the_final_sky_are_made_and_judged(field, opened, tmp_path, capsys):
+    torch.manual_seed(0)
+    told = torch.tensor([[-9.0] * ABOUT, [9.0] * ABOUT])
+    torch.save(
+        {"width": 8, "mean": train.weights(Rule(8)), "told": told}, tmp_path / "rule.pt"
+    )
+    torch.save({"hidden": 8, "net": Sure(8).state_dict()}, tmp_path / "sure.pt")
+    torch.save(Squares().state_dict(), tmp_path / "squares.pt")
+    paths = {k: tmp_path / f"{k}.pt" for k in ("rule", "sure", "squares", "out")}
+    a = argparse.Namespace(**paths, fields=field[0], scratch=tmp_path, device="cpu")
+    a.names, a.given, a.many, a.bands = "made", [1], 1, 5
+    reads.make(a)
+    made = torch.load(a.out, weights_only=True)
+    assert {e["lead"] for e in made} == {"F150W", "F277W"}
+    for e in made:
+        assert e["bands"] == ["F150W", "F277W"] and e["given"] == 1
+        assert e["sums"].shape[:3] == (len(reads.KINDS), 2, 8)
+        assert bool((e["sums"][:, :, 3:7] >= 0).all())
+    capsys.readouterr()
+    reads.judge(argparse.Namespace(made=[a.out], least=1))
+    lines = capsys.readouterr().out.splitlines()[1:]
+    assert {line.split("  ")[0].strip() for line in lines} >= {"aperture", "shape"}
+    for line in lines:
+        one, two = map(float, line.split()[-2:])
+        assert 0 <= one <= two <= 1
 
 
 def test_a_star_seen_through_a_wider_blur_loses_height(field):
@@ -1850,7 +2210,7 @@ def test_the_fields_of_a_patch_share_their_cells():
     assert float(share[side // 2]) == 1
 
 
-def test_a_patch_becomes_one_map_without_steps(tmp_path):
+def test_a_patch_becomes_one_map_without_steps(tmp_path, monkeypatch):
     """Four fields of one smooth sky, whose backgrounds were taken as different."""
     count, step = 2, 60
     side = patch.window(about_patch(0, 0), step).shape[0]
@@ -1864,13 +2224,15 @@ def test_a_patch_becomes_one_map_without_steps(tmp_path):
         found |= {"unit": torch.tensor([0.1, 0.2]), "step": step}
         found |= {"bands": ["Euclid VIS", "Euclid Y"], "about": about_patch(i, j)}
         torch.save(found, tmp_path / f"p{k}.pt")
-    patch.join(argparse.Namespace(skies=tmp_path, out=tmp_path))
+    out = tmp_path / "skies.map"  # this folder is new
+    monkeypatch.setattr("sys.argv", ["patch.py", "join", str(tmp_path), str(out)])
+    patch.main()
     for band, times in ("VIS", 1), ("Y", 2):
-        path = str(tmp_path / f"sky_Euclid_{band}.fits")
+        path = str(out / f"sky_Euclid_{band}.fits")
         whole = torchfits.read(path).double()
         off = whole - times * truth
         assert float(off.max() - off.min()) < 1e-5
-        error = torchfits.read(str(tmp_path / f"error_Euclid_{band}.fits"))
+        error = torchfits.read(str(out / f"error_Euclid_{band}.fits"))
         torch.testing.assert_close(error, torch.full((size, size), 0.1 * times))
         # the middle of the patch is where it should be
         wcs = WCS(dict(torchfits.read_header(path, 0)))
@@ -1944,6 +2306,20 @@ def test_a_picture_of_a_patch_shows_the_colour_of_a_star(tmp_path, monkeypatch):
 
 
 # ------------------------------------------------------------------ a patch on two dates
+def test_every_job_of_the_script_is_known():
+    """One that the list leaves out would end before it begins."""
+    script = (Path(__file__).parent / "canfar.sh").read_text()
+    told = set(re.findall(r"^#   canfar.sh (\w+)", script, re.M)) - {"jobs"}
+    first = script[script.index("case $JOB in\n  prepare)") :]
+    first = first[: first.index("esac")]
+    known = {
+        w
+        for line in re.findall(r"^  ([\w |]+)\)", first, re.M)
+        for w in line.split(" | ")
+    }
+    assert told and told == known
+
+
 def test_what_is_new_on_a_second_date_is_found(field, tmp_path, monkeypatch):
     """One star of many is new. Both halves of the exposures show it, with the light that it has. The other background of
     that date does not look like a change."""
@@ -1951,6 +2327,8 @@ def test_what_is_new_on_a_second_date_is_found(field, tmp_path, monkeypatch):
     monkeypatch.setattr(dates, "STEP", 6.0)
     monkeypatch.setattr(euclid, "SIZE", 16.0)
     monkeypatch.setattr(dates, "COLOUR", {"F150W": 1.0, "F277W": 1.5})
+    widths = {band: fwhm * pixel for band, (pixel, fwhm) in FILTERS.items()}
+    monkeypatch.setattr(dates, "WIDTH", widths)
     at, height = (1.1, -0.7), {"F150W": 2.0, "F277W": 3.0}
     opened, light = {"old": {}, "new": {}}, {}
     for band, (pixel, fwhm) in FILTERS.items():
@@ -1966,7 +2344,8 @@ def test_what_is_new_on_a_second_date_is_found(field, tmp_path, monkeypatch):
             )
             star = height[band] * torch.exp(-4 * math.log(2) * r2 / width**2)
             later = replace(e, data=e.data + star.float() + 0.2)  # as much as the noise
-            both.append(later if k >= 2 else e)
+            when = [0.0, 0.01, 180.0, 180.01, 194.0, 194.01][k]
+            both.append(replace(later if k >= 2 else e, time_mjd=when))
         for name, few in ("old", both[:2]), ("new", both[2:]):
             opened[name][band] = SimpleNamespace(exposures=few, fwhm=width)
     for name, count in ("old", 2), ("new", 4):
@@ -1989,12 +2368,16 @@ def test_what_is_new_on_a_second_date_is_found(field, tmp_path, monkeypatch):
         k = list(FILTERS).index(c["band"])
         across = (c["ra"] - float(ra)) * math.cos(math.radians(DEC))
         assert math.hypot(across, c["dec"] - float(dec)) * 3600 < 0.03
-        assert c["change snr"][k] > 15 and dates.credible(c, k)
+        assert c["change snr"][k] > 15
         assert min(c["first half snr"][k], c["second half snr"][k]) > 8
         assert c["change flux"][k] == pytest.approx(light[c["band"]], rel=0.15)
         assert abs(c["before flux"][k]) < 0.15 * light[c["band"]]
-    (one,) = dates.objects(found["changes"], list(FILTERS))
+    allowed = dates.allowances([found])
+    assert all(0.8 < noise < 1.4 for noise, _ in allowed.values())
+    (one,) = dates.objects(found, allowed)
     assert sorted(one["filters"]) == sorted(FILTERS)
+    # as much of the light may move with a wrong blur, so it says nothing any more
+    assert not dates.objects(found, {b: (1.0, 1.0) for b in FILTERS})
     before, after, change = found["stamps"][0].float()
     middle = dates.STAMP, dates.STAMP
     assert (change[:, *middle] > 0.95 * change.amax((-1, -2))).all()
@@ -2006,14 +2389,34 @@ def test_what_is_new_on_a_second_date_is_found(field, tmp_path, monkeypatch):
     assert (t[3][:5] > t[0][:5]).all()
     assert abs(found["tables"]["chance"][0]).max() > 3
     # the fluxes of all other sources are the same on both dates, within their errors
-    old, old_error, new, new_error = found["fluxes"].unbind(1)
-    pull = (new - old) / torch.hypot(old_error, new_error)
-    assert pull.shape[1] > 4
-    star = pull[0].argmax()
-    assert (pull[:, star] > 15).all()
-    assert old_error[:, star].div(new_error[:, star]).allclose(torch.ones(2), atol=0.5)
-    others = pull[:, torch.arange(pull.shape[1]) != star]
-    assert float(others.abs().median()) < 1.2 and float(others.abs().max()) < 6
+    assert found["fluxes"].shape == (2, 8, found["sources"].shape[1])
+    assert found["sources"].shape[1] > 4
+    apart = (found["sources"] - torch.stack([ra, dec])).T
+    star = int(
+        (apart * apart.new_tensor([math.cos(math.radians(DEC)), 1]))
+        .norm(dim=1)
+        .argmin()
+    )
+    for f in found["fluxes"].double().numpy():
+        snr, ways = dates.pulls(f)
+        assert snr[star] > 10 and len(ways) == 2
+        for pull in map(np.abs, ways.values()):
+            assert pull[star] > 15 and pull.argmax() == star
+            others = np.delete(pull, star)
+            assert np.median(others) < 1.2 and others.max() < 6
+        # two exposures against four; a value that is left out can matter for one star
+        assert np.median(f[1] / f[3]) == pytest.approx(2**0.5, rel=0.02)
+        assert 1.2 < f[1, star] / f[3, star] < 1.7
+    # the map of the change says the same as the table of its peaks
+    c = found["changes"][0]
+    k = list(FILTERS).index(c["band"])
+    y, x = divmod(int(found["change"][k].float().argmax()), found["change"].shape[-1])
+    assert float(found["change"][k, y, x]) == pytest.approx(
+        c["change snr"][k], rel=1e-3
+    )
+    error = float(found["noise"][k, y, x] * found["usual noise"][k])
+    assert error == pytest.approx(c["change error"][k], rel=2e-3)
+    assert c["change flux"][k] / error == pytest.approx(c["change snr"][k], rel=3e-3)
     (tmp_path / "out").mkdir()
     torch.save(found, tmp_path / "out" / "a.pt")
     a = argparse.Namespace(out=tmp_path / "out", file=tmp_path / "changes.json")
@@ -2024,6 +2427,117 @@ def test_what_is_new_on_a_second_date_is_found(field, tmp_path, monkeypatch):
     assert list(told["fluxes"]) == list(FILTERS)
     stamps = torch.load(a.file.with_suffix(".pt"), weights_only=True)
     assert stamps.shape == (1, *found["stamps"].shape[1:])
+    # it is clear, and has its light on both later visits
+    assert told["changes"][0]["clear"]
+    for name in opened:
+        (tmp_path / f"{name}s.json").write_text(json.dumps([about | {"name": name}]))
+    a = argparse.Namespace(
+        old=tmp_path / "olds.json",
+        new=tmp_path / "news.json",
+        old_fields=tmp_path,
+        new_fields=tmp_path,
+        rule=None,
+        sure=None,
+        changes=tmp_path / "changes.json",
+        out=tmp_path / "curves",
+        scratch=tmp_path,
+        device="cpu",
+        apart=0.1,
+        names="",
+        part="",
+        others=0.0,
+    )
+    told["changes"][0]["place"] = "old"
+    a.changes.write_text(json.dumps(told))
+    monkeypatch.setattr(dates, "load", lambda *_: None)
+    monkeypatch.setattr(dates, "load_sure", lambda *_: None)
+    dates.curves(a)
+    dates.curves(a)  # nothing is left to do
+    rows = json.loads((a.out / "old.json").read_text())
+    assert len(rows) == len(FILTERS) * 3 * 2
+    for band in FILTERS:
+        for way, most in ("point", 0.2), ("beyond", 0.15):
+            curve = [r for r in rows if r["band"] == band and r["way"] == way]
+            assert [r["mjd"] for r in curve] == pytest.approx([0.005, 180.005, 194.005])
+            first, *later = (r["flux"] / light[band] for r in curve)
+            assert all(0 < r["error"] < 0.2 * light[band] for r in curve)
+            assert later == pytest.approx([first + 1] * 2, abs=most)
+    # every exposure by itself, only where that was asked for, and other sources too
+    single = argparse.Namespace(
+        **vars(a)
+        | {"apart": 0.0, "names": "old,none", "part": "single", "others": 30.0}
+    )
+    dates.curves(single)
+    rows = json.loads((a.out / "single" / "old.json").read_text())
+    assert {r["exposures"] for r in rows} == {1}
+    given = len({r["mjd"] for r in rows})
+    numbers = {r["number"]: (r["ra"], r["dec"]) for r in rows}
+    assert given > 3 and len(rows) == len(FILTERS) * given * 2 * len(numbers)
+    assert min(numbers) == 1 - len(numbers) < 0 and max(numbers) >= 0
+    # the other sources are far from the change, and the same on all dates
+    where = numbers.pop(max(numbers))
+    for band in FILTERS:
+        for n, (ra, dec) in numbers.items():
+            across = (ra - where[0]) * math.cos(math.radians(DEC))
+            assert math.hypot(across, dec - where[1]) * 3600 > 0.99 * dates.ALONE
+            f, e = np.array(
+                [
+                    (r["flux"], r["error"])
+                    for r in rows
+                    if (r["number"], r["band"], r["way"]) == (n, band, "beyond")
+                ]
+            ).T
+            assert ((f - f.mean()) ** 2 / e**2).sum() < 4 * len(f)
+    dates.curves(argparse.Namespace(**vars(a) | {"names": "none", "part": "nothing"}))
+    assert not list((a.out / "nothing").iterdir())
+
+
+def test_only_a_lone_change_of_one_sign_that_both_halves_show_is_clear():
+    n = 2 * dates.STAMP + 1
+    y, x = (p - dates.STAMP for p in np.mgrid[:n, :n])
+    blob = np.exp(-(x**2 + y**2) / 8)
+
+    def one(snr, halves=None, dec=0.0, spoil=0.0):
+        """A change with another peak of the size ``spoil``, 15 cells away."""
+        a, b = halves or (0.7 * snr, 0.7 * snr)
+        o = {"ra": 53.0, "dec": dec, "change snr": [snr, 0.0]}
+        o |= {"first half snr": [a, 0.0], "second half snr": [b, 0.0]}
+        m = snr * blob + spoil * np.exp(-((x - 15) ** 2 + y**2) / 8)
+        return o, torch.tensor(np.stack([m * 0, m * 0, m]))[:, None]
+
+    def judge(*those):
+        return dates.clear(*zip(*those, strict=True))
+
+    far = [{"dec": 0.01 * k} for k in range(6)]
+    cases = (
+        one(20.0, **far[0]),
+        one(-20.0, spoil=8.0, **far[1]),  # less than half of it, of the other sign
+        one(-20.0, spoil=12.0, **far[2]),
+        one(20.0, spoil=12.0, **far[3]),
+        one(5.0, **far[4]),
+        one(20.0, halves=(1.0, 27.0), **far[5]),  # a cosmic ray
+    )
+    assert judge(*cases) == [True, True, False, False, False, False]
+    # a half without an exposure says nothing against it
+    assert judge(one(20.0, halves=(0.0, 20.0))) == [True]
+    # a crowd is what is left of a bright star
+    assert judge(*(one(20.0, dec=k / 3600) for k in range(9))) == [False] * 9
+
+
+def test_a_wrong_blur_moves_the_light_of_a_star_and_not_that_of_a_wide_galaxy():
+    width, cells = 5.0, torch.arange(201.0) - 100
+    r2 = cells[:, None] ** 2 + cells**2
+    s2 = (width / 2.355) ** 2
+
+    def seen(wider: float) -> torch.Tensor:
+        """A source of unit flux through the blur."""
+        return torch.exp(-0.5 * r2 / (s2 + wider)) / (2 * math.pi * (s2 + wider))
+
+    star, galaxy = (dates.structure(seen(w), width) for w in (0.0, 30 * s2))
+    assert float(star[100, 100]) == pytest.approx(0.5, rel=0.05)
+    # its flux at the peak is 2 / 32 of the whole, and it is almost flat there
+    assert float(galaxy[100, 100]) < 0.05 * 2 / 32
+    assert float(star[100, 150]) < 1e-3
 
 
 def test_errors_that_hold_are_told_from_those_that_are_too_small():
@@ -2032,17 +2546,25 @@ def test_errors_that_hold_are_told_from_those_that_are_too_small():
     old = light + draw.normal(size=len(light))
     new = light + 0.5 * draw.normal(size=len(light))
     ones = np.ones(len(light))
-    right = dates.hold(np.stack([old, ones, new, 0.5 * ones]))
+
+    def table(error: float, way: str) -> dict[str, dict]:
+        """As if the errors of the first date were stated as this."""
+        both = old, error * ones, new, 0.5 * error * ones
+        snr, ways = dates.pulls(np.stack([*both, *both]))
+        return dates.hold(snr, ways[way])
+
+    right = table(1.0, "as points")
     assert list(right) == ["1 to 3", "3 to 10", "10 to 30", "30 to 100"]
     for row in right.values():
         assert abs(row["median"]) < 0.05 and abs(row["width"] - 1) < 0.05
         assert abs(row["within one"] - 0.683) < 0.02
         assert abs(row["within two"] - 0.954) < 0.02
-    small = dates.hold(np.stack([old, 0.5 * ones, new, 0.25 * ones]))
-    assert all(abs(row["width"] - 2) < 0.1 for row in small.values())
+    for way in "as points", "beyond the common sky":
+        small = table(0.5, way)
+        assert all(abs(row["width"] - 2) < 0.1 for row in small.values())
     # a source without a flux on one of the dates says nothing
     old[::2] = np.inf
-    fewer = dates.hold(np.stack([old, ones, new, 0.5 * ones]))
+    fewer = table(1.0, "beyond the common sky")
     assert fewer["3 to 10"]["sources"] < 0.6 * right["3 to 10"]["sources"]
 
 
@@ -2085,7 +2607,9 @@ def patterned(tmp_path, monkeypatch):
     """A prepared field of one filter without light, whose exposures share a pattern on the pixels of their detector. They
     look at different places, but for the last two, which see one place with the same pixels. In the last file of the two
     the pattern is not there."""
-    monkeypatch.setattr(score, "blur", lambda b, *_: Response(table(FILTERS[b][1])))
+    monkeypatch.setattr(
+        score, "own_blurs", lambda b, *_: [Response(table(FILTERS[b][1]))]
+    )
     chance = torch.Generator().manual_seed(8)
     pixel, n, side = FILTERS["F277W"][0], 10, 32
     count, wide = len(CORNERS), (n + 2) * side
@@ -2120,7 +2644,7 @@ def patterned(tmp_path, monkeypatch):
     about = {"name": "dark", "kind": "blank", "test": False}
     about |= {"ra": RA, "dec": DEC, "detector": "NRCB1"}
     seen = {"moved_arcsec": [0.0] * count, "moved_again_arcsec": {}}
-    seen["noise"] = [1.0] * count
+    seen |= {"noise": [1.0] * count, "files": [f"jw{k}" for k in range(count)]}
     path = tmp_path / "with" / "dark.pt"
     path.parent.mkdir()
     torch.save({"about": about, "size": SIZE, "bands": {"F277W": band}}, path)

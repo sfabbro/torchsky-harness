@@ -21,13 +21,13 @@ import time
 from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
-from itertools import pairwise
+from itertools import cycle, pairwise
 from pathlib import Path
 
 import torch
 from archive import Opened, grow
 from batches import SIDE, UNUSED
-from cameras import blur, exposure_file, open_exposure, visit
+from cameras import exposure_file, open_exposure, own_blurs, visit
 from filters import (
     FILTERS,
     PIXEL,
@@ -535,16 +535,20 @@ class Prepared:
 def open_space(
     name: str, field: dict, options: argparse.Namespace
 ) -> tuple[dict[str, Opened], Response, float, dict]:
-    """The exposures of a filter of JWST or Hubble, with its public blur table, and the width of that in arcsec."""
-    response = blur(name, field.get("detector", ""), options.scratch)
-    fwhm = width_of(response.psf.modes, response.psf.oversample) * PIXEL[camera(name)]
+    """The exposures of a filter of a camera in space, with its public blur table, and the width of that in arcsec."""
     source = options.files or options.scratch
     files = field["bands"][name]["files"]
+    known = name, files, field.get("detector", ""), options.scratch
+    response = own_blurs(*known)[0]
+    fwhm = width_of(response.psf.modes, response.psf.oversample) * PIXEL[camera(name)]
     with ThreadPoolExecutor(4) as pool:
         paths = list(pool.map(lambda f: exposure_file(f, source), files))
+    every = [open_exposure(p, name, response) for p in paths]
+    starts = [next(iter(some.values())).start for some in every]
     opened: dict[str, Opened] = {}
-    for p in paths:
-        opened |= open_exposure(p, name, response)
+    for some, blur in zip(every, cycle(own_blurs(*known, starts)), strict=False):
+        for f, o in some.items():
+            opened[f] = replace(o, exposure=replace(o.exposure, response=blur))
     if not options.files:
         for p in paths:
             p.unlink(missing_ok=True)

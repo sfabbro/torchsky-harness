@@ -38,7 +38,7 @@ sky = infer(gather(exposures, target, sky=sky), Learned())  # once more, for bri
 
 It learned from 197 public fields: 100 of JWST with the filters of Hubble and MegaCam where there are some, 49 of MegaCam alone
 and 48 of WISE. It was tested on 45 others, 11 of them of Euclid, a telescope that the training never saw. With the last solve,
-its sky has less squared error than the best classical one in 1,316 of 1,542 cases, a case being one filter of one field in one
+its sky has less squared error than the best classical one in 1,314 of 1,542 cases, a case being one filter of one field in one
 class of brightness. The median ratio of the two errors is 0.60 for JWST and Hubble, 0.75 for MegaCam, 0.72 for WISE and 0.44
 for Euclid. `many_fields/README.md` has the tables, says how the rule is trained, and what still fails.
 
