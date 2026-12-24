@@ -13,15 +13,16 @@ from __future__ import annotations
 
 import json
 import math
+import mmap
 from dataclasses import dataclass, fields
 from pathlib import Path
 
 import numpy as np
 import torch
 from filters import FILTERS
-from one_rule import Bands
 from torch import Tensor
 from torch.nn import functional as F
+from torchsky.experimental.learned import Bands
 
 SIDE = 32  # pixels of a block
 UNUSED = 128  # added to a weight that the cleaning refused
@@ -34,18 +35,20 @@ LOOSE = 1 / 8  # width of its blur by which it may be misplaced there
 
 
 def slip(frame: dict) -> float:
-    """The error of the place of a filter on the frame of another, arcsec: that of a median over tiles."""
-    return frame.get(
-        "error_arcsec", 1.25 * frame["scatter_arcsec"] / math.sqrt(frame["tiles"])
-    )
+    """The error of the place of a filter on the frame of another, arcsec: that of a median over tiles, if not given."""
+    if "error_arcsec" in frame:
+        return frame["error_arcsec"]
+    return 1.25 * frame["scatter_arcsec"] / math.sqrt(frame["tiles"])
 
 
 def loose(row: dict) -> bool:
-    """Whether the place of a filter is not known well enough. The filter that the others are put on has no frame."""
+    """Whether the place of a filter is not known well enough. The filter that the others are put on has no frame, and one
+    that Gaia's stars have placed needs no tiles."""
     frame = row.get("frame")
     if frame is None:
         return False
-    return frame["tiles"] < FEW or slip(frame) > LOOSE * row["fwhm_arcsec"]
+    few = frame.get("tiles", FEW) < FEW
+    return few or slip(frame) > LOOSE * row["fwhm_arcsec"]
 
 
 def read_field(path: Path) -> dict:
@@ -89,15 +92,24 @@ def within(corners: np.ndarray, points: np.ndarray) -> np.ndarray:
     return (s >= 0) & (s < 1) & (t >= 0) & (t < 1)
 
 
+def kept(blocks: np.ndarray) -> np.ndarray:
+    """A copy in memory of its own, which the system gets back with the array. What ``free`` gets back stays with the
+    process here (see ``canfar.sh``), and fields that come and go would leave more and more holes in it."""
+    own = np.frombuffer(mmap.mmap(-1, blocks.nbytes), dtype=blocks.dtype)
+    own = own.reshape(blocks.shape)
+    own[...] = blocks
+    return own
+
+
 class Band:
     """The exposures of one filter of a field, as blocks of pixels."""
 
     def __init__(self, d: dict) -> None:
         blocks = d["place"].shape[-2] - 1, d["place"].shape[-1] - 1
         self.exposures, self.shape = len(d["data"]), blocks
-        self.data = d["data"].reshape(-1, SIDE, SIDE).numpy()
-        self.weight = d["weight"].reshape(-1, SIDE, SIDE).numpy()
-        self.sky = d["sky"].reshape(-1, SIDE, SIDE).numpy()
+        self.data = kept(d["data"].reshape(-1, SIDE, SIDE).numpy())
+        self.weight = kept(d["weight"].reshape(-1, SIDE, SIDE).numpy())
+        self.sky = kept(d["sky"].reshape(-1, SIDE, SIDE).numpy())
         # (E, 2, V + 1, U + 1) arcsec
         self.corners = corners_of(d["place"].numpy()).reshape(-1, 2, 4)
         self.middle = self.corners.mean(-1)
@@ -162,6 +174,7 @@ class Blocks:
     unit: Tensor  # (N, B) the unit of the maps, in units of the noise
     given: Tensor  # (N, B) exposures given
     pixel: Tensor  # (N, B) side of a pixel, arcsec
+    edge: Tensor  # (N, B, 3) the given exposures end where the product of the first two with x and y is the third
     about: Bands  # (N, B) each
     size: int  # cells along a side
     names: tuple[str, ...]  # field and filter of every slot
@@ -186,6 +199,11 @@ class Draw:
     sharp: tuple[float, float] = (2.4, 5.5)  # cells per full width of the sharpest band
     held: int = 4  # exposures to predict, at most, per band
     messy: float = 0.3
+    # every other sample is said to be larger or smaller on the sky than it is, by this factor at most, so that the rule
+    # does not count on the widths of the telescopes that it has seen
+    zoom: float = 1.0
+    # share of the samples where the given exposures of most filters end at a line
+    edges: float = 0.0
 
 
 class Fields:
@@ -271,6 +289,13 @@ class Fields:
         rows, names = [], []
         for i in range(samples):
             field, place, turn, cell, out = self.sample(rng, count, size, draw, given)
+            zoom = 1.0
+            if draw.zoom > 1 and rng.random() < 0.5:
+                zoom = draw.zoom ** rng.uniform(-1, 1)
+            angle = rng.uniform(0, 2 * math.pi)
+            across, along = math.cos(angle), math.sin(angle)
+            end = (across + along) * (size - 1) / 2 + size * rng.uniform(-0.4, 0.4)
+            ends = rng.random() < draw.edges
             row = []
             for j, (name, band, near, role, k) in enumerate(out):
                 names.append(f"{field.name} {name}")
@@ -303,19 +328,21 @@ class Fields:
                 wave, width = FILTERS[name]
                 light = float(band.light.mean()) * unit
                 messy = rng.random() < draw.messy
+                cut = ends and k and rng.random() < 0.7
                 row.append(
                     (
                         wave,
                         width,
-                        band.fwhm,
-                        cell,
+                        band.fwhm * zoom,
+                        cell * zoom,
                         unit * band.sigma,
                         light,
                         unit,
                         level,
                         messy,
                         k,
-                        math.sqrt(band.area),
+                        math.sqrt(band.area) * zoom,
+                        *((across, along, end) if cut else (0.0, 0.0, 1.0)),
                     )
                 )
             rows.append(row)
@@ -329,6 +356,7 @@ class Fields:
             messy=table[8] > 0.5,
             given=table[9].long(),
             pixel=table[10].float(),
+            edge=table[11:].permute(1, 2, 0).float(),
             size=size,
             names=tuple(names),
         )
@@ -430,7 +458,9 @@ def lay(b: Blocks) -> Laid:
     value, sky = ((m.float() + level) / unit for m in (b.data, b.sky))
     role = b.role[:, None, None]
     good = (known > 0) & (x > 1) & (x < size - 2) & (y > 1) & (y < size - 2)
-    mine = good & (role == 0) & (~refused | b.messy.flatten()[b.slot][:, None, None])
+    across, along, end = b.edge.flatten(0, 1)[b.slot].T[..., None, None]
+    mine = good & (role == 0) & (across * x + along * y < end)
+    mine &= ~refused | b.messy.flatten()[b.slot][:, None, None]
     index, share = nodes(x[mine], y[mine], slot[mine], size, cubic)
     w = known[mine]
     maps = add(

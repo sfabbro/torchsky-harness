@@ -1,20 +1,23 @@
 {
+ "coadd seconds": 67.39,
+ "blank scatter today": 0.00574,
+ "blank scatter record": 0.00541,
  "joint fluxes, sparse": {
   "sources": 18,
-  "seconds": 1.69,
-  "seconds, record": 0.304,
-  "median flux ratio": 0.997,
-  "median difference in sigma": 0.042,
-  "scatter of the difference in sigma": 0.19,
-  "median error ratio": 0.9973
+  "seconds": 0.78,
+  "seconds, record": 0.14,
+  "median flux ratio": 0.9967,
+  "median difference in sigma": 0.045,
+  "scatter of the difference in sigma": 0.232,
+  "median error ratio": 0.9971
  },
  "joint fluxes, crowded": {
-  "sources": 135,
-  "seconds": 14.13,
-  "seconds, record": 0.327,
-  "median flux ratio": 0.9974,
-  "median difference in sigma": 0.084,
-  "scatter of the difference in sigma": 0.225,
-  "median error ratio": 0.9969
+  "sources": 137,
+  "seconds": 5.74,
+  "seconds, record": 0.186,
+  "median flux ratio": 0.9985,
+  "median difference in sigma": 0.078,
+  "scatter of the difference in sigma": 0.216,
+  "median error ratio": 0.9971
  }
 }

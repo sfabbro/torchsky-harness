@@ -7,7 +7,10 @@ and ``CADC_PASSWORD``; nothing of it is printed or stored.
 usage: submit.py fields SET.json
        submit.py --torchsky CHECKOUT [--sessions 3] prepare SET
        submit.py --torchsky CHECKOUT [--name torchsky-rule] [--cores 8] [--ram 96] [--gpus 1] JOB -- SET NAME [ARGS]
-where the last one runs a JOB of canfar.sh: add, train, sure, learn, score or picture.
+       submit.py --torchsky CHECKOUT [--sessions 3] jobs FOLDER [MINUTES]
+       submit.py --torchsky CHECKOUT later -- FOLDER JOB SET NAME [ARGS]
+where the third runs a JOB of canfar.sh: add, ground, train, sure, learn, score, picture, pattern or clean. When sessions
+wait long for their turn, start a few with ``jobs``, and leave them what they should do with ``later``.
 """
 
 from __future__ import annotations
@@ -19,6 +22,7 @@ import json
 import os
 import subprocess
 import tarfile
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -79,30 +83,35 @@ class Canfar:
         self.ask(url, "PUT", data, "application/octet-stream")
         print(f"{ROOT}/{name}: {len(data)} bytes")
 
-    def start(self, name: str, arguments: str, cores: int, ram: int, gpus: int) -> str:
+    def start(
+        self, name: str, arguments: str, cores: int, ram: int | None, gpus: int
+    ) -> str:
         params = {
             "name": name,
             "image": IMAGE,
-            "cores": cores,
-            "ram": ram,
             "type": "headless",
             "cmd": "bash",
             "args": arguments,
-            "env": f"MANY_FIELDS={ROOT}",
+            "env": [f"MANY_FIELDS={ROOT}", f"MANY_CORES={cores}"],
         }
+        if ram:
+            params |= {"cores": cores, "ram": ram}
         if gpus:
             params["gpus"] = gpus
-        form = urlencode(params).encode()
+        form = urlencode(params, doseq=True).encode()
         kind = "application/x-www-form-urlencoded"
         return self.ask(SESSIONS, "POST", form, kind).decode().strip()
 
 
 def bundle(torchsky: Path) -> bytes:
     """This folder's code, and ``torchsky/`` as it was last committed."""
-    git = ["git", "-C", str(torchsky), "archive", "--format=tar", "--prefix=torchsky/"]
-    out = io.BytesIO(subprocess.check_output([*git, "HEAD"]))
+    git = ["git", "-C", str(torchsky)]
+    if subprocess.check_output([*git, "status", "--porcelain", "--", "src"]):
+        raise SystemExit(f"commit what changed in {torchsky} first, else it stays here")
+    archive = ["archive", "--format=tar", "--prefix=torchsky/", "HEAD"]
+    out = io.BytesIO(subprocess.check_output([*git, *archive]))
     with tarfile.open(fileobj=out, mode="a") as tar:
-        for path in sorted(HERE.glob("*.py")):
+        for path in sorted([*HERE.glob("*.py"), HERE / "megacam_layout.json"]):
             entry = tarfile.TarInfo(path.name)  # without dates and owners
             entry.size = path.stat().st_size
             with path.open("rb") as file:
@@ -126,13 +135,19 @@ def main() -> None:
     p = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    jobs = "fields", "prepare", "add", "train", "sure", "learn", "score", "picture"
-    p.add_argument("what", choices=jobs)
+    jobs = ["prepare", "add", "ground", "train", "sure", "learn", "score"]
+    jobs += ["hidden", "patch", "dates", "report", "map", "picture", "pattern", "clean"]
+    p.add_argument("what", choices=["fields", *jobs, "jobs", "later"])
     p.add_argument("rest", nargs="+")
     p.add_argument("--torchsky", type=Path)
-    p.add_argument("--sessions", type=int, default=3, help="that share the fields")
+    p.add_argument("--sessions", type=int, default=3, help="that share the work")
     p.add_argument("--cores", type=int, default=16)
-    p.add_argument("--ram", type=int, default=48)
+    p.add_argument("--ram", type=int, default=48, help="to set aside, in GB")
+    p.add_argument(
+        "--flexible",
+        action="store_true",
+        help="set only 1 core and 4 GB aside, and use up to 32 GB if the node has them",
+    )
     p.add_argument("--gpus", type=int, default=0)
     p.add_argument("--name", default="torchsky-many-fields")
     a = p.parse_args()
@@ -142,12 +157,22 @@ def main() -> None:
         canfar.folder(PATH)
         canfar.put(fields.name, json.dumps(json.loads(fields.read_text())).encode())
         return
-    command = " ".join([send_code(canfar, a.torchsky), a.what, *a.rest])
+    script = send_code(canfar, a.torchsky)
+    if a.what == "later":
+        folder, *words = a.rest
+        if words[0] not in jobs:
+            p.error(f"no job {words[0]}")
+        canfar.folder(f"{PATH}/{folder}")
+        name = f"{folder}/{time.time():.0f}-{'-'.join(words[2:4])}.job"
+        canfar.put(name, " ".join([Path(script).stem, *words]).encode())
+        return
+    command = " ".join([script, a.what, *a.rest])
     names = [a.name]
-    if a.what == "prepare":
+    if a.what in ("prepare", "jobs"):
         names = [f"{a.name}-{k + 1}" for k in range(a.sessions)]
     for name in names:
-        print(name, canfar.start(name, command, a.cores, a.ram, a.gpus))
+        ram = None if a.flexible else a.ram
+        print(name, canfar.start(name, command, a.cores, ram, a.gpus))
 
 
 if __name__ == "__main__":
