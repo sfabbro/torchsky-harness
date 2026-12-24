@@ -56,8 +56,10 @@ def read_field(path: Path) -> dict:
 
     The noise of an exposure was measured where its field is calmest. In the blank fields it is 0.9 to 1.3 times the stated
     one. Where it seems to be more, light covers the whole field and what was measured is not noise: there the stated
-    noise is taken."""
+    noise is taken. What ``noise.py`` has found since is beside the field."""
     d = torch.load(path, weights_only=True)
+    since = path.resolve().with_suffix(".noise")
+    since = json.loads(since.read_text()) if since.exists() else {}
     report, bands = json.loads(path.with_suffix(".json").read_text())["report"], {}
     for name, band in d["bands"].items():
         r = report[name]
@@ -65,10 +67,11 @@ def read_field(path: Path) -> dict:
         if lost or loose(r):
             continue
         seen = torch.tensor(r["noise"])
-        more = torch.where(seen > NOISY, seen**2, 1.0)
+        more = torch.where(seen > NOISY, seen**2, 1.0) / since.get(name, 1.0)
         bands[name] = band | {
             "scale": band["scale"] * more,
             "light": band["light"] * more,
+            "files": r["files"],
         }
     return d | {"bands": bands}
 

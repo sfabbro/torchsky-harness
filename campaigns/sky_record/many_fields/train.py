@@ -419,6 +419,8 @@ class Growing(Fields):
         return True
 
     def wait(self, least: int) -> None:
+        """Until there are so many fields, or as many as there will ever be at a time."""
+        least = min(least, self.most)
         while len(self.fields) < least and len(self.seen) < self.everything:
             time.sleep(1)
 
@@ -510,6 +512,12 @@ def main() -> None:
         default=0.0,
         help="share of the samples where the given exposures of most filters end at a line",
     )
+    p.add_argument(
+        "--hidden",
+        type=float,
+        default=Draw.hidden,
+        help="share of the filters that get no exposure",
+    )
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--threads", type=int, default=6)
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -517,6 +525,11 @@ def main() -> None:
         "--dev",
         default="",
         help="names of fields kept aside to follow the training, separated by commas",
+    )
+    p.add_argument(
+        "--look",
+        default="",
+        help="those of them that are read; without it all, half a gigabyte each",
     )
     p.add_argument(
         "--only",
@@ -542,14 +555,17 @@ def main() -> None:
     print(*(f"{k}={v}" for k, v in vars(a).items()), flush=True)
     torch.manual_seed(a.seed)
     aside = set(filter(None, a.dev.split(",")))
+    look = sorted(filter(None, a.look.split(","))) or sorted(aside)
+    if not aside.issuperset(look):
+        raise SystemExit("--look names fields that --dev does not keep aside")
     start = time.time()
     left = set(some(a.fields, aside)[a.only :]) if a.only else set()
     everything = a.all or len(list(a.fields.glob("*.pt")))
     fields = Growing(a.fields, aside | left, everything, a.most, a.member)
     fields.wait(a.least)
-    dev = Fields([a.fields / f"{n}.pt" for n in sorted(aside)]) if aside else fields
+    dev = Fields([a.fields / f"{n}.pt" for n in look]) if look else fields
     print(len(fields.fields), "fields in", round(time.time() - start), "s", flush=True)
-    draw = Draw(cells=a.cells, zoom=a.zoom, edges=a.edges)
+    draw = Draw(cells=a.cells, zoom=a.zoom, edges=a.edges, hidden=a.hidden)
     rng = np.random.default_rng(12345)
     fixed = Draw(cells=a.cells, sizes=(256,), messy=0.0)
     counts = [k for k in (1, 3, 5) if k <= max(len(f.bands) for f in dev.fields)]

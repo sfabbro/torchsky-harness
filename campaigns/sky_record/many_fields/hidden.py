@@ -19,11 +19,12 @@ from dataclasses import replace
 
 import torch
 from filters import FILTERS
-from networks import load, load_sure, read
+from networks import final_sky, load, load_sure, read
 from score import FWHM, Check, only
+from sums import blocks
 from sure import Drawn, cells_of, draws, keep, options
 from torch import Tensor
-from torchsky.experimental.learned import Seen, last_solve, settle, widen
+from torchsky.experimental.learned import Seen, last_solve, widen
 from torchsky.experimental.record import Sky, gather
 from train import CLASSES
 
@@ -41,13 +42,12 @@ def through(sky: Sky, band: str, fwhm: float, own: float) -> Tensor:
     return widen(maps, maps.new_tensor(more)[None, :, None])[0, :, 0]
 
 
-def examples(draw: Drawn, seen: Seen, sky: Sky, band: str) -> list[dict]:
+def examples(draw: Drawn, seen: Seen, sky: Sky, band: str, check: Check) -> list[dict]:
     """Pixels that see a hidden filter: what the rule leaves there and what it says of the place, and what the other
     filters show, those next to it in wavelength first. All light is in units of the noise of one exposure of the hidden
     filter."""
     field, mine = draw.field, only(sky, band)
     noise = {b: float(u) for b, u in zip(sky.bands, seen.unit, strict=True)}
-    check = Check(field[band], draw.halves[band], draw.target, noise[band])
     rule = check.compare(mine)
     others = sorted(
         (b for b, ks in draw.made.items() if ks),
@@ -100,19 +100,25 @@ def examples(draw: Drawn, seen: Seen, sky: Sky, band: str) -> list[dict]:
 
 def collect(a: argparse.Namespace) -> None:
     rule, sure = load(a.rule, a.device), load_sure(a.sure, a.device)
-    rows, start = [], time.time()
+    rows, more, start = [], [], time.time()
     for draw in draws(a, hide=True):
         hidden = [b for b, h in draw.halves.items() if all(h) and not draw.made[b]]
         if hidden:
             record = gather(draw.exposures(), draw.target)
-            seen = read(rule, record)
-            mean, variance = settle(last_solve(seen, record), sure)
-            sky = Sky(record.target, record.bands, mean, variance, record.kernel)
+            solved = last_solve(read(rule, record), record)
+            sky = final_sky(solved, sure)
+            checks = {
+                b: Check(draw.field[b], draw.halves[b], draw.target, float(unit))
+                for b, unit in zip(sky.bands, solved.seen.unit, strict=True)
+                if all(draw.halves[b])
+            }
             for b in hidden:
-                rows += examples(draw, seen, sky, b)
+                rows += examples(draw, solved.seen, sky, b, checks[b])
+            if a.blocks:
+                more += blocks(draw, solved, sky, checks)
         if draw.number % 20 == 19:
-            keep(rows, a.out, draw.number + 1, start)
-    keep(rows, a.out, a.draws, start)
+            keep(rows, a.out, draw.number + 1, start, more, a.blocks)
+    keep(rows, a.out, a.draws, start, more, a.blocks)
 
 
 def main() -> None:
