@@ -2543,7 +2543,7 @@ def test_a_star_that_moved_is_told_from_the_galaxies_that_did_not(
         motions, "open_exposures", lambda paths, shown, target: dates[paths[0]]
     )
     monkeypatch.setattr(motions, "response", lambda path: None)
-    monkeypatch.setattr(motions.shutil, "rmtree", lambda path: None)
+    monkeypatch.setattr(motions.shutil, "rmtree", lambda path, **how: None)
     run = SimpleNamespace(
         old=tmp_path / "a000.json",
         new=tmp_path / "b000.json",
@@ -2622,17 +2622,148 @@ def test_a_star_that_moved_is_told_from_the_galaxies_that_did_not(
 
     all_, blind = told("gaia.csv"), told("none.csv")
     assert all_["sources"] == int((s["flux"] > 0).sum())
+    known, there = (
+        sum(v) for v in zip(*all_["sources with a shift, and all"].values())
+    )
+    assert known == all_["sources"] and there == len(s["snr"])
     assert all_["mjd"] == [60525.0, 60705.0]
-    assert all_["moved"]["stars of Gaia"] == [1, 1] and not all_["moved, not in Gaia"]
+    assert all_["moved"]["stars of Gaia"] == [1, 1]
     assert all_["stars of Gaia"]["G 19 to 20"]["stars"] == 1
+    assert all_["moved in another way than Gaia says"]["stars of Gaia"] == [0, 1]
     assert blind["moved"]["stars of Gaia"] == [0, 0]
-    assert blind["moved"]["galaxies"] == all_["moved"]["galaxies"] == [0, 9]
-    (star,) = blind["moved, not in Gaia"]
+    assert blind["moved"]["other points"][0] == 1
+    assert blind["moved"]["other galaxies"] == [0, 9]
+    told_ = [
+        next(m for m in r["moved or changed"] if m["moved"]) for r in (all_, blind)
+    ]
+    assert [m["what"] for m in told_] == ["stars of Gaia", "other points"]
+    assert told_[0]["gaia_mas"] == pytest.approx([12, -9], abs=0.01)
+    star = told_[1]
     assert star["ra"] == pytest.approx(float(s["ra"][one]), abs=1e-6)
     assert star["east_north_mas"] == pytest.approx([12, -9], abs=5)
+    assert star["gain_percent"][0] == pytest.approx(-10, abs=4)
+    # a star of G = 13 two arcsec away has all of them in its glare
+    lines[1][3] += 2 / 3600 - 1.0
+    lines[1][-3] = 13
+    (tmp_path / "bright.csv").write_text(
+        "\n".join(",".join(map(str, line)) for line in lines) + "\n"
+    )
+    # also if Gaia has only its place, as for a close pair
+    lines[1][6:12] = [""] * 6
+    (tmp_path / "pair.csv").write_text(
+        "\n".join(",".join(map(str, line)) for line in lines) + "\n"
+    )
+    for which in ("bright.csv", "pair.csv"):
+        glare = told(which)
+        assert not glare["moved or changed"] and not glare["came or went"]
+        assert glare["beside a bright star"]["sources"] == all_["sources"]
+        assert glare["beside a bright star"]["came or went"] == 1
+    # and a star for which Gaia has only its place is not one that it says has moved
+    lines[1][2:4], lines[1][-3] = [float(s[k][one]) for k in ("ra", "dec")], 19
+    (tmp_path / "still.csv").write_text(
+        "\n".join(",".join(map(str, line)) for line in lines) + "\n"
+    )
+    still = told("still.csv")
+    assert still["moved"]["stars of Gaia"] == [0, 0]
+    assert still["moved"]["other points"] == blind["moved"]["other points"]
+    assert still["stars of Gaia"]["G 19 to 20"]["stars"] == 0
     (went,) = blind["came or went"]
     assert went["snr"] < 0 and went["Other"]["name"] == "it" and "Other" not in star
     assert went["before"][0] == pytest.approx(float(flux[gone]) * pixel**2, rel=0.05)
+    assert went["exposures"] == [3, 3]
+    # had one exposure alone shown it, it might be a cosmic ray
+    c["exposures"][:, 0] = 1
+    torch.save(found, tmp_path / "out/a000.pt")
+    lines[1][3] += 1.0
+    alone = told("none.csv")
+    assert not alone["came or went"] and len(alone["seen by one exposure"]) == 1
+    # a change of a source without a known shift is not lost, unless a change of the blur can make it
+    more = {k: torch.cat([v, v[:1]]) for k, v in c.items()}
+    for k, v in {
+        "ra": float(s["ra"][one]),
+        "dec": float(s["dec"][one]),
+        "snr": 9.0,
+        "flux": 1.0,
+        "before": 1.0,
+        "before, error": 0.1,
+        "after": 2.0,
+        "after, error": 0.1,
+        "exposures": 3,
+    }.items():
+        more[k][-1] = v
+
+    def others():
+        torch.save(found | {"changes": more}, tmp_path / "out/a000.pt")
+        r = told("none.csv")
+        rows = [m for m in r["other changes"] if m["snr"] > 0]
+        return rows, r["changes that the blur can make"]
+
+    assert others()[0] == []  # it is in the list of what moved
+    s["covariance"][one] = math.inf
+    (row,), before = others()
+    assert row["ra"] == pytest.approx(float(s["ra"][one]), abs=1e-6)
+    assert row["before"] == [1.0, 0.1] and row["exposures"] == [3, 3]
+    assert row["nearest_source"]["arcsec"] < 1e-3
+    # chance alone would make some as faint as this in a search of the whole patch
+    more["snr"][-1] = 5.9
+    assert others() == ([], before)
+    # and what one date did not see has not changed
+    more["snr"][-1], more["exposures"][-1] = 9.0, torch.tensor([0, 3])
+    assert others() == ([], before)
+    more["exposures"][-1] = 3
+    more["flux"][-1] = 0.07 * float(s["flux"][one] * s["share in the blur"][one])
+    assert others() == ([], before + 1)
+
+
+def test_a_place_that_fails_does_not_stop_the_others(tmp_path, monkeypatch):
+    fields = [{"name": f"a00{k}", "ra": 53.0 + k, "dec": -27.0} for k in range(3)]
+    for date in "ab":
+        named = [f | {"name": date + f["name"][1:]} for f in fields]
+        (tmp_path / f"{date}.json").write_text(json.dumps(named))
+
+    def one_place(old, new, target):
+        if round(target.wcs.pixel_to_world(500.0, 500.0)[0].item()) == 54:
+            raise RuntimeError("it did not settle")
+        return {"sources": {"ra": [1]}, "changes": {"ra": []}}
+
+    monkeypatch.setattr(motions, "response", lambda path: None)
+    monkeypatch.setattr(
+        motions, "fetched", lambda field, folder: folder.mkdir(exist_ok=True)
+    )
+    monkeypatch.setattr(motions, "open_exposures", lambda *a, **k: [])
+    monkeypatch.setattr(motions, "one_place", one_place)
+    run = SimpleNamespace(
+        old=tmp_path / "a.json",
+        new=tmp_path / "b.json",
+        blur=None,
+        out=tmp_path / "out",
+        scratch=tmp_path,
+        names=None,
+    )
+    with pytest.raises(SystemExit, match="a001"):
+        motions.look(run)
+    assert "did not settle" in (run.out / "a001.failed").read_text()
+    assert sorted(p.name for p in run.out.glob("*.pt")) == ["a000.pt", "a002.pt"]
+    assert not list(tmp_path.glob("00?"))
+
+
+def test_the_change_that_a_place_shares_is_told_from_the_sources_that_really_changed():
+    """Three places whose sources all gain -3, +2 and 0% as the blur changes, and one in ten really changes by half."""
+    torch.manual_seed(0)
+    place = torch.arange(3).repeat_interleave(400)
+    truth = torch.tensor([-0.03, 0.02, 0.0], dtype=torch.float64)
+    error = (0.01 + 0.1 * torch.rand(20, 1200).double()) * 0.7
+    value = truth[place] + error * torch.randn(20, 1200).double()
+    value += 0.5 * (torch.rand(20, 1200) < 0.1)
+    some = torch.rand(1200) < 0.9
+    value[:, ~some] = 7.0  # what must not be looked at
+    off = []
+    for v, e in zip(value, error, strict=True):
+        mean, sigma = motions.zeros(v[:, None], e[:, None], place, some)
+        off.append((mean[:, 0] - truth) / sigma[:, 0])
+    off = torch.stack(off)
+    print(off.mean(), off.std())
+    assert abs(float(off.mean())) < 1 and 0.8 < float(off.std()) < 1.3
 
 
 def test_only_a_lone_change_of_one_sign_that_both_halves_show_is_clear():

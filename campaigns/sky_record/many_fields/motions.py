@@ -13,6 +13,10 @@ usage: motions.py blur LIST.json PLACE BLUR.pt SCRATCH_DIR
            all places together: whether galaxies stand still, whether stars move as Gaia says, what moved, and what became
            brighter or fainter, came or went. The table is what Gaia's archive gives for ``ADQL`` with the place and its
            radius in degrees. ``--near`` names the match of each source that stands out in any table with ``ra`` and ``dec``
+
+The blur of the camera is not quite the same on the two dates, so all sources of a place seem to change their light by the same
+few percent. The report takes the mean of each place out. Beside a bright star, its spikes and ghosts turn with the telescope
+from one date to the other, and look like changes. The report counts them apart.
 """
 
 from __future__ import annotations
@@ -23,7 +27,9 @@ import json
 import math
 import shutil
 import time
+import traceback
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from pathlib import Path
 
 import torch
@@ -46,7 +52,7 @@ from torchsky.experimental.record import (
 from torchsky.experimental.render import PSFModes
 from torchsky.experimental.telescopes import blur_files, open_exposures
 from torchsky.map import Target
-from torchsky.wcs import apply_annual_parallax, propagate_proper_motion
+from torchsky.wcs import WCS, apply_annual_parallax, propagate_proper_motion
 
 BAND = "Euclid VIS"
 CELL = 0.06  # arcsec; the blur is 0.16 wide
@@ -63,12 +69,23 @@ KNOWN = {
     "pointing_error": 0.02,  # arcsec, as Euclid's headers have it at worst
     "reach_arcsec": 0,
     "gain_error": 0.02,
+    "motion_error": 0.01,  # arcsec that a star moves in half a year
 }
-MOTION = 0.01  # arcsec that a star moves in half a year
 FAR = 5.0  # standard deviations of a value that neither the sky nor the other exposures explain
 NOTHING = {"pointing_error": 0, "gain_error": 0, "background_error": 0}
 POINT = 0.7  # of its light that a source has within the blur; galaxies have less
+CLASSES = (10, 20), (20, 50), (50, 100), (100, math.inf)  # of signal to noise
 MOVED = 28.7  # chi-square of a shift on two axes that one source in 1.7 million has by chance
+BRIGHT = 30.0  # standard deviations of a source whose shift counts: below, the errors of a shift have wide tails
+SATURATED = (
+    18.0  # G of the faintest stars whose middle has more light than the camera can hold
+)
+GLARE = 10.0  # arcsec around a star of G = 15 where its spikes and ghosts still look like changes
+CLEAR = 6.0  # standard deviations of a change that noise alone makes about twice in a ninth of a square degree
+RING = (
+    0.075,
+    0.4,
+)  # share of a source's light that the blur may move, three times what it did, and to how many arcsec
 ADQL = """SELECT source_id, ref_epoch, ra, dec, ra_error, dec_error, parallax, parallax_error, pmra, pmra_error, pmdec,
 pmdec_error, phot_g_mean_mag, bp_rp, ruwe FROM gaiadr4.gaia_source
 WHERE 1 = CONTAINS(POINT(ra, dec), CIRCLE({ra}, {dec}, {radius}))"""
@@ -171,10 +188,10 @@ def light(east: Tensor, north: Tensor) -> Tensor:
 
 
 def settled(
-    exposures: list[Exposure], sky: Sky, **more: float
+    exposures: list[Exposure], sky: Sky
 ) -> tuple[list[Exposure], dict[str, Tensor], Sky]:
     """The exposures in their places on the sky, the table of what they moved, and the sky that they show then."""
-    exposures, table = calibrate(exposures, sky, **KNOWN, **more)
+    exposures, table = calibrate(exposures, sky, **KNOWN)
     return (
         exposures,
         table,
@@ -188,18 +205,40 @@ def cleaned(visit: list[Exposure], sky: Sky) -> list[Exposure]:
     return calibrate(visit, sky, reach_arcsec=0, reject=FAR, **NOTHING)[0]
 
 
+def seen_by(exposures: list[Exposure], ra: Tensor, dec: Tensor) -> Tensor:
+    """How many of the exposures have a value at each place."""
+    count = torch.zeros(len(ra), dtype=torch.long)
+    for e in exposures:
+        wcs, keep = e.wcs if isinstance(e.wcs, WCS) else WCS(dict(e.wcs)), e.keep
+        x, y = (at.round().long().cpu() for at in wcs.world_to_pixel(ra, dec))
+        on = (x >= 0) & (x < keep.shape[1]) & (y >= 0) & (y < keep.shape[0])
+        count[on] += keep.cpu()[y[on], x[on]]
+    return count
+
+
 def one_place(old: list[Exposure], new: list[Exposure], target: Target) -> dict:
     """What the two dates say about every source of a place."""
-    prior, n = Learned(), len(old)
-    every, _, sky = settled([*old, *new], infer(gather([*old, *new], target), prior))
-    every = [e for visit in (every[:n], every[n:]) for e in cleaned(visit, sky)]
-    sky = infer(gather(every, target, sky=sky), prior)
-    every, table, sky = settled(every, sky, motion_error=MOTION)
+    prior, n, raw = Learned(), len(old), [*old, *new]
+    every, _, sky = settled(raw, infer(gather(raw, target), prior))
+    clean = [e for visit in (every[:n], every[n:]) for e in cleaned(visit, sky)]
+    # The first sky still showed the trails of satellites, and exposures without them seemed too faint beside it. So only
+    # their pointings and the values that are wrong stay, and gains and backgrounds are fitted anew.
+    raw = [
+        replace(e, mask=c.mask, doubt=c.doubt) for e, c in zip(raw, clean, strict=True)
+    ]
+    there = [replace(e, wcs=c.wcs) for e, c in zip(raw, clean, strict=True)]
+    del every, clean
+    every, table, sky = settled(raw, infer(gather(there, target, sky=sky), prior))
     before, after = (gather(some, target, sky=sky) for some in (every[:n], every[n:]))
     change = after.change(before, sky)
+    found = changes(before, after, change, sky)
+    at = found["ra"], found["dec"]
+    found["exposures"] = torch.stack(
+        [seen_by(e, *at) for e in (every[:n], every[n:])], 1
+    )
     return {
         "sources": sources(before, after, change, sky),
-        "changes": changes(before, after, change, sky),
+        "changes": found,
         "pointing": {k: v.cpu() for k, v in table.items()},
         "mjd": [e.time_mjd for e in every],
         "old": n,
@@ -284,6 +323,7 @@ def look(a: argparse.Namespace) -> None:
     )
     shown = response(a.blur)
     a.out.mkdir(parents=True, exist_ok=True)
+    failed = []
     for name, field in old.items():
         if a.names and field["name"] not in a.names:
             continue
@@ -294,16 +334,23 @@ def look(a: argparse.Namespace) -> None:
         start = time.time()
         folder = a.scratch / name
         target = grid(field["ra"], field["dec"], CELL, SIDE)
-        dates = []
-        for f in (field, new[name]):
-            opened = open_exposures(fetched(f, folder), shown, target=target)
-            dates.append([e for e in opened if int(e.keep.sum()) > LEAST])
-        ready = time.time()
-        found = one_place(*dates, target) | {"ra": field["ra"], "dec": field["dec"]}
+        try:
+            dates = []
+            for f in (field, new[name]):
+                opened = open_exposures(fetched(f, folder), shown, target=target)
+                dates.append([e for e in opened if int(e.keep.sum()) > LEAST])
+            ready = time.time()
+            found = one_place(*dates, target)
+        except Exception:  # one place must not stop the others
+            failed.append(field["name"])
+            (a.out / f"{field['name']}.failed").write_text(traceback.format_exc())
+            print(field["name"], traceback.format_exc(), sep="\n", flush=True)
+            continue
+        finally:
+            shutil.rmtree(folder, ignore_errors=True)
         part = a.out / f"{field['name']}.part"
-        torch.save(found, part)
+        torch.save(found | {"ra": field["ra"], "dec": field["dec"]}, part)
         part.rename(a.out / f"{field['name']}.pt")
-        shutil.rmtree(folder)
         count = len(found["sources"]["ra"]), len(found["changes"]["ra"])
         print(
             field["name"],
@@ -316,6 +363,8 @@ def look(a: argparse.Namespace) -> None:
             "s",
             flush=True,
         )
+    if failed:
+        raise SystemExit(f"places that failed: {' '.join(failed)}")
 
 
 # ------------------------------------------------------------------ all places
@@ -333,23 +382,26 @@ def middle(values: Tensor) -> Tensor:
 
 
 def gaia_shifts(path: Path, then: float, now: float) -> dict[str, Tensor]:
-    """Where Gaia's stars are between two dates (MJD), and how far they go from one to the other, in mas."""
+    """Where Gaia's stars are between two dates (MJD), and how far they go from one to the other, in mas. For some, such as
+    close pairs, Gaia has only a place. They stay there, with a shift that is not a number."""
     with path.open() as f:
-        rows = [r for r in csv.DictReader(f) if r["pmra"]]
+        rows = list(csv.DictReader(f))
     t = {
         k: torch.tensor([float(r[k] or "nan") for r in rows], dtype=torch.float64)
         for k in rows[0]
         if k != "source_id"
     }
     year = [2000 + (m - 51544.5) / 365.25 for m in (then, (then + now) / 2, now)]
-    parallax = t["parallax"].nan_to_num(0.0)
+    parallax, pmra, pmdec = (
+        t[k].nan_to_num(0.0) for k in ("parallax", "pmra", "pmdec")
+    )
 
     def at(epoch: float) -> tuple[Tensor, Tensor]:
         ra, dec = propagate_proper_motion(
             t["ra"],
             t["dec"],
-            t["pmra"],
-            t["pmdec"],
+            pmra,
+            pmdec,
             source_epoch_jyear=t["ref_epoch"],
             target_epoch_jyear=epoch,
         )
@@ -357,26 +409,46 @@ def gaia_shifts(path: Path, then: float, now: float) -> dict[str, Tensor]:
 
     (a, b), middle, (c, d) = map(at, year)
     east = (c - a) * torch.cos(torch.deg2rad(b)) * 3.6e6
+    told = torch.where(t["pmra"].isfinite(), 1.0, math.nan)
     error = (
         torch.hypot(t["pmra_error"], t["pmdec_error"]) / 2**0.5 * (year[2] - year[0])
     )
     return {
         "ra": middle[0],
         "dec": middle[1],
-        "east": east,
-        "north": (d - b) * 3.6e6,
+        "east": east * told,
+        "north": (d - b) * 3.6e6 * told,
         "error": error,
         "G": t["phot_g_mean_mag"],
         "ruwe": t["ruwe"],
     }
 
 
-def nearest(ra: Tensor, dec: Tensor, other: dict[str, Tensor]) -> tuple[Tensor, Tensor]:
-    """The nearest one of a list, and how many arcsec away it is."""
-    east = (ra[:, None] - other["ra"]) * torch.cos(torch.deg2rad(dec))[:, None]
-    away = torch.hypot(east, dec[:, None] - other["dec"]) * 3600
-    least = away.min(1)
-    return least.indices, least.values
+def nearest(
+    ra: Tensor,
+    dec: Tensor,
+    other: dict[str, Tensor],
+    reach: Tensor | float = 1.0,
+    least: float = -1.0,
+) -> tuple[Tensor, Tensor]:
+    """The nearest one of a list, and how many arcsec away it is. With a ``reach`` for each, the one that is nearest for
+    its reach, and how many times this reach it is away. What is within ``least`` arcsec does not count."""
+    found = []
+    for a, d in zip(ra.split(4096), dec.split(4096), strict=True):
+        east = (a[:, None] - other["ra"]) * torch.cos(torch.deg2rad(d))[:, None]
+        away = torch.hypot(east, d[:, None] - other["dec"]) * 3600
+        found.append(torch.where(away > least, away / reach, math.inf).min(1))
+    return torch.cat([f.indices for f in found]), torch.cat([f.values for f in found])
+
+
+def moved_by_the_blur(ra: Tensor, dec: Tensor, sources: dict[str, Tensor]) -> Tensor:
+    """The most light that a change of the blur can bring to each place, or take from it. The wings of a blur fall with the
+    cube of the distance."""
+    share, out = RING
+    light = share * (sources["flux"] * sources["share in the blur"]).nan_to_num(0.0)
+    east = (ra[:, None] - sources["ra"]) * torch.cos(torch.deg2rad(dec))[:, None]
+    away = torch.hypot(east, dec[:, None] - sources["dec"]) * 3600
+    return (light.clamp(min=0) / (away / out).clamp(min=1) ** 3).sum(1)
 
 
 def plain(value: object) -> object:
@@ -391,16 +463,35 @@ def plain(value: object) -> object:
     return value
 
 
+def inside(part: dict, some: dict[str, Tensor]) -> Tensor:
+    """Which entries of a place lie in its own square. The margin around it belongs to its neighbours."""
+    x, y = grid(part["ra"], part["dec"], 1.0, STEP).wcs.world_to_pixel(
+        some["ra"], some["dec"]
+    )
+    return (x > -0.5) & (y > -0.5) & (x < STEP - 0.5) & (y < STEP - 0.5)
+
+
+def zeros(
+    value: Tensor, error: Tensor, place: Tensor, some: Tensor
+) -> tuple[Tensor, Tensor]:
+    """The mean of some sources of each place, and its error. One that really changed counts for little, because the law of
+    the others is taken to have wide tails: Student's with three degrees of freedom."""
+    mean = total = value.new_zeros(int(place.max()) + 1, value.shape[1])
+    for _ in range(50):
+        far = ((value - mean[place]) / error) ** 2
+        weight = some[:, None] * 4 / (3 + far) / error**2
+        total = torch.zeros_like(mean).index_add(0, place, weight)
+        mean = torch.zeros_like(mean).index_add(0, place, weight * value) / total
+    return mean, total**-0.5
+
+
 def all_sources(parts: dict[str, dict]) -> tuple[dict[str, Tensor], Tensor]:
     """The sources of all places, each one from the place in whose square it lies, and the number of that place."""
     rows: dict[str, list[Tensor]] = {}
     places = []
     for k, part in enumerate(parts.values()):
         s = part["sources"]
-        x, y = grid(part["ra"], part["dec"], 1.0, STEP).wcs.world_to_pixel(
-            s["ra"], s["dec"]
-        )
-        own = (x > -0.5) & (y > -0.5) & (x < STEP - 0.5) & (y < STEP - 0.5)
+        own = inside(part, s)
         own &= s["covariance"].isfinite().all((1, 2)) & (s["flux"] > 0)
         for name, v in s.items():
             rows.setdefault(name, []).append(v[own])
@@ -408,15 +499,28 @@ def all_sources(parts: dict[str, dict]) -> tuple[dict[str, Tensor], Tensor]:
     return {k: torch.cat(v) for k, v in rows.items()}, torch.cat(places)
 
 
+def answered(parts: dict[str, dict]) -> dict[str, list[int]]:
+    """How many sources there are, by their signal to noise, and how many of them have a shift on both dates."""
+    out = {}
+    for low, high in CLASSES:
+        there = known = 0
+        for part in parts.values():
+            s = part["sources"]
+            some = inside(part, s) & (s["snr"] >= low) & (s["snr"] < high)
+            there += int(some.sum())
+            known += int((some & s["covariance"].isfinite().all((1, 2))).sum())
+        out[f"signal over noise {low} to {high}"] = [known, there]
+    return out
+
+
 def standing(
-    s: dict[str, Tensor], galaxy: Tensor, error: Tensor, place: Tensor
+    s: dict[str, Tensor], galaxy: Tensor, shift: Tensor, error: Tensor, place: Tensor
 ) -> dict:
     """What the two dates say about galaxies, which do not move and do not change."""
     out: dict = {}
-    for low, high in ((10, 20), (20, 50), (50, 100), (100, math.inf)):
+    for low, high in CLASSES:
         some = galaxy & (s["snr"] >= low) & (s["snr"] < high)
-        shift, sigma = s["shift"][some], error[some]
-        what, usual = middle(shift), middle(sigma)
+        what, usual = middle(shift[some]), middle(error[some])
         out[f"signal over noise {low} to {high}"] = {
             "sources": int(some.sum()),
             "median shift east, north, mas": (1e3 * what[:2]).tolist(),
@@ -424,21 +528,44 @@ def standing(
             "median gain of light, percent": float(100 * what[2]),
             "median error of the gain, percent": float(100 * usual[2]),
             "scatter over the error: east, north, light": [
-                spread(v) for v in (shift / sigma).T
+                spread(v) for v in (shift[some] / error[some]).T
             ],
         }
-    # all galaxies of a place together tell its pointing and its gain much better than one
-    weight = torch.where(galaxy[:, None], error**-2, 0)
-    total = torch.zeros(int(place.max()) + 1, 3, dtype=torch.float64)
-    total = total.index_add(0, place, weight)
-    mean = torch.zeros_like(total).index_add(0, place, weight * s["shift"]) / total
+    # all galaxies of a place together tell its pointing much better than one
+    mean, sigma = zeros(shift[:, :2], error[:, :2], place, galaxy)
     out["mean of all galaxies of a place"] = {
-        "typical size east, north, mas": [1e3 * spread(v) for v in mean[:, :2].T],
-        "typical gain of light, percent": 100 * spread(mean[:, 2]),
-        "over its error: east, north, light": [
-            spread(v) for v in (mean * total**0.5).T
+        "typical size east, north, mas": [1e3 * spread(v) for v in mean.T],
+        "over its error": [spread(v) for v in (mean / sigma).T],
+    }
+    return out
+
+
+def ramp(parts: dict[str, dict], zero: Tensor, error: Tensor) -> dict:
+    """The change of light that all sources of a place share: of all their light, and of what is within the blur."""
+    ra, dec = (
+        torch.tensor([p[k] for p in parts.values()], dtype=torch.float64)
+        for k in ("ra", "dec")
+    )
+    out: dict = {
+        "median error, percent": (100 * middle(error)).tolist(),
+        "lowest, percent": (100 * zero.amin(0)).tolist(),
+        "highest, percent": (100 * zero.amax(0)).tolist(),
+        "each": [
+            {"place": k, "ra": p["ra"], "dec": p["dec"]}
+            | {"percent": (100 * z).tolist(), "error": (100 * e).tolist()}
+            for (k, p), z, e in zip(parts.items(), zero, error, strict=True)
         ],
     }
+    if len(parts) > 3:
+        east = (ra - ra.mean()) * torch.cos(torch.deg2rad(dec)) * 60
+        plane = torch.stack([torch.ones_like(ra), east, (dec - dec.mean()) * 60], 1)
+        rows = plane / error[:, :1]
+        slope = torch.linalg.lstsq(rows, zero[:, :1] / error[:, :1]).solution[1:, 0]
+        sure = torch.linalg.inv(rows.T @ rows).diagonal()[1:].sqrt()
+        out["rises to the east, to the north, percent per arcmin"] = {
+            "value": (100 * slope).tolist(),
+            "error": (100 * sure).tolist(),
+        }
     return out
 
 
@@ -447,7 +574,6 @@ def report(a: argparse.Namespace) -> None:
         p.stem: torch.load(p, weights_only=True) for p in sorted(a.out.glob("*.pt"))
     }
     names, (s, place) = list(parts), all_sources(parts)
-    shift, error = s["shift"], s["covariance"].diagonal(dim1=1, dim2=2).sqrt()
     dates = [
         torch.tensor(
             [m for p in parts.values() for m in p["mjd"][slice(*which(p["old"]))]]
@@ -456,10 +582,34 @@ def report(a: argparse.Namespace) -> None:
     ]
     then, now = (float(d.double().mean()) for d in dates)
     gaia = gaia_shifts(a.gaia, then, now)
+    # the wings of a blur fall with the cube of the distance, so a star reaches as far as the cube root of its light
+    reach = GLARE * 10 ** (0.4 * (15 - gaia["G"].nan_to_num(25.0)) / 3)
+
+    def in_the_way(ra: Tensor, dec: Tensor) -> tuple[Tensor, Tensor]:
+        """The other star whose light does most harm at each place, and how many times its reach it is away."""
+        return nearest(ra, dec, gaia, reach, 0.3)
+
     which, away = nearest(s["ra"], s["dec"], gaia)
-    star = away < 0.3
-    point = s["share in the blur"] >= POINT
-    galaxy = ~star & ~point
+    star, point = away < 0.3, s["share in the blur"] >= POINT
+    clear = in_the_way(s["ra"], s["dec"])[1] > 1
+    G = gaia["G"][which]
+    full = star & (G < SATURATED)
+    star = star & ~full & gaia["error"][which].isfinite()
+    kinds = {
+        "stars of Gaia": star & point,
+        "galaxies of Gaia": star & ~point,
+        "other points": ~star & ~full & point,
+        "other galaxies": ~star & ~full & ~point,
+    }
+
+    # the change of all its light, and of what is within the blur, over the light that a source has
+    shift, error = s["shift"].clone(), s["covariance"].diagonal(dim1=1, dim2=2).sqrt()
+    gain = torch.stack([shift[:, 2], s["gained as a point"] / s["flux"]], 1)
+    sigma = torch.stack([error[:, 2], s["gained as a point, error"] / s["flux"]], 1)
+    zero, unsure = zeros(gain, sigma, place, clear & (s["snr"] > BRIGHT))
+    gain, sigma = gain - zero[place], torch.hypot(sigma, unsure[place])
+    shift[:, 2], error[:, 2] = gain[:, 0], sigma[:, 0]
+
     pointing = [
         [p["pointing"][f"d{k}_arcsec_error"].double().median() for k in "xy"]
         for p in parts.values()
@@ -467,23 +617,28 @@ def report(a: argparse.Namespace) -> None:
     out: dict = {
         "places": len(parts),
         "sources": len(shift),
+        "sources with a shift, and all": answered(parts),
         "mjd": [then, now],
         "error of the pointing, mas": (1e3 * middle(torch.tensor(pointing))).tolist(),
-        "galaxies": standing(s, galaxy, error, place),
+        "change of light of a place, all and within the blur": ramp(
+            parts, zero, unsure
+        ),
+        "galaxies": standing(s, ~point & ~full & clear, shift, error, place),
         "stars of Gaia": {},
     }
     want = torch.stack([gaia["east"], gaia["north"]], 1)[which] / 1e3
     more = gaia["error"][which] / 1e3
-    for low, high in ((0, 18), (18, 19), (19, 20), (20, 25)):
-        some = star & (gaia["G"][which] >= low) & (gaia["G"][which] < high)
-        off = shift[some, :2] - want[some]
-        sigma = torch.hypot(error[some, :2], more[some, None])
-        out["stars of Gaia"][f"G {low} to {high}"] = {
+    off = shift[:, :2] - want
+    for low, high in ((0, SATURATED), (SATURATED, 19), (19, 20), (20, 25)):
+        some = (full | kinds["stars of Gaia"]) & clear & (G >= low) & (G < high)
+        some &= more.isfinite()
+        both = torch.hypot(error[some, :2], more[some, None])
+        out["stars of Gaia"][f"G {low:.0f} to {high:.0f}"] = {
             "stars": int(some.sum()),
             "scatter of what Gaia says, mas": [1e3 * spread(v) for v in want[some].T],
-            "median difference, mas": (1e3 * middle(off)).tolist(),
-            "scatter of the difference, mas": [1e3 * spread(v) for v in off.T],
-            "scatter over the error": [spread(v) for v in (off / sigma).T],
+            "median difference, mas": (1e3 * middle(off[some])).tolist(),
+            "scatter of the difference, mas": [1e3 * spread(v) for v in off[some].T],
+            "scatter over the error": [spread(v) for v in (off[some] / both).T],
         }
 
     tables = {}
@@ -497,80 +652,115 @@ def report(a: argparse.Namespace) -> None:
         }
         tables[name] = rows, at
 
-    def entry(ra: Tensor, dec: Tensor, where: str, **more: object) -> dict:
+    def entry(some: dict[str, Tensor], i: int, where: str, **about: object) -> dict:
         """One row of a list: the place, what is there, and what other tables have within half an arcsec."""
-        row = {"ra": round(float(ra), 6), "dec": round(float(dec), 6), "place": where}
-        row |= more
+        spot = some["ra"][i : i + 1], some["dec"][i : i + 1]
+        j, ratio = in_the_way(*spot)
+        row = {k: round(float(v), 6) for k, v in zip(("ra", "dec"), spot, strict=True)}
+        row |= {"place": where, "snr": float(some["snr"][i])} | about
+        row["star_in_the_way"] = {
+            "G": float(gaia["G"][j]),
+            "arcsec": float(ratio * reach[j]),
+        }
         for name, (rows, at) in tables.items():
-            i, d = nearest(ra[None], dec[None], at)
+            j, d = nearest(*spot, at)
             if float(d) < 0.5:
                 row[name] = {"arcsec": float(d)} | {
-                    k: v for k, v in rows[int(i)].items() if k not in ("ra", "dec")
+                    k: v for k, v in rows[int(j)].items() if k not in ("ra", "dec")
                 }
         return row
 
-    def listed(some: Tensor, key: Tensor) -> list[dict]:
-        rows = some.nonzero()[:, 0]
-        return [
-            entry(
-                s["ra"][i],
-                s["dec"][i],
-                names[int(place[i])],
-                snr=float(s["snr"][i]),
-                flux=float(s["flux"][i]),
-                share_in_the_blur=float(s["share in the blur"][i]),
-                east_north_mas=(1e3 * shift[i, :2]).tolist(),
-                error_mas=(1e3 * error[i, :2]).tolist(),
-                gain_percent=[float(100 * m[i, 2]) for m in (shift, error)],
-                gained_as_a_point=[
-                    float(s["gained as a point" + k][i]) for k in ("", ", error")
-                ],
-                gaia_mas=(1e3 * want[i]).tolist() if star[i] else None,
-                G=float(gaia["G"][which[i]]) if star[i] else None,
-            )
-            for i in rows[key[rows].argsort(descending=True)].tolist()
-        ]
+    def chi2(v: Tensor, covariance: Tensor) -> Tensor:
+        return (torch.linalg.solve(covariance, v) * v).sum(1)
 
     flat = s["covariance"][:, :2, :2]
-    chi2 = (torch.linalg.solve(flat, shift[:, :2]) * shift[:, :2]).sum(1)
-    gained = s["gained as a point"] / s["gained as a point, error"]
-    moved, changed = chi2 > MOVED, gained.abs() > SURE
-    kinds = {"stars of Gaia": star, "other points": ~star & point, "galaxies": galaxy}
-    out["moved"] = {k: [int((moved & v).sum()), int(v.sum())] for k, v in kinds.items()}
-    out["changed"] = {
-        k: [int((changed & v).sum()), int(v.sum())] for k, v in kinds.items()
+    known = flat + torch.diag_embed((more**2)[:, None].expand(-1, 2))
+    good = clear & ~full
+    moved = chi2(shift[:, :2], flat) / MOVED * (s["snr"] > BRIGHT)
+    changed = (gain[:, 1] / sigma[:, 1]).abs() / SURE
+    wrong = star & (chi2(off, known) > MOVED)
+    for what, some in {
+        "moved": moved > 1,
+        "changed": changed > 1,
+        "moved in another way than Gaia says": wrong,
+    }.items():
+        out[what] = {
+            k: [int((some & v & good).sum()), int((v & good).sum())]
+            for k, v in kinds.items()
+            if some is not wrong or "of Gaia" in k
+        }
+    out["beside a bright star"] = {
+        "sources": int((~clear).sum()),
+        "moved": int((~clear & (moved > 1)).sum()),
+        "changed": int((~clear & (changed > 1)).sum()),
     }
-    out["moved, not in Gaia"] = listed(moved & ~star, chi2)
-    out["changed, not in Gaia"] = listed(changed & ~star, gained.abs())
+    most = torch.maximum(moved, changed)
+    rows = ((most > 1) & good).nonzero()[:, 0]
+    out["moved or changed"] = [
+        entry(
+            s,
+            i,
+            names[int(place[i])],
+            what=next(k for k, v in kinds.items() if v[i]),
+            moved=bool(moved[i] > 1),
+            changed=bool(changed[i] > 1),
+            flux=float(s["flux"][i]),
+            share_in_the_blur=float(s["share in the blur"][i]),
+            east_north_mas=(1e3 * shift[i, :2]).tolist(),
+            error_mas=(1e3 * error[i, :2]).tolist(),
+            gain_percent=[float(100 * v[i, 0]) for v in (gain, sigma)],
+            gain_as_a_point_percent=[float(100 * v[i, 1]) for v in (gain, sigma)],
+            gaia_mas=(1e3 * want[i]).tolist() if star[i] else None,
+            G=float(G[i]) if star[i] else None,
+        )
+        for i in rows[most[rows].argsort(descending=True)].tolist()
+    ]
 
-    # what one date shows at a spot where the other shows nothing
-    out["came or went"] = []
+    # what one date shows at a spot where the other shows nothing, clearly enough for a search of the whole patch
+    out["came or went"], out["seen by one exposure"] = [], []
+    # and all other clear changes, more than the blur can move there: beside a source too faint for a shift, or on one
+    out["other changes"], hidden, ring = [], 0, 0
     for name, part in parts.items():
-        c, x = part["changes"], part["sources"]
-        for i in range(len(c["ra"])):
-            seen = [float(c[k][i] / c[f"{k}, error"][i]) for k in ("before", "after")]
-            if min(abs(v) for v in seen) > 3 or max(seen) < SURE:
-                continue
-            near, d = nearest(c["ra"][i : i + 1], c["dec"][i : i + 1], x)
-            out["came or went"].append(
-                entry(
-                    c["ra"][i],
-                    c["dec"][i],
-                    name,
-                    snr=float(c["snr"][i]),
-                    before=[float(c["before"][i]), float(c["before, error"][i])],
-                    after=[float(c["after"][i]), float(c["after, error"][i])],
-                    nearest_source={
-                        "arcsec": float(d),
-                        "flux": float(x["flux"][near]),
-                        "snr": float(x["snr"][near]),
-                    },
-                )
+        c, own = part["changes"], inside(part, part["changes"])
+        free = in_the_way(c["ra"], c["dec"])[1] > 1
+        near, d = nearest(c["ra"], c["dec"], part["sources"])
+        seen = torch.stack([c[k] / c[f"{k}, error"] for k in ("before", "after")])
+        own &= (c["exposures"] > 0).all(1) & (c["snr"].abs() >= CLEAR)
+        lone = own & (seen.abs().amin(0) <= 3) & (seen.amax(0) >= SURE)
+        rest = own & free & ~lone
+        if len(rows):
+            rest &= nearest(c["ra"], c["dec"], {k: s[k][rows] for k in s})[1] > 0.3
+        less = c["flux"].abs() < moved_by_the_blur(c["ra"], c["dec"], part["sources"])
+        hidden, ring = (
+            hidden + int((lone & ~free).sum()),
+            ring + int((rest & less).sum()),
+        )
+        for i in ((lone & free) | (rest & ~less)).nonzero()[:, 0].tolist():
+            row = entry(
+                c,
+                i,
+                name,
+                exposures=c["exposures"][i].tolist(),
+                before=[float(c["before"][i]), float(c["before, error"][i])],
+                after=[float(c["after"][i]), float(c["after, error"][i])],
+                nearest_source={
+                    "arcsec": float(d[i]),
+                    "flux": float(part["sources"]["flux"][near[i]]),
+                    "snr": float(part["sources"]["snr"][near[i]]),
+                },
             )
-    short = {k: v for k, v in out.items() if not isinstance(v, list) or len(v) < 3}
-    short |= {k: len(v) for k, v in out.items() if k not in short}
-    print(json.dumps(plain(short), indent=1))
+            # a cosmic ray in the only exposure of a date cannot be told from a source
+            sure = int(c["exposures"][i, int(seen[1, i] > seen[0, i])]) > 1
+            one = "came or went" if sure else "seen by one exposure"
+            out[one if lone[i] else "other changes"].append(row)
+    out["beside a bright star"]["came or went"] = hidden
+    out["changes that the blur can make"] = ring
     a.report.write_text(json.dumps(plain(out), indent=1) + "\n")
+    lists = {k: v for k, v in out.items() if isinstance(v, list) and len(v) > 2}
+    short = {k: len(v) if k in lists else v for k, v in out.items()}
+    share = "change of light of a place, all and within the blur"
+    short[share] = {k: v for k, v in out[share].items() if k != "each"}
+    print(json.dumps(plain(short), indent=1))
 
 
 def main() -> None:
