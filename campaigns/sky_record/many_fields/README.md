@@ -284,6 +284,20 @@ three cells wide, this happens in half of the cells. A solve needs weights of ze
 - On the same two fields, this takes 29 to 31% off the squared error of F444W at signal-to-noise 50 to 200 after one pass,
   and 5 to 16% after two. The other filters gain 1 to 7%.
 
+**Until it settles.** At first every solve took a fixed number of steps, 160 in most cases. That is too few beside a star of
+tenth magnitude, and too many in an empty field. Now a solve stops when no cell would change by more than 0.03 times the error
+that a point source has there. A Fourier filter that acts as far as the data reach brings this down to 20 to 145 steps, and the
+sums that decide it are done in double precision. The table divides the squared error of the final sky by that of the fixed
+steps. It is for the 11 development fields with exposures that made neither sky (`../results/settling.json`):
+
+| Exposures | 10 to 50 | 50 to 200 | above 200 |
+| --- | --- | --- | --- |
+| 1 | 1.000 | 1.000 | 0.987 |
+| 3 | 1.000 | 0.997 | 0.975 |
+
+Fainter light does not change. The stated errors stay as good, or come closer to the real ones. A gradient through a sky now
+needs 3 to 4 kB per cell instead of 13, since it solves for itself and keeps no steps.
+
 ## The error of a sum
 
 Neighbouring cells share their errors, so the error of an aperture does not follow from those of its cells. If it is taken
@@ -403,6 +417,39 @@ Such a sky takes up a part of it: a quarter of the variance from three exposures
 tenth from eight of JWST. The learned sky takes up a thirtieth at most. So `noise.py` finds one factor for every filter of a
 training field about that sky. Later trainings read it. In the test below it has no part, and all skies there count with the
 same noise.
+
+## Placing an exposure, and finding its false light
+
+`calibrate` finds the pointing, the gain and the background of an exposure about a common sky, and the values that are wrong.
+On the two dates of Euclid, torchsky 0.7.0 had four troubles with this. Version 0.7.1 deals with them as follows:
+
+- **Stars move, and sources change.** Every patch of the sky, as wide as the kernel of the blur, now has a shift, a gain and a
+  level of its own beside those of the exposure. They follow Student's law with three degrees of freedom. So the exposure is
+  what most patches agree on, and one star that moved does not pull it along.
+- **Very bright stars.** Place `a073` holds a star of G = 10.6 that moved by 46 milliarcseconds. All its 40 exposures settle, and
+  their pointings agree with those from sources beyond 30 arcseconds to about one standard error.
+- **Cosmic rays on bright light.** A value is held against what the other exposures of the call see there, not only against the
+  sky. Of 360 made-up rays on real stars, `calibrate` finds 119 of 120 on light of 50 to 200 times the noise, 98 of 120 up to
+  1,000 times, and 96 of 120 above.
+- **Light of which no single value stands out.** Means over small squares are held against the other exposures too. A satellite
+  had crossed one of 40 exposures of place `a066`, and the faint wings of its trail made 295 false changes. None is left.
+
+**The halo of a bright star is not false light.** Its rays turn with the telescope, so they differ in every exposure by 4 to 5%. A
+square must therefore also stand out from the scatter of all other exposures. The table shows the share of good values that is
+lost around the star of place `a073`:
+
+| Distance from the star | August, 3 exposures | Without the scatter | January, 13 exposures | Without the scatter |
+| --- | --- | --- | --- | --- |
+| Up to 10″ | 4.2% | 8.5% | 0.1% | 27.9% |
+| 10 to 20″ | 0 | 0.1% | 0 | 4.1% |
+| 20 to 30″ | 0 | 0 | 0.002% | 0.7% |
+
+**Where the values cost least.** Votes make the fit hard. A patch that a cosmic ray has hit may have two places that cost almost
+the same, and a first form went back and forth between them: one exposure did not settle in 8 of the 100 places. Now every step goes
+to the least of a model of the total cost, and it counts only if the values themselves cost less there. A patch for which its old
+place is cheaper stays there. So no number can go in circles. The noise stays the same through all steps. Values that are far off pull
+with a constant force, so they do not count as a bend of the cost. The 155 exposures of the four hardest places all settle, in 5 steps
+in the mean and 40 at most.
 
 ## How it is scored
 
@@ -721,7 +768,8 @@ In 62 of them a bright source became fainter or brighter by about a tenth, or it
 of them a quasar at redshift 2.56 that lost 17 ± 1.4% of its light. 32 others are stars in Gaia DR4, and 14 have no match. A
 star that moves by a few hundredths of a pixel in half a year looks like this too, as `motions.py` shows.
 
-In the other 39 something appeared or went, and 18 of them became brighter:
+In the other 39 something appeared or went, and 18 of them became brighter. Measured anew, [38 of them are
+there](#how-sources-moved-and-changed-between-the-dates).
 
 - Nine lie within 0.52 arcsec of an active nucleus in the [catalogue of Chandra's seven million
   seconds](https://arxiv.org/abs/1611.03501). By chance it would be 0.24.
@@ -743,6 +791,80 @@ nJy:
 
 Euclid had seen it on 30 January 2025 with 61 ± 5 nJy, and with 94 ± 6 nJy ten hours later. It is one of the two that became
 brighter within hours. The images are of programs 1180, 4549, 5324, 7336 and 8060.
+
+## How sources moved and changed between the dates
+
+`motions.py` measures every source of the same patch on both dates. It starts from the exposures as Euclid's archive has them, and
+uses only public functions of torchsky 0.7.1. For each of the 100 places it makes one sky from both dates, finds the pointing, the
+gain and the false light of every exposure about it, and makes the sky anew. Then `Record.motion` gives the shift and the change of
+light of every source on each date, and `Record.change` finds what is left. The dates are 181 days apart. A place has 20 to 45
+exposures and takes about seven minutes on eight cores. `../results/motions.json` holds the lists.
+
+One blur serves both dates. It comes from the stars in the January exposures of one place.
+
+**Do galaxies stand still?** They should, so what they show is the error of the method. These are the sources away from bright stars
+that are neither points nor in Gaia's list. The scatter is that of the shifts and changes over their stated errors, and one is right:
+
+| Signal-to-noise | Sources with an answer | Galaxies | Median shift east, north | Median error | Scatter of the shift east, north | Scatter of the change of light |
+| --- | --- | --- | --- | --- | --- | --- |
+| 10 to 20 | 79% of 56,872 | 39,920 | 1.5, 0.6 mas | 29.2 mas | 0.91, 0.91 | 0.99 |
+| 20 to 50 | 95% of 31,230 | 26,459 | 1.2, 0.8 mas | 14.9 mas | 0.92, 0.91 | 0.98 |
+| 50 to 100 | 99% of 9,959 | 8,186 | 0.1, 0.5 mas | 7.2 mas | 0.97, 0.92 | 0.97 |
+| above 100 | 97% of 4,104 | 3,525 | −1.7, 0.0 mas | 3.7 mas | 1.24, 1.00 | 0.98 |
+
+A source has no answer if its shift, or the error of it, is as large as the blur, or if a border cuts it.
+
+The stated errors hold, but for shifts to the east above a signal-to-noise of 100. There something moves the light by 2 to 3 mas, a
+fortieth of a pixel. Faint galaxies seem to go to the east, and bright ones to the west. The telescope was turned by half a circle
+between the dates, and the rows of its detectors run 66° from north to east, about as these shifts do. So this may be charge that
+stays behind when a row is read out. Nothing here tests that.
+
+**Do stars move as Gaia says?** Gaia DR4 gives the motion and the parallax of each star, so it says how far a star goes between the
+two dates:
+
+| Star of magnitude G | Stars | Scatter of what Gaia says, east, north | Scatter of the difference | Over the stated error |
+| --- | --- | --- | --- | --- |
+| below 18, saturated | 43 | 3.2, 3.4 mas | 7.8, 5.2 mas | 3.5, 2.5 |
+| 18 to 19 | 39 | 3.5, 3.3 mas | 2.2, 1.3 mas | 1.4, 0.8 |
+| 19 to 20 | 65 | 4.0, 3.1 mas | 2.7, 2.4 mas | 1.9, 1.6 |
+| above 20 | 106 | 3.9, 3.2 mas | 3.2, 2.0 mas | 2.1, 1.3 |
+
+From G = 18 on they do, to 1.3 to 3.2 mas on each axis. The stated errors of the stars are too small, by 1.4 to 2.1 times to the
+east and up to 1.6 times to the north. Stars that saturate have no trustworthy shift.
+
+**What moved, and what changed?** A source counts here if chance alone does this to one in 1.7 million, and if no bright star is
+beside it:
+
+| | Sources | Moved | Changed the light within the blur |
+| --- | --- | --- | --- |
+| Stars in Gaia DR4 | 210 | 46 | 6 |
+| Galaxies in Gaia's list | 40 | 0 | 0 |
+| Other points | 3,320 | 43 | 25 |
+| Other galaxies | 78,050 | 17 | 30 |
+
+- 43 faint points moved for which Gaia gives no motion. They have AB magnitudes of 20.9 to 25.2, and went 8 to 33 mas. Two
+  of them are 2.2 arcsec apart, at RA 52.9846 and Dec −27.7538, and move together, as a wide pair of stars does.
+- 24 of the 61 sources that changed lie within 0.6 arcsec of a source that Chandra saw. The clearest is the quasar at RA 53.11255 and
+  Dec −27.68482, which lost 35 ± 1% of its light within the blur.
+- A supernova moves the light of a faint host, or changes it. So many galaxies in the table may be places where one came or went.
+
+A search of the whole patch, where no source is known, needs six standard deviations: noise alone makes about two such changes in
+a ninth of a square degree, and hundreds of five. At 13 places something came, and at 8 something went. 3 more were seen by one
+exposure only, which may be a cosmic ray. 29 other changes lie beside a source that is too faint for a shift, or on one.
+839 are rings around bright sources, with less light than the change of the blur moves. The report counts these and does not
+list them.
+
+**What about the 39 changes of the first map?** 38 of them are there again. The other one, at RA 53.10498 and Dec −27.96294, was −139 ± 12
+nJy, and measured anew it is −2 ± 16 nJy. It lies 39 arcsec from a star of G = 10.6. The first map took pointings and blur from the
+archive, and this one measures both.
+
+**The blur changed between the dates.** All sources of a place seem to change their light within the blur by the same share, from
+−2.1% to 1.5%, while their whole light stays. This share rises by 0.375 ± 0.004% per arcmin to the east. In January
+2.5% of the light within 0.2 arcsec of a point lies in a ring at 0.3 to 0.4 arcsec, as a small change of focus does. The report
+takes the mean of each place out.
+
+**Beside a bright star** its spikes and ghosts turn with the telescope, and look like changes. The 4,123 sources there count apart:
+218 of them seem to have moved and 140 to have changed, and 253 changes lie away from a source.
 
 ## What it does not do
 
@@ -965,6 +1087,8 @@ for k in 0 1 2 3; do $later dates later rule-0 goods; done
 $later report goods-to-later rule-0                                              # when all places are done
 for k in 0 1 2 3; do $later curves later rule-0 goods; done                     # the clear changes on every visit
 for k in 0 1 2 3; do $later motions later rule-0 goods b060; done               # how far every source moved
+# gaia.csv is what Gaia's archive gives for the query at the top of motions.py
+pixi run -e test -- python $many/motions.py report goods-to-later motions.json --gaia gaia.csv --near Chandra=chandra.csv
 ```
 
 Every job can also have a session of its own, such as `$submit --name torchsky-score --cores 8 --ram 32 score -- both rule-0
