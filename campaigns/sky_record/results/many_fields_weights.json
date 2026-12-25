@@ -1,6 +1,6 @@
 {
  "what": "The weights behind the results on many fields, and where they come from. The training files are not in Git; these are their places and checksums.",
- "in torchsky": "src/torchsky/_data/learned_sky.npz holds all networks in single precision: the rule since version 0.7.0, both small ones as they are here since 0.7.1. networks.py makes it from the files below.",
+ "in torchsky": "src/torchsky/_data/learned_sky.npz holds all networks in single precision: the rule since version 0.7.0, both small ones as they are here after 0.7.0, not released yet. networks.py makes it from the files below.",
  "rule": {
   "path": "/arc/projects/astroai/torchsky/onesky/many_fields/trained/trial_last.pt",
   "bytes": 187130,
