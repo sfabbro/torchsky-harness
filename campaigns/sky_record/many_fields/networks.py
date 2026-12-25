@@ -116,10 +116,10 @@ def levelled(exposures: Sequence[Exposure], sky: Sky) -> list[Exposure]:
 
 def fitted(exposures: Sequence[Exposure], sky: Sky) -> list[Exposure]:
     """Exposures of one filter with the pointing, the background and the noise that they show about a first ``sky``."""
-    out, known = list(exposures), {"reach_arcsec": 0, "gain_error": 0}
+    out = list(exposures)
     for k, e in enumerate(out):
         with suppress(ValueError, RuntimeError):  # it has too few values there to tell
-            (out[k],), _ = calibrate([e], sky, pointing_error=PLACED, **known)
+            (out[k],), _ = calibrate([e], sky, pointing_error=PLACED, gain_error=0)
     return levelled(out, sky)
 
 

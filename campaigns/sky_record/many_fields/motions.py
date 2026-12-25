@@ -67,7 +67,6 @@ LEAST = 10_000  # pixels that an exposure has to show of a place
 KEPT = 32  # cells on each side of a source that are kept to look at
 KNOWN = {
     "pointing_error": 0.02,  # arcsec, as Euclid's headers have it at worst
-    "reach_arcsec": 0,
     "gain_error": 0.02,
     "motion_error": 0.01,  # arcsec that a star moves in half a year
 }
@@ -202,7 +201,7 @@ def settled(
 def cleaned(visit: list[Exposure], sky: Sky) -> list[Exposure]:
     """One date without its cosmic rays: the values that neither the sky nor the other exposures of the date explain.
     A supernova stays, since they all show it."""
-    return calibrate(visit, sky, reach_arcsec=0, reject=FAR, **NOTHING)[0]
+    return calibrate(visit, sky, reject=FAR, **NOTHING)[0]
 
 
 def seen_by(exposures: list[Exposure], ra: Tensor, dec: Tensor) -> Tensor:

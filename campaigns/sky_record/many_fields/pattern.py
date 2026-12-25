@@ -40,7 +40,6 @@ from torchsky.experimental.record import Exposure, _apart, _parted, _remainder
 SURE = 8.0  # standard deviations at which a shared pattern counts as found
 LEAST = 2e4  # pixels that two exposures must have in common
 FAINT = 5.0  # noise of one value; where there is more light, a residual can be an error of the sky
-CLIP, WIDE = 4.0, 33  # as ``whiten`` has them
 # rows and columns of a whole detector, in blocks; a cutout that has all of them can only be at one place
 BLOCKS = {
     "short": [64, 64],
@@ -298,7 +297,7 @@ def without(d: Detector, about: dict, field: dict[str, Filter]) -> tuple[list, T
         light[cut] = field[band].everything[k]
         faint = e.keep & (light < FAINT * e.variance.sqrt())
         noise = torch.where(faint, e.variance, 0.0)
-        rows.append(_remainder(e, light, noise, CLIP, WIDE))
+        rows.append(_remainder(e, light, noise))
         cuts.append(cut)
     blocks = _apart(wide, square(about, cell, about["size"], (0.0, 0.0)))
     # Nobody knows yet which exposures will be given together. So the variance of each is that of one alone.

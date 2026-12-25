@@ -393,7 +393,7 @@ def look(
     kernel = gather([seen[0].point], target).kernel
     start = round_profile(n, width)[None, None]
     prior = Sky(target, ("",), start, (START * start[0]) ** 2 + 1e-14, kernel)
-    sky, reach = replace(prior, variance=None), 2.0
+    sky = replace(prior, variance=None)
     for _ in range(rounds):
         fits = []
         for star in seen:
@@ -403,7 +403,7 @@ def look(
             noise = noise + (KNOWN * model) ** 2 + (COLOUR * others) ** 2
             lit = replace(star.point, data=star.point.data - others, variance=noise)
             try:
-                (fit,), row = calibrate([lit], sky, reach_arcsec=reach, reference=True)
+                (fit,), row = calibrate([lit], sky, pointing_error=0.7, reference=True)
             except (RuntimeError, ValueError):  # not a star, or not one alone
                 continue
             miss = (fit.data - predict(sky, fit)) ** 2 / fit.variance
@@ -419,7 +419,6 @@ def look(
         record = gather([f[1] for f in fits], target, sky=sky)
         sky = infer(record, Around(prior, iterations=60))
         sky = replace(sky, mean=sky.mean / sky.mean.sum() * FINE**2, variance=None)
-        reach = 0.0
     if middle > POOR:
         raise ValueError(f"no blur explains the stars: their misfit is {middle:.1f}")
     table = sky.mean[0, 0]

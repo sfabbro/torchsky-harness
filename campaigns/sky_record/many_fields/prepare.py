@@ -186,12 +186,13 @@ class Shift:
 
 
 def shift_of(
-    e: Exposure, on: Tensor, sky: Sky, reach: float, most: int = 150_000
+    e: Exposure, on: Tensor, sky: Sky, error: float, most: int = 150_000
 ) -> Shift | None:
-    """The shift, in arcsec, that puts an exposure on the frame of ``sky``, or ``None`` if the sky cannot tell."""
+    """The shift, in arcsec, that puts an exposure on the frame of ``sky``, or ``None`` if the sky cannot tell. ``error``
+    is the one its pointing is known with."""
     try:
         _, row = calibrate(
-            [informative(e, on, most)], sky, reach_arcsec=reach, gain_error=0.0
+            [informative(e, on, most)], sky, pointing_error=error, gain_error=0.0
         )
     except (ValueError, RuntimeError):
         return None
@@ -252,7 +253,7 @@ def register(
             continue
         before = known.get(visit(name))
         start = moved(e, before.dx, before.dy) if before else e
-        s = shift_of(start, on[name], sky, 0.0 if before else REACH)
+        s = shift_of(start, on[name], sky, 0.02 if before else REACH / 3)
         if s is None and before is None:
             continue
         s = s or Shift(0.0, 0.0, 0.0)
@@ -283,7 +284,7 @@ def settle(
                 miss = (e.data - predict(sky, e))[on_pixels(on[f], e)]
                 out[f] = replace(e, data=e.data - miss.nanmedian())
                 continue
-            s = shift_of(e, on[f], sky, REACH if ground and k == 0 else 0.0)
+            s = shift_of(e, on[f], sky, REACH / 3 if ground and k == 0 else 0.1)
             if s is not None:
                 far[f] = math.hypot(s.dx, s.dy)
                 out[f] = replace(moved(e, s.dx, s.dy), data=e.data - s.background)
