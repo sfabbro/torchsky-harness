@@ -9,8 +9,8 @@ usage: submit.py fields SET.json
        submit.py --torchsky CHECKOUT [--name torchsky-rule] [--cores 8] [--ram 96] [--gpus 1] JOB -- SET NAME [ARGS]
        submit.py --torchsky CHECKOUT [--sessions 3] jobs FOLDER [MINUTES]
        submit.py --torchsky CHECKOUT later -- FOLDER JOB SET NAME [ARGS]
-where the third runs a JOB of canfar.sh: add, ground, train, sure, learn, score, picture, pattern or clean. When sessions
-wait long for their turn, start a few with ``jobs``, and leave them what they should do with ``later``.
+where the third runs a JOB that the head of canfar.sh names. When sessions wait long for their turn, start a few with
+``jobs``, and leave them what they should do with ``later``.
 """
 
 from __future__ import annotations
@@ -135,8 +135,9 @@ def main() -> None:
     p = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    jobs = ["prepare", "add", "ground", "train", "sure", "learn", "score"]
-    jobs += ["hidden", "patch", "dates", "report", "map", "picture", "pattern", "clean"]
+    jobs = ["prepare", "add", "ground", "noise", "pattern", "clean", "train", "sure"]
+    jobs += ["learn", "squares", "reads", "hidden", "score", "picture", "patch", "map"]
+    jobs += ["dates", "report", "curves", "motions", "blur"]
     p.add_argument("what", choices=["fields", *jobs, "jobs", "later"])
     p.add_argument("rest", nargs="+")
     p.add_argument("--torchsky", type=Path)

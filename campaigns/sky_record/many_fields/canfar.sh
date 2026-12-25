@@ -21,13 +21,19 @@
 #                                          work, and can begin while fields are still prepared; writes trained/NAME.skies/SET/
 #   canfar.sh dates SET NAME OLD ARGS...   dates.py places, for SET with the same patch on a later date than OLD, whose
 #                                          skies are there; shared in the same way; writes trained/NAME.skies/OLD-to-SET/
-#   canfar.sh report OLD-to-SET NAME       dates.py report, when this is done for all places: what the later date confirms,
-#                                          and what changed; writes trained/NAME.skies/OLD-to-SET.map/changes.json
+#   canfar.sh report OLD-to-SET NAME [OUT] dates.py report, when this is done for all places: what the later date confirms,
+#                                          and what changed; writes trained/NAME.skies/OLD-to-SET.map/OUT.json, where OUT
+#                                          is "changes" if it is not given
 #   canfar.sh curves SET NAME OLD ARGS...  dates.py curves, after the report: the clear changes on every visit; shared in
 #                                          the same way; writes trained/NAME.skies/OLD-to-SET.curves/
+#   canfar.sh motions SET NAME OLD PLACE ARGS...  motions.py look, for the same two dates, with the blur from the stars at
+#                                          PLACE in SET; needs no prepared fields and no rule; shared in the same way;
+#                                          writes trained/NAME.motions/OLD-to-SET/
 #   canfar.sh map SET NAME BANDS ARGS...   patch.py join and tiles, when all skies are there: one map per filter, and a
 #                                          picture of it; writes trained/NAME.skies/SET.map/
 #   canfar.sh noise SET NAME ARGS...       noise.py, for the training fields; writes a file .noise beside each
+#   canfar.sh blur SET NAME ARGS...        blur_error.py sample; SET can also be OLD-to-SET, for what dates.py has written;
+#                                          writes trained/NAME.blur/
 #   canfar.sh pattern SET NAME PART ARGS...  pattern.py survey, which needs no rule; writes trained/NAME.scores/PART.json
 #   canfar.sh clean SET OUT ARGS...        pattern.py clean; writes the fields without the pattern of the detectors to
 #                                          OUT/prepared
@@ -122,7 +128,7 @@ case $JOB in
   prepare) step=prepare.py ;;
   add) step=add_hubble.py ;;
   ground) step=add_ground.py ;;
-  train | learn | sure | squares | reads | hidden | score | picture | patch | dates | report | curves | map | noise | pattern | clean) step= ;;
+  train | learn | sure | squares | reads | hidden | score | picture | patch | dates | report | curves | motions | map | noise | pattern | clean | blur) step= ;;
   *) echo "no job $JOB" && exit 1 ;;
 esac
 if [ -n "$step" ]; then
@@ -143,7 +149,7 @@ else
   shift
   mkdir -p "$FIELDS"
   [ "$JOB" = clean ] || mkdir -p "$RULE.rows" "$RULE.hidden" "$RULE.scores" "$RULE.skies/$SET"
-  case $JOB in learn | squares | report | curves | map) ;; *) link ;; esac
+  case $JOB in learn | squares | report | curves | motions | map) ;; *) link ;; esac
 fi
 case $JOB in
   train)
@@ -196,12 +202,20 @@ case $JOB in
     ;;
   report)
     mkdir -p "$RULE.skies/$SET.map"
-    exec "$python" dates.py report "$RULE.skies/$SET" "$RULE.skies/$SET.map/changes.json"
+    exec "$python" dates.py report "$RULE.skies/$SET" "$RULE.skies/$SET.map/${1:-changes}.json"
     ;;
   curves)
     old=${1:?the set of the first date}
     shift
     exec "$python" dates.py curves "$ROOT"/{$old,$SET}.json "$ROOT"/{$old,$SET}/prepared "$RULE.pt" "$RULE.sure.pt" "$RULE.skies/$old-to-$SET.map/changes.json" "$RULE.skies/$old-to-$SET.curves" "$WORK/blur" "$@"
+    ;;
+  motions)
+    old=${1:?the set of the first date} place=${2:?where the stars are that show the blur}
+    shift 2
+    mkdir -p "$RULE.motions" "$WORK/motions"
+    blur=$RULE.motions/$place.blur.pt
+    [ -e "$blur" ] || "$python" motions.py blur "$ROOT/$SET.json" "$place" "$blur" "$WORK/motions"
+    exec "$python" motions.py look "$ROOT"/{$old,$SET}.json "$blur" "$RULE.motions/$old-to-$SET" "$WORK/motions" "$@"
     ;;
   map)
     bands=${1:?three filters, from blue to red}
@@ -216,6 +230,10 @@ case $JOB in
     exit
     ;;
   noise) exec "$python" noise.py "$FIELDS" "$RULE.pt" "$RULE.sure.pt" "$WORK/blur" "$@" ;;
+  blur)
+    case $SET in *-to-*) FIELDS=$RULE.skies/$SET && set -- --dates "$@" ;; esac
+    exec "$python" blur_error.py sample "$FIELDS" "$RULE.pt" "$RULE.sure.pt" "$RULE.blur" "$WORK/blur" "$@"
+    ;;
   pattern)
     part=${1:?a name for the result}
     shift

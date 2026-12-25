@@ -15,6 +15,7 @@ from types import SimpleNamespace
 from urllib.error import HTTPError
 
 import archive
+import blur_error
 import dates
 import euclid
 import filters
@@ -23,6 +24,7 @@ import hubble
 import law
 import limits
 import megacam
+import motions
 import networks
 import noise
 import numpy as np
@@ -2399,7 +2401,7 @@ def test_what_is_new_on_a_second_date_is_found(field, tmp_path, monkeypatch):
     )
     for f in found["fluxes"].double().numpy():
         snr, ways = dates.pulls(f)
-        assert snr[star] > 10 and len(ways) == 2
+        assert snr[star] > 10 and len(ways) == 3
         for pull in map(np.abs, ways.values()):
             assert pull[star] > 15 and pull.argmax() == star
             others = np.delete(pull, star)
@@ -2492,6 +2494,147 @@ def test_what_is_new_on_a_second_date_is_found(field, tmp_path, monkeypatch):
     assert not list((a.out / "nothing").iterdir())
 
 
+def test_a_star_that_moved_is_told_from_the_galaxies_that_did_not(
+    tmp_path, monkeypatch, capsys
+):
+    """Two dates of 25 sources, a third of them galaxies. One star goes 12 mas to the east and 9 to the south and loses a
+    tenth of its light, and another one is gone."""
+    torch.manual_seed(0)
+    side, pixel, width, noise, moved, gone = 18.0, 0.1, 1.8, 0.05, 7, 11
+    monkeypatch.setattr(motions, "SIDE", side)
+    monkeypatch.setattr(motions, "STEP", side - 1)
+    place = motions.grid(RA, DEC, 1.0, 1.0).wcs
+    steps = 3.2 * (torch.arange(25)[:, None] // torch.tensor([1, 5]) % 5 - 2).double()
+    at = steps + 0.8 * torch.rand(25, 2).double() - 0.4  # arcsec to the west and north
+    galaxy = torch.arange(25) % 3 == 0
+    spread = (0.1 + 8.0 * galaxy + (width / 2.3548) ** 2 - 0.1).double()
+    flux = 10 ** (0.8 * torch.rand(25).double() + 0.9 + 0.4 * galaxy)
+
+    def seen(k: int, later: bool) -> Exposure:
+        n = round(side / pixel)
+        header = wcs(pixel, 0.3 + 0.8 * k, *(3 * torch.rand(2)).tolist(), n)
+        now, light = at.clone(), flux.clone()
+        if later:
+            now[moved] += torch.tensor([-0.012, -0.009])
+            light[moved], light[gone] = 0.9 * light[moved], 0.0
+        x, y = WCS(header).world_to_pixel(*place.pixel_to_world(*now.T))
+        grid = torch.arange(n).double()
+        far = (grid - x[:, None]) ** 2, (grid - y[:, None]) ** 2
+        near = [torch.exp(-r2 / 2 / spread[:, None]) for r2 in far]
+        shown = torch.einsum("k,kx,ky->yx", light / 2 / math.pi / spread, *near)
+        data = shown + noise * torch.randn(n, n)
+        return Exposure(
+            data.float(),
+            torch.full((n, n), noise**2),
+            header,
+            Response(table(width), error=0.001),
+            motions.BAND,
+            time_mjd=60705.0 if later else 60525.0,
+        )
+
+    dates = {"a000": [seen(k, False) for k in range(3)]}
+    dates["b000"] = [seen(k, True) for k in range(3)]
+    for name in dates:
+        (tmp_path / f"{name}.json").write_text(
+            json.dumps([{"name": name, "ra": RA, "dec": DEC}])
+        )
+    monkeypatch.setattr(motions, "fetched", lambda f, folder: [f["name"]])
+    monkeypatch.setattr(
+        motions, "open_exposures", lambda paths, shown, target: dates[paths[0]]
+    )
+    monkeypatch.setattr(motions, "response", lambda path: None)
+    monkeypatch.setattr(motions.shutil, "rmtree", lambda path: None)
+    run = SimpleNamespace(
+        old=tmp_path / "a000.json",
+        new=tmp_path / "b000.json",
+        blur=None,
+        out=tmp_path / "out",
+        scratch=tmp_path,
+        names=None,
+    )
+    motions.look(run)
+    motions.look(run)  # another session finds nothing left to do
+    assert capsys.readouterr().out.count("exposures") == 1
+    found = torch.load(tmp_path / "out/a000.pt", weights_only=True)
+    s, c = found["sources"], found["changes"]
+    where = place.world_to_pixel(s["ra"], s["dec"])
+    apart = torch.hypot(*(a[:, None] - b for a, b in zip(where, at.T, strict=True)))
+    assert apart.min(1).values.max() < 0.05 and len(apart) == 25
+    index = apart.argmin(1)
+    error = s["covariance"].diagonal(dim1=1, dim2=2).sqrt()
+    want = torch.zeros(25, 3).double()
+    want[moved] = torch.tensor([0.012, -0.009, -0.1])
+    want[gone] = torch.tensor([0.0, 0.0, -1.0])
+    there = index != gone
+    off = ((s["shift"] - want[index]) / error)[there]
+    print(off.abs().amax(0), error[there].median(0).values)
+    assert off.abs().max() < 4.5
+    one = torch.nonzero(index == moved)[0, 0]
+    assert (s["shift"][one].abs() > 5 * error[one]).all()
+    round_ = s["share in the blur"]
+    assert round_[there & ~galaxy[index]].min() > 0.85
+    assert round_[galaxy[index]].max() < 0.7
+    # what went is a change of its own, with all of its light
+    k = int(c["snr"].argmin())
+    x, y = place.world_to_pixel(c["ra"][k], c["dec"][k])
+    assert math.hypot(float(x - at[gone, 0]), float(y - at[gone, 1])) < 0.02
+    assert -float(c["flux"][k]) == pytest.approx(float(flux[gone]) * pixel**2, rel=0.05)
+    assert abs(float(c["after"][k])) < 5 * float(c["after, error"][k])
+    assert c["stamps"].shape == (len(c["ra"]), 3, *(2 * motions.KEPT + 1,) * 2)
+    # Gaia has the star where it was in 2017.5
+    years, epoch = 180 / 365.25, 2000 + (60615.0 - 51544.5) / 365.25
+    pm = [12 / years, -9 / years]
+    ra, dec = (float(s[k][one]) for k in ("ra", "dec"))
+    ra -= pm[0] * (epoch - 2017.5) / 3.6e6 / math.cos(math.radians(dec))
+    dec -= pm[1] * (epoch - 2017.5) / 3.6e6
+    keys = "source_id ref_epoch ra dec ra_error dec_error parallax parallax_error pmra pmra_error pmdec pmdec_error"
+    row = [1, 2017.5, ra, dec, 0.1, 0.1, 0.0, 0.1, pm[0], 0.1, pm[1], 0.1]
+    lines = [[*keys.split(), "phot_g_mean_mag", "bp_rp", "ruwe"], [*row, 19, 1, 1]]
+    (tmp_path / "gaia.csv").write_text(
+        "\n".join(",".join(map(str, line)) for line in lines) + "\n"
+    )
+    gaia = motions.gaia_shifts(tmp_path / "gaia.csv", 60525.0, 60705.0)
+    assert [float(gaia[k][0]) for k in ("east", "north")] == pytest.approx(
+        [12, -9], abs=0.01
+    )
+    which, away = motions.nearest(s["ra"], s["dec"], gaia)
+    assert int((away < 0.3).sum()) == 1 and float(away[one]) < 0.01
+    # the report tells the star that moved and the one that went, with their matches in other tables
+    x, y = (float(c[k][int(c["snr"].argmin())]) for k in ("ra", "dec"))
+    (tmp_path / "other.csv").write_text(f"name,ra,dec\nfar,1.0,2.0\nit,{x},{y}\n")
+    lines[1][3] += 1.0
+    (tmp_path / "none.csv").write_text(
+        "\n".join(",".join(map(str, line)) for line in lines) + "\n"
+    )
+
+    def told(table):
+        motions.report(
+            SimpleNamespace(
+                out=tmp_path / "out",
+                report=tmp_path / "all.json",
+                gaia=tmp_path / table,
+                near=[f"Other={tmp_path / 'other.csv'}"],
+            )
+        )
+        capsys.readouterr()
+        text = (tmp_path / "all.json").read_text()
+        return json.loads(text, parse_constant=pytest.fail)
+
+    all_, blind = told("gaia.csv"), told("none.csv")
+    assert all_["sources"] == int((s["flux"] > 0).sum())
+    assert all_["mjd"] == [60525.0, 60705.0]
+    assert all_["moved"]["stars of Gaia"] == [1, 1] and not all_["moved, not in Gaia"]
+    assert all_["stars of Gaia"]["G 19 to 20"]["stars"] == 1
+    assert blind["moved"]["stars of Gaia"] == [0, 0]
+    assert blind["moved"]["galaxies"] == all_["moved"]["galaxies"] == [0, 9]
+    (star,) = blind["moved, not in Gaia"]
+    assert star["ra"] == pytest.approx(float(s["ra"][one]), abs=1e-6)
+    assert star["east_north_mas"] == pytest.approx([12, -9], abs=5)
+    (went,) = blind["came or went"]
+    assert went["snr"] < 0 and went["Other"]["name"] == "it" and "Other" not in star
+    assert went["before"][0] == pytest.approx(float(flux[gone]) * pixel**2, rel=0.05)
+
+
 def test_only_a_lone_change_of_one_sign_that_both_halves_show_is_clear():
     n = 2 * dates.STAMP + 1
     y, x = (p - dates.STAMP for p in np.mgrid[:n, :n])
@@ -2524,20 +2667,85 @@ def test_only_a_lone_change_of_one_sign_that_both_halves_show_is_clear():
     assert judge(*(one(20.0, dec=k / 3600) for k in range(9))) == [False] * 9
 
 
-def test_a_wrong_blur_moves_the_light_of_a_star_and_not_that_of_a_wide_galaxy():
-    width, cells = 5.0, torch.arange(201.0) - 100
+def test_a_wrong_blur_moves_the_light_of_a_star_more_than_that_of_a_wide_galaxy():
+    width, cells = 7.5, torch.arange(201.0) - 100
     r2 = cells[:, None] ** 2 + cells**2
-    s2 = (width / 2.355) ** 2
 
     def seen(wider: float) -> torch.Tensor:
-        """A source of unit flux through the blur."""
-        return torch.exp(-0.5 * r2 / (s2 + wider)) / (2 * math.pi * (s2 + wider))
+        """A source of unit flux through a blur of so many times the width."""
+        area = (wider * width) ** 2 / 2
+        return torch.exp(-math.pi * r2 / area) / area
 
-    star, galaxy = (dates.structure(seen(w), width) for w in (0.0, 30 * s2))
-    assert float(star[100, 100]) == pytest.approx(0.5, rel=0.05)
-    # its flux at the peak is 2 / 32 of the whole, and it is almost flat there
-    assert float(galaxy[100, 100]) < 0.05 * 2 / 32
-    assert float(star[100, 150]) < 1e-3
+    star, galaxy = (dates.around(seen(w), width) for w in (1.0, 5.0))
+    assert float(star[100, 100]) == pytest.approx(1.0, rel=0.02)
+    assert float(galaxy[100, 100]) == pytest.approx(5**-2.5, rel=0.1)
+    assert float(star[100, 150]) < 0.01
+
+
+def test_the_error_of_a_blur_shows_between_two_dates(field, tmp_path, monkeypatch):
+    """The second date sees the stars through a blur 6% wider than its table says, or through the one that it says."""
+    opened, width = blur_error.open_field, FILTERS["F277W"][1]
+
+    def on_two_dates(wider: float):
+        def read(*args):
+            about, filters = opened(*args)
+            f = filters.pop("F277W")
+            first, second = (Response(table(w)) for w in (width, width / wider))
+            exposures = [
+                replace(
+                    e, time_mjd=6e4 + 100 * (k > 2), response=second if k > 2 else first
+                )
+                for k, e in enumerate(f.exposures)
+            ]
+            return about, {"F277W": replace(f, exposures=exposures)}
+
+        return read
+
+    found = {}
+    monkeypatch.setattr(score, "own_blurs", lambda *_: [Response(table(width))])
+    for name, wider in (("right", 1.0), ("wrong", 1.06)):
+        monkeypatch.setattr(blur_error, "open_field", on_two_dates(wider))
+        sample = blur_error.one_place(
+            [field[0] / "made.pt"], Learned(), tmp_path, "cpu"
+        )
+        (tmp_path / name).mkdir()
+        torch.save(sample, tmp_path / name / "made.pt")
+        blur_error.fit(tmp_path / f"{name}.json", [tmp_path / name])
+        found[name] = json.loads((tmp_path / f"{name}.json").read_text())["JWST"]
+    assert {f["pairs of dates"] for f in found.values()} == {1}
+    share = "share that one date gets wrong"
+    print(found["right"][share], found["wrong"][share])
+    assert found["right"][share] < 0.004 < 0.01 < found["wrong"][share]
+
+
+def test_the_share_of_a_blur_is_found_beside_noise_and_true_changes(tmp_path):
+    torch.manual_seed(0)
+    count, rows = 20_000, len(blur_error.NAMES)
+    moved = 10 ** (3 * torch.rand(count))
+    sample = moved * torch.rand(rows, count)  # what does not explain it
+    sample[blur_error.NAMES.index("record")] = moved
+    sample[0] = (1 + (0.02 * moved) ** 2).sqrt() * torch.randn(count)
+    sample[0, ::500] += 100  # what changed
+    sample[0] += 0.01 * sample[1]  # a gain
+    found = {
+        "about": {},
+        "names": blur_error.NAMES,
+        "filters": {"F277W": [{"sample": sample}]},
+    }
+    torch.save(found, tmp_path / "a.pt")
+    blur_error.fit(tmp_path / "out.json", [tmp_path])
+    (told,) = json.loads((tmp_path / "out.json").read_text()).values()
+    assert told["share that one date gets wrong"] == pytest.approx(
+        0.02 / 2**0.5, rel=0.05
+    )
+    assert told["noise over stated"] == pytest.approx(1, abs=0.05)
+    assert (
+        min(told["loss above the best"], key=told["loss above the best"].get)
+        == "record"
+    )
+    bright = told["classes"]["300 to inf"]
+    assert bright["as stated"]["scatter"] > 8
+    assert bright["with this error"]["scatter"] == pytest.approx(1, abs=0.06)
 
 
 def test_errors_that_hold_are_told_from_those_that_are_too_small():
@@ -2562,6 +2770,12 @@ def test_errors_that_hold_are_told_from_those_that_are_too_small():
     for way in "as points", "beyond the common sky":
         small = table(0.5, way)
         assert all(abs(row["width"] - 2) < 0.1 for row in small.values())
+    # what the blurs may have moved is part of the error
+    fluxes = np.stack([old, ones, new, 0.5 * ones] * 2)
+    pull, wide = (dates.pulls(fluxes, w)[1] for w in (0.0, 0.1 * light))
+    last, more = "with the error of the blur", np.sqrt(1 + (0.1 * light) ** 2 / 1.25)
+    assert np.array_equal(pull[last], pull["beyond the common sky"])
+    assert np.allclose(wide[last] * more, pull[last])
     # a source without a flux on one of the dates says nothing
     old[::2] = np.inf
     fewer = table(1.0, "beyond the common sky")

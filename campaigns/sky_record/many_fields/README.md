@@ -1,8 +1,8 @@
 # One rule, trained on many public fields
 
 One small network turns a sky record into a sky, for every filter and every kind of place. It learned from 197 public fields
-of JWST, Hubble, CFHT and WISE, 12 more followed the training, and 45 others test it, 11 of them from Euclid, which no
-training reads. The record is `torchsky.experimental.record`, and the network is part of `torchsky.experimental.learned`.
+of JWST, Hubble, CFHT and WISE, 12 more followed the training, and 45 others test it, 11 of them from Euclid, which the
+rule has never read. The record is `torchsky.experimental.record`, and the network is part of `torchsky.experimental.learned`.
 
 | File | What it does |
 | --- | --- |
@@ -13,7 +13,7 @@ training reads. The record is `torchsky.experimental.record`, and the network is
 | `nircam.py`, `hubble.py` | Where public exposures and blur tables are; how one exposure is opened |
 | `wise.py`, `euclid.py` | Which places of these surveys are fields, and how their exposures are opened |
 | `wise.json`, `euclid.json` | Those fields, in the form of `nircam.json` |
-| `euclid_train.json` | 48 more places of Euclid, for a later training. Nothing that is described here has read them |
+| `euclid_train.json`, `goods_deep.json` | 68 more places of Euclid. The networks that state the errors learn from them |
 | `stars.py`, `megacam.py` | The blur, pointing and zero point of an exposure from its own stars; how MegaCam's exposures are opened |
 | `archive.py`, `cameras.py` | What they share, and one way to ask any of the space telescopes |
 | `prepare.py` | Makes a field ready: aligns its exposures, takes out backgrounds, stripes and cosmic rays, scales the noise |
@@ -26,6 +26,7 @@ training reads. The record is `torchsky.experimental.record`, and the network is
 | `sums.py` | Learns how wrong the mean light of a block of cells is. The error of any sum follows from it |
 | `law.py` | The likelihood that teaches both. An error shows only in products of two halves of the exposures |
 | `reads.py` | Checks the stated errors of apertures, shapes and colours on exposures that the sky has not seen |
+| `blur_error.py` | Measures how much light a wrong blur moves, from pairs of exposures at another angle or date |
 | `noise.py` | Measures the noise of the prepared fields once more, about the learned sky |
 | `pattern.py` | Looks for noise that stays on the pixels of a detector, and takes it out of the fields |
 | `score.py` | Compares the rule with classical skies on the test fields |
@@ -37,6 +38,7 @@ training reads. The record is `torchsky.experimental.record`, and the network is
 | `hidden.py` | Collects examples of filters without an exposure: what the others show there, what the rule says, and what there is |
 | `patch.py` | Makes a map larger than a field from a few visits of Euclid, and small pictures of it for a page that zooms |
 | `dates.py` | Compares two dates of such a map: which sources the later date confirms, whether the errors of fluxes hold, what changed, and how bright each clear change is on every visit |
+| `motions.py` | Measures every source of such a map on two dates: how far it moved, and how much its light changed. It needs no prepared field, only torchsky's public functions |
 | `speed.py` | Times every step from exposures to the final sky on one processor core |
 | `submit.py`, `canfar.sh` | Run these steps in sessions on CANFAR |
 | `test_many_fields.py` | Checks that need neither network nor real data |
@@ -123,11 +125,14 @@ training. A field is half a degree wide.
 - Asteroids and satellites cross the exposures and shine in the long filters. A value is left out where the mean over one
   blur misses the common sky by five times its error.
 
-### Euclid, for tests alone
+### Euclid
 
-No training reads Euclid. 11 fields, 144 arcsec wide, ask what the rule makes of a telescope that it has never seen.
+The rule has never read an exposure of Euclid. 11 fields, 144 arcsec wide, ask what it makes of a telescope that it does not
+know. The two networks that state its errors have read Euclid at 68 other places: 48 that lie evenly over the first data
+release, and every fifth field of the [map of GOODS-South](#a-map-larger-than-a-field-on-two-dates), with the exposures of
+both dates. All of them are more than 8 arcminutes from every test field.
 
-- They are the middles of the 192 pixels of a division by HEALPix that the first data release covers in all four filters,
+- The test fields are the middles of the 192 pixels of a division by HEALPix that the first data release covers in all four filters,
   eight places, and those of its three deep fields.
 - A filter gives up to sixteen exposures: the long ones of the visible camera, and Y, J and H. Euclid takes four of a place,
   and more of the deep fields.
@@ -257,6 +262,18 @@ In faint pixels of MegaCam's development fields both state too little. `sure.py`
 0.7.0 was taught with the loss `log V + e1 e2 / V`, where `V` is the stated variance and `e1`, `e2` are what two halves of
 the exposures find left of the light.
 
+**Taught once more, for torchsky 0.7.1.** The examples were collected anew, with [the noise as it was
+measured](#noise-that-stays-on-the-detector), [the error of every blur](#the-error-of-a-blur) and the 68 places of Euclid. The
+table counts the cases of fields that neither network has read:
+
+| Development fields | Within a factor of two, 0.7.0 | 0.7.1 |
+| --- | --- | --- |
+| 12 of JWST, Hubble, MegaCam and WISE | 154 of 287 | 180 of 286 |
+| 10 places of Euclid | 28 of 90 | 36 of 90 |
+
+The final skies are as good. In the median, their squared errors are 0.99 to 1.01 times those with the first network. On
+Euclid it is 0.89 times at signal-to-noise 10 to 200.
+
 **Weights below zero.** The record shares each value between 16 cells, and some of these shares are a little below zero.
 Between wide pixels, and beside holes, the total weight of a cell can end below zero. In F444W of `f174`, whose pixels are
 three cells wide, this happens in half of the cells. A solve needs weights of zero or more:
@@ -270,7 +287,7 @@ three cells wide, this happens in half of the cells. A solve needs weights of ze
 ## The error of a sum
 
 Neighbouring cells share their errors, so the error of an aperture does not follow from those of its cells. If it is taken
-to do so, the variance of the sums below comes out 1.3 to 281 times too small, 11 times in the median. `sums.py` teaches a
+to do so, the variance of the sums below comes out 1.6 to 90 times too small, 14 times in the median. `sums.py` teaches a
 third network, `Squares`, how wrong the mean light of a block of 2, 4, 8 and more cells is. It has 721 weights, the same for
 blocks of all sizes, for all filters and telescopes. From its answers for all sizes the library works out the error of any
 other sum (`Sky.sum`).
@@ -280,25 +297,54 @@ the stated variance needs to be right, by the radius of the aperture in widths o
 
 | Sum | Filters of | 1 | 2 | 4 | 8 |
 | --- | --- | --- | --- | --- | --- |
-| Light in an aperture | JWST | 1.93 | 0.89 | 1.31 | 1.00 |
-| | Hubble | 1.27 | 1.03 | 0.79 | 1.16 |
-| | MegaCam | 1.00 | 1.00 | 1.52 | |
-| | WISE | 1.00 | 0.91 | 0.39 | 0.19 |
-| The same less the light in a ring around it | JWST | 1.09 | 1.31 | 1.39 | 0.89 |
-| | Hubble | 1.57 | 1.27 | 0.97 | 0.94 |
-| | MegaCam | 1.39 | 1.20 | 0.81 | |
-| | WISE | 1.06 | 0.60 | 1.27 | 0.58 |
-| Shape: the light along one axis less that across | JWST | 1.00 | 1.48 | 1.00 | 1.23 |
-| | Hubble | 3.63 | 1.52 | 1.67 | 0.55 |
-| | MegaCam | 1.67 | 1.00 | 1.67 | |
-| | WISE | 1.00 | 0.62 | 0.72 | 0.89 |
+| Light in an aperture | JWST | 1.35 | 1.06 | 1.43 | 1.35 |
+| | Hubble | 1.27 | 0.76 | 0.86 | 0.46 |
+| | MegaCam | 1.20 | 1.00 | 1.48 | |
+| | WISE | 0.76 | 0.91 | 1.09 | 0.29 |
+| The same less the light in a ring around it | JWST | 1.06 | 1.23 | 1.06 | 1.23 |
+| | Hubble | 0.62 | 1.00 | 0.68 | 0.32 |
+| | MegaCam | 0.94 | 0.91 | 1.20 | |
+| | WISE | 1.57 | 0.81 | 1.03 | 0.74 |
+| Shape: the light along one axis less that across | JWST | 1.31 | 1.00 | 0.76 | 0.68 |
+| | Hubble | 0.94 | 1.00 | 1.23 | 0.60 |
+| | MegaCam | 1.72 | 1.13 | 1.09 | |
+| | WISE | 0.86 | 0.62 | 1.31 | 1.00 |
 
-- 42 of the 45 are right within a factor of two. Shapes over one blur in Hubble's filters have 3.6 times the variance that is
-  stated. Apertures of four and eight blurs in WISE have 0.4 and 0.2 times.
-- **Colours:** at one place, the errors of two filters of one telescope have a correlation of 0.02 to 0.29. Those of two
+- 42 of the 45 are right within a factor of two. The other three state too much: the light in eight blurs has 0.3 times the
+  stated variance in WISE and 0.5 times in Hubble's filters, and 0.3 times there less its ring.
+- **Colours:** at one place, the errors of two filters of one telescope have a correlation of 0.0 to 0.3. Those of two
   telescopes have none.
 - **Samples:** the rule takes a little light from every faint source. This counts in the error of each, but it does not average
   out over many. `Record.measure` reads fluxes without the rule, for the mean of a sample.
+
+## The error of a blur
+
+No table of a blur is exact. Since torchsky 0.7.1, `Response(error=...)` states the share of a point source's light that one
+date gets wrong, and all errors that come from a record count it. `blur_error.py` measures this share. It compares two
+groups of exposures of one place, taken at angles 3 degrees apart or on days three days apart. Both see the same sky through
+blurs that are wrong in ways of their own. The table gives the scatter of their difference over its stated error, first
+without the share and then with it. The columns say how bright the light beside a place is, or on it, over the noise:
+
+| Camera | Pairs, places | Share | Blank | Beside a source | 30 to 100 | 100 to 300 | above 300 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| JWST NIRCam | 107, 29 | 1.9% | 1.16, 1.15 | 1.97, 0.98 | 1.81, 1.07 | 3.70, 0.94 | 4.72, 0.49 |
+| The same, filters without a table | 31, 21 | 4.0% | 1.25, 1.20 | 3.39, 0.83 | 3.22, 1.00 | 8.96, 1.08 | 9.95, 0.38 |
+| Hubble ACS | 29, 13 | 2.3% | 1.03, 1.03 | 1.60, 0.66 | 2.29, 1.15 | 5.23, 0.97 | 7.15, 0.58 |
+| Hubble WFC3, visible | 8, 5 | 2.5% | 0.98, 0.97 | 1.43, 0.79 | 1.95, 1.07 |  |  |
+| Hubble WFC3, infrared | 49, 16 | 1.3% | 1.08, 1.08 | 1.43, 0.94 | 1.59, 1.10 | 2.91, 0.94 | 8.62, 1.06 |
+| Euclid, visible | 100, 100 | 1.1% | 0.98, 0.98 | 1.12, 0.69 | 1.54, 1.15 | 1.72, 0.75 | 3.56, 0.59 |
+| Euclid, infrared | 300, 100 | 0.8% | 1.05, 1.05 | 1.17, 0.93 | 1.25, 1.07 | 1.70, 0.99 |  |
+| MegaCam | 369, 55 | 0.8% | 1.08, 1.08 | 1.29, 0.91 | 1.34, 1.11 | 1.92, 0.95 | 5.45, 0.95 |
+| WISE | 88, 18 | 0.5% | 1.24, 1.24 | 1.27, 1.01 | 1.39, 1.28 | 1.64, 1.08 | 3.08, 0.80 |
+
+- Without the share, bright sources differ between two dates by 1.6 to 10 times their stated error above signal-to-noise 100.
+  With it, they do so by 0.4 to 1.1 times.
+- What two dates get wrong in the same way does not show in their difference. It is not in the share.
+- **How the error lies on the sky.** A wrong blur moves light, so it does no harm where the light is even. The library takes
+  the squared differences of the light between a cell and those around it, each over the cube of the distance. This law has
+  no size of its own. Of 15 other laws, some with a size, none explains the differences better for JWST, and the best one for
+  each of the other cameras does so by less than 0.02 in the mean logarithm of the likelihood.
+- `open_exposures` of torchsky states these shares. `../results/blur_error.json` holds the numbers.
 
 ## Noise that stays on the detector
 
@@ -412,55 +458,55 @@ holes of a filter from the other filters. Where no filter has data, as in the co
 
 | Exposures of | Fields | Filters | Less error in | Median ratio | By the light there is | Median ratio | Stated error within a factor of two |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| JWST and Hubble | 18 | 91 | 730 of 845 | 0.60 | 640 of 834 | 0.70 | 573 of 848 |
-| MegaCam | 6 | 20 | 67 of 81 | 0.75 | 67 of 80 | 0.77 | 54 of 79 |
-| WISE | 10 | 40 | 264 of 332 | 0.72 | 195 of 331 | 0.87 | 265 of 326 |
-| Euclid | 11 | 41 | 253 of 284 | 0.44 | 179 of 271 | 0.78 | 164 of 292 |
-| MegaCam on the cells of JWST | 5 | 15 | 11 of 24 | 1.06 | 9 of 24 | 1.11 | 13 of 23 |
+| JWST and Hubble | 18 | 91 | 736 of 845 | 0.57 | 655 of 834 | 0.68 | 576 of 846 |
+| MegaCam | 6 | 20 | 67 of 81 | 0.74 | 66 of 80 | 0.77 | 67 of 79 |
+| WISE | 10 | 40 | 270 of 332 | 0.72 | 196 of 331 | 0.87 | 247 of 325 |
+| Euclid | 11 | 41 | 258 of 284 | 0.44 | 185 of 271 | 0.76 | 213 of 293 |
+| MegaCam on the cells of JWST | 5 | 15 | 12 of 24 | 1.01 | 9 of 24 | 1.11 | 17 of 23 |
 
 By the light that the given exposures show, the median ratio is as follows. The brackets count the cases with less error than
 the best classical sky:
 
 | Exposures | Of | below 1 | 1 to 3 | 3 to 10 | 10 to 50 | 50 to 200 | above 200 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | JWST | 0.48 (61 of 66) | 0.37 (60 of 66) | 0.51 (68 of 69) | 0.55 (64 of 69) | 0.65 (48 of 61) | 0.95 (28 of 49) |
-| 1 | Hubble | 0.88 (9 of 12) | 0.75 (10 of 12) | 0.64 (9 of 13) | 0.67 (11 of 12) | 0.87 (3 of 6) | 1.05 (2 of 4) |
-| 1 | MegaCam | 0.14 (3 of 3) | 0.68 (3 of 4) | 0.65 (6 of 7) | 0.78 (10 of 12) | 0.69 (14 of 17) | 0.88 (13 of 15) |
-| 1 | WISE | 0.58 (40 of 40) | 0.41 (40 of 40) | 0.58 (29 of 31) | 1.03 (11 of 24) | 1.30 (1 of 17) | 1.15 (2 of 8) |
-| 1 | Euclid | 0.35 (39 of 41) | 0.29 (40 of 40) | 0.40 (39 of 41) | 0.67 (19 of 26) | 0.81 (4 of 6) |  |
-| 1 | MegaCam on the cells of JWST |  | 2 of 2 | 2 of 2 | 2 of 2 | 1.11 (2 of 5) | 1.40 (1 of 4) |
-| 3 | JWST | 0.58 (58 of 64) | 0.56 (60 of 65) | 0.52 (66 of 68) | 0.56 (71 of 73) | 0.75 (57 of 63) | 0.77 (38 of 55) |
-| 3 | Hubble | 1.26 (1 of 3) | 1.19 (0 of 3) | 0.99 (2 of 3) | 0.83 (3 of 3) | 1.04 (1 of 3) | 1.75 (0 of 3) |
-| 3 | MegaCam |  | 0 of 1 | 0 of 1 | 0.69 (4 of 5) | 0.67 (6 of 7) | 0.81 (8 of 9) |
-| 3 | WISE | 0.76 (38 of 39) | 0.60 (37 of 39) | 0.63 (34 of 34) | 0.94 (17 of 25) | 1.07 (9 of 22) | 1.05 (6 of 13) |
-| 2 or 3 | Euclid | 0.42 (29 of 32) | 0.37 (30 of 31) | 0.43 (30 of 32) | 0.72 (18 of 28) | 0.69 (4 of 6) | 1 of 1 |
-| 3 | MegaCam on the cells of JWST |  |  |  | 0 of 1 | 1.14 (1 of 4) | 1.12 (1 of 4) |
+| 1 | JWST | 0.49 (61 of 66) | 0.37 (60 of 66) | 0.50 (67 of 69) | 0.53 (65 of 69) | 0.65 (49 of 61) | 0.77 (32 of 49) |
+| 1 | Hubble | 0.88 (9 of 12) | 0.75 (10 of 12) | 0.63 (9 of 13) | 0.74 (12 of 12) | 0.84 (3 of 6) | 1.01 (2 of 4) |
+| 1 | MegaCam | 0.14 (3 of 3) | 0.68 (3 of 4) | 0.62 (6 of 7) | 0.78 (10 of 12) | 0.66 (14 of 17) | 0.88 (12 of 15) |
+| 1 | WISE | 0.59 (40 of 40) | 0.42 (40 of 40) | 0.59 (31 of 31) | 1.03 (11 of 24) | 1.28 (1 of 17) | 1.03 (4 of 8) |
+| 1 | Euclid | 0.35 (39 of 41) | 0.29 (40 of 40) | 0.41 (39 of 41) | 0.68 (20 of 26) | 0.66 (5 of 6) |  |
+| 1 | MegaCam on the cells of JWST |  | 2 of 2 | 2 of 2 | 0 of 2 | 1.00 (3 of 5) | 1.39 (1 of 4) |
+| 3 | JWST | 0.57 (56 of 64) | 0.56 (59 of 65) | 0.51 (64 of 68) | 0.54 (71 of 73) | 0.73 (57 of 63) | 0.54 (43 of 55) |
+| 3 | Hubble | 1.44 (1 of 3) | 1.23 (0 of 3) | 0.98 (2 of 3) | 0.80 (3 of 3) | 1.01 (1 of 3) | 2.10 (0 of 3) |
+| 3 | MegaCam |  | 0 of 1 | 0 of 1 | 0.67 (5 of 5) | 0.63 (6 of 7) | 0.81 (8 of 9) |
+| 3 | WISE | 0.75 (38 of 39) | 0.60 (38 of 39) | 0.63 (34 of 34) | 0.94 (17 of 25) | 1.08 (9 of 22) | 0.98 (7 of 13) |
+| 2 or 3 | Euclid | 0.42 (29 of 32) | 0.36 (30 of 31) | 0.43 (30 of 32) | 0.72 (21 of 28) | 0.88 (4 of 6) | 1 of 1 |
+| 3 | MegaCam on the cells of JWST |  |  |  | 1 of 1 | 1.12 (2 of 4) | 1.13 (1 of 4) |
 
-- **JWST** has about half the squared error of the best classical sky up to signal-to-noise 50, and 0.65 to 0.75 times from 50
-  to 200. Above 200 it is as good from one exposure, and has 0.77 times from three.
-- **Hubble** has 0.64 to 0.88 times from one exposure up to signal-to-noise 200. From three exposures nothing is gained, but
+- **JWST** has about half the squared error of the best classical sky up to signal-to-noise 50, and 0.65 to 0.73 times from 50
+  to 200. Above 200 it has 0.77 times from one exposure, and 0.54 times from three.
+- **Hubble** has 0.63 to 0.88 times from one exposure up to signal-to-noise 200. From three exposures nothing is gained, but
   only three filters can be checked there.
-- **MegaCam** has 0.65 to 0.88 times, except in blank sky, where only three filters can be checked.
-- **WISE** has 0.41 to 0.76 times up to signal-to-noise 10. Above, it has 0.94 to 1.30 times that of the best positive fit.
-- **Euclid**, which no training saw, has 0.29 to 0.43 times up to signal-to-noise 10, and 0.67 to 0.72 times from 10 to 50.
-  Of the 13 cases that are brighter, 9 have less error.
-- **MegaCam on the much finer cells of JWST** gains nothing. The rule states squared errors about nine times too large there,
-  so the last solve moves too far. Between signal-to-noise 50 and 200 it turns 0.87 times the squared error of the best
-  classical sky into 1.11 times. A telescope on the ground needs a target of its own, with wider cells.
+- **MegaCam** has 0.62 to 0.88 times, except in blank sky, where only three filters can be checked.
+- **WISE** has 0.42 to 0.75 times up to signal-to-noise 10. Above, it has 0.94 to 1.28 times that of the best positive fit.
+- **Euclid** has 0.29 to 0.43 times up to signal-to-noise 10, and 0.68 to 0.72 times from 10 to 50. Of the 13 cases that are
+  brighter, 10 have less error. The rule never saw an exposure of Euclid, and the network of the stated errors saw 68 other
+  places.
+- **MegaCam on the much finer cells of JWST** gains nothing. The rule states squared errors about nine times too large there.
+  A telescope on the ground needs a target of its own, with wider cells.
 
 **What each step gives**, for the filters of JWST and Hubble. Without the last solve the brightest sources come out worse than
 in a classical fit:
 
 | Exposures | Sky | below 1 | 1 to 3 | 3 to 10 | 10 to 50 | 50 to 200 | above 200 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Rule, each filter alone | 0.64 | 0.55 | 0.76 | 0.77 | 1.22 | 3.08 |
-| 1 | Rule, all filters | 0.51 | 0.38 | 0.55 | 0.62 | 1.09 | 2.69 |
-| 1 | Final sky after one pass | 0.51 | 0.38 | 0.54 | 0.57 | 0.71 | 0.94 |
-| 1 | Final sky after two | 0.51 | 0.38 | 0.53 | 0.56 | 0.65 | 0.95 |
-| 3 | Rule, each filter alone | 0.61 | 0.68 | 0.70 | 0.69 | 1.07 | 3.77 |
-| 3 | Rule, all filters | 0.58 | 0.56 | 0.53 | 0.65 | 0.93 | 3.14 |
-| 3 | Final sky after one pass | 0.59 | 0.57 | 0.52 | 0.61 | 0.79 | 0.88 |
-| 3 | Final sky after two | 0.59 | 0.56 | 0.52 | 0.58 | 0.77 | 0.81 |
+| 1 | Rule, each filter alone | 0.64 | 0.55 | 0.76 | 0.77 | 1.21 | 3.08 |
+| 1 | Rule, all filters | 0.51 | 0.38 | 0.55 | 0.62 | 1.07 | 2.69 |
+| 1 | Final sky after one pass | 0.51 | 0.38 | 0.52 | 0.56 | 0.68 | 0.87 |
+| 1 | Final sky after two | 0.51 | 0.38 | 0.52 | 0.55 | 0.67 | 0.77 |
+| 3 | Rule, each filter alone | 0.61 | 0.68 | 0.70 | 0.69 | 1.07 | 3.65 |
+| 3 | Rule, all filters | 0.58 | 0.56 | 0.53 | 0.64 | 0.93 | 3.10 |
+| 3 | Final sky after one pass | 0.58 | 0.57 | 0.52 | 0.59 | 0.76 | 0.74 |
+| 3 | Final sky after two | 0.58 | 0.57 | 0.52 | 0.55 | 0.74 | 0.59 |
 
 **Kinds of sky**, for JWST and Hubble. The least is gained where stars crowd:
 
@@ -468,12 +514,12 @@ in a classical fit:
 | --- | --- | --- | --- |
 | blank | 3 | 150 of 158 | 0.36 |
 | compact | 2 | 85 of 89 | 0.47 |
-| cluster | 2 | 92 of 106 | 0.53 |
-| stars | 2 | 83 of 96 | 0.60 |
-| nebula | 4 | 157 of 181 | 0.73 |
-| spiral | 3 | 108 of 135 | 0.76 |
-| dwarf | 1 | 38 of 44 | 0.76 |
-| centre | 1 | 17 of 36 | 1.03 |
+| cluster | 2 | 97 of 106 | 0.51 |
+| stars | 2 | 85 of 96 | 0.57 |
+| nebula | 4 | 156 of 181 | 0.71 |
+| spiral | 3 | 110 of 135 | 0.75 |
+| dwarf | 1 | 38 of 44 | 0.77 |
+| centre | 1 | 15 of 36 | 1.07 |
 
 **The other filters help.** This table divides the squared error of the rule with all filters by that of the rule with fewer.
 With all of its own telescope, a filter gains little more from the other one:
@@ -482,15 +528,15 @@ With all of its own telescope, a filter gains little more from the other one:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | JWST | the filter alone | 0.88 | 0.78 | 0.75 | 0.79 | 0.78 | 0.85 | 0.82 |
 | 1 | JWST | JWST alone | 0.94 | 0.98 | 0.98 | 1.01 | 1.02 | 0.99 | 0.99 |
-| 1 | Hubble | the filter alone | 0.95 | 0.79 | 0.76 | 0.96 | 0.53 | 0.71 | 0.84 |
-| 1 | Hubble | Hubble alone | 0.98 | 0.96 | 1.02 | 0.91 | 0.68 | 0.69 | 0.95 |
+| 1 | Hubble | the filter alone | 0.95 | 0.79 | 0.76 | 0.96 | 0.53 | 0.68 | 0.84 |
+| 1 | Hubble | Hubble alone | 0.98 | 0.96 | 1.02 | 0.91 | 0.68 | 0.66 | 0.95 |
 | 1 | MegaCam | the filter alone |  |  | 0.92 | 0.75 | 0.90 | 0.91 | 0.84 |
-| 1 | WISE | the filter alone | 0.91 | 0.74 | 0.80 | 0.74 | 0.80 | 0.66 | 0.81 |
+| 1 | WISE | the filter alone | 0.91 | 0.74 | 0.80 | 0.74 | 0.81 | 0.66 | 0.81 |
 | 1 | Euclid | the filter alone | 0.61 | 0.52 | 0.47 | 0.45 | 0.75 |  | 0.52 |
 | 3 | JWST | the filter alone | 0.96 | 0.88 | 0.81 | 0.90 | 0.89 | 0.92 | 0.91 |
 | 3 | JWST | JWST alone | 1.00 | 0.99 | 0.99 | 1.03 | 1.10 | 0.98 | 1.00 |
-| 3 | Hubble | the filter alone | 1.15 | 1.02 | 0.93 | 0.95 | 0.88 | 0.86 | 0.95 |
-| 3 | Hubble | Hubble alone | 1.15 | 1.01 | 1.00 | 0.97 | 1.00 | 1.09 | 1.04 |
+| 3 | Hubble | the filter alone | 1.15 | 1.02 | 0.93 | 0.95 | 0.88 | 0.87 | 0.95 |
+| 3 | Hubble | Hubble alone | 1.15 | 1.01 | 1.00 | 0.97 | 1.00 | 1.08 | 1.04 |
 | 3 | MegaCam | the filter alone |  |  |  | 0.78 | 0.93 | 0.91 | 0.91 |
 | 3 | WISE | the filter alone | 0.88 | 0.79 | 0.70 | 0.83 | 0.77 | 0.76 | 0.81 |
 | 2 or 3 | Euclid | the filter alone | 0.90 | 0.68 | 0.55 | 0.60 | 0.78 |  | 0.70 |
@@ -500,30 +546,32 @@ are right within a factor of two:
 
 | Exposures of | Sky | Exposures | below 1 | 1 to 3 | 3 to 10 | 10 to 50 | 50 to 200 | above 200 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| JWST and Hubble | rule | 1 | 1.10 (44 of 78) | 1.28 (62 of 78) | 1.27 (65 of 82) | 0.93 (64 of 81) | 0.69 (46 of 71) | 0.47 (21 of 54) |
-| JWST and Hubble | rule | 3 | 1.05 (46 of 64) | 1.15 (55 of 68) | 1.16 (59 of 71) | 1.11 (60 of 75) | 1.04 (52 of 69) | 0.61 (21 of 58) |
-| JWST and Hubble | final sky | 1 | 1.39 (44 of 78) | 1.33 (58 of 78) | 1.36 (61 of 82) | 1.29 (66 of 81) | 1.26 (38 of 71) | 0.62 (20 of 52) |
-| JWST and Hubble | final sky | 3 | 1.22 (46 of 64) | 1.19 (57 of 68) | 1.21 (58 of 71) | 1.22 (59 of 76) | 1.32 (43 of 69) | 1.42 (23 of 58) |
+| JWST and Hubble | rule | 1 | 1.10 (44 of 78) | 1.29 (63 of 78) | 1.27 (65 of 82) | 0.93 (64 of 81) | 0.70 (46 of 71) | 0.47 (21 of 54) |
+| JWST and Hubble | rule | 3 | 1.05 (46 of 64) | 1.15 (55 of 68) | 1.15 (59 of 71) | 1.11 (60 of 75) | 1.04 (53 of 69) | 0.61 (20 of 58) |
+| JWST and Hubble | final sky | 1 | 1.08 (48 of 78) | 1.19 (67 of 78) | 1.13 (70 of 82) | 0.79 (63 of 81) | 0.42 (30 of 71) | 0.19 (13 of 54) |
+| JWST and Hubble | final sky | 3 | 1.03 (45 of 64) | 1.09 (59 of 68) | 1.01 (61 of 71) | 0.83 (63 of 75) | 0.72 (41 of 69) | 0.33 (16 of 55) |
 | MegaCam | rule | 1 | 0.15 (1 of 3) | 0.92 (3 of 4) | 0.93 (4 of 5) | 1.12 (10 of 12) | 1.28 (14 of 17) | 1.49 (9 of 15) |
 | MegaCam | rule | 3 |  |  (0 of 1) |  (0 of 1) | 1.27 (4 of 5) | 1.72 (6 of 7) | 1.89 (5 of 9) |
-| MegaCam | final sky | 1 | 0.93 (2 of 3) | 0.76 (3 of 4) | 0.93 (4 of 5) | 1.21 (8 of 12) | 1.18 (14 of 17) | 1.28 (10 of 15) |
-| MegaCam | final sky | 3 |  |  (0 of 1) |  (0 of 1) | 1.56 (3 of 5) | 1.43 (6 of 7) | 1.24 (4 of 9) |
+| MegaCam | final sky | 1 | 0.86 (2 of 3) | 0.59 (4 of 4) | 0.75 (4 of 5) | 1.03 (11 of 12) | 1.00 (15 of 17) | 0.77 (13 of 15) |
+| MegaCam | final sky | 3 |  |  (0 of 1) |  (0 of 1) | 1.20 (5 of 5) | 1.20 (6 of 7) | 0.86 (7 of 9) |
 | WISE | rule | 1 | 1.69 (19 of 40) | 1.07 (29 of 39) | 1.01 (30 of 31) | 1.02 (20 of 24) | 0.86 (17 of 17) | 0.40 (3 of 8) |
 | WISE | rule | 3 | 1.15 (28 of 38) | 1.00 (31 of 36) | 0.98 (31 of 33) | 1.13 (23 of 25) | 1.08 (22 of 22) | 0.28 (3 of 13) |
-| WISE | final sky | 1 | 1.77 (17 of 40) | 1.06 (29 of 39) | 1.06 (28 of 31) | 0.98 (22 of 24) | 1.03 (17 of 17) | 0.71 (7 of 8) |
-| WISE | final sky | 3 | 1.21 (30 of 38) | 0.99 (32 of 36) | 1.08 (31 of 33) | 1.16 (22 of 25) | 1.24 (21 of 22) | 0.92 (9 of 13) |
-| Euclid | rule | 1 | 1.56 (18 of 40) | 1.28 (33 of 40) | 1.51 (29 of 41) | 0.66 (18 of 30) | 0.20 (1 of 6) |  |
-| Euclid | rule | 2 or 3 | 1.32 (19 of 31) | 1.14 (23 of 32) | 1.20 (24 of 33) | 0.87 (23 of 31) | 0.60 (3 of 8) |  (0 of 1) |
-| Euclid | final sky | 1 | 2.00 (15 of 40) | 1.49 (30 of 40) | 1.80 (23 of 41) | 1.43 (16 of 30) | 0.74 (2 of 6) |  |
-| Euclid | final sky | 2 or 3 | 1.49 (19 of 31) | 1.28 (23 of 32) | 1.38 (18 of 33) | 1.88 (15 of 31) | 1.15 (3 of 7) |  (0 of 1) |
+| WISE | final sky | 1 | 1.44 (22 of 40) | 0.96 (33 of 39) | 0.91 (28 of 31) | 0.79 (21 of 24) | 0.48 (6 of 17) | 0.43 (3 of 8) |
+| WISE | final sky | 3 | 0.95 (26 of 37) | 0.86 (29 of 36) | 0.88 (32 of 33) | 0.98 (23 of 25) | 0.70 (19 of 22) | 0.46 (5 of 13) |
+| Euclid | rule | 1 | 1.55 (18 of 40) | 1.28 (33 of 40) | 1.51 (29 of 41) | 0.66 (18 of 30) | 0.20 (1 of 6) |  |
+| Euclid | rule | 2 or 3 | 1.33 (19 of 31) | 1.15 (23 of 32) | 1.21 (24 of 33) | 0.88 (23 of 31) | 0.60 (3 of 8) |  (0 of 1) |
+| Euclid | final sky | 1 | 1.62 (21 of 40) | 1.23 (34 of 40) | 1.22 (32 of 41) | 0.71 (19 of 30) | 0.89 (3 of 6) |  |
+| Euclid | final sky | 2 or 3 | 1.21 (23 of 31) | 1.12 (23 of 32) | 1.28 (26 of 33) | 0.86 (27 of 31) | 0.68 (5 of 8) |  (0 of 1) |
 | MegaCam on the cells of JWST | rule | 1 |  |  (0 of 1) |  (0 of 2) |  (0 of 2) | 8.73 (0 of 5) | 7.61 (0 of 4) |
 | MegaCam on the cells of JWST | rule | 3 |  |  |  |  (0 of 1) | 9.19 (0 of 4) | 9.69 (0 of 4) |
-| MegaCam on the cells of JWST | final sky | 1 |  |  (1 of 1) |  (1 of 2) |  (0 of 2) | 1.80 (3 of 5) | 0.89 (2 of 4) |
-| MegaCam on the cells of JWST | final sky | 3 |  |  |  |  (0 of 1) | 1.75 (2 of 4) | 0.87 (4 of 4) |
+| MegaCam on the cells of JWST | final sky | 1 |  |  (0 of 1) |  (1 of 2) |  (2 of 2) | 0.90 (3 of 5) | 0.68 (3 of 4) |
+| MegaCam on the cells of JWST | final sky | 3 |  |  |  |  (0 of 1) | 0.78 (4 of 4) | 0.62 (4 of 4) |
 
 - The rule states the error of its own sky well up to signal-to-noise 200, but for Euclid only up to 10. Above, it states
   too little.
-- The final sky mostly states a little too much, most of all for Euclid from one exposure.
+- The final sky states the right error in the median up to signal-to-noise 50. Brighter cells err more than stated, most of all
+  above 200. The network learns the error of a usual place, and at bright light a few places are far worse than the others:
+  stars that moved or changed between two exposures, and blurs that fit less well. The training fields show the same.
 
 **A filter without an exposure is the weakest part.** The other filters tell what it should show. The table gives the root of
 the squared error over the root of the squared light, in the median, by the light there is. The best constant times the
@@ -531,10 +579,10 @@ nearest filter is picked afterwards, so nobody can have it beforehand:
 
 | Filter of | Better than a power law in | Better than the best constant in | Rule | Power law | Best constant | Stated variance over real, rule |
 | --- | --- | --- | --- | --- | --- | --- |
-| JWST | 343 of 633 | 176 of 633 | 0.45 | 0.49 | 0.38 | 2.0 |
+| JWST | 345 of 633 | 176 of 633 | 0.45 | 0.49 | 0.38 | 2.0 |
 | Hubble | 45 of 63 | 24 of 63 | 0.59 | 1.17 | 0.52 | 1.2 |
 | MegaCam | 32 of 64 | 5 of 64 | 0.20 | 0.21 | 0.07 | 2.1 |
-| MegaCam on the cells of JWST | 21 of 24 | 10 of 24 | 0.33 | 0.65 | 0.14 | 1.0 |
+| MegaCam on the cells of JWST | 21 of 24 | 10 of 24 | 0.33 | 0.65 | 0.15 | 1.0 |
 | WISE | 102 of 260 | 45 of 260 | 0.58 | 0.55 | 0.37 | 3.1 |
 | Euclid | 56 of 197 | 15 of 197 | 0.53 | 0.36 | 0.32 | 1.7 |
 
@@ -547,8 +595,8 @@ For JWST, by class of brightness:
 
 | Exposures of the others | Told by | 1 to 3 | 3 to 10 | 10 to 50 | 50 to 200 | above 200 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Rule | 0.57 | 0.44 | 0.41 | 0.44 | 0.67 |
-| 1 | Power law | 0.63 | 0.50 | 0.48 | 0.47 | 0.59 |
+| 1 | Rule | 0.57 | 0.43 | 0.41 | 0.44 | 0.67 |
+| 1 | Power law | 0.63 | 0.49 | 0.48 | 0.47 | 0.59 |
 | 1 | Best constant | 0.49 | 0.38 | 0.34 | 0.37 | 0.40 |
 | 3 | Rule | 0.41 | 0.44 | 0.39 | 0.40 | 0.62 |
 | 3 | Power law | 0.49 | 0.49 | 0.40 | 0.42 | 0.52 |
@@ -558,21 +606,22 @@ For JWST, by class of brightness:
 
 | Filter | Field | Less error in | Median ratio | Stated within two | Other filters of the field | Median ratio |
 | --- | --- | --- | --- | --- | --- | --- |
-| ACS F658N | f182 | 3 of 6 | 0.99 | 4 of 6 | 31 of 40 | 0.83 |
+| ACS F658N | f182 | 3 of 6 | 0.98 | 3 of 6 | 32 of 40 | 0.81 |
 
-The telescope is Euclid. The rule is told the wavelengths, the blurs and the noise of its filters, and nothing else about it.
+The telescope is Euclid. The rule is told the wavelengths, the blurs and the noise of its filters, and nothing else about it. The
+network of the stated errors is not told which telescope it looks at, but some of its examples are from Euclid.
 WISE stands beside it, for the four filters of a telescope that the training knew:
 
 | Filter | Less error in | Median ratio | Stated within two |
 | --- | --- | --- | --- |
-| Euclid H | 60 of 67 | 0.39 | 43 of 72 |
-| Euclid J | 60 of 67 | 0.40 | 40 of 71 |
-| Euclid VIS | 78 of 89 | 0.61 | 55 of 87 |
-| Euclid Y | 55 of 61 | 0.34 | 26 of 62 |
-| WISE W1 | 74 of 113 | 0.91 | 108 of 113 |
-| WISE W2 | 83 of 103 | 0.65 | 86 of 103 |
-| WISE W3 | 63 of 69 | 0.56 | 45 of 67 |
-| WISE W4 | 44 of 47 | 0.36 | 26 of 43 |
+| Euclid H | 61 of 67 | 0.39 | 56 of 73 |
+| Euclid J | 61 of 67 | 0.41 | 58 of 71 |
+| Euclid VIS | 81 of 89 | 0.60 | 63 of 87 |
+| Euclid Y | 55 of 61 | 0.33 | 36 of 62 |
+| WISE W1 | 76 of 113 | 0.91 | 97 of 113 |
+| WISE W2 | 83 of 103 | 0.62 | 76 of 103 |
+| WISE W3 | 65 of 69 | 0.57 | 48 of 67 |
+| WISE W4 | 46 of 47 | 0.36 | 26 of 42 |
 
 **Noise that stays on the detector.** The fields of JWST and Hubble were tested twice: as they came, and after `pattern.py
 clean`. The table divides the squared errors of the two final skies. In the median nothing changes, because the pattern holds
@@ -589,30 +638,32 @@ of so many widths of the blur, without pixels where something bright is shown:
 
 | Exposures of | Exposures | 1 blur | 3 blurs | 10 blurs | 30 blurs |
 | --- | --- | --- | --- | --- | --- |
-| JWST and Hubble | 1 | 0.42 (76 of 82) | 0.40 (73 of 79) | 0.71 (58 of 78) | 0.89 (38 of 65) |
-| JWST and Hubble | 3 | 0.47 (66 of 70) | 0.50 (59 of 69) | 0.78 (42 of 64) | 0.94 (28 of 47) |
-| MegaCam | 1 | 0.38 (8 of 9) | 0.42 (8 of 8) | 0.71 (3 of 3) |  |
-| WISE | 1 | 0.38 (40 of 40) | 0.38 (37 of 40) | 0.61 (33 of 40) |  |
-| WISE | 3 | 0.47 (38 of 40) | 0.53 (36 of 40) | 0.75 (29 of 40) |  |
-| Euclid | 1 | 0.30 (40 of 41) | 0.28 (40 of 41) | 0.45 (39 of 40) | 0.63 (27 of 36) |
-| Euclid | 2 or 3 | 0.32 (31 of 32) | 0.30 (31 of 32) | 0.64 (30 of 33) | 1.50 (9 of 31) |
+| JWST and Hubble | 1 | 0.41 (76 of 82) | 0.40 (71 of 79) | 0.71 (56 of 78) | 0.89 (37 of 65) |
+| JWST and Hubble | 3 | 0.47 (66 of 70) | 0.49 (61 of 69) | 0.79 (41 of 64) | 0.94 (28 of 47) |
+| MegaCam | 1 | 0.38 (8 of 9) | 0.41 (8 of 8) | 0.67 (3 of 3) |  |
+| WISE | 1 | 0.37 (40 of 40) | 0.38 (38 of 40) | 0.61 (33 of 40) |  |
+| WISE | 3 | 0.47 (38 of 40) | 0.53 (36 of 40) | 0.73 (30 of 40) |  |
+| Euclid | 1 | 0.30 (40 of 41) | 0.27 (40 of 41) | 0.44 (39 of 40) | 0.63 (29 of 36) |
+| Euclid | 2 or 3 | 0.31 (31 of 32) | 0.30 (31 of 32) | 0.63 (31 of 33) | 1.38 (10 of 31) |
 
 **Cells.** The test uses cells of 0.3 times the blur of the sharpest filter. On the development fields the final sky was also
 made on cells 0.66 times as wide. On two fields of WISE this takes 3 to 30% off the squared error above signal-to-noise 50,
 and changes nothing below. In the star field `f053` it takes 30% off F090W, the sharpest filter, above signal-to-noise 50 from
 three exposures, but adds 12 to 24% to F444W from one. So there is no general gain.
 
-**Which torchsky.** The final skies of Euclid were made with version 0.7.0, and the others with the code before its last
-repairs. On the development fields, the final sky of 0.7.0 has 0.99 to 1.01 times the squared error of that code in the median
-of nearly every class, and 0.91 to 1.08 times in single cases. The error that it states differs only in cells that no exposure
-reaches, 0.2% of the test.
+**Which torchsky.** All learned skies were made with the code and the networks of version 0.7.1. The classical skies were made
+before that, from the same exposures: what these leave by themselves agrees to one part in ten million.
+
+**The networks of 0.7.0.** With them the same test gave less error than the best classical sky in 1,314 of the 1,542 cases, where
+it is 1,331 now. The new ones were chosen on the development fields, [see above](#from-the-rule-to-the-final-sky),
+and not with the test.
 
 **Euclid three times.** After the first test, the map of GOODS-South showed that cosmic rays had been left in Euclid's
 exposures: the pixels beside the marked ones in the visible camera, and short tracks that nobody marks in the infrared one. So
 the eleven fields were prepared again, as `prepare.py` does it now, and both kinds of skies were made again there, with the
 same weights. Later it turned out that half of the infrared detectors see the blur upside down. Three fields have exposures of
-such detectors, and were made once more: 253 instead of 255 of the 284 cases have less error. Only this last result is given
-here. The best classical sky of Euclid is picked from 8 coadds and 30 positive fits, and that of the others from 8 and 60: the
+such detectors, and were made once more: 253 instead of 255 of the 284 cases had less error, with the networks of 0.7.0. Only the
+last result is given here. The best classical sky of Euclid is picked from 8 coadds and 30 positive fits, and that of the others from 8 and 60: the
 shorter list has the same best sky in the median, and one 2% worse above signal-to-noise 200.
 
 **What still fails:**
@@ -627,7 +678,7 @@ shorter list has the same best sky in the median, and one 2% worse above signal-
 ## A map larger than a field, on two dates
 
 Euclid saw GOODS-South in August 2024 and again in January 2025. `patch.py` made one map of 20 by 20 arcminutes from 100 fields
-of the first date, with four exposures per filter and the weights of the test above. `dates.py` then asked the later visits, up
+of the first date, with four exposures per filter and the networks of torchsky 0.7.0. `dates.py` then asked the later visits, up
 to sixteen exposures per filter, what of it is true. `../results/two_dates.json` holds the numbers.
 
 **Are the sources real?** A source counts as confirmed if the later date shows it with more than four standard deviations, in
@@ -645,21 +696,32 @@ filter finds 87,742 if it adds up all four filters with the colour of a usual fa
 **Do the stated errors of fluxes hold?** `Record.measure` gives the light of every source on each date beyond the sky that both
 have in common. The table shows how widely the difference of the two dates scatters, over its stated error. One is right:
 
-| Signal-to-noise on the first date | Fluxes | VIS | Y | J | H |
-| --- | --- | --- | --- | --- | --- |
-| 1 to 3 | 73,257 | 1.12 | 1.03 | 1.03 | 1.04 |
-| 3 to 10 | 107,208 | 1.03 | 1.04 | 1.05 | 1.09 |
-| 10 to 30 | 51,952 | 1.06 | 1.06 | 1.08 | 1.10 |
-| 30 to 100 | 18,094 | 1.31 | 1.15 | 1.18 | 1.16 |
-| 100 to 300 | 3,167 | 3.47 | 2.52 | 2.08 | 1.38 |
+| Signal-to-noise on the first date | Fluxes | The blur of | VIS | Y | J | H |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 to 3 | 73,257 | the table | 1.12 | 1.03 | 1.03 | 1.04 |
+| 1 to 3 | 73,257 | the table, with its error | 1.08 | 1.02 | 1.01 | 1.02 |
+| 3 to 10 | 107,208 | the table | 1.03 | 1.04 | 1.05 | 1.09 |
+| 3 to 10 | 107,208 | the table, with its error | 1.02 | 1.02 | 1.03 | 1.06 |
+| 10 to 30 | 51,952 | the table | 1.06 | 1.06 | 1.08 | 1.10 |
+| 10 to 30 | 51,952 | the table, with its error | 1.05 | 1.03 | 1.05 | 1.05 |
+| 30 to 100 | 18,094 | the table | 1.31 | 1.15 | 1.18 | 1.16 |
+| 30 to 100 | 18,094 | the table, with its error | 1.22 | 0.96 | 1.01 | 0.97 |
+| 100 to 300 | 3,167 | the table | 3.47 | 2.52 | 2.08 | 1.38 |
+| 100 to 300 | 3,167 | the table, with its error | 2.13 | 1.32 | 1.14 | 0.81 |
 
-They hold up to signal-to-noise 30. The error of brighter sources grows with their light, because the model of the blur is off
-by one to three hundredths. Nothing in an `Exposure` says so yet.
+Noise alone explains the fluxes up to signal-to-noise 30. The error of brighter sources grows with their light, because the
+table of the blur is a little wrong. With [the error of the blur](#the-error-of-a-blur) the infrared filters hold up to 100
+and nearly so above. In the visible camera some of what is left is true, as the next question shows.
 
-**What changed?** The two dates differ in 2,673 places by more than the noise and a wrong blur explain. In many of them something
+**What changed?** The two dates differ in 2,433 places by more than the noise and a wrong blur explain. In many of them something
 is left of a bright star or of the middle of a galaxy. So `dates.py` picks the clear ones: the visible camera shows them with
-seven standard deviations or more, both halves of the exposures agree, and nothing of that kind is near. These are 39 places, and
-18 of them became brighter.
+seven standard deviations or more, both halves of the exposures agree, and nothing of that kind is near. These are 101 places.
+
+In 62 of them a bright source became fainter or brighter by about a tenth, or it moved. 16 are active nuclei that Chandra sees, one
+of them a quasar at redshift 2.56 that lost 17 ± 1.4% of its light. 32 others are stars in Gaia DR4, and 14 have no match. A
+star that moves by a few hundredths of a pixel in half a year looks like this too, as `motions.py` shows.
+
+In the other 39 something appeared or went, and 18 of them became brighter:
 
 - Nine lie within 0.52 arcsec of an active nucleus in the [catalogue of Chandra's seven million
   seconds](https://arxiv.org/abs/1611.03501). By chance it would be 0.24.
@@ -695,7 +757,7 @@ brighter within hours. The images are of programs 1180, 4549, 5324, 7336 and 806
 | The sharpest filter, from one exposure | In the star field `f053`, a positive fit of 1,280 steps on cells half as wide has 0.57 to 0.68 times the squared error of the final sky in F090W, above signal-to-noise 10 |
 | One sky for all dates | A star that moves or changes between the exposures is smeared. `Record.change` shows what one date has beyond the common sky |
 | `Sky.variance` is the error of one cell | Neighbouring cells share a part of theirs. `Sky.sum` gives the error of a sum |
-| The model of the blur is taken as exact | Bright sources scatter more between two dates than their errors say, 1.3 times from signal-to-noise 30 to 100 and 3.5 times from 100 to 300 in Euclid's visible camera |
+| What all blurs of a camera get wrong alike | [The error of a blur](#the-error-of-a-blur) is measured from the differences between dates. An error that all dates share is not in it, and shifts all fluxes of stars by the same share |
 | The checks are not quite blind | The place, the background and the stripes of every exposure were found with all exposures of its field, also with those that check |
 
 ## What limits it now
@@ -786,6 +848,17 @@ Drift and sky have to be solved for together, with a prior for errors that neigh
   | After that: skies said to be up to 100 times brighter or fainter, filters with up to 10 times more noise, exposures that end at a line | 9,458 | 1.03, 1.04 | 1.03, 1.00 | 1.04, 1.02 | 1.01, 1.00 | 0.98 |
   | From the mean of this and `rule32t`: few such changes | 8,000 | 1.03, 1.03 | 1.01, 0.99 | 1.02, 1.01 | 1.03, 0.99 | 0.95 |
 
+- *A wider network that learns Euclid too.* It has 64 numbers per cell instead of 32, so 152,713 weights. It began as a wide
+  form of `rule32t` and went on for 11,647 steps, with the 68 places of Euclid beside all other fields. The table divides the
+  squared error of its sky by that of `rule32t`: the median over the filters and brightnesses of 12 development fields and of
+  ten places of Euclid that neither has read.
+
+  | Exposures | JWST | Hubble | MegaCam | WISE | Euclid |
+  | --- | --- | --- | --- | --- | --- |
+  | 1 | 1.02 | 0.98 | 0.91 | 1.03 | 0.95 |
+  | 2 or 3 | 1.05 | 0.98 | 1.00 | 1.03 | 0.97 |
+
+  It gains on the telescope that is new to it, and loses on the others, for 2.5 times the work. So torchsky keeps `rule32t`.
 - *Better blurs.* Hubble's ACS has public tables of its own for two filters after May 2009, and the stars of that time fit them
   better. For JWST's filters without a table, a mix of both neighbours, each stretched to the wavelength, fits the stars better
   in five of six. On 18 fields outside of the test, both together change the squared error by less than 1% up to signal-to-noise
@@ -803,6 +876,18 @@ Drift and sky have to be solved for together, with a prior for errors that neigh
 - *The scatter of the given exposures as a sign of a larger error.* Where the blur or the pointing is a little wrong, they
   should scatter more about the sky than their noise allows. But on `f174` and `f053` the real error over the stated one is
   the same where they scatter most and where they scatter least.
+- *Stated errors that are also right for the brightest cells.* Above signal-to-noise 50 the squared error of JWST and Hubble
+  is 1.2 to 5 times what `Sure` states. In the law that teaches it, every place has a factor of its own. So it states the
+  error of a usual place, and a few places are far worse. The table counts the cases that are right within a factor of two:
+  one filter of one field at one brightness is a case.
+
+  | Network | 12 development fields | Training fields kept aside, above signal-to-noise 50 |
+  | --- | --- | --- |
+  | As it is | 195 of 325 | 95 of 154 |
+  | Taught with a class of its own above signal-to-noise 1,000 | 202 of 325 | 87 of 154 |
+  | The same, twice as wide and with 8,000 steps | 196 of 325 | 91 of 154 |
+
+  If the geometric mean of all places is stated instead, 179 of 331 cases are right where it was 187, and 195 half way there.
 - *Given exposures kept back, as a check of their own sky.* Of three given exposures, skies made from one can be checked by
   the other two. What this says of the stated error is then carried over to the final sky, by the same light or the same
   signal-to-noise. On `f174` and `f053` the stated variance scatters less about the real squared error afterwards, by a
@@ -838,12 +923,12 @@ submit="pixi run -e test -- python $many/submit.py --torchsky ."
 arc=/arc/projects/astroai/torchsky/onesky/many_fields
 
 # the fields
-for set in nircam hubble megacam wise euclid; do $submit fields $many/$set.json; done
+for set in nircam hubble megacam wise euclid euclid_train goods_deep; do $submit fields $many/$set.json; done
 $submit --sessions 3 prepare nircam                                             # one hour
 $submit --name torchsky-add --cores 16 --ram 96 add -- hubble nircam both       # one to two hours
 $submit --name torchsky-ground --cores 16 --ram 96 ground -- megacam both three
 $submit --sessions 3 prepare -- wise --bands 8 --size 1800
-$submit --sessions 1 prepare -- euclid --bands 8 --size 144
+for set in euclid euclid_train goods_deep; do $submit --sessions 1 prepare -- $set --bands 8 --size 144; done
 
 # six sessions that do what they find in the folder jobs, and stop after an hour without work
 $submit --name torchsky-rule --sessions 6 --cores 8 --flexible jobs jobs 60
@@ -852,11 +937,15 @@ for k in 0 1 2 3 4 5; do
   $later train three,wise rule-$k --hours 2 --all 240 --least 20 --most 28 --cells 491520 --team TEAM --member $k
 done
 $later noise three,wise rule-0                                                  # the noise about the learned sky
-for k in 0 1 2 3 4 5; do $later sure three,wise rule-0 part$k --member $k --of 6 --draws 264; done
-$later learn three,wise rule-0                                                  # when all six are done
-for k in 0 1 2 3 4 5; do $later sure three,wise rule-0 part$k --member $k --of 6 --draws 264; done
+all=three_quiet,three,wise,euclid_train,goods_deep                              # a field comes from the first set that has it
+dev=f128,f002,f174,f053,f127,f033,f128g,f002g,f174g,f053g,w04,w07
+for k in 0 1 2 3 4 5; do $later sure $all rule-0 part$k --member $k --of 6 --draws 350 --dev $dev; done
+$later learn three,wise rule-0                                                  # when all of these are done
+for k in 0 1 2 3 4 5; do $later sure $all rule-0 share$k --member $k --of 6 --draws 264 --seed 4$k --dev $dev; done
 $later squares three,wise rule-0                                                # the second time they wrote what this reads
+$later blur three,wise rule-0                                                   # the error of the blurs
 $later reads three rule-0 f174 --names f174                                     # do the errors of sums hold?
+$later reads wise rule-0 w04 --names w04
 $later score both rule-0 f009 --names f009                                      # and every other test field
 $later score euclid rule-0 e03 --names e03 --given 1 2
 $later clean both both_quiet f009 --names f009                                  # takes out what stays on the detector
@@ -875,6 +964,7 @@ for k in 0 1 2 3; do $later prepare later --size 144 --bands 8; done
 for k in 0 1 2 3; do $later dates later rule-0 goods; done
 $later report goods-to-later rule-0                                              # when all places are done
 for k in 0 1 2 3; do $later curves later rule-0 goods; done                     # the clear changes on every visit
+for k in 0 1 2 3; do $later motions later rule-0 goods b060; done               # how far every source moved
 ```
 
 Every job can also have a session of its own, such as `$submit --name torchsky-score --cores 8 --ram 32 score -- both rule-0

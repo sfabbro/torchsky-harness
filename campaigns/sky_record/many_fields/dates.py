@@ -38,14 +38,17 @@ from torchsky.experimental.record import (
     _Blur,
     _curvature,
     _curve,
+    _knots,
+    _misplaced,
+    _sample,
     gather,
     infer,
 )
 
 # the light of a usual faint galaxy, which weighs the filters when all of them look for a source together
 COLOUR = {"Euclid VIS": 0.4, "Euclid Y": 0.8, "Euclid J": 0.9, "Euclid H": 1.0}
-# FWHM of the blur with the pixel, in arcsec
-WIDTH = {"Euclid VIS": 0.21, "Euclid Y": 0.39, "Euclid J": 0.44, "Euclid H": 0.50}
+# side, in arcsec, of the square that holds as much noise as a point source
+WIDTH = {"Euclid VIS": 0.32, "Euclid Y": 0.585, "Euclid J": 0.656, "Euclid H": 0.742}
 LEAST = 1e-6  # of the largest weight, below which a cell holds nothing but rounding
 NEAR = 1.0  # arcsec; the brightest peak within it stands for all
 FOUND = 4.0  # standard deviations of a source that goes into the table
@@ -54,7 +57,7 @@ AGREE = 3.0  # standard deviations that each half of the exposures must show of 
 BLANK, BRIGHT = (
     0.3,
     100,
-)  # structure of the light over the noise, below and above which one of them says it all
+)  # light that a blur may move over the noise, below and above which one of them says it all
 SOME = 20_000  # cells of a field that tell each of them
 CHANCE = 1000  # places at random per field, which tell how often noise is confirmed
 HALVES = "first", "second"
@@ -338,34 +341,27 @@ def real(value: np.ndarray, sure: np.ndarray, most: float) -> tuple[int, float]:
     return int(sure[: good[-1] + 1].sum()), float(value[good[-1]])
 
 
-def structure(sky: Tensor, width: float) -> Tensor:
-    """How much of the flux of a point source fitted at every cell of a sky ``(H, W)`` a small error of the blur or of the
-    pointing can move: the slope and the curvature of the light over the width of the blur, whose FWHM is ``width`` cells.
-    It is half the flux in the middle of a star, and little in the middle of a wide galaxy."""
-    s = width / 2.355
-    o = torch.arange(-math.ceil(4 * s), math.ceil(4 * s) + 1)
-    g = torch.exp(-0.5 * (o / s) ** 2)
-    g = g / g.sum()
-    m, r = (sky - sky.median())[None, None], len(o) // 2
-    m = F.conv2d(F.pad(m, (r, r, r, r), mode="replicate"), g[None, None, None])
-    m = 4 * math.pi * s**2 * F.conv2d(m, g[None, None, :, None])
-    round_about = m.new_tensor([[0.0, 1, 0], [1, -4, 1], [0, 1, 0]])[None, None]
-    m = F.pad(m, (1, 1, 1, 1), mode="replicate")
-    curve = F.conv2d(m, round_about)[0, 0]
-    down = (m[0, 0, 2:, 1:-1] - m[0, 0, :-2, 1:-1]) / 2
-    along = (m[0, 0, 1:-1, 2:] - m[0, 0, 1:-1, :-2]) / 2
-    return torch.sqrt((s * down) ** 2 + (s * along) ** 2 + (s**2 * curve / 2) ** 2)
+def around(sky: Tensor, width: float) -> Tensor:
+    """The light around every cell of a sky ``(H, W)`` that a wrong blur may bring there, as torchsky states it for a blur
+    with the equivalent ``width``, in cells: the flux of a point source that would lose as much at its own place."""
+    o = torch.arange(-math.ceil(1.5 * width), math.ceil(1.5 * width) + 1)
+    kernel = torch.exp(-2 * math.pi * (o[:, None] ** 2 + o**2) / width**2)
+    return _misplaced(sky[None], (kernel / kernel.sum())[None])[0].sqrt()
+
+
+def moved(part: dict, k: int) -> Tensor:
+    """The flux of :func:`around` for filter ``k`` of a field, with its margins."""
+    cell = STEP / part["step"]
+    return cell**2 * around(part["sky"][k].clone(), WIDTH[part["bands"][k]] / cell)
 
 
 def ratios(part: dict) -> Tensor:
-    """The structure of the light over the error of the change, in the middle of a field, ``(B, h, w)``."""
-    step, cell = part["step"], STEP / part["step"]
-    edge = (part["sky"].shape[-1] - step) // 2
+    """The light that a wrong blur may move over the error of the change, in the middle of a field, ``(B, h, w)``."""
+    step, edge = part["step"], (part["sky"].shape[-1] - part["step"]) // 2
     out = []
-    for k, band in enumerate(part["bands"]):
-        light = cell**2 * structure(part["sky"][k], WIDTH[band] / cell)
+    for k in range(len(part["bands"])):
         noise = part["noise"][k].float() * part["usual noise"][k]
-        out.append(light[edge : edge + step, edge : edge + step] / noise)
+        out.append(moved(part, k)[edge : edge + step, edge : edge + step] / noise)
     return torch.stack(out)
 
 
@@ -375,8 +371,8 @@ def spread(values: Tensor) -> float:
 
 
 def allowances(parts: Sequence[dict]) -> dict[str, tuple[float, float]]:
-    """By how much the noise of the change is larger than stated, and which share of the structure of the light the blur and
-    the pointing get wrong, for every filter. Blank sky tells the one and bright light the other. Changes are too few to
+    """By how much the noise of the change is larger than stated, and which share of the flux of a point source the blurs
+    of both dates get wrong, for every filter. Blank sky tells the one and bright light the other. Changes are too few to
     matter for either."""
     found = {}
     draw = torch.Generator().manual_seed(0)
@@ -550,19 +546,24 @@ def curves(a: argparse.Namespace) -> None:
         print(name, len(mine), "changes", round(time.time() - start), "s", flush=True)
 
 
-def pulls(flux: np.ndarray) -> tuple[np.ndarray, dict[str, np.ndarray]]:
+def pulls(
+    flux: np.ndarray, wrong: np.ndarray | float = 0.0
+) -> tuple[np.ndarray, dict[str, np.ndarray]]:
     """The signal-to-noise ratio that the first date should have by the light on the second, and the difference between both
-    dates over its stated error for both ways to measure it, from fluxes ``(8, N)`` as in ``FLUXES``."""
-    flux = flux[:, np.isfinite(flux).all(0)]
+    dates over its stated error for both ways to measure it, from fluxes ``(8, N)`` as in ``FLUXES``. For the last way
+    this error also holds ``wrong``, the error by the blurs of both dates."""
+    ok = np.isfinite(flux).all(0)
+    flux, wrong = flux[:, ok], np.broadcast_to(wrong, ok.shape)[ok]
     of = dict(zip(FLUXES, zip(flux[::2], flux[1::2], strict=True), strict=True))
 
-    def apart(before: str, after: str) -> np.ndarray:
+    def apart(before: str, after: str, more: np.ndarray | float = 0.0) -> np.ndarray:
         (old, old_error), (new, new_error) = of[before], of[after]
-        return (new - old) / np.hypot(old_error, new_error)
+        return (new - old) / np.sqrt(old_error**2 + new_error**2 + more**2)
 
     return of["point after"][0] / of["point before"][1], {
         "as points": apart("point before", "point after"),
         "beyond the common sky": apart("before", "after"),
+        "with the error of the blur": apart("before", "after", wrong),
     }
 
 
@@ -580,6 +581,7 @@ def hold(snr: np.ndarray, pull: np.ndarray) -> dict[str, dict]:
             "width": round(1.4826 * float(np.median(np.abs(p - middle))), 3),
             "within one": round(float((np.abs(p) < 1).mean()), 3),
             "within two": round(float((np.abs(p) < 2).mean()), 3),
+            "beyond five": int((np.abs(p) > 5).sum()),
         }
     return out
 
@@ -601,15 +603,19 @@ def report(a: argparse.Namespace) -> None:
             str(most): real(t[0], sure, most) for most in (0.02, 0.05, 0.1, 0.2)
         }
         print(name, out["sources"][name])
+    out["allowances"] = allowed = allowances(parts)
+    print("noise over stated, and share of the light that a wrong blur moves:", allowed)
     out["fluxes"] = {}
     for k, band in enumerate(parts[0]["bands"]):
         flux = torch.cat([p["fluxes"][k] for p in parts], 1).double().numpy()
-        snr, ways = pulls(flux)
+        light = []
+        for p in parts:
+            at = window(p["about"], p["step"]).wcs.world_to_pixel(*p["sources"])
+            light.append(_sample(_knots(moved(p, k)[None]), *at)[0])
+        snr, ways = pulls(flux, allowed[band][1] * torch.cat(light).numpy())
         out["fluxes"][band] = {way: hold(snr, pull) for way, pull in ways.items()}
         for way, table in out["fluxes"][band].items():
             print(f"{band}, {way}", *table.items(), sep="\n  ")
-    out["allowances"] = allowed = allowances(parts)
-    print("noise over stated, and share of the light that a wrong blur moves:", allowed)
     out["changes"], stamps = [], []
     for p in parts:
         for o in objects(p, allowed):

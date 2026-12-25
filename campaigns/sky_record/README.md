@@ -38,11 +38,11 @@ sky = infer(gather(exposures, target, sky=sky), Learned())  # once more, for bri
 
 It learned from 197 public fields: 100 of JWST with the filters of Hubble and MegaCam where there are some, 49 of MegaCam alone
 and 48 of WISE. It was tested on 45 others, 11 of them of Euclid, a telescope that the training never saw. With the last solve,
-its sky has less squared error than the best classical one in 1,314 of 1,542 cases, a case being one filter of one field in one
-class of brightness. The median ratio of the two errors is 0.60 for JWST and Hubble, 0.75 for MegaCam, 0.72 for WISE and 0.44
+its sky has less squared error than the best classical one in 1,331 of 1,542 cases, a case being one filter of one field in one
+class of brightness. The median ratio of the two errors is 0.57 for JWST and Hubble, 0.74 for MegaCam, 0.72 for WISE and 0.44
 for Euclid. `many_fields/README.md` has the tables, says how the rule is trained, and what still fails.
 
-It was also held against the older models of this folder, on places that it never read.
+It was also held against the older models of this folder, on places that it never read, with the networks of torchsky 0.7.0.
 
 **The One Sky box.** From the JWST exposures that One Sky's best fit had, it predicts the six held-out ones better: 1.013
 [0.997, 1.028] against 1.081 [1.064, 1.097], where 1 is noise alone. The paired difference is -0.068 [-0.073, -0.063], and each
