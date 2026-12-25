@@ -19,9 +19,9 @@ from pathlib import Path
 import torch
 from batches import FEW, loose, slip
 from filters import FILTERS, PIXEL, camera
-from prepare import SHARP, between, grid, one_band, pack
+from prepare import SHARP, between, grid, on_the_sky, one_band, pack
 from score import Filter, open_field
-from torchsky.experimental.record import Positive, Response, Sky, gather, infer
+from torchsky.experimental.record import Positive, Sky, gather, infer
 
 NEAREST = 3  # filters that another may be put on
 NARROW = 0.04  # width over wavelength; NIRCam's narrow filters have 0.01, its medium ones 0.05 or more
@@ -31,7 +31,7 @@ def common(f: Filter, about: dict, size: float) -> Sky:
     """The sky of all exposures of a prepared filter, all with one blur, as in ``prepare.one_blur_per_visit``."""
     pixel = PIXEL[camera(f.exposures[0].band)]
     target = grid(about["ra"], about["dec"], max(f.fwhm / SHARP, pixel / 2), size)
-    one = Response(gather(f.exposures[:1], target).kernel[0])
+    one = on_the_sky(f.exposures[0], target)
     lit = (
         replace(e, response=one, variance=e.variance * (1 + f.light * sky.clamp(min=0)))
         for e, sky in zip(f.exposures, f.everything, strict=True)

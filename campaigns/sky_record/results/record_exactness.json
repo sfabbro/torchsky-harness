@@ -1,20 +1,20 @@
 {
- "seconds for one chi-square, pixels": 10.8,
- "seconds for one chi-square, record": 0.0503,
+ "seconds for one chi-square, pixels": 4.4,
+ "seconds for one chi-square, record": 0.0202,
  "error of reading a point source": 0.00054,
  "1% ripple of all fluxes": {
   "pixels": 696.2,
   "record": 2032.2,
-  "record gathered about the fitted sky": 668.7
+  "record gathered about the fitted sky": 684.0
  },
  "200 new points": {
   "pixels": 334738.0,
   "record": 334690.1,
-  "record gathered about the fitted sky": 334701.6
+  "record gathered about the fitted sky": 334722.3
  },
  "everything moved by 0.6 milliarcseconds": {
   "pixels": 12793.8,
   "record": 11785.7,
-  "record gathered about the fitted sky": 12410.7
+  "record gathered about the fitted sky": 12393.1
  }
 }

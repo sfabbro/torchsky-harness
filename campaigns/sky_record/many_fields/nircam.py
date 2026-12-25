@@ -6,32 +6,20 @@ from pathlib import Path
 
 import torch
 import torchfits
-from archive import Opened, background, fetch_first, read_table
-from filters import FILTERS, is_long
-from torch.nn import functional as F
+from archive import Opened, background, fetch_first, mixed, read_table
+from filters import is_long, neighbours
+from torch import Tensor
 from torchsky.experimental.record import Exposure, Response
-from torchsky.experimental.render import PSFModes
 
 TABLES = "https://www.stsci.edu/~jayander/JWST1PASS/LIB/PSFs/STDPSFs/NIRCam"
 ARCHIVES = (
     "https://stpubdata.s3.us-east-1.amazonaws.com/jwst/public/{program}/{visit}/{name}",
     "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/{name}",
 )
-# The nearest filter with a public blur table, for those that have none.
-NEAREST = {
-    "F150W2": "F150W",
-    "F162M": "F150W",
-    "F164N": "F150W",
-    "F187N": "F182M",
-    "F300M": "F277W",
-    "F322W2": "F277W",
-    "F323N": "F356W",
-    "F335M": "F356W",
-    "F405N": "F410M",
-    "F430M": "F410M",
-    "F460M": "F480M",
-    "F466N": "F480M",
-    "F470N": "F480M",
+# The filters with a public blur table.
+BLURS = {
+    "short": "F070W F090W F115W F140M F150W F182M F200W F210M F212N",
+    "long": "F250M F277W F356W F360M F410M F444W F480M",
 }
 
 
@@ -42,23 +30,16 @@ def exposure_file(name: str, folder: Path) -> Path:
 
 
 def blur(band: str, detector: str, folder: Path) -> Response:
-    """The public blur table of a filter, the mean over the detector.
+    """The public blur of a filter, the mean over the detector."""
+    long = is_long(band)
 
-    A filter without a table takes that of the nearest one, scaled by the wavelength."""
-    near = NEAREST.get(band, band)
-    if is_long(band):
-        name, place = f"STDPSF_{detector.replace('LONG', 'L')}_{near}.fits", "LWC"
-    else:
-        name, place = f"STDPSF_{detector}_{near}.fits", f"SWC/{near}"
-    table = read_table(f"{TABLES}/{place}/{name}", folder / name)
-    wider = FILTERS[band][0] / FILTERS[near][0]
-    if wider != 1.0:
-        o = torch.linspace(-1, 1, table.shape[-1]) / wider
-        grid = torch.stack(torch.meshgrid(o, o, indexing="ij")[::-1], -1)[None]
-        table = F.grid_sample(
-            table[None], grid, mode="bicubic", align_corners=True, padding_mode="zeros"
-        )[0]
-    return Response(PSFModes(table, oversample=4, pixel_integrated=True))
+    def read(near: str) -> Tensor:
+        name = f"STDPSF_{detector.replace('LONG', 'L')}_{near}.fits"
+        place = "LWC" if long else f"SWC/{near}"
+        return read_table(f"{TABLES}/{place}/{name}", folder / name)
+
+    names = BLURS["long" if long else "short"].split()
+    return mixed(band, neighbours(band, names), read)
 
 
 def open_exposure(path: Path, band: str, response: Response) -> Opened:

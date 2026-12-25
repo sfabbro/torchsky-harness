@@ -3,9 +3,9 @@
 One row per field. Left: one exposure of each of three filters, coadded. Middle: the final sky from the same exposures.
 Right: the coadd of all other exposures, which made neither. The three have the same colours and the same stretch.
 
-usage: picture.py FIELDS_DIR RULE.pt OUT.png SCRATCH_DIR --sure SURE.pt NAME:BLUE,GREEN,RED[:SIZE[:X,Y]] ...
-where SIZE is the side of the square and X,Y its middle from the middle of the field, in arcsec. In the name of one of
-Hubble's filters an underscore may stand for the space, as in ACS_F814W.
+usage: picture.py FIELDS_DIR RULE.pt OUT.png SCRATCH_DIR --sure SURE.pt NAME:BLUE,GREEN,RED[:SIZE[:X,Y]][=TITLE] ...
+where SIZE is the side of the square and X,Y its middle from the middle of the field, in arcsec. In the names of filters and
+in TITLE an underscore may stand for a space, as in ACS_F814W.
 """
 
 from __future__ import annotations
@@ -18,14 +18,16 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import torch
-from learned import Sure, finish, load, load_sure
-from one_rule import OneRule
-from score import SHARP, coadd, covering, empty, open_field, rule_for, square
-from torch import Tensor
+from networks import load, load_sure, passes
+from patch import alike, coloured
+from score import SHARP, coadd, covering, empty, open_field, square
+from torchsky.experimental.learned import Learned
 from torchsky.experimental.record import gather
 
 SOFT = 1.0  # cells, the window of the coadds
+STRETCH = (
+    0.08  # where it turns from linear to logarithmic, as a share of the brightest light
+)
 TITLES = (
     "One exposure per filter",
     "The final sky, from the same exposures",
@@ -34,17 +36,16 @@ TITLES = (
 INK = "#1a1a1a"
 
 
-def colours(maps: Tensor, black: Tensor, white: Tensor, bend: float = 12.0) -> Tensor:
-    """``(3, H, W)`` maps, blue first, as an ``(H, W, 3)`` picture: one stretch of the total light, its colours kept."""
-    x = ((maps - black) / (white - black)).clamp(min=0)
-    total = x.mean(0)
-    stretched = torch.asinh(bend * total) / torch.asinh(torch.tensor(bend))
-    x = x * (stretched / total.clamp(min=1e-6))
-    x = x / x.amax(0).clamp(min=1)  # what is too bright keeps its colour too
-    return x.flip(0).permute(1, 2, 0)
+def spoken(names: list[str]) -> str:
+    """The filters in short: ``MegaCam u, g, r`` for three of one camera, without the numbers of the glass."""
+    words, last = [], ""
+    for camera, _, band in (name.rpartition(" ") for name in names):
+        words.append(f"{camera if camera != last else ''} {band.split('.')[0]}".strip())
+        last = camera
+    return ", ".join(words)
 
 
-def row(fields: Path, scratch: Path, net: OneRule, sure: Sure | None, what: str):
+def row(fields: Path, scratch: Path, prior: Learned, what: str):
     """What is known of the field, its filters, the side of the square, and the three pictures."""
     name, bands, *rest = what.split(":")
     names = bands.replace("_", " ").split(",")
@@ -62,16 +63,16 @@ def row(fields: Path, scratch: Path, net: OneRule, sure: Sure | None, what: str)
         e for b, k in first.items() for i, e in enumerate(field[b].exposures) if i != k
     ]
     blurs = [empty(e) for f in field.values() for e in f.exposures]
-    _, final, _, _ = finish(exposures, blurs, target, rule_for(net, field), sure)
+    *_, final = passes([*exposures, *blurs], target, prior)
     one, all_ = (coadd(gather([*e, *blurs], target), SOFT) for e in (exposures, others))
     order = [final.bands.index(b) for b in names]
     maps = [sky.mean[order, 0] for sky in (one, final, all_)]
-    flat = maps[2].flatten(1)
-    noise = 1.48 * (flat - flat.median(1, True).values).abs().median(1).values
-    black = flat.quantile(0.02, 1) - noise
-    white = flat[:, :: max(1, flat.shape[1] // 10**6)].quantile(0.998, 1)
-    limits = black[:, None, None], white[:, None, None]
-    return about, names, size, [colours(m, *limits) for m in maps]
+    # one stretch and one set of colours for the three, from the deepest one
+    widths = [field[b].fwhm / cell for b in names]
+    black = alike(maps[2], widths).flatten(1).quantile(0.02, 1)[:, None, None]
+    white = (maps[2] - black).flatten(1).quantile(0.998, 1).tolist()
+    pictures = [coloured(m - black, widths, white, STRETCH, 1.0) for m in maps]
+    return about, names, size, pictures
 
 
 def main() -> None:
@@ -87,22 +88,24 @@ def main() -> None:
     )
     a = p.parse_args()
     a.scratch.mkdir(parents=True, exist_ok=True)
-    net, sure = load(a.rule), load_sure(a.sure) if a.sure else None
+    sure = load_sure(a.sure) if a.sure else None
+    prior = Learned(rule=load(a.rule), sure=sure)
     known = {f["name"]: f["target"] for f in json.loads(a.targets.read_text())}
     figure, axes = plt.subplots(
         len(a.what), 3, figsize=(10.8, 3.75 * len(a.what)), squeeze=False
     )
     for line, what in zip(axes, a.what, strict=True):
-        about, names, size, pictures = row(a.fields, a.scratch, net, sure, what)
+        what, _, title = what.partition("=")
+        about, names, size, pictures = row(a.fields, a.scratch, prior, what)
         for ax, picture in zip(line, pictures, strict=True):
             ax.imshow(picture.numpy(), origin="lower", interpolation="lanczos")
             ax.set_xticks([])
             ax.set_yticks([])
             for spine in ax.spines.values():
                 spine.set_visible(False)
-        title = known.get(about["name"]) or about["kind"]
+        title = title.replace("_", " ") or known.get(about["name"]) or about["kind"]
         line[0].set_ylabel(
-            f"{title}, {size:g}″\n{', '.join(names)}", fontsize=11, color=INK
+            f"{title}, {size:g}″\n{spoken(names)}", fontsize=11, color=INK
         )
     for ax, title in zip(axes[0], TITLES, strict=True):
         ax.set_title(title, fontsize=12, color=INK, loc="left")
