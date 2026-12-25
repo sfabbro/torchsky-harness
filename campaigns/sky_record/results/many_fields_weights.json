@@ -1,6 +1,6 @@
 {
  "what": "The weights behind the results on many fields, and where they come from. The training files are not in Git; these are their places and checksums.",
- "in torchsky": "src/torchsky/_data/learned_sky.npz holds all networks in single precision, the first two since version 0.7.0. networks.py makes it from the files below.",
+ "in torchsky": "src/torchsky/_data/learned_sky.npz holds all networks in single precision: the rule since version 0.7.0, both small ones as they are here since 0.7.1. networks.py makes it from the files below.",
  "rule": {
   "path": "/arc/projects/astroai/torchsky/onesky/many_fields/trained/trial_last.pt",
   "bytes": 187130,
@@ -10,18 +10,18 @@
   "width": 32
  },
  "small network after the last solve": {
-  "path": "/arc/projects/astroai/torchsky/onesky/many_fields/trained/trial_last.sure.pt",
-  "bytes": 20973,
-  "sha256": "6073a1910acaf0c7db5f0a2a4c5b00c3c4d4828fa2f72fa86b7dbddffeb0c767",
+  "path": "/arc/projects/astroai/torchsky/onesky/many_fields/trained/trial_better.sure.pt",
+  "bytes": 21261,
+  "sha256": "04a314767a9dd4a99c2415a46bf7d3e21430d7bcd98766ced4b11e59423d8ea2",
   "weights": 4514,
-  "examples": "20.8 million pixels of the 197 training fields, from sure.py collect with six members of 264 draws"
+  "examples": "24.2 million pixels of 185 training fields and 68 places of Euclid, from sure.py collect with six members of 350 draws"
  },
  "small network for the errors of sums": {
-  "path": "/arc/projects/astroai/torchsky/onesky/many_fields/trained/trial_last.squares.pt",
-  "bytes": 6165,
-  "sha256": "c600eebb0fe9ee9f083758cf7c22e5b07a12af6a939c1fad37ebc4882bcd3d0d",
+  "path": "/arc/projects/astroai/torchsky/onesky/many_fields/trained/trial_better.squares.pt",
+  "bytes": 6531,
+  "sha256": "eedee55e4635394f18a696babfd3cda561b22eba38690b07e36ae44b016feb7c",
   "weights": 721,
-  "examples": "blocks of 2, 4, 8 and more cells of the 197 training fields, from sure.py collect with --blocks"
+  "examples": "blocks of 2, 4, 8 and more cells of the same fields, from sure.py collect with --blocks and six members of 264 draws"
  },
  "training of the rule": [
   {

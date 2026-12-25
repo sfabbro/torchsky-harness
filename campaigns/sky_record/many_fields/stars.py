@@ -403,7 +403,7 @@ def look(
             noise = noise + (KNOWN * model) ** 2 + (COLOUR * others) ** 2
             lit = replace(star.point, data=star.point.data - others, variance=noise)
             try:
-                (fit,), row = calibrate([lit], sky, reach_arcsec=reach)
+                (fit,), row = calibrate([lit], sky, reach_arcsec=reach, reference=True)
             except (RuntimeError, ValueError):  # not a star, or not one alone
                 continue
             miss = (fit.data - predict(sky, fit)) ** 2 / fit.variance

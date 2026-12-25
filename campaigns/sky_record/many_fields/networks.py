@@ -64,7 +64,7 @@ def some(record: Record, *bands: str) -> Record:
     b = [record.bands.index(band) for band in bands]
     maps = {
         name: None if m is None else m[b]
-        for name in ("data", "weight", "kernel", "noise", "about")
+        for name in ("data", "weight", "kernel", "noise", "about", "misplaced")
         for m in (getattr(record, name),)
     }
     return replace(record, bands=bands, count=tuple(record.count[k] for k in b), **maps)
