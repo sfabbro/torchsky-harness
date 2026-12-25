@@ -262,11 +262,11 @@ In faint pixels of MegaCam's development fields both state too little. `sure.py`
 0.7.0 was taught with the loss `log V + e1 e2 / V`, where `V` is the stated variance and `e1`, `e2` are what two halves of
 the exposures find left of the light.
 
-**Taught once more, for torchsky 0.7.1.** The examples were collected anew, with [the noise as it was
+**Taught once more, after torchsky 0.7.0.** The examples were collected anew, with [the noise as it was
 measured](#noise-that-stays-on-the-detector), [the error of every blur](#the-error-of-a-blur) and the 68 places of Euclid. The
 table counts the cases of fields that neither network has read:
 
-| Development fields | Within a factor of two, 0.7.0 | 0.7.1 |
+| Development fields | Within a factor of two, 0.7.0 | Now |
 | --- | --- | --- |
 | 12 of JWST, Hubble, MegaCam and WISE | 154 of 287 | 180 of 286 |
 | 10 places of Euclid | 28 of 90 | 36 of 90 |
@@ -333,7 +333,7 @@ the stated variance needs to be right, by the radius of the aperture in widths o
 
 ## The error of a blur
 
-No table of a blur is exact. Since torchsky 0.7.1, `Response(error=...)` states the share of a point source's light that one
+No table of a blur is exact. In torchsky after 0.7.0, `Response(error=...)` states the share of a point source's light that one
 date gets wrong, and all errors that come from a record count it. `blur_error.py` measures this share. It compares two
 groups of exposures of one place, taken at angles 3 degrees apart or on days three days apart. Both see the same sky through
 blurs that are wrong in ways of their own. The table gives the scatter of their difference over its stated error, first
@@ -421,7 +421,8 @@ same noise.
 ## Placing an exposure, and finding its false light
 
 `calibrate` finds the pointing, the gain and the background of an exposure about a common sky, and the values that are wrong.
-On the two dates of Euclid, torchsky 0.7.0 had four troubles with this. Version 0.7.1 deals with them as follows:
+On the two dates of Euclid, torchsky 0.7.0 had four troubles with this. The code after it, in
+[a pull request that is not released](<https://github.com/sfabbro/torchsky/pull/38>), deals with them as follows:
 
 - **Stars move, and sources change.** Every patch of the sky, as wide as the kernel of the blur, now has a shift, a gain and a
   level of its own beside those of the exposure. They follow Student's law with three degrees of freedom. So the exposure is
@@ -698,8 +699,9 @@ made on cells 0.66 times as wide. On two fields of WISE this takes 3 to 30% off 
 and changes nothing below. In the star field `f053` it takes 30% off F090W, the sharpest filter, above signal-to-noise 50 from
 three exposures, but adds 12 to 24% to F444W from one. So there is no general gain.
 
-**Which torchsky.** All learned skies were made with the code and the networks of version 0.7.1. The classical skies were made
-before that, from the same exposures: what these leave by themselves agrees to one part in ten million.
+**Which torchsky.** All learned skies were made with the code and the networks of
+[a pull request that is not released](<https://github.com/sfabbro/torchsky/pull/38>). The classical skies were made before that,
+from the same exposures: what these leave by themselves agrees to one part in ten million.
 
 **The networks of 0.7.0.** With them the same test gave less error than the best classical sky in 1,314 of the 1,542 cases, where
 it is 1,331 now. The new ones were chosen on the development fields, [see above](#from-the-rule-to-the-final-sky),
@@ -795,7 +797,7 @@ brighter within hours. The images are of programs 1180, 4549, 5324, 7336 and 806
 ## How sources moved and changed between the dates
 
 `motions.py` measures every source of the same patch on both dates. It starts from the exposures as Euclid's archive has them, and
-uses only public functions of torchsky 0.7.1. For each of the 100 places it makes one sky from both dates, finds the pointing, the
+uses only public functions of torchsky, as they are after 0.7.0. For each of the 100 places it makes one sky from both dates, finds the pointing, the
 gain and the false light of every exposure about it, and makes the sky anew. Then `Record.motion` gives the shift and the change of
 light of every source on each date, and `Record.change` finds what is left. The dates are 181 days apart. A place has 20 to 45
 exposures and takes about seven minutes on eight cores. `../results/motions.json` holds the lists.
