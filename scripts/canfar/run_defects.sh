@@ -3,7 +3,8 @@
 # CANFAR headless session without a GPU.
 #
 #   canfar create headless images.canfar.net/astroai/base:latest --cores 16 --memory 96 \
-#     -e RUN=defects-001 -- bash /arc/projects/astroai/torchsky/runs/inputs/run_defects.sh
+#     -e CORES=16 -e RUN=defects-001 \
+#     -- bash /arc/projects/astroai/torchsky/runs/inputs/run_defects.sh
 #
 # This file is all it needs. The public tools and the frames are fetched. The answers go to
 # $OUT as they come, so a run that was cut off goes on where it stopped if it is started
@@ -17,9 +18,10 @@
 #   TSKY_SRC, HARNESS_SRC      source tarballs; if not given, GitHub is asked for
 #   TSKY_URL, TSKY_REF         (default https://github.com/sfabbro/torchsky main)
 #   HARNESS_URL, HARNESS_REF   (default https://github.com/sfabbro/torchsky-harness main)
-#   CORES        processes, one thread each (default: all cores)
+#   CORES        processes, one thread each: the cores of the session (default: what nproc
+#                says, which may be those of the whole machine)
 #   MAXIMASK     how many of them run MaxiMask, with 5 GB each (default: a third)
-#   TOOLS_RAYS, TOOLS_TRAILS   comma lists (default: all tools)
+#   TOOLS_RAYS, TOOLS_TRAILS   comma lists (default: all tools; empty for none)
 #   LIKE         only frames whose name holds this
 #   TIMING       0 to leave out the last part, where one process runs alone (default 1)
 #   TORCH_VERSION, TORCHFITS_SPEC   (default 2.14.0, torchfits==1.4.1)
@@ -32,8 +34,8 @@ OUT=${OUT:-$ARC_ROOT/runs/campaigns/$RUN}
 SCRATCH=${SCRATCH:-/scratch}
 CORES=${CORES:-$(nproc)}
 MAXIMASK=${MAXIMASK:-$(((CORES + 2) / 3))}
-TOOLS_RAYS=${TOOLS_RAYS:-torchsky,astroscrappy,lacosmic,deepcr-acs,deepcr-decam,cosmic-conn,maximask}
-TOOLS_TRAILS=${TOOLS_TRAILS:-odle,pyradon,astride,findsat-mrt,torchsky,satdet,rubin-kht,asta,weightmask,maximask}
+TOOLS_RAYS=${TOOLS_RAYS-torchsky,astroscrappy,lacosmic,deepcr-acs,deepcr-decam,cosmic-conn,maximask}
+TOOLS_TRAILS=${TOOLS_TRAILS-odle,pyradon,astride,findsat-mrt,torchsky,satdet,rubin-kht,asta,weightmask,maximask}
 LIKE=${LIKE:-}
 # One frame of every camera, for the times of the tools with nothing else running.
 TIMED_RAYS=${TIMED_RAYS-megacam/844489p_04,omegacam/0_16,coj0m403-kb24-20190515-0123,coj1m003-fa11-20190509-0073,coj2m002-fs01-20190429-0066}
@@ -120,7 +122,7 @@ if [ "${TIMING:-1}" = 1 ]; then
   echo "one process alone, for the times, $(date -u +%FT%TZ)"
   for task in rays trails; do
     tools=TOOLS_${task^^} timed=TIMED_${task^^}
-    [ -n "${!timed}" ] || continue
+    [ -n "${!timed}" ] && [ -n "${!tools}" ] || continue
     "$RUN_PYTHON" -m benchmarks.bench_defects "$task" --like "${!timed}" --tools "${!tools}" \
       --out "$OUT/timing/$task" --json-out "$OUT/timing_$task.json" | tee "$OUT/timing_$task.md"
   done
@@ -129,6 +131,7 @@ fi
 code=0
 for task in rays trails; do
   tools=TOOLS_${task^^}
+  [ -n "${!tools}" ] || continue
   "$RUN_PYTHON" -m benchmarks.bench_defects "$task" --tools "${!tools}" --like "$LIKE" --score-only \
     --out "$OUT/answers/$task" --json-out "$OUT/defects_$task.json" | tee "$OUT/defects_$task.md" || code=1
 done
