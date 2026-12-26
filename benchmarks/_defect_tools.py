@@ -158,7 +158,8 @@ def _ours(frame: Frame, **options):
     several = frame.amplifiers if len(frame.amplifiers) > 1 else None
     image = torch.from_numpy(frame.image)
     detector = Detector(frame.gain, frame.full, several)
-    return find_defects(image, detector, mask=image > 1e-3, **options)
+    # Exactly zero says that there is no data. Negative values are noise round a low sky.
+    return find_defects(image, detector, mask=image != 0, **options)
 
 
 def _torchsky_rays(frame: Frame, chance: float = CHANCES[0]) -> np.ndarray:

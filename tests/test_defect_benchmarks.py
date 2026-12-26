@@ -2,12 +2,15 @@ from __future__ import annotations
 
 import csv
 import json
+import sys
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
 from benchmarks import _defect_data as data
 from benchmarks import _defect_scores as scores
+from benchmarks import _defect_tools as tools
 from benchmarks import bench_defects as bench
 from benchmarks._defect_tools import Tool
 
@@ -156,3 +159,18 @@ def test_a_tool_that_is_not_there_says_so(monkeypatch, tmp_path):
     tool = Tool(print, ("numpy",), ("ASTA",))
     assert tool.missing() is None
     assert set(tool.versions()) == {"numpy", "ASTA"}
+
+
+def test_negative_noise_of_a_low_sky_is_data(monkeypatch):
+    seen = {}
+
+    def find_defects(image, detector, mask):
+        seen["mask"] = mask
+
+    ours = SimpleNamespace(Detector=lambda *known: known, find_defects=find_defects)
+    monkeypatch.setitem(sys.modules, "torchsky.experimental.defects", ours)
+    image = np.array([[-3.0, 0.0, 2.0]], np.float32)
+
+    tools._ours(data.Frame("lco/low", image, 1.0, 5.0, 6e4, ((0, 3),)))
+
+    assert seen["mask"].tolist() == [[True, False, True]]
