@@ -7,7 +7,9 @@ themselves stay outside Git: :func:`stage` fetches them.
 
 from __future__ import annotations
 
+import contextlib
 import csv
+import fcntl
 import io
 import json
 import math
@@ -75,6 +77,15 @@ def manifest() -> dict:
 def names(which: str) -> list[str]:
     """The frames of a set."""
     return [f"{which}/{name}" for name in manifest()[which]["frames"]]
+
+
+@contextlib.contextmanager
+def _alone(path: Path):
+    """Keep other processes that want the same file waiting."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.with_name(path.name + ".lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
 
 
 def fetch(url: str, path: Path, tries: int = 4) -> Path:
@@ -163,8 +174,21 @@ def _place(name: str, folder: Path) -> Path:
     return folder / "megacam" / f"{key}.fits.fz"
 
 
+def _members(missing: dict[str, Path]) -> None:
+    """Fetch files out of the archive of Las Cumbres, each to its path."""
+    if not missing:
+        return
+    with zipfile.ZipFile(io.BufferedReader(_Remote(LCO), 1 << 20)) as archive:
+        for member in archive.infolist():
+            path = missing.get(member.filename.rsplit("/", 1)[-1])
+            if path is not None:
+                part = path.with_name(path.name + ".part")
+                part.write_bytes(archive.read(member))
+                part.replace(path)
+
+
 def stage(which: str, folder: Path, keep=None) -> list[Path]:
-    """Fetch the frames of a set into a folder.
+    """Fetch the frames of a set into a folder. Several processes may do so at once.
 
     Args:
         which: name of the set.
@@ -178,24 +202,17 @@ def stage(which: str, folder: Path, keep=None) -> list[Path]:
     wanted = [n for n in names(which) if keep is None or n in keep]
     paths = {name: _place(name, folder) for name in wanted}
     if which == "lco":
-        missing = {p.name: p for p in paths.values() if not p.exists()}
-        if missing:
-            with zipfile.ZipFile(io.BufferedReader(_Remote(LCO), 1 << 20)) as archive:
-                for member in archive.infolist():
-                    path = missing.get(member.filename.rsplit("/", 1)[-1])
-                    if path is not None:
-                        path.parent.mkdir(parents=True, exist_ok=True)
-                        part = path.with_name(path.name + ".part")
-                        part.write_bytes(archive.read(member))
-                        part.replace(path)
+        with _alone(folder / which / "members"):
+            _members({p.name: p for p in paths.values() if not p.exists()})
         return list(paths.values())
     for name, path in paths.items():
         entry = entries[name.split("/")[1]]
-        if entry["exposure"].startswith("OMEGA"):
-            _unpack(fetch(ESO + entry["exposure"], path))
-        else:
-            cut = quote(f"[{entry['extension']}]")
-            fetch(f"{CADC}{entry['exposure']}.fits.fz?SUB={cut}", path)
+        with _alone(path):
+            if entry["exposure"].startswith("OMEGA"):
+                _unpack(fetch(ESO + entry["exposure"], path))
+            else:
+                cut = quote(f"[{entry['extension']}]")
+                fetch(f"{CADC}{entry['exposure']}.fits.fz?SUB={cut}", path)
     return list(paths.values())
 
 

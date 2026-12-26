@@ -35,7 +35,12 @@ from torchsky_harness.subject import identify_subject, sha256
 
 SETS = {
     "rays": ("megacam", "omegacam", "lco"),
-    "trails": ("trails-known", "trails-random", "trails-omegacam"),
+    "trails": (
+        "trails-known",
+        "trails-random",
+        "trails-omegacam",
+        "trails-omegacam-2",
+    ),
 }
 TOOLS = {"rays": RAYS, "trails": TRAILS}
 

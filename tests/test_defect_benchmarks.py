@@ -3,6 +3,8 @@ from __future__ import annotations
 import csv
 import json
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 
 import numpy as np
@@ -85,9 +87,9 @@ def test_every_frame_has_its_labels():
     with (data.CAMPAIGN / "trails.csv").open() as stream:
         for row in csv.DictReader(stream):
             seen.add((row["set"], row["exposure"], int(row["ccd"])))
-    for which in ("trails-known", "trails-random", "trails-omegacam"):
+    for which in bench.SETS["trails"]:
         for name, entry in sets[which]["frames"].items():
-            omegacam = which == "trails-omegacam"
+            omegacam = which.startswith("trails-omegacam")
             shape, corner = (
                 ((4100, 2048), (48, 0)) if omegacam else ((4612, 2048), (32, 0))
             )
@@ -97,8 +99,32 @@ def test_every_frame_has_its_labels():
             seen.discard((which, entry["exposure"], entry["extension"]))
             for line in found["trails"] + found["unsure"]:
                 assert scores.inside(line, shape), (which, name, line)
-            assert found["trails"] or which != "trails-omegacam"
+            assert found["trails"] or not omegacam
     assert not seen  # every labelled trail is on one of the frames
+
+
+def test_frames_are_fetched_once(monkeypatch, tmp_path):
+    asked = []
+
+    def fetch(url, path):
+        if not path.exists():
+            asked.append(url)
+            time.sleep(0.05)
+            path.write_bytes(b"a frame")
+        return path
+
+    monkeypatch.setattr(data, "fetch", fetch)
+    name = data.names("trails-omegacam-2")[0]
+    with ThreadPoolExecutor(8) as pool:
+        staged = list(
+            pool.map(
+                lambda _: data.stage("trails-omegacam-2", tmp_path, keep=[name]),
+                range(8),
+            )
+        )
+
+    assert len(asked) == 1
+    assert all(paths == staged[0] for paths in staged)
 
 
 def test_a_run_goes_on_where_it_stopped(monkeypatch, tmp_path):
