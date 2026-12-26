@@ -1,0 +1,158 @@
+from __future__ import annotations
+
+import csv
+import json
+
+import numpy as np
+import pytest
+
+from benchmarks import _defect_data as data
+from benchmarks import _defect_scores as scores
+from benchmarks import bench_defects as bench
+from benchmarks._defect_tools import Tool
+
+
+def test_pixels_are_scored_at_every_threshold():
+    label = np.zeros((40, 40), np.uint8)
+    label[10, 10:14] = 1
+    label[10, 14] = 2  # not sure: a flag there is neither right nor wrong
+    label[30:] = 3
+    star = np.zeros(label.shape, bool)
+    star[20:23, 20:23] = True
+    chance = np.full(label.shape, 0.01)
+    chance[10, 10:13], chance[10, 13], chance[10, 14] = 0.99, 0.3, 0.99
+    chance[20, 20], chance[5, 5], chance[35, 35] = 0.8, 0.6, 0.99
+
+    counts = scores.pixel_counts(scores.pack(chance), label, star)
+    result = scores.pixel_scores([counts])
+
+    assert result["hit_pixels"], result["hits"] == (4, 1)
+    assert result["found"] == 0.75
+    assert result["pure"] == 0.6
+    assert result["star_pixels_flagged"] == 1
+    # Two groups touch no hit. The one in the part that is not judged touches it.
+    assert result["false_groups_per_million_pixels"] == pytest.approx(2e6 / 1199)
+    assert result["pure_at_95_found"] == pytest.approx(4 / 6)
+    assert result["found_at_95_pure"] == 0.75
+    masked = scores.pixel_scores(
+        [scores.pixel_counts(scores.pack(chance > 0.5), label, star)]
+    )
+    assert masked["found"] == 0.75
+    assert masked["pure_at_95_found"] is None
+
+
+def test_lines_and_masks_are_scored_alike():
+    trail = (10.0, 20.0, 590.0, 320.0, 5.0, 30.0)
+    y, x = np.mgrid[:400, :600]
+    away = np.abs((x - 10) * 300 - (y - 20) * 580) / np.hypot(300, 580)
+    mask = away < 4
+    unsure = (300.0, 0.0, 300.0, 399.0)
+
+    for lines in (None, [(12.0, 22.0, 588.0, 318.0)], [trail[:4], unsure]):
+        counts = scores.trail_counts(mask, lines, [trail], [unsure])
+        assert counts["covered"] == [1.0]
+        assert counts["unmatched"] == []
+        assert counts["pixels_off_trails"] == 0
+
+    elsewhere = (0.0, 390.0, 599.0, 390.0)
+    mask[388:392] = True
+    for lines in (None, [trail, elsewhere]):
+        counts = scores.trail_counts(mask, lines, [trail])
+        assert len(counts["unmatched"]) == 1
+        result = scores.trail_scores([counts])
+        assert (result["trails_found"], result["unmatched_lines"]) == (1, 1)
+        assert result["masked_off_trails"] == pytest.approx(
+            4 * 600 / mask.size, rel=0.2
+        )
+    empty = scores.trail_counts(np.zeros_like(mask), [], [trail])
+    assert (empty["covered"], empty["unmatched"]) == ([0.0], [])
+
+
+def test_every_frame_has_its_labels():
+    sets = data.manifest()
+    for which in ("megacam", "omegacam"):
+        for name in sets[which]["frames"]:
+            with np.load(data.CAMPAIGN / "labels" / f"{which}_{name}.npz") as file:
+                label = file["label"]
+                assert label.shape in ((4612, 2048), (4100, 2048))
+                assert set(np.unique(label)) <= {0, 1, 2, 3}
+                assert (label == 1).any()
+                assert file["star"].shape == (label.shape[0], 256)
+    seen = set()
+    with (data.CAMPAIGN / "trails.csv").open() as stream:
+        for row in csv.DictReader(stream):
+            seen.add((row["set"], row["exposure"], int(row["ccd"])))
+    for which in ("trails-known", "trails-random", "trails-omegacam"):
+        for name, entry in sets[which]["frames"].items():
+            omegacam = which == "trails-omegacam"
+            shape, corner = (
+                ((4100, 2048), (48, 0)) if omegacam else ((4612, 2048), (32, 0))
+            )
+            if omegacam and entry["extension"] in (*range(9, 17), *range(25, 33)):
+                corner = (48, 100)
+            found = data._labels(f"{which}/{name}", shape, corner)
+            seen.discard((which, entry["exposure"], entry["extension"]))
+            for line in found["trails"] + found["unsure"]:
+                assert scores.inside(line, shape), (which, name, line)
+            assert found["trails"] or which != "trails-omegacam"
+    assert not seen  # every labelled trail is on one of the frames
+
+
+def test_a_run_goes_on_where_it_stopped(monkeypatch, tmp_path):
+    frame = data.Frame("trails-known/a", np.zeros((300, 300)), 1, 1, 1, ((0, 300),))
+    frame.trails.append((0.0, 0.0, 299.0, 299.0))
+    asked = []
+
+    def finds(frame):
+        asked.append(("finds", frame.name))
+        return np.eye(len(frame.image), dtype=bool), None
+
+    def fails(frame):
+        asked.append(("fails", frame.name))
+        raise ValueError("not today")
+
+    def hangs(_):
+        while True:
+            pass
+
+    tools = {
+        "finds": Tool(finds),
+        "fails": Tool(fails),
+        "hangs": Tool(hangs, required=False),
+    }
+    monkeypatch.setitem(bench.TOOLS, "trails", tools)
+    monkeypatch.setattr(data, "names", lambda which: [f"{which}/a"])
+    monkeypatch.setattr(data, "stage", lambda *args, **options: None)
+    monkeypatch.setattr(data, "load", lambda *args: frame)
+    monkeypatch.setattr(bench, "identify_subject", lambda: None)
+    report = tmp_path / "report.json"
+    arguments = ["trails", "--sets", "trails-known", "--limit", "1"]
+    arguments += ["--out", str(tmp_path), "--json-out", str(report)]
+
+    assert bench.main(arguments) == 1  # a tool that is required has no answer
+    assert bench.main(arguments) == 1
+    # Each is called once on made-up noise first, so that loading it takes no time later.
+    known, noise = "trails-known/a", "noise/noise"
+    assert asked[:4] == [
+        ("finds", noise),
+        ("finds", known),
+        ("fails", noise),
+        ("fails", known),
+    ]
+    assert asked[4:] == [("fails", known)]
+    result = json.loads(report.read_text())
+    assert not result["complete"]
+    assert [row["reason"] for row in result["missing"]] == ["ValueError('not today')"]
+    rows = {row["tool"]: row for row in result["scores"]}
+    assert (rows["finds"]["trails_found"], rows["finds"]["late"]) == (1, 0)
+    assert (rows["hangs"]["trails_found"], rows["hangs"]["late"]) == (0, 1)
+
+
+def test_a_tool_that_is_not_there_says_so(monkeypatch, tmp_path):
+    monkeypatch.setenv("TORCHSKY_DEFECT_PEERS", str(tmp_path))
+    assert "not installed" in Tool(print, ("no-such-distribution",)).missing()
+    assert "no checkout of ASTA" in Tool(print, peers=("ASTA",)).missing()
+    (tmp_path / "ASTA").mkdir()
+    tool = Tool(print, ("numpy",), ("ASTA",))
+    assert tool.missing() is None
+    assert set(tool.versions()) == {"numpy", "ASTA"}

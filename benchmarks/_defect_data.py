@@ -1,0 +1,321 @@
+"""Public frames with labelled cosmic rays and labelled trails.
+
+``campaigns/defects/frames.json`` lists the frames and where they come from. The labels lie
+beside it, except those that come with the frames of Las Cumbres Observatory. The frames
+themselves stay outside Git: :func:`stage` fetches them.
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+import math
+import os
+import subprocess
+import time
+import urllib.request
+import zipfile
+from dataclasses import dataclass, field
+from pathlib import Path
+from urllib.parse import quote
+
+import numpy as np
+from scipy import ndimage as ndi
+
+CAMPAIGN = Path(__file__).resolve().parents[1] / "campaigns" / "defects"
+CADC = "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/raven/files/cadc:CFHT/"
+ESO = "https://dataportal.eso.org/dataPortal/file/"
+LCO = "https://zenodo.org/api/records/5034763/files/LCO_CR_dataset.zip/content"
+AGENT = {"User-Agent": "python-urllib"}
+# The part of a MegaCam detector that sees the sky, and its two amplifiers.
+MEGACAM = slice(0, 4612), slice(32, 2080)
+MEGACAM_AMPLIFIERS = ((0, 1024), (1024, 2048))
+# That of OmegaCAM starts at another row on half of its detectors. The columns before it
+# show the bias.
+OMEGACAM_SHAPE, OMEGACAM_BIAS = (4100, 2048), slice(5, 40)
+# The labels of Las Cumbres leave out ("ignore") with these reasons, one bit each.
+SOURCE, HOT_PIXEL = 4, 8
+
+
+@dataclass(frozen=True, eq=False)
+class Frame:
+    """One detector, its labels, and what a tool may know of it.
+
+    Args:
+        name: set and name, ``megacam/844489p_04``.
+        image: ``(H, W)`` data with the sky on, single precision.
+        gain: electrons per unit of the data.
+        read_noise: in electrons.
+        full: value from which a well counts as full.
+        amplifiers: first and last-plus-one column of each.
+        label: 0 clean, 1 cosmic ray, 2 not sure, 3 not judged.
+        star: pixels with the light of a star.
+        trails: labelled trails, ``(x0, y0, x1, y1, fwhm, signal to noise)``.
+        unsure: lines that may be marked or not, such as stray light.
+    """
+
+    name: str
+    image: np.ndarray
+    gain: float
+    read_noise: float
+    full: float
+    amplifiers: tuple[tuple[int, int], ...]
+    label: np.ndarray | None = None
+    star: np.ndarray | None = None
+    trails: list[tuple[float, ...]] = field(default_factory=list)
+    unsure: list[tuple[float, ...]] = field(default_factory=list)
+
+
+def manifest() -> dict:
+    """The sets of frames by name."""
+    return json.loads((CAMPAIGN / "frames.json").read_text())
+
+
+def names(which: str) -> list[str]:
+    """The frames of a set."""
+    return [f"{which}/{name}" for name in manifest()[which]["frames"]]
+
+
+def fetch(url: str, path: Path, tries: int = 4) -> Path:
+    """Download a file unless it is there."""
+    if path.exists():
+        return path
+    path.parent.mkdir(parents=True, exist_ok=True)
+    part = path.with_name(path.name + ".part")
+    for attempt in range(tries):
+        try:
+            request = urllib.request.Request(url, headers=AGENT)
+            with urllib.request.urlopen(request, timeout=300) as answer:
+                with part.open("wb") as stream:
+                    while block := answer.read(1 << 20):
+                        stream.write(block)
+            return part.replace(path)
+        except OSError:
+            if attempt == tries - 1:
+                raise
+            time.sleep(5 * (attempt + 1))
+    raise AssertionError("unreachable")
+
+
+def _unpack(path: Path) -> Path:
+    """ESO sends its older raw frames in the format of Unix ``compress``."""
+    with path.open("rb") as stream:
+        if stream.read(2) != b"\x1f\x9d":
+            return path
+    part = path.with_name(path.name + ".part")
+    with path.open("rb") as packed, part.open("wb") as plain:
+        subprocess.run(["gzip", "-dc"], stdin=packed, stdout=plain, check=True)
+    return part.replace(path)
+
+
+class _Remote(io.RawIOBase):
+    """A file on a server that is read by ranges, so that single members of a large zip can
+    be had without the rest."""
+
+    def __init__(self, url: str) -> None:
+        self.url, self.place = url, 0
+        request = urllib.request.Request(url, headers={**AGENT, "Range": "bytes=0-0"})
+        with urllib.request.urlopen(request, timeout=60) as answer:
+            self.size = int(answer.headers["Content-Range"].split("/")[1])
+
+    def readable(self) -> bool:
+        return True
+
+    def seekable(self) -> bool:
+        return True
+
+    def seek(self, offset: int, whence: int = 0) -> int:
+        self.place = offset + (0, self.place, self.size)[whence]
+        return self.place
+
+    def tell(self) -> int:
+        return self.place
+
+    def readinto(self, buffer) -> int:
+        last = min(self.place + len(buffer), self.size) - 1
+        if last < self.place:
+            return 0
+        span = {"Range": f"bytes={self.place}-{last}"}
+        for attempt in range(6):
+            try:
+                request = urllib.request.Request(self.url, headers={**AGENT, **span})
+                with urllib.request.urlopen(request, timeout=150) as answer:
+                    data = answer.read()
+                break
+            except OSError:
+                if attempt == 5:
+                    raise
+                time.sleep(3 * (attempt + 1))
+        buffer[: len(data)] = data
+        self.place += len(data)
+        return len(data)
+
+
+def _place(name: str, folder: Path) -> Path:
+    """Where the file of a frame lies."""
+    which, key = name.split("/")
+    entry = manifest()[which]["frames"][key]
+    if which == "lco":
+        return folder / which / entry["file"]
+    if entry["exposure"].startswith("OMEGA"):
+        return folder / "omegacam" / f"{entry['exposure']}.fits.fz"
+    return folder / "megacam" / f"{key}.fits.fz"
+
+
+def stage(which: str, folder: Path, keep=None) -> list[Path]:
+    """Fetch the frames of a set into a folder.
+
+    Args:
+        which: name of the set.
+        folder: where to put them.
+        keep: names of frames; all if not given.
+
+    Returns:
+        Their paths.
+    """
+    entries = manifest()[which]["frames"]
+    wanted = [n for n in names(which) if keep is None or n in keep]
+    paths = {name: _place(name, folder) for name in wanted}
+    if which == "lco":
+        missing = {p.name: p for p in paths.values() if not p.exists()}
+        if missing:
+            with zipfile.ZipFile(io.BufferedReader(_Remote(LCO), 1 << 20)) as archive:
+                for member in archive.infolist():
+                    path = missing.get(member.filename.rsplit("/", 1)[-1])
+                    if path is not None:
+                        path.parent.mkdir(parents=True, exist_ok=True)
+                        part = path.with_name(path.name + ".part")
+                        part.write_bytes(archive.read(member))
+                        part.replace(path)
+        return list(paths.values())
+    for name, path in paths.items():
+        entry = entries[name.split("/")[1]]
+        if entry["exposure"].startswith("OMEGA"):
+            _unpack(fetch(ESO + entry["exposure"], path))
+        else:
+            cut = quote(f"[{entry['extension']}]")
+            fetch(f"{CADC}{entry['exposure']}.fits.fz?SUB={cut}", path)
+    return list(paths.values())
+
+
+def load(name: str, folder: Path) -> Frame:
+    """One frame with its labels, from a folder that :func:`stage` has filled."""
+    which, key = name.split("/")
+    entry = manifest()[which]["frames"][key]
+    path = str(_place(name, folder))
+    if which == "lco":
+        return _las_cumbres(name, path, entry["frame"])
+    if entry["exposure"].startswith("OMEGA"):
+        return _omegacam(name, path, entry["extension"])
+    return _megacam(name, path)
+
+
+def _labels(name: str, shape, corner: tuple[int, int]) -> dict:
+    """The labels of a detector whose first pixel is the ``corner`` (column, row) of the
+    file: those of its pixels, or its trails."""
+    which, key = name.split("/")
+    if which.startswith("trails"):
+        entry = manifest()[which]["frames"][key]
+        return _trails(which, entry["exposure"], entry["extension"], corner)
+    path = CAMPAIGN / "labels" / f"{name.replace('/', '_')}.npz"
+    with np.load(path) as file:
+        star = np.unpackbits(file["star"], axis=1, count=shape[1]).astype(bool)
+        return {"label": file["label"], "star": star}
+
+
+def _megacam(name: str, path: str) -> Frame:
+    import torchfits
+
+    header = torchfits.read_header(path, hdu=1)
+    image = torchfits.read(path, hdu=1).float()[MEGACAM].contiguous().numpy()
+    return Frame(
+        name,
+        image,
+        gain=float(header.get("GAIN", 1.6)),
+        read_noise=float(header.get("RDNOISE", 5)),
+        full=0.95 * float(header.get("SATURATE", 65000)),
+        amplifiers=MEGACAM_AMPLIFIERS,
+        **_labels(name, image.shape, (MEGACAM[1].start, 0)),
+    )
+
+
+def _omegacam(name: str, path: str, number: int) -> Frame:
+    import torchfits
+
+    header = torchfits.read_header(path, hdu=number)
+    raw = torchfits.read(path, hdu=number).float().numpy()
+    bias = np.median(raw[:, OMEGACAM_BIAS])
+    left, first = 48, 100 * ((number - 1) // 8 % 2)
+    height, width = OMEGACAM_SHAPE
+    image = raw[first : first + height, left : left + width] - bias
+    return Frame(
+        name,
+        np.ascontiguousarray(image),
+        gain=float(header["ESO DET OUT1 CONAD"]),
+        read_noise=float(header.get("ESO DET OUT1 RON") or 5),
+        full=60000.0 - float(bias),
+        amplifiers=((0, width),),
+        **_labels(name, image.shape, (left, first)),
+    )
+
+
+def _las_cumbres(name: str, path: str, number: int) -> Frame:
+    """One of the exposures of a file of the Las Cumbres set, which come aligned: first the
+    images, then their cosmic rays, then what is to be ignored and why."""
+    import torchfits
+
+    header = torchfits.read_header(path, hdu=number)
+
+    def read(hdu: int) -> np.ndarray:
+        return torchfits.read(path, hdu=hdu).numpy()
+
+    images = np.stack([read(k) for k in (1, 2, 3)]).astype(np.float32)
+    rays, ignored = read(5 + number), read(8 + number).astype(int)
+    image = images[number - 1]
+    gain = float(header["GAIN"])
+    steps = np.abs(np.diff(image, axis=1))
+    sky = 1.4826 / math.sqrt(2) * float(np.median(steps))  # noise of the sky
+    label = np.where(ignored > 0, 3, rays > 0).astype(np.uint8)
+    # The pixels round a hit, or round a hot pixel that the authors ignore, hold a little of
+    # its charge. They call these clean, we call them not sure, as in the other sets.
+    core = (rays > 0) | ((ignored & HOT_PIXEL) > 0)
+    label[(label == 0) & ndi.binary_dilation(core, np.ones((3, 3)))] = 2
+    # Stars show on all exposures alike.
+    level = images - np.median(images, axis=(1, 2), keepdims=True)
+    typical, here = np.median(level, 0), level[number - 1]
+    noise = sky**2 + np.clip(typical, 0, None) / gain + (0.1 * typical) ** 2
+    star = (ignored == SOURCE) & (typical > 8 * sky)
+    star &= np.abs(here - typical) < 3 * np.sqrt(noise)
+    return Frame(
+        name,
+        image,
+        gain=gain,
+        read_noise=float(header["RDNOISE"]),
+        full=0.95 * float(header["SATURATE"]),
+        amplifiers=((0, image.shape[1]),),
+        label=label,
+        star=star,
+    )
+
+
+def _trails(which: str, exposure: str, detector: int, corner: tuple[int, int]) -> dict:
+    """The trails that were seen on a detector, in pixels of the cut image."""
+    found = {"trail": [], "unsure": []}
+    left, first = corner
+    with (CAMPAIGN / "trails.csv").open() as stream:
+        for row in csv.DictReader(stream):
+            place = row["set"], row["exposure"], int(row["ccd"])
+            if place != (which, exposure, detector):
+                continue
+            x0, y0, x1, y1 = (float(row[name]) for name in ("x0", "y0", "x1", "y1"))
+            size = float(row["fwhm"] or 5), float(row["snr"] or 0)
+            line = x0 - left, y0 - first, x1 - left, y1 - first
+            found[row["kind"]].append((*line, *size))
+    return {"trails": found["trail"], "unsure": found["unsure"]}
+
+
+def default_folder() -> Path:
+    """Where the frames are kept if no folder is given."""
+    root = os.environ.get("TORCHSKY_DEFECT_FRAMES", "~/.cache/torchsky-harness/defects")
+    return Path(root).expanduser()

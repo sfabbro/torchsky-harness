@@ -1,0 +1,110 @@
+# Finders of cosmic rays and of trails
+
+`benchmarks/bench_defects.py` asks `torchsky.experimental.defects.find_defects` and the public
+tools for the same frames, and judges all of them on the same labels.
+
+```sh
+pixi run defects-bench-bootstrap   # the public tools, into ~/.cache/torchsky-harness/defect-peers
+pixi run defects-bench rays --json-out benchmark_results/defects_rays.json
+pixi run defects-bench trails --json-out benchmark_results/defects_trails.json
+```
+
+The frames (9 GB) are fetched into `~/.cache/torchsky-harness/defects`. Every answer is kept in a
+small file under `benchmark_results/defects_<task>/<tool>/`, so a run goes on where it stopped, and
+`--part 0/8` to `--part 7/8` share the work between processes. `--tools`, `--sets` and `--like`
+choose a part of it, `--score-only` prints the tables again. The exit code is 1 if a required tool
+has no answer for a frame. MaxiMask, the OmegaCAM network and the fast Radon transform need minutes
+for a CCD on one core and are not required. All tools on all frames take about 70 core hours:
+`scripts/canfar/run_defects.sh` runs them in one CANFAR session.
+
+`TORCHSKY_DEFECT_PEERS` and `TORCHSKY_DEFECT_FRAMES` move the two folders.
+
+## Tools
+
+| tool | what it is | learned from | licence |
+| --- | --- | --- | --- |
+| `torchsky` | matched filters, a small network and rules, on the CPU | MegaCam cosmic rays | MIT |
+| `astroscrappy` | [L.A.Cosmic](https://doi.org/10.1086/323894), [fast version](https://github.com/astropy/astroscrappy) | | BSD-3 |
+| `lacosmic` | L.A.Cosmic, [version of L. Bradley](https://github.com/larrybradley/lacosmic) | | BSD-3 |
+| `deepcr-acs`, `deepcr-decam` | [deepCR](https://github.com/profjsb/deepCR), two of its models ([paper](https://arxiv.org/abs/1907.09500)) | Hubble ACS, DECam | BSD-3 |
+| `cosmic-conn` | [Cosmic-CoNN](https://github.com/cy-xu/cosmic-conn), ground model ([paper](https://arxiv.org/abs/2106.14922)) | Las Cumbres | GPL-3 |
+| `maximask` | [MaxiMask](https://github.com/mpaillassa/MaxiMask), classes CR and TRL ([paper](https://arxiv.org/abs/1907.08298)) | hits of dark frames of MegaCam, OmegaCAM, HSC, CFH12K and MOSAIC, added to images of MegaCam, DECam and HSC; trails that were simulated | MIT |
+| `findsat-mrt` | median Radon transform of [acstools](https://github.com/spacetelescope/acstools) | | BSD-3 |
+| `satdet` | edges and Hough transform of acstools | | BSD-3 |
+| `rubin-kht` | [`maskStreaks.py`](https://github.com/lsst/meas_algorithms) of the Rubin pipeline with its [kernel Hough transform](https://github.com/lsst/kht) | | GPL-3 |
+| `asta` | [ASTA](https://github.com/FiorenSt/ASTA), a U-Net and a Hough transform | MeerLICHT | Apache-2.0 |
+| `odle` | [network of Rachith and others](https://github.com/elisabethrachith/odle), line detector and classifier | OmegaCAM | MIT |
+| `pyradon` | [fast Radon transform](https://github.com/guynir42/pyradon) of Nir and others ([paper](https://doi.org/10.3847/1538-3881/aaddff)) | | cite the paper |
+| `astride` | [ASTRiDE](https://github.com/dwkim78/ASTRiDE), contours and their shapes | | MIT |
+| `weightmask` | [weightmask](https://github.com/astroai/weightmask), streak bit | | MIT |
+
+Tools under the GPL are run for the comparison only. Nothing of them, and nothing learned from their
+answers, goes into torchsky.
+
+Every tool runs with its defaults, on one thread and without a GPU. Some were made for other
+images, and got these prepared, see the texts in `benchmarks/_defect_tools.py`:
+
+- Rubin's search runs on difference images and pyradon on images without stars. Both get the image
+  in units of its noise without round sources, which costs them the trail where it crosses a star.
+- findsat-mrt gets bins of 2 pixels and full wells left out, as in its wrapper for ACS.
+- ASTA needs whole patches of 528 pixels, so the image is filled up with its median.
+- A tool that needs more than 15 minutes for a frame has found nothing there (`--limit`). ASTRiDE
+  does that where a field is crowded.
+
+torchsky searches each CCD alone here. Its search across the CCDs of one exposure, `link_trails`,
+finds more, but no other tool has one.
+
+Not compared: [WeightWatcher](https://www.astromatic.net/software/weightwatcher/) merges masks that
+others made and finds nothing itself. The networks of
+[Chen and others](https://arxiv.org/abs/2509.16771) and of
+[StreakMind](https://arxiv.org/abs/2605.03429) for trails, and
+[the one for the space telescope CSST](https://arxiv.org/abs/2511.01524) for cosmic rays, have no
+public weights.
+
+## Frames and labels
+
+`campaigns/defects/frames.json` lists them, all public.
+
+| set | frames | labels | whose home ground |
+| --- | ---: | --- | --- |
+| `megacam` | 19 CCDs of CFHT MegaCam | cosmic rays, from repeated exposures of one field | torchsky, MaxiMask |
+| `omegacam` | 35 CCDs of OmegaCAM | the same | MaxiMask |
+| `lco` | 43 frames of Las Cumbres telescopes of 0.4, 1 and 2 m | cosmic rays, by [Xu and others](https://zenodo.org/records/5034763) (CC BY 2.0), their test set | cosmic-conn |
+| `trails-known` | 57 CCDs of MegaCam with 61 pieces of trails | by eye, before torchsky had a finder | torchsky was tuned on them |
+| `trails-random` | 59 CCDs of MegaCam drawn at random, 16 pieces | by eye, with what torchsky marks in view | see below |
+| `trails-omegacam` | 52 CCDs of OmegaCAM with 55 pieces | by eye, by [Rachith and others](https://github.com/elisabethrachith/odle), every ninth of their exposures | odle, whose training set they come from |
+
+**Cosmic rays from repeats** (`megacam`, `omegacam`). Five exposures of one field follow each other.
+The other four, laid on the frame and scaled to it, give a median image. A pixel more than 5 sigma
+above that is hit, and so is one above 2.5 sigma that touches it. Sigma holds the noise of the sky
+and of the light, 12% of the local gradient and 4% of the light, for the seeing changes. What
+touches a hit without being hit, and what is above 3 sigma, is in doubt and counts neither way.
+Where fewer than three other exposures look, or a well is full, nothing is judged. So no tool had a
+part in the labels. The median image also tells which pixels hold the light of a star: a flag there
+costs photometry, and is counted apart.
+
+**Trails.** A line that a tool draws where no label is can be a trail that nobody saw. The report
+lists all of them under `unmatched`: look at them before calling them false. The random set was
+looked at with the marks of torchsky in view, so a faint trail that it misses may lack a label, but
+one that another tool finds would show up in that list. Lines that could be anything (stray light, a
+spike of diffraction) are labelled `unsure` and count neither way.
+
+## Scores
+
+Cosmic rays, over all judged pixels of a camera: the share of the hit pixels that is **found**, and
+the share of the flagged pixels that is hit (**pure**), both at the default threshold of the tool.
+The thresholds of the tools mean different things, so those that give a probability are also
+compared at the same point of their curves: how pure they are where they find 95% of the pixels, and
+how much they find where 95% of their flags are right. torchsky is asked again at nine thresholds for
+this, because its rules follow the network. A false hit is a group of flagged pixels that touches
+none that is hit or in doubt.
+
+Trails: a labelled piece counts as found when at least half of its centre line lies within 10
+pixels of what a tool marks, be it pixels or lines. A line matches no label when more than half of it
+is farther than 25 pixels from all of them. For tools that give a mask alone, a connected piece
+longer than 200 pixels is a line. "Masked off the trails" is the share of the image that a tool marks
+farther than 25 pixels from every label.
+
+Times are the median over the frames. They mean something only from a run with one process and nothing
+else on the machine.
+
