@@ -94,7 +94,7 @@ for set in rays:megacam rays:omegacam rays:lco trails:trails-known trails:trails
   running+=($!)
 done
 for job in "${running[@]}"; do wait "$job" || exit 10; done
-stage trails trails-omegacam || exit 10
+stage trails trails-omegacam,trails-omegacam-2 || exit 10
 
 work() { # work <processes>: reads lines of "task tools part"
   xargs -r -P "$1" -L 1 bash -c \

@@ -73,6 +73,7 @@ public weights.
 | `trails-known` | 57 CCDs of MegaCam with 61 pieces of trails | by eye, before torchsky had a finder | torchsky was tuned on them |
 | `trails-random` | 59 CCDs of MegaCam drawn at random, 16 pieces | by eye, with what torchsky marks in view | see below |
 | `trails-omegacam` | 52 CCDs of OmegaCAM with 55 pieces | by eye, by [Rachith and others](https://github.com/elisabethrachith/odle), every ninth of their exposures | odle, whose training set they come from |
+| `trails-omegacam-2` | 47 CCDs of OmegaCAM with 48 pieces | the same, every ninth from their fifth exposure on | odle |
 
 **Cosmic rays from repeats** (`megacam`, `omegacam`). Five exposures of one field follow each other.
 The other four, laid on the frame and scaled to it, give a median image. A pixel more than 5 sigma
