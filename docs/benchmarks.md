@@ -8,6 +8,8 @@ torchsky is benchmarked for both **correctness** and **throughput** against upst
 
 The [PSF benchmark guide](psf-benchmarks.md) lists the science cases, comparison software, measured fixtures and commands for scoring coverage.
 
+The [guide to the defect finders](defect-benchmarks.md) compares the search for cosmic rays and trails with thirteen public tools on labelled public frames.
+
 ## Optimization evidence program
 
 The harness-first optimization program is defined in

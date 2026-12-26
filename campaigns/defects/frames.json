@@ -1,0 +1,1092 @@
+{
+ "megacam": {
+  "about": "Cosmic rays on CCDs of CFHT MegaCam, labelled from repeated exposures of the same field. The network of torchsky learned from hits of this camera, on other exposures, and MaxiMask from hits on its dark frames.",
+  "frames": {
+   "844489p_04": {
+    "exposure": "844489p",
+    "extension": 4
+   },
+   "844489p_14": {
+    "exposure": "844489p",
+    "extension": 14
+   },
+   "844489p_23": {
+    "exposure": "844489p",
+    "extension": 23
+   },
+   "844489p_33": {
+    "exposure": "844489p",
+    "extension": 33
+   },
+   "844490p_04": {
+    "exposure": "844490p",
+    "extension": 4
+   },
+   "844490p_14": {
+    "exposure": "844490p",
+    "extension": 14
+   },
+   "844490p_23": {
+    "exposure": "844490p",
+    "extension": 23
+   },
+   "844490p_33": {
+    "exposure": "844490p",
+    "extension": 33
+   },
+   "844491p_04": {
+    "exposure": "844491p",
+    "extension": 4
+   },
+   "844491p_23": {
+    "exposure": "844491p",
+    "extension": 23
+   },
+   "844491p_33": {
+    "exposure": "844491p",
+    "extension": 33
+   },
+   "844492p_04": {
+    "exposure": "844492p",
+    "extension": 4
+   },
+   "844492p_14": {
+    "exposure": "844492p",
+    "extension": 14
+   },
+   "844492p_23": {
+    "exposure": "844492p",
+    "extension": 23
+   },
+   "844492p_33": {
+    "exposure": "844492p",
+    "extension": 33
+   },
+   "844493p_04": {
+    "exposure": "844493p",
+    "extension": 4
+   },
+   "844493p_14": {
+    "exposure": "844493p",
+    "extension": 14
+   },
+   "844493p_23": {
+    "exposure": "844493p",
+    "extension": 23
+   },
+   "844493p_33": {
+    "exposure": "844493p",
+    "extension": 33
+   }
+  }
+ },
+ "omegacam": {
+  "about": "Cosmic rays on CCDs of OmegaCAM at the VST, labelled from repeated exposures of the same field. MaxiMask learned from hits of this camera, on dark frames; no other tool did.",
+  "frames": {
+   "0_01": {
+    "exposure": "OMEGA.2014-01-28T04:00:13.327",
+    "extension": 1
+   },
+   "0_06": {
+    "exposure": "OMEGA.2014-01-28T04:00:13.327",
+    "extension": 6
+   },
+   "0_16": {
+    "exposure": "OMEGA.2014-01-28T04:00:13.327",
+    "extension": 16
+   },
+   "0_17": {
+    "exposure": "OMEGA.2014-01-28T04:00:13.327",
+    "extension": 17
+   },
+   "0_22": {
+    "exposure": "OMEGA.2014-01-28T04:00:13.327",
+    "extension": 22
+   },
+   "0_27": {
+    "exposure": "OMEGA.2014-01-28T04:00:13.327",
+    "extension": 27
+   },
+   "0_32": {
+    "exposure": "OMEGA.2014-01-28T04:00:13.327",
+    "extension": 32
+   },
+   "1_01": {
+    "exposure": "OMEGA.2014-01-28T04:06:57.698",
+    "extension": 1
+   },
+   "1_06": {
+    "exposure": "OMEGA.2014-01-28T04:06:57.698",
+    "extension": 6
+   },
+   "1_16": {
+    "exposure": "OMEGA.2014-01-28T04:06:57.698",
+    "extension": 16
+   },
+   "1_17": {
+    "exposure": "OMEGA.2014-01-28T04:06:57.698",
+    "extension": 17
+   },
+   "1_22": {
+    "exposure": "OMEGA.2014-01-28T04:06:57.698",
+    "extension": 22
+   },
+   "1_27": {
+    "exposure": "OMEGA.2014-01-28T04:06:57.698",
+    "extension": 27
+   },
+   "1_32": {
+    "exposure": "OMEGA.2014-01-28T04:06:57.698",
+    "extension": 32
+   },
+   "2_01": {
+    "exposure": "OMEGA.2014-01-28T04:13:42.108",
+    "extension": 1
+   },
+   "2_06": {
+    "exposure": "OMEGA.2014-01-28T04:13:42.108",
+    "extension": 6
+   },
+   "2_16": {
+    "exposure": "OMEGA.2014-01-28T04:13:42.108",
+    "extension": 16
+   },
+   "2_17": {
+    "exposure": "OMEGA.2014-01-28T04:13:42.108",
+    "extension": 17
+   },
+   "2_22": {
+    "exposure": "OMEGA.2014-01-28T04:13:42.108",
+    "extension": 22
+   },
+   "2_27": {
+    "exposure": "OMEGA.2014-01-28T04:13:42.108",
+    "extension": 27
+   },
+   "2_32": {
+    "exposure": "OMEGA.2014-01-28T04:13:42.108",
+    "extension": 32
+   },
+   "3_01": {
+    "exposure": "OMEGA.2014-01-28T04:20:26.370",
+    "extension": 1
+   },
+   "3_06": {
+    "exposure": "OMEGA.2014-01-28T04:20:26.370",
+    "extension": 6
+   },
+   "3_16": {
+    "exposure": "OMEGA.2014-01-28T04:20:26.370",
+    "extension": 16
+   },
+   "3_17": {
+    "exposure": "OMEGA.2014-01-28T04:20:26.370",
+    "extension": 17
+   },
+   "3_22": {
+    "exposure": "OMEGA.2014-01-28T04:20:26.370",
+    "extension": 22
+   },
+   "3_27": {
+    "exposure": "OMEGA.2014-01-28T04:20:26.370",
+    "extension": 27
+   },
+   "3_32": {
+    "exposure": "OMEGA.2014-01-28T04:20:26.370",
+    "extension": 32
+   },
+   "4_01": {
+    "exposure": "OMEGA.2014-01-28T04:27:10.901",
+    "extension": 1
+   },
+   "4_06": {
+    "exposure": "OMEGA.2014-01-28T04:27:10.901",
+    "extension": 6
+   },
+   "4_16": {
+    "exposure": "OMEGA.2014-01-28T04:27:10.901",
+    "extension": 16
+   },
+   "4_17": {
+    "exposure": "OMEGA.2014-01-28T04:27:10.901",
+    "extension": 17
+   },
+   "4_22": {
+    "exposure": "OMEGA.2014-01-28T04:27:10.901",
+    "extension": 22
+   },
+   "4_27": {
+    "exposure": "OMEGA.2014-01-28T04:27:10.901",
+    "extension": 27
+   },
+   "4_32": {
+    "exposure": "OMEGA.2014-01-28T04:27:10.901",
+    "extension": 32
+   }
+  }
+ },
+ "lco": {
+  "about": "Cosmic rays on frames of the test set of Las Cumbres Observatory (Xu and others 2021, doi 10.5281/zenodo.5034763, CC BY 2.0), with the labels of its authors. Cosmic-CoNN learned from the training set of the same telescopes.",
+  "frames": {
+   "coj0m403-kb24-20190515-0123-e91": {
+    "file": "coj0m403-kb24-20190515-0123-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "coj1m003-fa11-20190509-0073-e91": {
+    "file": "coj1m003-fa11-20190509-0073-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "coj2m002-fs01-20190429-0066-e91": {
+    "file": "coj2m002-fs01-20190429-0066-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "coj2m002-fs01-20190526-0104-e91": {
+    "file": "coj2m002-fs01-20190526-0104-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "coj2m002-fs01-20190626-0060-e91": {
+    "file": "coj2m002-fs01-20190626-0060-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "coj2m002-fs01-20190828-0115-e91": {
+    "file": "coj2m002-fs01-20190828-0115-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "coj2m002-fs01-20190924-0086-e91": {
+    "file": "coj2m002-fs01-20190924-0086-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "coj2m002-fs01-20191021-0118-e91": {
+    "file": "coj2m002-fs01-20191021-0118-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt0m407-kb84-20190708-0180-e91": {
+    "file": "cpt0m407-kb84-20190708-0180-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt0m407-kb84-20190725-0385-e91": {
+    "file": "cpt0m407-kb84-20190725-0385-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt0m407-kb84-20190804-0111-e91": {
+    "file": "cpt0m407-kb84-20190804-0111-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt0m407-kb84-20190901-0118-e91": {
+    "file": "cpt0m407-kb84-20190901-0118-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt0m407-kb84-20191006-0124-e91": {
+    "file": "cpt0m407-kb84-20191006-0124-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt1m010-fa16-20181228-0010-e91": {
+    "file": "cpt1m010-fa16-20181228-0010-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt1m010-fa16-20190305-0212-e91": {
+    "file": "cpt1m010-fa16-20190305-0212-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt1m013-fa14-20190926-0065-e91": {
+    "file": "cpt1m013-fa14-20190926-0065-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20181101-0165-e91": {
+    "file": "elp1m008-fa05-20181101-0165-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20190326-0046-e91": {
+    "file": "elp1m008-fa05-20190326-0046-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20190401-0189-e91": {
+    "file": "elp1m008-fa05-20190401-0189-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20190407-0065-e91": {
+    "file": "elp1m008-fa05-20190407-0065-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20190426-0204-e91": {
+    "file": "elp1m008-fa05-20190426-0204-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20190501-0078-e91": {
+    "file": "elp1m008-fa05-20190501-0078-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20190503-0068-e91": {
+    "file": "elp1m008-fa05-20190503-0068-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20190928-0096-e91": {
+    "file": "elp1m008-fa05-20190928-0096-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "lsc0m412-kb26-20190304-0236-e91": {
+    "file": "lsc0m412-kb26-20190304-0236-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "lsc1m004-fa03-20181208-0317-e91": {
+    "file": "lsc1m004-fa03-20181208-0317-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "lsc1m005-fa15-20190104-0089-e91": {
+    "file": "lsc1m005-fa15-20190104-0089-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "lsc1m005-fa15-20190629-0271-e91": {
+    "file": "lsc1m005-fa15-20190629-0271-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg0m404-kb82-20190423-0182-e91": {
+    "file": "ogg0m404-kb82-20190423-0182-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg0m404-kb82-20190425-0217-e91": {
+    "file": "ogg0m404-kb82-20190425-0217-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg0m406-kb27-20190508-0121-e91": {
+    "file": "ogg0m406-kb27-20190508-0121-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg0m406-kb27-20190715-0116-e91": {
+    "file": "ogg0m406-kb27-20190715-0116-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg2m001-fs02-20181204-0071-e91": {
+    "file": "ogg2m001-fs02-20181204-0071-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg2m001-fs02-20190103-0434-e91": {
+    "file": "ogg2m001-fs02-20190103-0434-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg2m001-fs02-20190313-0052-e91": {
+    "file": "ogg2m001-fs02-20190313-0052-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg2m001-fs02-20190704-0098-e91": {
+    "file": "ogg2m001-fs02-20190704-0098-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg2m001-fs02-20190803-0046-e91": {
+    "file": "ogg2m001-fs02-20190803-0046-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg2m001-fs02-20190926-0036-e91": {
+    "file": "ogg2m001-fs02-20190926-0036-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg2m001-fs02-20191007-0107-e91": {
+    "file": "ogg2m001-fs02-20191007-0107-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "tfn0m414-kb25-20190108-0221-e91": {
+    "file": "tfn0m414-kb25-20190108-0221-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "tfn0m414-kb25-20190127-0241-e91": {
+    "file": "tfn0m414-kb25-20190127-0241-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "tfn0m414-kb25-20190508-0197-e91": {
+    "file": "tfn0m414-kb25-20190508-0197-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "tfn0m414-kb81-20190929-0111-e91": {
+    "file": "tfn0m414-kb81-20190929-0111-e91_11frms_masks.fits",
+    "frame": 1
+   }
+  }
+ },
+ "trails-known": {
+  "about": "CCDs of CFHT MegaCam with trails that were labelled for weightmask before torchsky had a finder.",
+  "frames": {
+   "2781439p_10": {
+    "exposure": "2781439p",
+    "extension": 10
+   },
+   "2781439p_19": {
+    "exposure": "2781439p",
+    "extension": 19
+   },
+   "2781439p_20": {
+    "exposure": "2781439p",
+    "extension": 20
+   },
+   "2781439p_21": {
+    "exposure": "2781439p",
+    "extension": 21
+   },
+   "2781439p_31": {
+    "exposure": "2781439p",
+    "extension": 31
+   },
+   "2781439p_32": {
+    "exposure": "2781439p",
+    "extension": 32
+   },
+   "2781439p_33": {
+    "exposure": "2781439p",
+    "extension": 33
+   },
+   "2781439p_37": {
+    "exposure": "2781439p",
+    "extension": 37
+   },
+   "2785842p_18": {
+    "exposure": "2785842p",
+    "extension": 18
+   },
+   "2785842p_26": {
+    "exposure": "2785842p",
+    "extension": 26
+   },
+   "2785842p_27": {
+    "exposure": "2785842p",
+    "extension": 27
+   },
+   "2785842p_34": {
+    "exposure": "2785842p",
+    "extension": 34
+   },
+   "2785842p_35": {
+    "exposure": "2785842p",
+    "extension": 35
+   },
+   "2785842p_38": {
+    "exposure": "2785842p",
+    "extension": 38
+   },
+   "3015869p_07": {
+    "exposure": "3015869p",
+    "extension": 7
+   },
+   "3015869p_15": {
+    "exposure": "3015869p",
+    "extension": 15
+   },
+   "3015869p_24": {
+    "exposure": "3015869p",
+    "extension": 24
+   },
+   "3015869p_32": {
+    "exposure": "3015869p",
+    "extension": 32
+   },
+   "3015869p_33": {
+    "exposure": "3015869p",
+    "extension": 33
+   },
+   "3015877p_10": {
+    "exposure": "3015877p",
+    "extension": 10
+   },
+   "3015877p_19": {
+    "exposure": "3015877p",
+    "extension": 19
+   },
+   "3015877p_20": {
+    "exposure": "3015877p",
+    "extension": 20
+   },
+   "3015877p_21": {
+    "exposure": "3015877p",
+    "extension": 21
+   },
+   "3015877p_22": {
+    "exposure": "3015877p",
+    "extension": 22
+   },
+   "3015877p_31": {
+    "exposure": "3015877p",
+    "extension": 31
+   },
+   "3015877p_32": {
+    "exposure": "3015877p",
+    "extension": 32
+   },
+   "3015877p_33": {
+    "exposure": "3015877p",
+    "extension": 33
+   },
+   "3092612p_02": {
+    "exposure": "3092612p",
+    "extension": 2
+   },
+   "3092612p_03": {
+    "exposure": "3092612p",
+    "extension": 3
+   },
+   "3092612p_04": {
+    "exposure": "3092612p",
+    "extension": 4
+   },
+   "3092612p_05": {
+    "exposure": "3092612p",
+    "extension": 5
+   },
+   "3092612p_06": {
+    "exposure": "3092612p",
+    "extension": 6
+   },
+   "3092612p_07": {
+    "exposure": "3092612p",
+    "extension": 7
+   },
+   "3092612p_08": {
+    "exposure": "3092612p",
+    "extension": 8
+   },
+   "3092612p_09": {
+    "exposure": "3092612p",
+    "extension": 9
+   },
+   "3092612p_18": {
+    "exposure": "3092612p",
+    "extension": 18
+   },
+   "3092612p_22": {
+    "exposure": "3092612p",
+    "extension": 22
+   },
+   "3092612p_23": {
+    "exposure": "3092612p",
+    "extension": 23
+   },
+   "3092612p_33": {
+    "exposure": "3092612p",
+    "extension": 33
+   },
+   "3092612p_34": {
+    "exposure": "3092612p",
+    "extension": 34
+   },
+   "3092612p_35": {
+    "exposure": "3092612p",
+    "extension": 35
+   },
+   "3092612p_36": {
+    "exposure": "3092612p",
+    "extension": 36
+   },
+   "3092612p_38": {
+    "exposure": "3092612p",
+    "extension": 38
+   },
+   "831147p_04": {
+    "exposure": "831147p",
+    "extension": 4
+   },
+   "831147p_05": {
+    "exposure": "831147p",
+    "extension": 5
+   },
+   "831147p_06": {
+    "exposure": "831147p",
+    "extension": 6
+   },
+   "831147p_07": {
+    "exposure": "831147p",
+    "extension": 7
+   },
+   "831147p_08": {
+    "exposure": "831147p",
+    "extension": 8
+   },
+   "831147p_09": {
+    "exposure": "831147p",
+    "extension": 9
+   },
+   "831147p_10": {
+    "exposure": "831147p",
+    "extension": 10
+   },
+   "831147p_11": {
+    "exposure": "831147p",
+    "extension": 11
+   },
+   "831147p_12": {
+    "exposure": "831147p",
+    "extension": 12
+   },
+   "931329p_01": {
+    "exposure": "931329p",
+    "extension": 1
+   },
+   "931329p_02": {
+    "exposure": "931329p",
+    "extension": 2
+   },
+   "931329p_03": {
+    "exposure": "931329p",
+    "extension": 3
+   },
+   "931329p_04": {
+    "exposure": "931329p",
+    "extension": 4
+   },
+   "931329p_05": {
+    "exposure": "931329p",
+    "extension": 5
+   }
+  }
+ },
+ "trails-random": {
+  "about": "CCDs of CFHT MegaCam drawn at random. All CCDs were looked at together with what the finder of torchsky marks, so trails that it misses may lack a label: look at lines without a label before calling them false.",
+  "frames": {
+   "1630707p_14": {
+    "exposure": "1630707p",
+    "extension": 14
+   },
+   "1631787p_06": {
+    "exposure": "1631787p",
+    "extension": 6
+   },
+   "1657087p_34": {
+    "exposure": "1657087p",
+    "extension": 34
+   },
+   "1853337p_05": {
+    "exposure": "1853337p",
+    "extension": 5
+   },
+   "1918267p_30": {
+    "exposure": "1918267p",
+    "extension": 30
+   },
+   "1925397p_18": {
+    "exposure": "1925397p",
+    "extension": 18
+   },
+   "1927567p_22": {
+    "exposure": "1927567p",
+    "extension": 22
+   },
+   "1928097p_26": {
+    "exposure": "1928097p",
+    "extension": 26
+   },
+   "1938477p_09": {
+    "exposure": "1938477p",
+    "extension": 9
+   },
+   "2007107p_11": {
+    "exposure": "2007107p",
+    "extension": 11
+   },
+   "2007307p_33": {
+    "exposure": "2007307p",
+    "extension": 33
+   },
+   "2078847p_19": {
+    "exposure": "2078847p",
+    "extension": 19
+   },
+   "2091107p_24": {
+    "exposure": "2091107p",
+    "extension": 24
+   },
+   "2158897p_08": {
+    "exposure": "2158897p",
+    "extension": 8
+   },
+   "2166447p_12": {
+    "exposure": "2166447p",
+    "extension": 12
+   },
+   "2170777p_27": {
+    "exposure": "2170777p",
+    "extension": 27
+   },
+   "2236637p_29": {
+    "exposure": "2236637p",
+    "extension": 29
+   },
+   "2237177p_31": {
+    "exposure": "2237177p",
+    "extension": 31
+   },
+   "2295927p_22": {
+    "exposure": "2295927p",
+    "extension": 22
+   },
+   "2299597p_34": {
+    "exposure": "2299597p",
+    "extension": 34
+   },
+   "2300777p_35": {
+    "exposure": "2300777p",
+    "extension": 35
+   },
+   "2328187p_08": {
+    "exposure": "2328187p",
+    "extension": 8
+   },
+   "2365107p_14": {
+    "exposure": "2365107p",
+    "extension": 14
+   },
+   "2365137p_03": {
+    "exposure": "2365137p",
+    "extension": 3
+   },
+   "2365337p_24": {
+    "exposure": "2365337p",
+    "extension": 24
+   },
+   "2424107p_35": {
+    "exposure": "2424107p",
+    "extension": 35
+   },
+   "2428197p_15": {
+    "exposure": "2428197p",
+    "extension": 15
+   },
+   "2428647p_12": {
+    "exposure": "2428647p",
+    "extension": 12
+   },
+   "2428727p_34": {
+    "exposure": "2428727p",
+    "extension": 34
+   },
+   "2452447p_19": {
+    "exposure": "2452447p",
+    "extension": 19
+   },
+   "2480727p_15": {
+    "exposure": "2480727p",
+    "extension": 15
+   },
+   "2490997p_12": {
+    "exposure": "2490997p",
+    "extension": 12
+   },
+   "2514917p_14": {
+    "exposure": "2514917p",
+    "extension": 14
+   },
+   "2570787p_27": {
+    "exposure": "2570787p",
+    "extension": 27
+   },
+   "2575657p_08": {
+    "exposure": "2575657p",
+    "extension": 8
+   },
+   "2604477p_07": {
+    "exposure": "2604477p",
+    "extension": 7
+   },
+   "2605187p_34": {
+    "exposure": "2605187p",
+    "extension": 34
+   },
+   "2616637p_12": {
+    "exposure": "2616637p",
+    "extension": 12
+   },
+   "2635957p_27": {
+    "exposure": "2635957p",
+    "extension": 27
+   },
+   "2761467p_32": {
+    "exposure": "2761467p",
+    "extension": 32
+   },
+   "2770927p_26": {
+    "exposure": "2770927p",
+    "extension": 26
+   },
+   "2772137p_09": {
+    "exposure": "2772137p",
+    "extension": 9
+   },
+   "724377p_01": {
+    "exposure": "724377p",
+    "extension": 1
+   },
+   "733367p_19": {
+    "exposure": "733367p",
+    "extension": 19
+   },
+   "739567p_19": {
+    "exposure": "739567p",
+    "extension": 19
+   },
+   "754107p_21": {
+    "exposure": "754107p",
+    "extension": 21
+   },
+   "836087p_23": {
+    "exposure": "836087p",
+    "extension": 23
+   },
+   "850347p_04": {
+    "exposure": "850347p",
+    "extension": 4
+   },
+   "860457p_29": {
+    "exposure": "860457p",
+    "extension": 29
+   },
+   "874597p_14": {
+    "exposure": "874597p",
+    "extension": 14
+   },
+   "890577p_22": {
+    "exposure": "890577p",
+    "extension": 22
+   },
+   "905867p_34": {
+    "exposure": "905867p",
+    "extension": 34
+   },
+   "917967p_02": {
+    "exposure": "917967p",
+    "extension": 2
+   },
+   "935017p_30": {
+    "exposure": "935017p",
+    "extension": 30
+   },
+   "963187p_30": {
+    "exposure": "963187p",
+    "extension": 30
+   },
+   "979397p_04": {
+    "exposure": "979397p",
+    "extension": 4
+   },
+   "987737p_03": {
+    "exposure": "987737p",
+    "extension": 3
+   },
+   "995227p_34": {
+    "exposure": "995227p",
+    "extension": 34
+   },
+   "996617p_18": {
+    "exposure": "996617p",
+    "extension": 18
+   }
+  }
+ },
+ "trails-omegacam": {
+  "about": "CCDs of OmegaCAM at the VST with the trails that Rachith and others (2026) labelled by eye to train their network (annotations.json of their repository, MIT licence): those of every ninth of their 99 exposures.",
+  "frames": {
+   "2011-04-14T05:54:03_32": {
+    "exposure": "OMEGA.2011-04-14T05:54:03.676",
+    "extension": 32
+   },
+   "2012-07-05T08:43:24_03": {
+    "exposure": "OMEGA.2012-07-05T08:43:24.507",
+    "extension": 3
+   },
+   "2012-07-05T08:43:24_07": {
+    "exposure": "OMEGA.2012-07-05T08:43:24.507",
+    "extension": 7
+   },
+   "2012-07-05T08:43:24_11": {
+    "exposure": "OMEGA.2012-07-05T08:43:24.507",
+    "extension": 11
+   },
+   "2012-07-05T08:43:24_15": {
+    "exposure": "OMEGA.2012-07-05T08:43:24.507",
+    "extension": 15
+   },
+   "2013-05-05T09:15:02_31": {
+    "exposure": "OMEGA.2013-05-05T09:15:02.235",
+    "extension": 31
+   },
+   "2013-12-21T01:37:26_24": {
+    "exposure": "OMEGA.2013-12-21T01:37:26.386",
+    "extension": 24
+   },
+   "2014-09-21T05:54:19_03": {
+    "exposure": "OMEGA.2014-09-21T05:54:19.229",
+    "extension": 3
+   },
+   "2016-01-28T01:19:30_02": {
+    "exposure": "OMEGA.2016-01-28T01:19:30.195",
+    "extension": 2
+   },
+   "2016-01-28T01:19:30_06": {
+    "exposure": "OMEGA.2016-01-28T01:19:30.195",
+    "extension": 6
+   },
+   "2016-01-28T01:19:30_10": {
+    "exposure": "OMEGA.2016-01-28T01:19:30.195",
+    "extension": 10
+   },
+   "2016-01-28T01:19:30_14": {
+    "exposure": "OMEGA.2016-01-28T01:19:30.195",
+    "extension": 14
+   },
+   "2016-11-10T01:22:53_05": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 5
+   },
+   "2016-11-10T01:22:53_06": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 6
+   },
+   "2016-11-10T01:22:53_07": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 7
+   },
+   "2016-11-10T01:22:53_08": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 8
+   },
+   "2016-11-10T01:22:53_12": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 12
+   },
+   "2016-11-10T01:22:53_25": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 25
+   },
+   "2016-11-10T01:22:53_26": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 26
+   },
+   "2016-11-10T01:22:53_27": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 27
+   },
+   "2016-11-10T01:22:53_28": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 28
+   },
+   "2016-11-10T01:22:53_32": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 32
+   },
+   "2018-02-08T05:17:13_05": {
+    "exposure": "OMEGA.2018-02-08T05:17:13.269",
+    "extension": 5
+   },
+   "2018-02-08T05:17:13_06": {
+    "exposure": "OMEGA.2018-02-08T05:17:13.269",
+    "extension": 6
+   },
+   "2018-02-08T05:17:13_07": {
+    "exposure": "OMEGA.2018-02-08T05:17:13.269",
+    "extension": 7
+   },
+   "2019-03-17T05:22:32_04": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 4
+   },
+   "2019-03-17T05:22:32_12": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 12
+   },
+   "2019-03-17T05:22:32_17": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 17
+   },
+   "2019-03-17T05:22:32_18": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 18
+   },
+   "2019-03-17T05:22:32_19": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 19
+   },
+   "2019-03-17T05:22:32_23": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 23
+   },
+   "2019-03-17T05:22:32_24": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 24
+   },
+   "2019-03-17T05:22:32_25": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 25
+   },
+   "2019-03-17T05:22:32_26": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 26
+   },
+   "2019-03-17T05:22:32_31": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 31
+   },
+   "2019-03-17T05:22:32_32": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 32
+   },
+   "2019-12-26T05:54:44_06": {
+    "exposure": "OMEGA.2019-12-26T05:54:44.503",
+    "extension": 6
+   },
+   "2019-12-26T05:54:44_07": {
+    "exposure": "OMEGA.2019-12-26T05:54:44.503",
+    "extension": 7
+   },
+   "2021-09-08T09:06:43_01": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 1
+   },
+   "2021-09-08T09:06:43_02": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 2
+   },
+   "2021-09-08T09:06:43_03": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 3
+   },
+   "2021-09-08T09:06:43_07": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 7
+   },
+   "2021-09-08T09:06:43_10": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 10
+   },
+   "2021-09-08T09:06:43_11": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 11
+   },
+   "2021-09-08T09:06:43_13": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 13
+   },
+   "2021-09-08T09:06:43_14": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 14
+   },
+   "2021-09-08T09:06:43_16": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 16
+   },
+   "2021-09-08T09:06:43_18": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 18
+   },
+   "2021-09-08T09:06:43_24": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 24
+   },
+   "2021-09-08T09:06:43_27": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 27
+   },
+   "2021-09-08T09:06:43_28": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 28
+   },
+   "2021-09-08T09:06:43_31": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 31
+   }
+  }
+ }
+}

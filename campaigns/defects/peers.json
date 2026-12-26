@@ -1,0 +1,44 @@
+{
+  "ASTA": {
+    "url": "https://github.com/FiorenSt/ASTA",
+    "commit": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d",
+    "licence": "Apache-2.0"
+  },
+  "ASTRiDE": {
+    "url": "https://github.com/dwkim78/ASTRiDE",
+    "commit": "8774e413419aec03c4a7bce4b6dd62921e81e158",
+    "licence": "MIT"
+  },
+  "odle": {
+    "url": "https://github.com/elisabethrachith/odle",
+    "commit": "fed58b721fa7d60940a4f692b880f9993ff71ee6",
+    "licence": "MIT",
+    "files": [
+      {
+        "name": "omegacam_detection_model.pth",
+        "url": "https://zenodo.org/api/records/18097841/files/omegacam_detection_model.pth/content",
+        "md5": "03901d3a1d4971c2d32f41e22a5cca9a"
+      },
+      {
+        "name": "omegacam_classification_model.pt",
+        "url": "https://zenodo.org/api/records/18097841/files/omegacam_classification_model.pt/content",
+        "md5": "c61f472b32f0e19e209c0018dced560e"
+      }
+    ]
+  },
+  "pyradon": {
+    "url": "https://github.com/guynir42/pyradon",
+    "commit": "6a1a43096b30ba99cdfea5593dc5cad0f35d36a3",
+    "licence": "see its README, cite Nir et al. 2018"
+  },
+  "kht": {
+    "url": "https://github.com/lsst/kht",
+    "commit": "af53c9a03438aac7f343f6e182f859d2c8c4f9c2",
+    "licence": "GPL-3.0"
+  },
+  "meas_algorithms": {
+    "url": "https://github.com/lsst/meas_algorithms",
+    "commit": "0b2f5f379837250f1b70acfd897e44d616a05b9f",
+    "licence": "GPL-3.0"
+  }
+}
