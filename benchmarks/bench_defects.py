@@ -111,7 +111,8 @@ def run(
     limit: int = 900,
 ) -> None:
     """Ask the tools for the frames that have no answer yet. A tool that fails on a frame
-    leaves its error behind, and is asked again in the next run."""
+    leaves its error behind, and is asked again in the next run. So is every tool if the
+    frame cannot be had."""
     for name in names:
         paths = {
             tool: _path(out, tool, name)
@@ -120,10 +121,16 @@ def run(
         }
         if not paths:
             continue
-        data.stage(name.split("/")[0], frames, keep=[name])
-        frame = data.load(name, frames)
+        frame: data.Frame | Exception
+        try:
+            data.stage(name.split("/")[0], frames, keep=[name])
+            frame = data.load(name, frames)
+        except Exception as error:
+            frame = error
         for tool, path in paths.items():
             try:
+                if isinstance(frame, Exception):
+                    raise frame
                 result = answer(task, tool, frame, limit)
             except Exception as error:
                 traceback.print_exc()

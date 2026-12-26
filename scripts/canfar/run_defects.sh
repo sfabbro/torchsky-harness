@@ -93,8 +93,9 @@ for set in rays:megacam rays:omegacam rays:lco trails:trails-known trails:trails
   stage "${set%%:*}" "${set#*:}" &
   running+=($!)
 done
-for job in "${running[@]}"; do wait "$job" || exit 10; done
-stage trails trails-omegacam,trails-omegacam-2 || exit 10
+missing="some frames are missing, the processes will ask for them again"
+for job in "${running[@]}"; do wait "$job" || echo "$missing"; done
+stage trails trails-omegacam,trails-omegacam-2 || echo "$missing"
 
 work() { # work <processes>: reads lines of "task tools part"
   xargs -r -P "$1" -L 1 bash -c \
