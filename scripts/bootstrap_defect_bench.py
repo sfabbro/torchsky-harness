@@ -48,6 +48,7 @@ PACKAGES = (
     "scikit-learn==1.10.0",
     "sgp4",
     "skyfield",
+    "tensorboardX==2.6.5",
 )
 
 

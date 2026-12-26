@@ -12,8 +12,9 @@ pixi run defects-bench trails --json-out benchmark_results/defects_trails.json
 The frames (9 GB) are fetched into `~/.cache/torchsky-harness/defects`. Every answer is kept in a
 small file under `benchmark_results/defects_<task>/<tool>/`, so a run goes on where it stopped, and
 `--part 0/8` to `--part 7/8` share the work between processes. `--tools`, `--sets` and `--like`
-choose a part of it, `--score-only` prints the tables again. The exit code is 1 if a required tool
-has no answer for a frame. MaxiMask, the OmegaCAM network and the fast Radon transform need minutes
+choose a part of it, `--score-only` prints the tables again. `--check` asks every tool about a
+small image of noise, to see in two minutes whether all are installed as they should be. The exit
+code is 1 if a required tool has no answer for a frame. MaxiMask, the OmegaCAM network and the fast Radon transform need minutes
 for a CCD on one core and are not required. All tools on all frames take about 70 core hours:
 `scripts/canfar/run_defects.sh` runs them in one CANFAR session.
 

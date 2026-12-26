@@ -779,7 +779,7 @@ TRAILS = {
     "astride": Tool(_astride, ("scikit-image",), ("ASTRiDE",)),
     "weightmask": Tool(_weightmask, ("weightmask",)),
     # These take minutes for one CCD of 2k x 4k on one core.
-    "odle": Tool(_odle, ("torch",), ("odle",), required=False),
+    "odle": Tool(_odle, ("torch", "tensorboardX"), ("odle",), required=False),
     "pyradon": Tool(_pyradon, ("sep",), ("pyradon",), required=False),
     "maximask": Tool(_maximask_trails, ("MaxiMask", "tensorflow"), required=False),
 }
