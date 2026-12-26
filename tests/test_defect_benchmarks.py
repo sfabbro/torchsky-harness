@@ -180,6 +180,26 @@ def test_a_run_goes_on_where_it_stopped(monkeypatch, tmp_path):
     assert (rows["hangs"]["trails_found"], rows["hangs"]["late"]) == (0, 1)
 
 
+def test_a_frame_that_cannot_be_fetched_stops_no_other(monkeypatch, tmp_path):
+    def stage(which, folder, keep):
+        if keep == ["trails-known/gone"]:
+            raise OSError("the archive is asleep")
+
+    frame = data.Frame("trails-known/here", np.zeros((9, 9)), 1, 1, 1, ((0, 9),))
+    tool = Tool(lambda _: (np.zeros((9, 9), bool), None))
+    monkeypatch.setitem(bench.TOOLS, "trails", {"tool": tool})
+    monkeypatch.setattr(data, "stage", stage)
+    monkeypatch.setattr(data, "load", lambda *args: frame)
+
+    names = ["trails-known/gone", "trails-known/here"]
+    bench.run("trails", ["tool"], names, tmp_path, tmp_path)
+
+    result = bench.report("trails", ["tool"], names, tmp_path)
+    (missing,) = result["missing"]
+    assert missing["frame"] == names[0] and "asleep" in missing["reason"]
+    assert result["scores"][0]["trails"] == 0
+
+
 def test_a_tool_that_is_not_there_says_so(monkeypatch, tmp_path):
     monkeypatch.setenv("TORCHSKY_DEFECT_PEERS", str(tmp_path))
     assert "not installed" in Tool(print, ("no-such-distribution",)).missing()
