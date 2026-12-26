@@ -17,6 +17,7 @@ import subprocess
 import sys
 import sysconfig
 import venv
+from collections.abc import Iterable
 from pathlib import Path
 
 from benchmarks import _defect_data as data
@@ -59,6 +60,14 @@ def _call(*command: str | Path, folder: Path | None = None) -> str:
     return done.stdout.strip()
 
 
+def build_on(python: Path, folders: Iterable[str | Path]) -> None:
+    """Let an environment see the packages in other folders, and what their ``.pth`` files
+    name, such as an editable installation of this repository."""
+    inside = "import sysconfig; print(sysconfig.get_path('purelib'))"
+    lines = [f"import site; site.addsitedir({str(place)!r})\n" for place in folders]
+    (Path(_call(python, "-c", inside)) / "beneath.pth").write_text("".join(lines))
+
+
 def environment(folder: Path) -> Path:
     """The Python of the environment that holds the packages."""
     python = folder / "venv" / "bin" / "python"
@@ -67,9 +76,7 @@ def environment(folder: Path) -> Path:
         if sys.prefix != sys.base_prefix:
             # Then the environment that runs this is virtual itself, and not the system's.
             ours = {sysconfig.get_path(kind) for kind in ("purelib", "platlib")}
-            inside = "import sysconfig; print(sysconfig.get_path('purelib'))"
-            path = Path(_call(python, "-c", inside)) / "beneath.pth"
-            path.write_text("\n".join(sorted(ours)) + "\n")
+            build_on(python, sorted(ours))
         # What is known of the installed torchsky stays readable from there.
         (folder / "venv" / RECORD_NAME).symlink_to(Path(sys.prefix) / RECORD_NAME)
     _call(python, "-m", "pip", "install", "-q", *PACKAGES)

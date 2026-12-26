@@ -2,8 +2,10 @@ from __future__ import annotations
 
 import csv
 import json
+import subprocess
 import sys
 import time
+import venv
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 
@@ -15,6 +17,7 @@ from benchmarks import _defect_scores as scores
 from benchmarks import _defect_tools as tools
 from benchmarks import bench_defects as bench
 from benchmarks._defect_tools import Tool
+from scripts import bootstrap_defect_bench as bootstrap
 
 
 def test_pixels_are_scored_at_every_threshold():
@@ -200,3 +203,22 @@ def test_negative_noise_of_a_low_sky_is_data(monkeypatch):
     tools._ours(data.Frame("lco/low", image, 1.0, 5.0, 6e4, ((0, 3),)))
 
     assert seen["mask"].tolist() == [[True, False, True]]
+
+
+def test_the_tools_see_an_editable_installation(tmp_path):
+    """What an environment beneath theirs only names in a ``.pth`` file counts too."""
+    code, beneath = tmp_path / "code", tmp_path / "beneath"
+    for folder in (code, beneath):
+        folder.mkdir()
+    (code / "only_here.py").write_text("place = 7\n")
+    (beneath / "editable.pth").write_text(
+        f"import sys; sys.path.append({str(code)!r})\n"
+    )
+    venv.create(tmp_path / "tools", with_pip=False)
+    python = tmp_path / "tools" / "bin" / "python"
+
+    bootstrap.build_on(python, [beneath])
+
+    said = "import only_here; print(only_here.place)"
+    done = subprocess.run([python, "-c", said], capture_output=True, text=True)
+    assert done.stdout.strip() == "7", done.stderr
