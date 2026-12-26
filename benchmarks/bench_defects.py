@@ -69,12 +69,17 @@ def _at_most(seconds: int):
 
 
 @cache
-def _warm(run: Callable, limit: int) -> None:
-    """Call a tool once on made-up noise, so that the time to load it is not counted."""
+def _warm(run: Callable, limit: int) -> str | None:
+    """Call a tool once on made-up noise, so that the time to load it is not counted. What
+    goes wrong is returned."""
     noise = np.random.default_rng(0).normal(1000, 20, (1056, 1056)).astype(np.float32)
     frame = data.Frame("noise/noise", noise, 1.5, 5.0, 60000.0, ((0, 1056),))
-    with contextlib.suppress(Exception), _at_most(limit):
-        run(frame)
+    try:
+        with _at_most(limit):
+            run(frame)
+    except Exception as error:
+        return repr(error)[:400]
+    return None
 
 
 def answer(task: str, tool: str, frame: data.Frame, limit: int) -> dict:
@@ -142,6 +147,15 @@ def run(
             print(
                 f"{name:42s} {tool:14s} {result.get('seconds', 0):7.1f} s", flush=True
             )
+
+
+def check(task: str, tools: list[str], limit: int = 900) -> dict[str, str]:
+    """The tools that cannot answer here, and why. It takes a minute, a campaign hours."""
+    chosen = {tool: TOOLS[task][tool] for tool in tools}
+    said = {
+        tool: one.missing() or _warm(one.run, limit) for tool, one in chosen.items()
+    }
+    return {tool: why for tool, why in said.items() if why}
 
 
 def _path(out: Path, tool: str, name: str) -> Path:
@@ -250,6 +264,9 @@ def main(argv: list[str] | None = None) -> int:
         "--limit", type=int, default=900, help="seconds for one tool on one frame"
     )
     parser.add_argument(
+        "--check", action="store_true", help="only see whether each tool answers at all"
+    )
+    parser.add_argument(
         "--stage-only", action="store_true", help="fetch the frames, ask nobody"
     )
     parser.add_argument("--score-only", action="store_true")
@@ -266,6 +283,11 @@ def main(argv: list[str] | None = None) -> int:
         for name in data.names(which)
         if any(part in name for part in args.like.split(","))
     ]
+    if args.check:
+        silent = check(args.task, tools, args.limit)
+        said = [f"{tool}: {why}" for tool, why in silent.items()]
+        print("\n".join(said) or "all tools answer")
+        return int(bool(silent))
     if args.stage_only:
         for which in sets:
             data.stage(which, args.frames, keep=names)

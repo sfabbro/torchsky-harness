@@ -210,6 +210,24 @@ def test_a_tool_that_is_not_there_says_so(monkeypatch, tmp_path):
     assert set(tool.versions()) == {"numpy", "ASTA"}
 
 
+def test_a_tool_that_cannot_answer_is_told_from_the_others(monkeypatch, capsys):
+    def broken(frame):
+        raise ModuleNotFoundError("No module named 'forgotten'")
+
+    chosen = {
+        "good": Tool(lambda frame: (frame.image > np.inf, [])),
+        "broken": Tool(broken),
+        "absent": Tool(print, ("no-such-distribution",)),
+    }
+    monkeypatch.setitem(bench.TOOLS, "trails", chosen)
+
+    assert bench.main(["trails", "--check"]) == 1
+    said = capsys.readouterr().out.splitlines()
+    assert [line.split(":")[0] for line in said] == ["broken", "absent"]
+    assert "forgotten" in said[0] and "not installed" in said[1]
+    assert bench.main(["trails", "--check", "--tools", "good"]) == 0
+
+
 def test_negative_noise_of_a_low_sky_is_data(monkeypatch):
     seen = {}
 

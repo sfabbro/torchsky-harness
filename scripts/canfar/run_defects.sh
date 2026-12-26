@@ -22,6 +22,7 @@
 #                says, which may be those of the whole machine)
 #   MAXIMASK     how many of them run MaxiMask, with 5 GB each (default: a third)
 #   TOOLS_RAYS, TOOLS_TRAILS   comma lists (default: all tools; empty for none)
+#   TIMED_TOOLS_RAYS, TIMED_TOOLS_TRAILS   those that are timed (default: the same)
 #   LIKE         only frames whose name holds this
 #   TIMING       0 to leave out the last part, where one process runs alone (default 1)
 #   TORCH_VERSION, TORCHFITS_SPEC   (default 2.14.0, torchfits==1.4.1)
@@ -36,6 +37,8 @@ CORES=${CORES:-$(nproc)}
 MAXIMASK=${MAXIMASK:-$(((CORES + 2) / 3))}
 TOOLS_RAYS=${TOOLS_RAYS-torchsky,astroscrappy,lacosmic,deepcr-acs,deepcr-decam,cosmic-conn,maximask}
 TOOLS_TRAILS=${TOOLS_TRAILS-odle,pyradon,astride,findsat-mrt,torchsky,satdet,rubin-kht,asta,weightmask,maximask}
+TIMED_TOOLS_RAYS=${TIMED_TOOLS_RAYS-$TOOLS_RAYS}
+TIMED_TOOLS_TRAILS=${TIMED_TOOLS_TRAILS-$TOOLS_TRAILS}
 LIKE=${LIKE:-}
 # One frame of every camera, for the times of the tools with nothing else running.
 TIMED_RAYS=${TIMED_RAYS-megacam/844489p_04,omegacam/0_16,coj0m403-kb24-20190515-0123,coj1m003-fa11-20190509-0073,coj2m002-fs01-20190429-0066}
@@ -85,6 +88,10 @@ if [ -z "${RUN_PYTHON:-}" ]; then
   "$RUN_PYTHON" -m scripts.bootstrap_defect_bench || exit 8
   "$TORCHSKY_DEFECT_PEERS/venv/bin/python" -m pip freeze > "$OUT/pip-freeze.txt"
 fi
+for task in rays trails; do
+  tools=TOOLS_${task^^}
+  [ -z "${!tools}" ] || "$RUN_PYTHON" -m benchmarks.bench_defects "$task" --tools "${!tools}" --check || exit 8
+done
 
 echo "fetch the frames, $(date -u +%FT%TZ)"
 stage() { "$RUN_PYTHON" -m benchmarks.bench_defects "$1" --sets "$2" --like "$LIKE" --stage-only; }
@@ -122,7 +129,7 @@ wait "${running[@]}"
 if [ "${TIMING:-1}" = 1 ]; then
   echo "one process alone, for the times, $(date -u +%FT%TZ)"
   for task in rays trails; do
-    tools=TOOLS_${task^^} timed=TIMED_${task^^}
+    tools=TIMED_TOOLS_${task^^} timed=TIMED_${task^^}
     [ -n "${!timed}" ] && [ -n "${!tools}" ] || continue
     "$RUN_PYTHON" -m benchmarks.bench_defects "$task" --like "${!timed}" --tools "${!tools}" \
       --out "$OUT/timing/$task" --json-out "$OUT/timing_$task.json" | tee "$OUT/timing_$task.md"
