@@ -9,22 +9,27 @@ pixi run defects-bench rays --json-out benchmark_results/defects_rays.json
 pixi run defects-bench trails --json-out benchmark_results/defects_trails.json
 ```
 
-The frames (9 GB) are fetched into `~/.cache/torchsky-harness/defects`. Every answer is kept in a
-small file under `benchmark_results/defects_<task>/<tool>/`, so a run goes on where it stopped, and
-`--part 0/8` to `--part 7/8` share the work between processes. `--tools`, `--sets` and `--like`
-choose a part of it, `--score-only` prints the tables again. `--check` asks every tool about a
-small image of noise, to see in two minutes whether all are installed as they should be. The exit
-code is 1 if a required tool has no answer for a frame. MaxiMask, the OmegaCAM network and the fast Radon transform need minutes
-for a CCD on one core and are not required. All tools on all frames take about 70 core hours:
-`scripts/canfar/run_defects.sh` runs them in one CANFAR session.
+The frames (15 GB to download) are fetched into `~/.cache/torchsky-harness/defects`. Every answer
+is kept in a small file under `benchmark_results/defects_<task>/<tool>/`, so a run goes on where it
+stopped, and `--part 0/8` to `--part 7/8` share the work between processes. `--tools`, `--sets` and
+`--like` choose a part of it, `--score-only` prints the tables again. `--check` asks every tool about
+a small image of noise, to see in two minutes whether all are installed as they should be. The exit
+code is 1 if a required tool has no answer for a frame. MaxiMask, the OmegaCAM network and the fast
+Radon transform need minutes for a CCD on one core and are not required. All tools on all frames take
+about 85 core hours: `scripts/canfar/run_defects.sh` runs them in one CANFAR session. With
+`EARLIER=<folder of an earlier run>` it takes over the answers of the other tools and asks only
+torchsky again.
 
 `TORCHSKY_DEFECT_PEERS` and `TORCHSKY_DEFECT_FRAMES` move the two folders.
+
+No version of a tool is fixed. The bootstrap installs the newest release, or the newest commit of a
+tool that has none, and every answer names the versions that gave it.
 
 ## Tools
 
 | tool | what it is | learned from | licence |
 | --- | --- | --- | --- |
-| `torchsky` | matched filters, a small network and rules, on the CPU | MegaCam cosmic rays | MIT |
+| `torchsky` | matched filters, a small network and rules, on the CPU | hits of dark frames of MegaCam and GMOS, and of 70 frames of Las Cumbres that are not among those below. Trails are not learned | MIT |
 | `astroscrappy` | [L.A.Cosmic](https://doi.org/10.1086/323894), [fast version](https://github.com/astropy/astroscrappy) | | BSD-3 |
 | `lacosmic` | L.A.Cosmic, [version of L. Bradley](https://github.com/larrybradley/lacosmic) | | BSD-3 |
 | `deepcr-acs`, `deepcr-decam` | [deepCR](https://github.com/profjsb/deepCR), two of its models ([paper](https://arxiv.org/abs/1907.09500)) | Hubble ACS, DECam | BSD-3 |
@@ -64,17 +69,18 @@ public weights.
 
 ## Frames and labels
 
-`campaigns/defects/frames.json` lists them, all public.
+`campaigns/defects/frames.json` lists them, 372 in all, all public.
 
 | set | frames | labels | whose home ground |
 | --- | ---: | --- | --- |
 | `megacam` | 19 CCDs of CFHT MegaCam | cosmic rays, from repeated exposures of one field | torchsky, MaxiMask |
 | `omegacam` | 35 CCDs of OmegaCAM | the same | MaxiMask |
-| `lco` | 43 frames of Las Cumbres telescopes of 0.4, 1 and 2 m | cosmic rays, by [Xu and others](https://zenodo.org/records/5034763) (CC BY 2.0), their test set | cosmic-conn |
+| `lco` | 43 frames of Las Cumbres telescopes of 0.4, 1 and 2 m | cosmic rays, by [Xu and others](https://zenodo.org/records/5034763) (CC BY 2.0), their test set | cosmic-conn, in part torchsky |
 | `trails-known` | 57 CCDs of MegaCam with 61 pieces of trails | by eye, before torchsky had a finder | torchsky was tuned on them |
 | `trails-random` | 59 CCDs of MegaCam drawn at random, 16 pieces | by eye, with what torchsky marks in view | see below |
 | `trails-omegacam` | 52 CCDs of OmegaCAM with 55 pieces | by eye, by [Rachith and others](https://github.com/elisabethrachith/odle), every ninth of their exposures | odle, whose training set they come from |
 | `trails-omegacam-2` | 47 CCDs of OmegaCAM with 48 pieces | the same, every ninth from their fifth exposure on | odle |
+| `trails-meerlicht` | 60 windows of 4096 x 2048 pixels of MeerLICHT with 68 pieces | drawn by hand, by [Stoppa and others](https://zenodo.org/records/11642424) (CC BY 4.0), every third of their images | asta, which learned from them |
 
 **Cosmic rays from repeats** (`megacam`, `omegacam`). Five exposures of one field follow each other.
 The other four, laid on the frame and scaled to it, give a median image. A pixel more than 5 sigma
@@ -85,11 +91,33 @@ Where fewer than three other exposures look, or a well is full, nothing is judge
 part in the labels. The median image also tells which pixels hold the light of a star: a flag there
 costs photometry, and is counted apart.
 
+**MeerLICHT.** These are pictures, not counts. Their authors took the sky off and stretched the rest
+over 8 bits, so one unit of the noise is 26 levels, and all that is brighter than about six units has
+the same value. A tool cannot see full wells there, and the gain and the read noise that it is told
+are stand-ins. Each window lies at random around a random point of a labelled trail, and the labels
+are the straight lines through the masks that the authors drew.
+
 **Trails.** A line that a tool draws where no label is can be a trail that nobody saw. The report
 lists all of them under `unmatched`: look at them before calling them false. The random set was
 looked at with the marks of torchsky in view, so a faint trail that it misses may lack a label, but
 one that another tool finds would show up in that list. Lines that could be anything (stray light, a
 spike of diffraction) are labelled `unsure` and count neither way.
+
+## What torchsky had seen
+
+This comparison comes from the makers of torchsky, so here is what its finder knew of the frames.
+
+- `megacam`, `omegacam` and `lco`: nothing. No frame of them was used for training or to choose a
+  threshold. That was done on 59 others: other exposures of the two mosaics, and frames of the
+  training set of Las Cumbres.
+- `trails-known`: torchsky was tuned on them.
+- `trails-random` and `trails-omegacam`: the pieces that an earlier version missed led to the
+  second part of its search, which looks for faint trails without the pixels of sources.
+- `trails-omegacam-2`: nothing. torchsky was asked once, with its last version.
+- `trails-meerlicht`: torchsky found 56 of the 68 pieces when it was first asked. Most of the others
+  run along the columns and end inside the image, as satellites do that keep pace with the Earth. A
+  search for these was then written on 18 windows of 14 other images of the same authors, and
+  torchsky was asked once more.
 
 ## Scores
 
@@ -106,6 +134,10 @@ pixels of what a tool marks, be it pixels or lines. A line matches no label when
 is farther than 25 pixels from all of them. For tools that give a mask alone, a connected piece
 longer than 200 pixels is a line. "Masked off the trails" is the share of the image that a tool marks
 farther than 25 pixels from every label.
+
+pyradon draws some 40 lines on every CCD at the threshold of its own demonstration, so that hardly
+any label is without one. It is therefore judged a second time with its threshold so high that no
+more than one line on ten frames is without a label.
 
 Times are the median over the frames. They mean something only from a run with one process and nothing
 else on the machine.

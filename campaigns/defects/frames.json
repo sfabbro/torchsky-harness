@@ -1281,5 +1281,370 @@
     "extension": 17
    }
   }
+ },
+ "trails-meerlicht": {
+  "about": "Windows of 4096 x 2048 pixels out of images of MeerLICHT, every third one of the 178 that Stoppa and others (2024) used to train ASTA (doi 10.5281/zenodo.11642424, CC BY 4.0). The lines follow their masks, which were drawn by hand. Each window was placed at random round a random point of a labelled trail.",
+  "frames": {
+   "20170902_022840": {
+    "exposure": "ML1_20170902_022840_red",
+    "extension": 0,
+    "row": 2308,
+    "column": 146
+   },
+   "20171023_014550": {
+    "exposure": "ML1_20171023_014550_red",
+    "extension": 0,
+    "row": 3255,
+    "column": 3716
+   },
+   "20181231_194444": {
+    "exposure": "ML1_20181231_194444_red",
+    "extension": 0,
+    "row": 64,
+    "column": 6948
+   },
+   "20190123_223503": {
+    "exposure": "ML1_20190123_223503_red",
+    "extension": 0,
+    "row": 2404,
+    "column": 8448
+   },
+   "20190602_181454": {
+    "exposure": "ML1_20190602_181454_red",
+    "extension": 0,
+    "row": 2269,
+    "column": 8448
+   },
+   "20190621_043445": {
+    "exposure": "ML1_20190621_043445_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 6016
+   },
+   "20190822_034309": {
+    "exposure": "ML1_20190822_034309_red",
+    "extension": 0,
+    "row": 5788,
+    "column": 7563
+   },
+   "20191016_181148": {
+    "exposure": "ML1_20191016_181148_red",
+    "extension": 0,
+    "row": 64,
+    "column": 227
+   },
+   "20191103_190023": {
+    "exposure": "ML1_20191103_190023_red",
+    "extension": 0,
+    "row": 4784,
+    "column": 8323
+   },
+   "20191107_185205": {
+    "exposure": "ML1_20191107_185205_red",
+    "extension": 0,
+    "row": 64,
+    "column": 5220
+   },
+   "20191124_200820": {
+    "exposure": "ML1_20191124_200820_red",
+    "extension": 0,
+    "row": 2997,
+    "column": 2165
+   },
+   "20191226_003258": {
+    "exposure": "ML1_20191226_003258_red",
+    "extension": 0,
+    "row": 3207,
+    "column": 7113
+   },
+   "20200320_183621": {
+    "exposure": "ML1_20200320_183621_red",
+    "extension": 0,
+    "row": 6225,
+    "column": 574
+   },
+   "20200331_025417": {
+    "exposure": "ML1_20200331_025417_red",
+    "extension": 0,
+    "row": 64,
+    "column": 3613
+   },
+   "20200617_174808": {
+    "exposure": "ML1_20200617_174808_red",
+    "extension": 0,
+    "row": 4054,
+    "column": 4511
+   },
+   "20200824_193057": {
+    "exposure": "ML1_20200824_193057_red",
+    "extension": 0,
+    "row": 5329,
+    "column": 5432
+   },
+   "20210107_194623": {
+    "exposure": "ML1_20210107_194623_red",
+    "extension": 0,
+    "row": 3331,
+    "column": 7402
+   },
+   "20210223_005326": {
+    "exposure": "ML1_20210223_005326_red",
+    "extension": 0,
+    "row": 221,
+    "column": 336
+   },
+   "20210412_184413": {
+    "exposure": "ML1_20210412_184413_red",
+    "extension": 0,
+    "row": 1256,
+    "column": 2506
+   },
+   "20210423_180056": {
+    "exposure": "ML1_20210423_180056_red",
+    "extension": 0,
+    "row": 2479,
+    "column": 4488
+   },
+   "20210509_170723": {
+    "exposure": "ML1_20210509_170723_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 4866
+   },
+   "20210526_171735": {
+    "exposure": "ML1_20210526_171735_red",
+    "extension": 0,
+    "row": 64,
+    "column": 8448
+   },
+   "20210709_180009": {
+    "exposure": "ML1_20210709_180009_red",
+    "extension": 0,
+    "row": 5168,
+    "column": 64
+   },
+   "20211005_184426": {
+    "exposure": "ML1_20211005_184426_red",
+    "extension": 0,
+    "row": 828,
+    "column": 5100
+   },
+   "20211211_005626": {
+    "exposure": "ML1_20211211_005626_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 4141
+   },
+   "20220223_184524": {
+    "exposure": "ML1_20220223_184524_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 4784
+   },
+   "20220227_210515": {
+    "exposure": "ML1_20220227_210515_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 8448
+   },
+   "20220302_010746": {
+    "exposure": "ML1_20220302_010746_red",
+    "extension": 0,
+    "row": 64,
+    "column": 8272
+   },
+   "20220316_202756": {
+    "exposure": "ML1_20220316_202756_red",
+    "extension": 0,
+    "row": 1536,
+    "column": 427
+   },
+   "20220427_175806": {
+    "exposure": "ML1_20220427_175806_red",
+    "extension": 0,
+    "row": 1293,
+    "column": 2701
+   },
+   "20220501_202145": {
+    "exposure": "ML1_20220501_202145_red",
+    "extension": 0,
+    "row": 2980,
+    "column": 64
+   },
+   "20220524_030720": {
+    "exposure": "ML1_20220524_030720_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 206
+   },
+   "20220525_172514": {
+    "exposure": "ML1_20220525_172514_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 64
+   },
+   "20220527_211055": {
+    "exposure": "ML1_20220527_211055_red",
+    "extension": 0,
+    "row": 5279,
+    "column": 3904
+   },
+   "20220530_165110": {
+    "exposure": "ML1_20220530_165110_red",
+    "extension": 0,
+    "row": 3632,
+    "column": 4983
+   },
+   "20220530_172512": {
+    "exposure": "ML1_20220530_172512_red",
+    "extension": 0,
+    "row": 6129,
+    "column": 3558
+   },
+   "20220531_190959": {
+    "exposure": "ML1_20220531_190959_red",
+    "extension": 0,
+    "row": 64,
+    "column": 8448
+   },
+   "20220531_195035": {
+    "exposure": "ML1_20220531_195035_red",
+    "extension": 0,
+    "row": 5150,
+    "column": 7416
+   },
+   "20220601_185236": {
+    "exposure": "ML1_20220601_185236_red",
+    "extension": 0,
+    "row": 2072,
+    "column": 1789
+   },
+   "20220601_195233": {
+    "exposure": "ML1_20220601_195233_red",
+    "extension": 0,
+    "row": 2936,
+    "column": 1091
+   },
+   "20220601_201409": {
+    "exposure": "ML1_20220601_201409_red",
+    "extension": 0,
+    "row": 1787,
+    "column": 4691
+   },
+   "20220605_165123": {
+    "exposure": "ML1_20220605_165123_red",
+    "extension": 0,
+    "row": 2954,
+    "column": 2214
+   },
+   "20220605_174538": {
+    "exposure": "ML1_20220605_174538_red",
+    "extension": 0,
+    "row": 1685,
+    "column": 6918
+   },
+   "20220605_222411": {
+    "exposure": "ML1_20220605_222411_red",
+    "extension": 0,
+    "row": 5792,
+    "column": 3859
+   },
+   "20220626_165956": {
+    "exposure": "ML1_20220626_165956_red",
+    "extension": 0,
+    "row": 64,
+    "column": 2615
+   },
+   "20220627_215441": {
+    "exposure": "ML1_20220627_215441_red",
+    "extension": 0,
+    "row": 1248,
+    "column": 64
+   },
+   "20220628_203651": {
+    "exposure": "ML1_20220628_203651_red",
+    "extension": 0,
+    "row": 64,
+    "column": 8069
+   },
+   "20220704_164537": {
+    "exposure": "ML1_20220704_164537_red",
+    "extension": 0,
+    "row": 2615,
+    "column": 4042
+   },
+   "20220721_180025": {
+    "exposure": "ML1_20220721_180025_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 64
+   },
+   "20220724_174430": {
+    "exposure": "ML1_20220724_174430_red",
+    "extension": 0,
+    "row": 3286,
+    "column": 64
+   },
+   "20220724_190246": {
+    "exposure": "ML1_20220724_190246_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 1682
+   },
+   "20220727_180037": {
+    "exposure": "ML1_20220727_180037_red",
+    "extension": 0,
+    "row": 2591,
+    "column": 3602
+   },
+   "20220727_181356": {
+    "exposure": "ML1_20220727_181356_red",
+    "extension": 0,
+    "row": 3954,
+    "column": 4708
+   },
+   "20220727_185824": {
+    "exposure": "ML1_20220727_185824_red",
+    "extension": 0,
+    "row": 64,
+    "column": 7045
+   },
+   "20220727_191142": {
+    "exposure": "ML1_20220727_191142_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 7396
+   },
+   "20221116_013325": {
+    "exposure": "ML1_20221116_013325_red",
+    "extension": 0,
+    "row": 3468,
+    "column": 328
+   },
+   "20221210_013713": {
+    "exposure": "ML1_20221210_013713_red",
+    "extension": 0,
+    "row": 4913,
+    "column": 64
+   },
+   "20230101_193754": {
+    "exposure": "ML1_20230101_193754_red",
+    "extension": 0,
+    "row": 2348,
+    "column": 6770
+   },
+   "20230110_184239": {
+    "exposure": "ML1_20230110_184239_red",
+    "extension": 0,
+    "row": 1440,
+    "column": 4595
+   },
+   "20230227_020410": {
+    "exposure": "ML1_20230227_020410_red",
+    "extension": 0,
+    "row": 3556,
+    "column": 1610
+   }
+  }
  }
 }

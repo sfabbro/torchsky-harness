@@ -24,8 +24,12 @@
 #   TOOLS_RAYS, TOOLS_TRAILS   comma lists (default: all tools; empty for none)
 #   TIMED_TOOLS_RAYS, TIMED_TOOLS_TRAILS   those that are timed (default: the same)
 #   LIKE         only frames whose name holds this
+#   EARLIER      folder of an earlier run: the answers of the tools are taken from there, and
+#                only what it does not have is asked, such as new frames
+#   AGAIN        comma list of the tools that are asked everything again all the same
+#                (default torchsky)
 #   TIMING       0 to leave out the last part, where one process runs alone (default 1)
-#   TORCH_VERSION, TORCHFITS_SPEC   (default 2.14.0, torchfits==1.4.1)
+#   TORCH_SPEC, TORCHFITS_SPEC   (default torch>=2.14, torchfits>=1.4.1)
 #   RUN_PYTHON   an environment that holds everything already; nothing is installed then
 set -uo pipefail
 
@@ -77,8 +81,8 @@ if [ -z "${RUN_PYTHON:-}" ]; then
   if [ ! -x "$RUN_PYTHON" ]; then
     "$candidate" -m venv "$SCRATCH/venv-defects" || exit 4
   fi
-  "$RUN_PYTHON" -m pip install -q "torch==${TORCH_VERSION:-2.14.0}" --index-url https://download.pytorch.org/whl/cpu || exit 6
-  "$RUN_PYTHON" -m pip install -q numpy scipy astropy "${TORCHFITS_SPEC:-torchfits==1.4.1}" \
+  "$RUN_PYTHON" -m pip install -q "${TORCH_SPEC:-torch>=2.14}" --index-url https://download.pytorch.org/whl/cpu || exit 6
+  "$RUN_PYTHON" -m pip install -q numpy scipy astropy "${TORCHFITS_SPEC:-torchfits>=1.4.1}" \
     scikit-build-core nanobind cmake ninja setuptools wheel || exit 6
   "$RUN_PYTHON" -m pip install -q --no-deps --no-build-isolation -e "$HARNESS" || exit 7
   subject="$SCRATCH/torchsky-src"
@@ -96,13 +100,26 @@ done
 echo "fetch the frames, $(date -u +%FT%TZ)"
 stage() { "$RUN_PYTHON" -m benchmarks.bench_defects "$1" --sets "$2" --like "$LIKE" --stage-only; }
 running=()  # a bare "wait" would also wait for the "tee" above
-for set in rays:megacam rays:omegacam rays:lco trails:trails-known trails:trails-random; do
+for set in rays:megacam rays:omegacam rays:lco trails:trails-known trails:trails-random \
+  trails:trails-meerlicht; do
   stage "${set%%:*}" "${set#*:}" &
   running+=($!)
 done
 missing="some frames are missing, the processes will ask for them again"
 for job in "${running[@]}"; do wait "$job" || echo "$missing"; done
 stage trails trails-omegacam,trails-omegacam-2 || echo "$missing"
+
+if [ -n "${EARLIER:-}" ]; then
+  echo "answers from $EARLIER, but not those of ${AGAIN=torchsky}"
+  for answers in "$EARLIER"/answers/*/*/; do
+    tool=$(basename "$answers") task=$(basename "$(dirname "$answers")")
+    [[ ",$AGAIN," == *",$tool,"* ]] && continue
+    mkdir -p "$OUT/answers/$task/$tool"
+    for answer in "$answers"*.json; do
+      [ -e "$OUT/answers/$task/$tool/${answer##*/}" ] || cp "$answer" "$OUT/answers/$task/$tool/"
+    done
+  done
+fi
 
 work() { # work <processes>: reads lines of "task tools part"
   xargs -r -P "$1" -L 1 bash -c \
