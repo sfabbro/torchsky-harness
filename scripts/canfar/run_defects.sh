@@ -100,7 +100,8 @@ done
 echo "fetch the frames, $(date -u +%FT%TZ)"
 stage() { "$RUN_PYTHON" -m benchmarks.bench_defects "$1" --sets "$2" --like "$LIKE" --stage-only; }
 running=()  # a bare "wait" would also wait for the "tee" above
-for set in rays:megacam rays:omegacam rays:lco trails:trails-known trails:trails-random \
+for set in rays:megacam rays:omegacam rays:lco rays:darks-fors2-thin,darks-fors2-thick \
+  rays:darks-vimos,darks-wfi trails:trails-known trails:trails-random trails:trails-orbits \
   trails:trails-meerlicht; do
   stage "${set%%:*}" "${set#*:}" &
   running+=($!)

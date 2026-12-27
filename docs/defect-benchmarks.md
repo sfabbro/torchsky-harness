@@ -9,7 +9,7 @@ pixi run defects-bench rays --json-out benchmark_results/defects_rays.json
 pixi run defects-bench trails --json-out benchmark_results/defects_trails.json
 ```
 
-The frames (16 GB to download) are fetched into `~/.cache/torchsky-harness/defects`. Every answer
+The frames (17 GB to download) are fetched into `~/.cache/torchsky-harness/defects`. Every answer
 is kept in a small file under `benchmark_results/defects_<task>/<tool>/`, so a run goes on where it
 stopped, and `--part 0/8` to `--part 7/8` share the work between processes. `--tools`, `--sets` and
 `--like` choose a part of it, `--score-only` prints the tables again. `--check` asks every tool about
@@ -72,7 +72,7 @@ public weights.
 
 ## Frames and labels
 
-`campaigns/defects/frames.json` lists them, 411 in all, all public.
+`campaigns/defects/frames.json` lists them, 534 in all, all public.
 
 | set | frames | labels | whose home ground |
 | --- | ---: | --- | --- |
@@ -88,6 +88,7 @@ public weights.
 | `trails-omegacam` | 52 CCDs of OmegaCAM with 55 pieces | by eye, by [Rachith and others](https://github.com/elisabethrachith/odle), every ninth of their exposures | odle, whose training set they come from |
 | `trails-omegacam-2` | 47 CCDs of OmegaCAM with 48 pieces | the same, every ninth from their fifth exposure on | odle |
 | `trails-meerlicht` | 60 windows of 4096 x 2048 pixels of MeerLICHT with 68 pieces | drawn by hand, by [Stoppa and others](https://zenodo.org/records/11642424) (CC BY 4.0), every third of their images | asta, which learned from them |
+| `trails-orbits` | 123 CCDs of MegaCam with 127 pieces | light along the paths of satellites, computed from their orbits | nobody's exposures, but torchsky's and MaxiMask's camera |
 
 **Cosmic rays from repeats** (`megacam`, `omegacam`). Five exposures of one field follow each other.
 The other four, laid on the frame and scaled to it, give a median image. A pixel more than 5 sigma
@@ -114,6 +115,25 @@ the same value. A tool cannot see full wells there, and the gain and the read no
 are stand-ins. Each window lies at random around a random point of a labelled trail, and the labels
 are the straight lines through the masks that the authors drew.
 
+**Trails from orbits** (`trails-orbits`). The public elements of all satellites on a date tell which
+of them crossed a field while its shutter was open, and whether the Sun lit them.
+[SatChecker](https://satchecker.readthedocs.io) keeps them since July 2019. Of the 26,125 public
+exposures of MegaCam since then, 744 were drawn at random, no more than three from a night. Whole
+satellites and rocket stages should have crossed their CCDs 159 times in sunlight, and pieces of
+debris as often. Of each crossing one CCD was drawn. The light next to every path on it, up to 120
+arcsec aside and half a degree turned, was compared with that next to paths turned by 12 degrees and
+more. Where it stands out, the line was moved onto it, and the straightened image looked at. That left
+95 pieces from whole satellites and stages and 32 from debris. The others are too faint to see, or
+were not where their elements say. No finder of trails had a part in the choice of the frames or in
+these labels. The brightest pieces are hundreds of times brighter than the noise of the sky, 21 have
+less than a third of it, and the faintest, a fragment of Fengyun 1C, has 6%. Nine other trails cross
+these CCDs, of which the elements say nothing. They came to light in the answers of the tools, so they
+are labelled `unsure` and count neither way.
+
+The elements are data of SatHub at the Centre for the Protection of the Dark and Quiet Sky of the
+International Astronomical Union. Its SatChecker was developed with support of the National Science
+Foundation (AST 2332735 and AST 2332736), and is hosted at NSF NOIRLab.
+
 **Trails.** A line that a tool draws where no label is can be a trail that nobody saw. The report
 lists all of them under `unmatched`: look at them before calling them false. The random set was
 looked at with the marks of torchsky in view, so a faint trail that it misses may lack a label, but
@@ -138,6 +158,8 @@ This comparison comes from the makers of torchsky, so here is what its finder kn
   run along the columns and end inside the image, as satellites do that keep pace with the Earth. A
   search for these was then written on 18 windows of 14 other images of the same authors, and
   torchsky was asked once more.
+- `trails-orbits`: nothing, but the rules were tuned on other exposures of the same camera. Each
+  version was asked once.
 
 ## Scores
 
