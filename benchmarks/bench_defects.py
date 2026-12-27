@@ -42,6 +42,8 @@ SETS = {
         "darks-fors2-thick",
         "darks-vimos",
         "darks-wfi",
+        "acs",
+        "uvis",
     ),
     "trails": (
         "trails-known",
@@ -50,6 +52,8 @@ SETS = {
         "trails-omegacam-2",
         "trails-meerlicht",
         "trails-orbits",
+        "trails-acs",
+        "trails-uvis",
     ),
 }
 TOOLS = {"rays": RAYS, "trails": TRAILS}
