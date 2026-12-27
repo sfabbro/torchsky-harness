@@ -234,7 +234,13 @@ def _lacosmic(frame: Frame) -> np.ndarray:
 def _deepcr_model(name: str):
     from deepCR import deepCR
 
-    return deepCR(mask=name, device="CPU")
+    # PyTorch 2.16 opens files as old as those of two of the models only if it is told to
+    # trust them. They come with the package, like the code that reads them.
+    os.environ["TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"] = "1"
+    try:
+        return deepCR(mask=name, device="CPU")
+    finally:
+        del os.environ["TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"]
 
 
 def _deepcr(name: str, threshold: float = 0.5) -> Callable[[Frame], np.ndarray]:
