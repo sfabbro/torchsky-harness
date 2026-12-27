@@ -39,7 +39,7 @@ OUT=${OUT:-$ARC_ROOT/runs/campaigns/$RUN}
 SCRATCH=${SCRATCH:-/scratch}
 CORES=${CORES:-$(nproc)}
 MAXIMASK=${MAXIMASK:-$(((CORES + 2) / 3))}
-TOOLS_RAYS=${TOOLS_RAYS-torchsky,astroscrappy,lacosmic,deepcr-acs,deepcr-decam,cosmic-conn,maximask}
+TOOLS_RAYS=${TOOLS_RAYS-torchsky,astroscrappy,lacosmic,deepcr-acs,deepcr-uvis,deepcr-decam,cosmic-conn,cosmic-conn-acs,weightmask,maximask}
 TOOLS_TRAILS=${TOOLS_TRAILS-odle,pyradon,astride,findsat-mrt,torchsky,satdet,rubin-kht,asta,asta-network,weightmask,maximask}
 TIMED_TOOLS_RAYS=${TIMED_TOOLS_RAYS-$TOOLS_RAYS}
 TIMED_TOOLS_TRAILS=${TIMED_TOOLS_TRAILS-$TOOLS_TRAILS}
@@ -101,8 +101,8 @@ echo "fetch the frames, $(date -u +%FT%TZ)"
 stage() { "$RUN_PYTHON" -m benchmarks.bench_defects "$1" --sets "$2" --like "$LIKE" --stage-only; }
 running=()  # a bare "wait" would also wait for the "tee" above
 for set in rays:megacam rays:omegacam rays:lco rays:darks-fors2-thin,darks-fors2-thick \
-  rays:darks-vimos,darks-wfi trails:trails-known trails:trails-random trails:trails-orbits \
-  trails:trails-meerlicht; do
+  rays:darks-vimos,darks-wfi rays:acs,uvis trails:trails-known trails:trails-random \
+  trails:trails-orbits trails:trails-meerlicht trails:trails-acs,trails-uvis; do
   stage "${set%%:*}" "${set#*:}" &
   running+=($!)
 done

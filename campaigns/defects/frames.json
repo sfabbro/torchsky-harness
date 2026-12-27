@@ -2529,5 +2529,545 @@
     "extension": 9
    }
   }
+ },
+ "trails-acs": {
+  "about": "Chips of the Wide Field Channel of Hubble's Advanced Camera for Surveys, as calibrated by the archive (_flc). The 30 exposures were drawn at random from those of 100 s and more on which Kruk and others (2023, doi 10.5281/zenodo.7474191, CC BY 4.0) found a satellite, one for each visit. They say whether there is a trail, not where. So the trails were marked by eye on binned images, with no finder in view, and then fitted to the light. findsat-mrt and satdet were made for this camera.",
+  "frames": {
+   "j6fl9ltrq_1": {
+    "exposure": "j6fl9ltrq",
+    "extension": 1
+   },
+   "j6fl9ltrq_4": {
+    "exposure": "j6fl9ltrq",
+    "extension": 4
+   },
+   "j6mf52wkq_1": {
+    "exposure": "j6mf52wkq",
+    "extension": 1
+   },
+   "j6mf52wkq_4": {
+    "exposure": "j6mf52wkq",
+    "extension": 4
+   },
+   "j8f645uzq_1": {
+    "exposure": "j8f645uzq",
+    "extension": 1
+   },
+   "j8f645uzq_4": {
+    "exposure": "j8f645uzq",
+    "extension": 4
+   },
+   "j8oob1n5q_1": {
+    "exposure": "j8oob1n5q",
+    "extension": 1
+   },
+   "j8oob1n5q_4": {
+    "exposure": "j8oob1n5q",
+    "extension": 4
+   },
+   "j8pu13wwq_1": {
+    "exposure": "j8pu13wwq",
+    "extension": 1
+   },
+   "j8pu13wwq_4": {
+    "exposure": "j8pu13wwq",
+    "extension": 4
+   },
+   "j8pu7gc0q_1": {
+    "exposure": "j8pu7gc0q",
+    "extension": 1
+   },
+   "j8pu7gc0q_4": {
+    "exposure": "j8pu7gc0q",
+    "extension": 4
+   },
+   "j8q801mxq_1": {
+    "exposure": "j8q801mxq",
+    "extension": 1
+   },
+   "j8q801mxq_4": {
+    "exposure": "j8q801mxq",
+    "extension": 4
+   },
+   "j8qu08xlq_1": {
+    "exposure": "j8qu08xlq",
+    "extension": 1
+   },
+   "j8qu08xlq_4": {
+    "exposure": "j8qu08xlq",
+    "extension": 4
+   },
+   "j8xi12ztq_1": {
+    "exposure": "j8xi12ztq",
+    "extension": 1
+   },
+   "j8xi12ztq_4": {
+    "exposure": "j8xi12ztq",
+    "extension": 4
+   },
+   "j92c32dcq_1": {
+    "exposure": "j92c32dcq",
+    "extension": 1
+   },
+   "j92c32dcq_4": {
+    "exposure": "j92c32dcq",
+    "extension": 4
+   },
+   "j92c51skq_1": {
+    "exposure": "j92c51skq",
+    "extension": 1
+   },
+   "j92c51skq_4": {
+    "exposure": "j92c51skq",
+    "extension": 4
+   },
+   "j94sefyfq_1": {
+    "exposure": "j94sefyfq",
+    "extension": 1
+   },
+   "j94sefyfq_4": {
+    "exposure": "j94sefyfq",
+    "extension": 4
+   },
+   "j9p412m2q_1": {
+    "exposure": "j9p412m2q",
+    "extension": 1
+   },
+   "j9p412m2q_4": {
+    "exposure": "j9p412m2q",
+    "extension": 4
+   },
+   "j9r913knq_1": {
+    "exposure": "j9r913knq",
+    "extension": 1
+   },
+   "j9r913knq_4": {
+    "exposure": "j9r913knq",
+    "extension": 4
+   },
+   "jb5x05cgq_1": {
+    "exposure": "jb5x05cgq",
+    "extension": 1
+   },
+   "jb5x05cgq_4": {
+    "exposure": "jb5x05cgq",
+    "extension": 4
+   },
+   "jb5x4eb0q_1": {
+    "exposure": "jb5x4eb0q",
+    "extension": 1
+   },
+   "jb5x4eb0q_4": {
+    "exposure": "jb5x4eb0q",
+    "extension": 4
+   },
+   "jbeofsmuq_1": {
+    "exposure": "jbeofsmuq",
+    "extension": 1
+   },
+   "jbeofsmuq_4": {
+    "exposure": "jbeofsmuq",
+    "extension": 4
+   },
+   "jbew0yh4q_1": {
+    "exposure": "jbew0yh4q",
+    "extension": 1
+   },
+   "jbew0yh4q_4": {
+    "exposure": "jbew0yh4q",
+    "extension": 4
+   },
+   "jbkl07tqq_1": {
+    "exposure": "jbkl07tqq",
+    "extension": 1
+   },
+   "jbkl07tqq_4": {
+    "exposure": "jbkl07tqq",
+    "extension": 4
+   },
+   "jboe3be4q_1": {
+    "exposure": "jboe3be4q",
+    "extension": 1
+   },
+   "jboe3be4q_4": {
+    "exposure": "jboe3be4q",
+    "extension": 4
+   },
+   "jc7y03xtq_1": {
+    "exposure": "jc7y03xtq",
+    "extension": 1
+   },
+   "jc7y03xtq_4": {
+    "exposure": "jc7y03xtq",
+    "extension": 4
+   },
+   "jc8h12qyq_1": {
+    "exposure": "jc8h12qyq",
+    "extension": 1
+   },
+   "jc8h12qyq_4": {
+    "exposure": "jc8h12qyq",
+    "extension": 4
+   },
+   "jcat07byq_1": {
+    "exposure": "jcat07byq",
+    "extension": 1
+   },
+   "jcat07byq_4": {
+    "exposure": "jcat07byq",
+    "extension": 4
+   },
+   "jcdm76jyq_1": {
+    "exposure": "jcdm76jyq",
+    "extension": 1
+   },
+   "jcdm76jyq_4": {
+    "exposure": "jcdm76jyq",
+    "extension": 4
+   },
+   "jcn614y6q_1": {
+    "exposure": "jcn614y6q",
+    "extension": 1
+   },
+   "jcn614y6q_4": {
+    "exposure": "jcn614y6q",
+    "extension": 4
+   },
+   "jdm96ntrq_1": {
+    "exposure": "jdm96ntrq",
+    "extension": 1
+   },
+   "jdm96ntrq_4": {
+    "exposure": "jdm96ntrq",
+    "extension": 4
+   },
+   "jdxr29h0q_1": {
+    "exposure": "jdxr29h0q",
+    "extension": 1
+   },
+   "jdxr29h0q_4": {
+    "exposure": "jdxr29h0q",
+    "extension": 4
+   },
+   "jdz502j3q_1": {
+    "exposure": "jdz502j3q",
+    "extension": 1
+   },
+   "jdz502j3q_4": {
+    "exposure": "jdz502j3q",
+    "extension": 4
+   },
+   "je4n77z3q_1": {
+    "exposure": "je4n77z3q",
+    "extension": 1
+   },
+   "je4n77z3q_4": {
+    "exposure": "je4n77z3q",
+    "extension": 4
+   },
+   "jeex01wwq_1": {
+    "exposure": "jeex01wwq",
+    "extension": 1
+   },
+   "jeex01wwq_4": {
+    "exposure": "jeex01wwq",
+    "extension": 4
+   }
+  }
+ },
+ "trails-uvis": {
+  "about": "The same with the UVIS channel of the Wide Field Camera 3 of Hubble, 17 exposures. An 18th that was drawn was left out: its guiding was lost, so its lines are stars.",
+  "frames": {
+   "ib4a91crq_1": {
+    "exposure": "ib4a91crq",
+    "extension": 1
+   },
+   "ib4a91crq_4": {
+    "exposure": "ib4a91crq",
+    "extension": 4
+   },
+   "ib4r10zrq_1": {
+    "exposure": "ib4r10zrq",
+    "extension": 1
+   },
+   "ib4r10zrq_4": {
+    "exposure": "ib4r10zrq",
+    "extension": 4
+   },
+   "ibhf04pjq_1": {
+    "exposure": "ibhf04pjq",
+    "extension": 1
+   },
+   "ibhf04pjq_4": {
+    "exposure": "ibhf04pjq",
+    "extension": 4
+   },
+   "ibl502ncq_1": {
+    "exposure": "ibl502ncq",
+    "extension": 1
+   },
+   "ibl502ncq_4": {
+    "exposure": "ibl502ncq",
+    "extension": 4
+   },
+   "ibs321ffq_1": {
+    "exposure": "ibs321ffq",
+    "extension": 1
+   },
+   "ibs321ffq_4": {
+    "exposure": "ibs321ffq",
+    "extension": 4
+   },
+   "ic1344gmq_1": {
+    "exposure": "ic1344gmq",
+    "extension": 1
+   },
+   "ic1344gmq_4": {
+    "exposure": "ic1344gmq",
+    "extension": 4
+   },
+   "ic9l05zwq_1": {
+    "exposure": "ic9l05zwq",
+    "extension": 1
+   },
+   "ic9l05zwq_4": {
+    "exposure": "ic9l05zwq",
+    "extension": 4
+   },
+   "icb150feq_1": {
+    "exposure": "icb150feq",
+    "extension": 1
+   },
+   "icb150feq_4": {
+    "exposure": "icb150feq",
+    "extension": 4
+   },
+   "icdx7pq3q_1": {
+    "exposure": "icdx7pq3q",
+    "extension": 1
+   },
+   "icdx7pq3q_4": {
+    "exposure": "icdx7pq3q",
+    "extension": 4
+   },
+   "icphaqp6q_1": {
+    "exposure": "icphaqp6q",
+    "extension": 1
+   },
+   "icphaqp6q_4": {
+    "exposure": "icphaqp6q",
+    "extension": 4
+   },
+   "icvo05wpq_1": {
+    "exposure": "icvo05wpq",
+    "extension": 1
+   },
+   "icvo05wpq_4": {
+    "exposure": "icvo05wpq",
+    "extension": 4
+   },
+   "idgg38nvq_1": {
+    "exposure": "idgg38nvq",
+    "extension": 1
+   },
+   "idgg38nvq_4": {
+    "exposure": "idgg38nvq",
+    "extension": 4
+   },
+   "idxb09juq_1": {
+    "exposure": "idxb09juq",
+    "extension": 1
+   },
+   "idxb09juq_4": {
+    "exposure": "idxb09juq",
+    "extension": 4
+   },
+   "ie7431w6q_1": {
+    "exposure": "ie7431w6q",
+    "extension": 1
+   },
+   "ie7431w6q_4": {
+    "exposure": "ie7431w6q",
+    "extension": 4
+   },
+   "ie7v03y5q_1": {
+    "exposure": "ie7v03y5q",
+    "extension": 1
+   },
+   "ie7v03y5q_4": {
+    "exposure": "ie7v03y5q",
+    "extension": 4
+   },
+   "ie9m0aliq_1": {
+    "exposure": "ie9m0aliq",
+    "extension": 1
+   },
+   "ie9m0aliq_4": {
+    "exposure": "ie9m0aliq",
+    "extension": 4
+   },
+   "ieea18ueq_1": {
+    "exposure": "ieea18ueq",
+    "extension": 1
+   },
+   "ieea18ueq_4": {
+    "exposure": "ieea18ueq",
+    "extension": 4
+   }
+  }
+ },
+ "acs": {
+  "about": "Cosmic rays on the Wide Field Channel of Hubble's Advanced Camera for Surveys, 2003 to 2019, as calibrated by the archive (_flc): one window of 1024 x 2048 pixels out of each exposure, inside one amplifier. Labelled from the other exposures of the same pointing. The exposures were drawn at random from those of 300 s and more that were taken three times or oftener in the same place, one for each programme. deepCR and one network of Cosmic-CoNN learned from this camera.",
+  "frames": {
+   "j6fl3xitq_4": {
+    "exposure": "j6fl3xitq",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "j8eo04e9q_1": {
+    "exposure": "j8eo04e9q",
+    "extension": 1,
+    "row": 1024,
+    "column": 0
+   },
+   "j8q624dwq_1": {
+    "exposure": "j8q624dwq",
+    "extension": 1,
+    "row": 1024,
+    "column": 2048
+   },
+   "j91s02guq_1": {
+    "exposure": "j91s02guq",
+    "extension": 1,
+    "row": 0,
+    "column": 2048
+   },
+   "jb6f06ukq_4": {
+    "exposure": "jb6f06ukq",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "jbdz13evq_4": {
+    "exposure": "jbdz13evq",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "jbl70ztyq_4": {
+    "exposure": "jbl70ztyq",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "jbpj20i0q_4": {
+    "exposure": "jbpj20i0q",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "jbqa01hgq_4": {
+    "exposure": "jbqa01hgq",
+    "extension": 4,
+    "row": 0,
+    "column": 2048
+   },
+   "jcn651epq_1": {
+    "exposure": "jcn651epq",
+    "extension": 1,
+    "row": 1024,
+    "column": 0
+   },
+   "jcw828hcq_1": {
+    "exposure": "jcw828hcq",
+    "extension": 1,
+    "row": 0,
+    "column": 0
+   },
+   "jdwv02mnq_1": {
+    "exposure": "jdwv02mnq",
+    "extension": 1,
+    "row": 0,
+    "column": 0
+   }
+  }
+ },
+ "uvis": {
+  "about": "The same with the UVIS channel of the Wide Field Camera 3 of Hubble, 2009 to 2020. One network of deepCR learned from this camera.",
+  "frames": {
+   "ib2f03q8q_1": {
+    "exposure": "ib2f03q8q",
+    "extension": 1,
+    "row": 1024,
+    "column": 2048
+   },
+   "ib4m04a8q_4": {
+    "exposure": "ib4m04a8q",
+    "extension": 4,
+    "row": 0,
+    "column": 2048
+   },
+   "ibg804nhq_4": {
+    "exposure": "ibg804nhq",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "ibnd50muq_4": {
+    "exposure": "ibnd50muq",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "ibs337e7q_1": {
+    "exposure": "ibs337e7q",
+    "extension": 1,
+    "row": 0,
+    "column": 2048
+   },
+   "ic3i02upq_1": {
+    "exposure": "ic3i02upq",
+    "extension": 1,
+    "row": 1024,
+    "column": 0
+   },
+   "icdx7qqjq_1": {
+    "exposure": "icdx7qqjq",
+    "extension": 1,
+    "row": 0,
+    "column": 2048
+   },
+   "icdyfes7q_4": {
+    "exposure": "icdyfes7q",
+    "extension": 4,
+    "row": 0,
+    "column": 0
+   },
+   "icph6ac3q_1": {
+    "exposure": "icph6ac3q",
+    "extension": 1,
+    "row": 1024,
+    "column": 2048
+   },
+   "id1kf3w6q_1": {
+    "exposure": "id1kf3w6q",
+    "extension": 1,
+    "row": 0,
+    "column": 2048
+   },
+   "idq29iqhq_4": {
+    "exposure": "idq29iqhq",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "ie7v14lzq_1": {
+    "exposure": "ie7v14lzq",
+    "extension": 1,
+    "row": 0,
+    "column": 2048
+   }
+  }
  }
 }

@@ -32,6 +32,7 @@ CADC = "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/raven/files/cadc:CFHT/"
 ESO = "https://dataportal.eso.org/dataPortal/file/"
 LCO = "https://zenodo.org/api/records/5034763/files/LCO_CR_dataset.zip/content"
 MEERLICHT = "https://zenodo.org/api/records/11642424/files/Processed.zip/content"
+MAST = "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HST/product/"
 AGENT = {"User-Agent": "python-urllib"}
 # The part of a MegaCam detector that sees the sky, and its two amplifiers.
 MEGACAM = slice(0, 4612), slice(32, 2080)
@@ -63,6 +64,10 @@ ESO_CAMERAS = {
 WFI_GAINS, WFI_READ_NOISE = (1.92, 1.97, 2.23, 2.62, 1.96, 2.11, 2.17, 2.15), 5.0
 # An image of MeerLICHT has 10560 x 10560 pixels. The tools get a window as large as a CCD.
 MEERLICHT_SHAPE = 4096, 2048
+# Electrons from which a well of Hubble's two CCD cameras counts as full, and the part of a
+# chip, inside one amplifier, whose cosmic rays are labelled.
+HUBBLE_FULL = {"ACS": 76000.0, "WFC3": 62000.0}
+HUBBLE_WINDOW = 1024, 2048
 # The labels of Las Cumbres leave out ("ignore") with these reasons, one bit each.
 SOURCE, HOT_PIXEL = 4, 8
 
@@ -190,6 +195,33 @@ class _Remote(io.RawIOBase):
         return len(data)
 
 
+def _extension(url: str, path: Path, number: int) -> None:
+    """Fetch the first header of a FITS file and one of its extensions, as a file of their
+    own. A chip of Hubble is a fifth of its file."""
+    if path.exists():
+        return
+    with io.BufferedReader(_Remote(url), 1 << 17) as remote:
+        start, kept = 0, b""
+        for hdu in range(number + 1):
+            cards, stop = {}, start
+            while "END" not in cards:
+                remote.seek(stop)
+                block = remote.read(2880).decode("ascii")
+                stop += 2880
+                for card in (block[k : k + 80] for k in range(0, 2880, 80)):
+                    cards.setdefault(card[:8].strip(), card[10:].split("/")[0].strip())
+            axes = [int(cards[f"NAXIS{k + 1}"]) for k in range(int(cards["NAXIS"]))]
+            size = abs(int(cards["BITPIX"])) // 8 * math.prod(axes) if axes else 0
+            stop += (size + int(cards.get("PCOUNT", 0)) + 2879) // 2880 * 2880
+            if hdu in (0, number):
+                remote.seek(start)
+                kept += remote.read(stop - start)
+            start = stop
+    part = path.with_name(path.name + ".part")
+    part.write_bytes(kept)
+    part.replace(path)
+
+
 def _raw(exposure: str, folder: Path) -> Path:
     """Where a raw frame of FORS2, VIMOS or WFI lies."""
     return folder / "eso" / f"{exposure}.fits"
@@ -205,6 +237,8 @@ def _place(name: str, folder: Path) -> Path:
         return folder / which / entry["file"]
     if which == "trails-meerlicht":
         return folder / "meerlicht" / f"{key}.png"
+    if which.endswith(("acs", "uvis")):
+        return folder / "hubble" / f"{entry['exposure']}_{entry['extension']}.fits"
     if entry["exposure"].startswith("OMEGA"):
         return folder / "omegacam" / f"{entry['exposure']}.fits.fz"
     return folder / "megacam" / f"{key}.fits.fz"
@@ -264,6 +298,17 @@ def stage(which: str, folder: Path, keep=None) -> list[Path]:
             missing = [path for path in entry if not path.exists()]
             list(pool.map(lambda path: _window(path, entry[path]), missing))
         return list(paths.values())
+    if which.endswith(("acs", "uvis")):
+        chips = {path: entries[name.split("/")[1]] for name, path in paths.items()}
+
+        def chip(path: Path) -> None:
+            entry = chips[path]
+            url = f"{MAST}{entry['exposure']}_flc.fits"
+            _extension(url, path, entry["extension"])
+
+        with _alone(folder / "hubble" / "chips"), ThreadPoolExecutor(6) as pool:
+            list(pool.map(chip, chips))
+        return list(paths.values())
     if which.startswith("darks-"):
         flats = manifest()[which]["flats"]
         need = {entries[name.split("/")[1]]["flat"] for name in wanted}
@@ -293,6 +338,8 @@ def load(name: str, folder: Path) -> Frame:
         return _las_cumbres(name, path, entry["frame"])
     if which == "trails-meerlicht":
         return _meerlicht(name, path, (entry["column"], entry["row"]))
+    if which.endswith(("acs", "uvis")):
+        return _hubble(name, path, entry.get("row"), entry.get("column"))
     if which.startswith("darks-"):
         flats = [_raw(e, folder) for e in manifest()[which]["flats"][entry["flat"]]]
         return _with_hits(name, path, entry["extension"], flats)
@@ -444,6 +491,34 @@ def _meerlicht(name: str, path: str, corner: tuple[int, int]) -> Frame:
         full=65000.0,  # no well is full in such an image, its bright pixels are cut off
         amplifiers=((0, image.shape[1]),),
         **_labels(name, image.shape, corner),
+    )
+
+
+def _hubble(name: str, path: str, row: int | None, column: int | None) -> Frame:
+    """A chip of the Advanced Camera for Surveys or of the Wide Field Camera 3 of Hubble, or
+    a window of it: calibrated by the archive, in electrons, with its sky still on."""
+    import torchfits
+
+    header = torchfits.read_header(path, hdu=0)
+    image = torchfits.read(path, hdu=1).float().numpy()
+    half = image.shape[1] // 2
+    amplifiers = ((0, half), (half, 2 * half))
+    if row is not None and column is not None:
+        height, width = HUBBLE_WINDOW
+        image = image[row : row + height, column : column + width]
+        amplifiers = ((0, width),)
+    noise = np.mean([float(header[f"READNSE{amplifier}"]) for amplifier in "ABCD"])
+    # The dark current and the flash before the readout are taken off, their noise is not.
+    own = torchfits.read_header(path, hdu=1)
+    taken = sum(float(own.get(card, 0)) for card in ("MEANDARK", "MEANFLSH"))
+    return Frame(
+        name,
+        np.ascontiguousarray(image),
+        gain=1.0,
+        read_noise=math.sqrt(noise**2 + taken),
+        full=HUBBLE_FULL[header["INSTRUME"].strip()],
+        amplifiers=amplifiers,
+        **_labels(name, image.shape, (0, 0)),
     )
 
 

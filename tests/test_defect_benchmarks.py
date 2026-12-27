@@ -37,7 +37,7 @@ def test_pixels_are_scored_at_every_threshold():
     counts = scores.pixel_counts(scores.pack(chance), label, star)
     result = scores.pixel_scores([counts])
 
-    assert result["hit_pixels"], result["hits"] == (4, 1)
+    assert (result["hit_pixels"], result["hits"]) == (4, 1)
     assert result["found"] == 0.75
     assert result["pure"] == 0.6
     assert result["star_pixels_flagged"] == 1
@@ -115,6 +115,8 @@ def test_every_frame_has_its_labels():
                     added = label.flat[file["place"]]
                     assert (added[file["charge"] >= 60] > 0).all()
                     assert set(np.unique(label)) == {0, 1, 2, 3}
+                elif which in ("acs", "uvis"):
+                    assert label.shape == data.HUBBLE_WINDOW
                 else:
                     assert label.shape in ((4612, 2048), (4100, 2048))
                 assert set(np.unique(label)) <= {0, 1, 2, 3}
@@ -134,6 +136,8 @@ def test_every_frame_has_its_labels():
                 corner = (48, 100)
             if which == "trails-meerlicht":
                 shape, corner = data.MEERLICHT_SHAPE, (entry["column"], entry["row"])
+            if which in ("trails-acs", "trails-uvis"):
+                shape, corner = (2048 + 3 * (which == "trails-uvis"), 4096), (0, 0)
             found = data._labels(f"{which}/{name}", shape, corner)
             seen.discard((which, entry["exposure"], entry["extension"]))
             lines = found["trails"] + found["unsure"]
@@ -145,7 +149,8 @@ def test_every_frame_has_its_labels():
             # On this one the labelled trail only cuts a corner.
             corner_cut = name == "20220626_165956"
             some = found["trails"] or corner_cut
-            assert some or which in ("trails-known", "trails-random"), (which, name)
+            empty = "trails-known", "trails-random", "trails-acs", "trails-uvis"
+            assert some or which in empty, (which, name)
     assert not seen  # every labelled trail is on one of the frames
 
 
@@ -237,6 +242,57 @@ def test_a_window_is_cut_out_of_a_large_image(monkeypatch, tmp_path):
     frame = data.load("trails-meerlicht/a", tmp_path)
 
     np.testing.assert_array_equal(frame.image, whole[7:47, 5:25])
+
+
+def test_a_chip_of_hubble_is_taken_out_of_its_file(monkeypatch, tmp_path):
+    torch, torchfits = pytest.importorskip("torch"), pytest.importorskip("torchfits")
+    rng = np.random.default_rng(2)
+    chips = [torch.from_numpy(rng.normal(9, 1, (24, 64)).astype("f4")) for _ in "ab"]
+    noise = {f"READNSE{name}": value for name, value in zip("ABCD", (3, 4, 4, 5))}
+    header = torchfits.Header({"INSTRUME": "ACS", **noise})
+    flags = torch.zeros((24, 64), dtype=torch.int16)
+    parts = [torchfits.TensorHDU(torch.zeros((1, 1), dtype=torch.uint8), header)]
+    for chip in chips:
+        for name, values in (("SCI", chip), ("ERR", chip.sqrt()), ("DQ", flags)):
+            named = torchfits.Header({"EXTNAME": name, "MEANDARK": 9.0})
+            parts.append(torchfits.TensorHDU(values, named))
+    torchfits.HDUList(parts).write(str(tmp_path / "whole.fits"))
+    whole = (tmp_path / "whole.fits").read_bytes()
+    asked = []
+
+    def remote(url):
+        asked.append(url)
+        return io.BytesIO(whole)
+
+    window = {"exposure": "j1", "extension": 4, "row": 8, "column": 32}
+    chip = {"exposure": "j1", "extension": 1}
+    sets = {"acs": {"frames": {"a": window}}, "trails-acs": {"frames": {"b": chip}}}
+    monkeypatch.setattr(data, "manifest", lambda: sets)
+    monkeypatch.setattr(data, "HUBBLE_WINDOW", (16, 32))
+    monkeypatch.setattr(data, "_Remote", remote)
+    monkeypatch.setattr(data, "CAMPAIGN", tmp_path)
+    label = np.zeros((16, 32), np.uint8)
+    label[3, 4] = 1
+    (tmp_path / "labels").mkdir()
+    star = np.packbits(label == 2, axis=1)
+    np.savez(tmp_path / "labels" / "acs_a.npz", label=label, star=star)
+    columns = "set,exposure,ccd,x0,y0,x1,y1,fwhm,snr,kind"
+    trail = "trails-acs,j1,1,0,5,63,9,3,20,trail"
+    (tmp_path / "trails.csv").write_text(f"{columns}\n{trail}\n")
+
+    for which in sets:
+        for _ in range(2):  # the second time everything is there
+            data.stage(which, tmp_path)
+    cut, full = data.load("acs/a", tmp_path), data.load("trails-acs/b", tmp_path)
+
+    assert asked == [f"{data.MAST}j1_flc.fits"] * 2
+    np.testing.assert_array_equal(cut.image, chips[1].numpy()[8:24, 32:])
+    np.testing.assert_array_equal(full.image, chips[0].numpy())
+    assert cut.amplifiers == ((0, 32),) and (cut.label == label).all()
+    assert full.amplifiers == ((0, 32), (32, 64))
+    assert full.trails == [(0, 5, 63, 9, 3, 20)]
+    # A read noise of 4 electrons, and the noise of 9 electrons of dark current.
+    assert (cut.gain, cut.read_noise, cut.full) == (1.0, 5.0, 76000.0)
 
 
 def test_a_run_goes_on_where_it_stopped(monkeypatch, tmp_path):

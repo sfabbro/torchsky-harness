@@ -237,34 +237,43 @@ def _deepcr_model(name: str):
     return deepCR(mask=name, device="CPU")
 
 
-def _deepcr(name: str) -> Callable[[Frame], np.ndarray]:
-    """deepCR (Zhang and Bloom 2020), the model of Hubble's ACS or that of DECam."""
+def _deepcr(name: str, threshold: float = 0.5) -> Callable[[Frame], np.ndarray]:
+    """deepCR (Zhang and Bloom 2020), the model of Hubble's ACS, that of its WFC3 or that of
+    DECam. The threshold that its authors advise becomes one half."""
 
     def run(frame: Frame) -> np.ndarray:
         import torch
 
         torch.set_num_threads(THREADS)
         image = frame.image if name == "decam" else frame.image * frame.gain
-        return _deepcr_model(name).clean(
+        chance = _deepcr_model(name).clean(
             image, inpaint=False, binary=False, segment=True, patch=1024
         )
+        hit, clean = chance * (1 - threshold), (1 - chance) * threshold
+        return hit / (hit + clean)
 
     return run
 
 
 @cache
-def _cosmic_conn_model():
+def _cosmic_conn_model(name: str):
     from cosmic_conn import init_model
 
-    return init_model("ground_imaging")
+    return init_model(name)
 
 
-def _cosmic_conn(frame: Frame) -> np.ndarray:
-    """Cosmic-CoNN (Xu and others 2023), the model for images from the ground."""
-    import torch
+def _cosmic_conn(name: str) -> Callable[[Frame], np.ndarray]:
+    """Cosmic-CoNN (Xu and others 2023), the model for images from the ground or that of
+    Hubble's ACS."""
 
-    torch.set_num_threads(THREADS)
-    return np.asarray(_cosmic_conn_model().detect_cr(frame.image.copy()))
+    def run(frame: Frame) -> np.ndarray:
+        import torch
+
+        torch.set_num_threads(THREADS)
+        image = frame.image * (1.0 if name == "ground_imaging" else frame.gain)
+        return np.asarray(_cosmic_conn_model(name).detect_cr(image))
+
+    return run
 
 
 # The classes of MaxiMask, in the order of its answer.
@@ -305,13 +314,40 @@ def _maximask_rays(frame: Frame) -> np.ndarray:
     return maximask(frame.image, "CR")[0]
 
 
+def _weightmask(frame: Frame, bit: int) -> np.ndarray:
+    """One bit of the mask of weightmask, with its defaults and without a flat."""
+    import torchfits
+
+    header = {
+        "GAIN": frame.gain,
+        "RDNOISE": frame.read_noise,
+        "SATURATE": frame.full / 0.95,
+        "EXPTIME": 100.0,
+    }
+    with _as_fits(frame.image, header) as path:
+        weight, mask = path.with_name("weight.fits"), path.with_name("mask.fits")
+        command = [str(Path(sys.executable).with_name("weightmask")), str(path)]
+        command += ["-o", str(weight), "--output_mask", str(mask), "--nproc", "1"]
+        subprocess.run(command, check=True, capture_output=True)
+        bits = torchfits.read(str(mask), hdu=1).numpy().astype(int)
+    return (bits & bit) > 0
+
+
+def _weightmask_rays(frame: Frame) -> np.ndarray:
+    return _weightmask(frame, 4)
+
+
 RAYS = {
     "torchsky": Tool(_torchsky_rays, ("torchsky",), rank=_torchsky_rank),
     "astroscrappy": Tool(_astroscrappy, ("astroscrappy",)),
     "lacosmic": Tool(_lacosmic, ("lacosmic",)),
     "deepcr-acs": Tool(_deepcr("ACS-WFC"), ("deepCR", "torch")),
+    # Its authors advise a threshold of 0.1 to 0.2 for this one.
+    "deepcr-uvis": Tool(_deepcr("WFC3-UVIS", 0.15), ("deepCR", "torch")),
     "deepcr-decam": Tool(_deepcr("decam"), ("deepCR", "torch")),
-    "cosmic-conn": Tool(_cosmic_conn, ("cosmic-conn", "torch")),
+    "cosmic-conn": Tool(_cosmic_conn("ground_imaging"), ("cosmic-conn", "torch")),
+    "cosmic-conn-acs": Tool(_cosmic_conn("HST_ACS_WFC"), ("cosmic-conn", "torch")),
+    "weightmask": Tool(_weightmask_rays, ("weightmask",)),
     # Five minutes for a CCD of 2k x 4k on one core.
     "maximask": Tool(_maximask_rays, ("MaxiMask", "tensorflow"), required=False),
 }
@@ -780,23 +816,8 @@ def _astride(frame: Frame):
     return mask, lines
 
 
-def _weightmask(frame: Frame):
-    """The streak bit of weightmask, with its defaults."""
-    import torchfits
-
-    header = {
-        "GAIN": frame.gain,
-        "RDNOISE": frame.read_noise,
-        "SATURATE": frame.full / 0.95,
-        "EXPTIME": 100.0,
-    }
-    with _as_fits(frame.image, header) as path:
-        weight, mask = path.with_name("weight.fits"), path.with_name("mask.fits")
-        command = [str(Path(sys.executable).with_name("weightmask")), str(path)]
-        command += ["-o", str(weight), "--output_mask", str(mask), "--nproc", "1"]
-        subprocess.run(command, check=True, capture_output=True)
-        bits = torchfits.read(str(mask), hdu=1).numpy().astype(int)
-    return (bits & 16) > 0, None
+def _weightmask_trails(frame: Frame):
+    return _weightmask(frame, 16), None
 
 
 TRAILS = {
@@ -807,7 +828,7 @@ TRAILS = {
     "asta": Tool(_asta, ("tensorflow",), ("ASTA",)),
     "asta-network": Tool(_asta_network, ("tensorflow",), ("ASTA",)),
     "astride": Tool(_astride, ("scikit-image",), ("ASTRiDE",)),
-    "weightmask": Tool(_weightmask, ("weightmask",)),
+    "weightmask": Tool(_weightmask_trails, ("weightmask",)),
     # These take minutes for one CCD of 2k x 4k on one core.
     "odle": Tool(_odle, ("torch", "tensorboardX"), ("odle",), required=False),
     "pyradon": Tool(_pyradon, ("sep",), ("pyradon",), required=False, strict=True),
