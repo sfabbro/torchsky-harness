@@ -731,7 +731,7 @@ and changes nothing below. In the star field `f053` it takes 30% off F090W, the 
 three exposures, but adds 12 to 24% to F444W from one. So there is no general gain.
 
 **Which torchsky.** The final skies were made with the code that follows
-[a pull request that is not released](<https://github.com/sfabbro/torchsky/pull/38>), and with its network of the stated errors.
+[pull request 38](<https://github.com/sfabbro/torchsky/pull/38>), which came after 0.7.0, and with its network of the stated errors.
 The rule and the network that weighs the last solve are those of the pull request. The classical skies were made before that,
 from the same exposures: what these leave by themselves agrees to one part in ten million. The skies of the rule from fewer
 filters, and the test of noise on the detector, are from the code before the pull request, and so is what they are divided by.

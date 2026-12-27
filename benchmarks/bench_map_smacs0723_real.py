@@ -42,7 +42,7 @@ DEFAULT_JSON_OUT = DATA / "benchmark_results" / "smacs0723_real_smoke.json"
 DEFAULT_MARKDOWN_OUT = DATA / "benchmark_results" / "smacs0723_real_smoke.md"
 
 import torchsky  # noqa: E402
-from torchsky.instrument import NIRCAM_UPDEC_BANDS, nircam_imaging_band  # noqa: E402
+from torchsky_harness.nircam import NIRCAM_UPDEC_BANDS, nircam_imaging_band  # noqa: E402
 from torchsky.map import coadd as coadd_image_plane
 from torchsky.scene import ImageObservation
 
