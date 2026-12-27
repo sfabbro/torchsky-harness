@@ -113,7 +113,8 @@ This comparison comes from the makers of torchsky, so here is what its finder kn
 - `trails-known`: torchsky was tuned on them.
 - `trails-random` and `trails-omegacam`: the pieces that an earlier version missed led to the
   second part of its search, which looks for faint trails without the pixels of sources.
-- `trails-omegacam-2`: nothing. torchsky was asked once, with its last version.
+- `trails-omegacam-2`: nothing. The version that was in main on 26 December 2026 was asked once, and
+  the next one once, when it was final.
 - `trails-meerlicht`: torchsky found 56 of the 68 pieces when it was first asked. Most of the others
   run along the columns and end inside the image, as satellites do that keep pace with the Earth. A
   search for these was then written on 18 windows of 14 other images of the same authors, and
@@ -142,3 +143,8 @@ more than one line on ten frames is without a label.
 Times are the median over the frames. They mean something only from a run with one process and nothing
 else on the machine.
 
+## Results
+
+[27 December 2026](../benchmarks/scorecards/20261227_defect_finders/README.md): torchsky in the version
+of [pull request 43](https://github.com/sfabbro/torchsky/pull/43) and in the one before it, and
+twelve of the thirteen public tools.

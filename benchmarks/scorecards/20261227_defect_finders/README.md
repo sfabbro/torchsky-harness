@@ -1,0 +1,144 @@
+# Defect finders on public frames
+
+For cosmic rays torchsky is the best tool, or within two points of the best, on all five groups of
+frames. Cosmic-CoNN is that on four of them and deepCR on two. For trails on MegaCam and OmegaCAM
+torchsky finds 167 of the 180 labelled pieces and draws 5 lines that have no label. The next tool that
+does not fill every frame with lines is findsat-mrt, with 121 pieces and 29 such lines. On MeerLICHT,
+where only torchsky has been asked so far, it finds 64 of 68 pieces and draws 7 such lines.
+
+Two versions of torchsky are in the tables: the one of this commit, and the one that was in main on
+26 December 2026 (*before*). `trails-omegacam-2` and `trails-meerlicht` were kept aside while torchsky
+was changed, and each version was asked about them once. What the version before missed on MeerLICHT,
+trails along the columns, led to a new search, which was written on other images of that camera.
+
+Every tool got the same pixels and was judged on the same labels, with its defaults, on one CPU
+thread. The frames, the labels, the scores and what torchsky had seen of the frames are described
+in [Finders of cosmic rays and of trails](../../../docs/defect-benchmarks.md).
+
+## Cosmic rays
+
+How pure the flags of a tool are where it finds 95% of the pixels of hits. The two versions of
+L.A.Cosmic have no threshold to follow, so they are in the second table only.
+
+| tool | MegaCam | OmegaCAM | LCO 0.4 m | LCO 1 m | LCO 2 m |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `torchsky` | 99.7% | 83.3% | 97.4% | 99.9% | 99.6% |
+| `torchsky`, before | 99.3% | 82.1% | 8.5% | 99.5% | 99.3% |
+| `cosmic-conn` | 98.9% | 36.7% | 99.4% | 99.9% | 99.8% |
+| `deepcr-acs` | 99.8% | 57.1% | 0.6% | 99.9% | 71.3% |
+| `deepcr-decam` | 96.0% | 51.0% | 25.9% | 92.2% | 9.4% |
+| `maximask` | 61.5% | 0.4% | 6.9% | 99.0% | 89.5% |
+
+Pixels of hits found / flagged pixels that are hits, at the default of each tool:
+
+| tool | MegaCam | OmegaCAM | LCO 0.4 m | LCO 1 m | LCO 2 m |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `torchsky` | 97.0% / 99.5% | 93.3% / 99.8% | 95.7% / 97.4% | 99.8% / 99.2% | 99.2% / 99.3% |
+| `torchsky`, before | 97.1% / 98.3% | 93.7% / 98.3% | 88.3% / 33.1% | 99.0% / 95.8% | 99.1% / 96.1% |
+| `cosmic-conn` | 73.7% / 100.0% | 68.2% / 99.7% | 89.7% / 99.8% | 96.1% / 99.9% | 95.1% / 99.8% |
+| `deepcr-acs` | 94.1% / 99.8% | 91.2% / 97.9% | 60.9% / 35.6% | 99.2% / 99.4% | 99.2% / 20.1% |
+| `deepcr-decam` | 95.7% / 94.8% | 91.8% / 62.7% | 98.8% / 7.0% | 97.6% / 82.2% | 96.5% / 8.6% |
+| `maximask` | 85.3% / 98.2% | 76.8% / 97.7% | 65.8% / 91.5% | 95.4% / 98.8% | 89.2% / 98.2% |
+| `astroscrappy` | 81.0% / 68.8% | 80.0% / 29.0% | 64.3% / 8.2% | 89.5% / 66.0% | 96.5% / 79.6% |
+| `lacosmic` | 85.5% / 57.8% | 88.5% / 27.1% | 47.2% / 3.7% | 84.5% / 48.4% | 99.0% / 67.1% |
+
+False hits per million pixels / pixels of stars that are flagged:
+
+| tool | MegaCam | OmegaCAM | LCO 0.4 m | LCO 1 m | LCO 2 m |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `torchsky` | 0.027 / 0 | 0 / 0 | 1.0 / 51 | 0.098 / 24 | 0.19 / 34 |
+| `torchsky`, before | 0.72 / 1 | 0.57 / 5 | 227 / 91 | 1.9 / 112 | 3.4 / 70 |
+| `cosmic-conn` | 0 / 0 | 0.024 / 19 | 0.13 / 2 | 0.022 / 2 | 0.048 / 0 |
+| `deepcr-acs` | 0.041 / 1 | 1.2 / 1 | 91 / 343 | 0.36 / 1884 | 47 / 1097 |
+| `deepcr-decam` | 1.3 / 220 | 2.3 / 2491 | 741 / 553 | 4.0 / 2955 | 26 / 1626 |
+| `maximask` | 0.082 / 0 | 0.3 / 2 | 4.3 / 4 | 0.26 / 11 | 0.43 / 16 |
+| `astroscrappy` | 11 / 98 | 9.0 / 159 | 553 / 2612 | 25 / 17197 | 19 / 2941 |
+| `lacosmic` | 11 / 3888 | 13 / 1278 | 546 / 1172 | 26 / 11533 | 19 / 2310 |
+
+- Cosmic-CoNN is best on the telescopes that it learned from, and deepCR with its model for Hubble ACS
+  is as good as any on MegaCam and on the 1 m telescopes. OmegaCAM is hard for both: where they find
+  95% of the pixels of hits there, 43 to 63% of their flags are wrong.
+- The version of torchsky before took the lone bright pixels of the 0.4 m telescopes for hits. The new
+  one reads from each image how often its noise throws such a value.
+- With their defaults, the two versions of L.A.Cosmic flag thousands of star pixels where stars are
+  sharp.
+
+## Trails
+
+Labelled pieces found, and after the plus sign the lines that match no label:
+
+| tool | MegaCam, known (61) | MegaCam, random (16) | OmegaCAM (55) | OmegaCAM, unseen (48) | MeerLICHT (68) | of 4 sets (180) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `torchsky` | 60 + 2 | 15 | 50 + 2 | 42 + 1 | 64 + 7 | 167 + 5 |
+| `torchsky`, before | 58 | 15 | 45 + 1 | 39 + 1 | 56 + 6 | 157 + 2 |
+| `findsat-mrt` | 50 + 12 | 5 + 8 | 34 + 3 | 32 + 6 |  | 121 + 29 |
+| `weightmask` | 48 | 4 | 31 | 32 + 10 |  | 115 + 10 |
+| `asta` | 42 + 9 | 4 + 9 | 24 + 79 | 31 + 1 |  | 101 + 98 |
+| `maximask` | 36 | 1 | 19 | 12 |  | 68 + 0 |
+| `astride` | 25 + 138 | 2 + 250 | 27 + 51 | 21 + 33 |  | 75 + 472 |
+| `rubin-kht` | 19 | 1 + 1 | 22 | 19 |  | 61 + 1 |
+| `satdet` | 28 | 2 + 37 | 6 | 14 |  | 50 + 37 |
+| `pyradon` | 60 + 2268 | 13 + 2512 | 52 + 1895 | 44 + 1293 |  | 169 + 7968 |
+
+- Of the 12 lines of torchsky without a label, two are pieces of faint real trails that go on across
+  the CCDs beside, seven are spikes of six very bright stars on MeerLICHT, one follows strong fringes,
+  and two may be trails or not: an even ridge, and a streak at a tenth of the noise.
+- pyradon covers 169 of the 180 pieces, but at the threshold of its own demonstration it draws some 40
+  lines on every CCD.
+- MaxiMask and the Hough transform of Rubin draw next to no line without a label and weightmask ten,
+  but they miss the faint trails.
+- odle has no answers in this run, because a package that it needs was missing. The bootstrap installs
+  it now.
+
+## Time
+
+Seconds for one frame, with one process and nothing else on the machine (a CANFAR session):
+
+Cosmic rays:
+
+| tool | MegaCam | OmegaCAM | LCO 0.4 m | LCO 1 m | LCO 2 m |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `torchsky`, before | 3.5 | 3.6 | 2.3 | 5.6 | 1.4 |
+| `cosmic-conn` | 25.3 | 22.1 | 15.9 | 43.1 | 10.4 |
+| `deepcr-acs` | 16.8 | 14.3 | 10.5 | 28.2 | 6.9 |
+| `deepcr-decam` | 16.1 | 13.9 | 10.4 | 27.7 | 6.8 |
+| `maximask` | 243.2 | 121.0 | 155.3 | 240.6 | 89.2 |
+| `astroscrappy` | 15.1 | 12.8 | 9.3 | 25.7 | 6.2 |
+| `lacosmic` | 67.1 | 52.8 | 40.3 | 107.2 | 26.9 |
+
+Trails:
+
+| tool | MegaCam, random | OmegaCAM |
+| --- | ---: | ---: |
+| `torchsky`, before | 5.0 | 4.3 |
+| `findsat-mrt` | 124.1 | 92.7 |
+| `weightmask` | 14.7 | 9.0 |
+| `asta` | 4.0 | 3.3 |
+| `maximask` | 239.5 | 121.6 |
+| `astride` | 10.0 | 1.5 |
+| `rubin-kht` | 2.7 | 2.0 |
+| `satdet` | 1.6 | 1.2 |
+| `pyradon` | 186.8 | 191.7 |
+
+The new version of torchsky was not timed there. Side by side on one core of another machine it takes
+1.3 times as long as the one before (15 CCDs of MegaCam).
+
+## What this does not say
+
+- The labels of `trails-known` and `trails-random` come from torchsky's makers, and `trails-known`
+  was used to tune it.
+- What the version before missed on `trails-random` and `trails-omegacam` led to changes too, so these
+  two sets are not blind for the new one.
+- The hits of `megacam` and `omegacam` come from repeated exposures, so a hit that is fainter than
+  2.5 times the noise has no label.
+- The tools ran without a GPU. Networks gain most from one.
+- odle, asta and Cosmic-CoNN were made for one camera each. On others they are outside of what
+  their authors promise.
+
+[Implementation](../../bench_defects.py) · [Scores and installed subject identity](scores.json)
+
+To reproduce, on 16 cores in one CANFAR session, or in parts on any machine:
+
+```sh
+RUN=defects-001 CORES=16 bash scripts/canfar/run_defects.sh
+```
