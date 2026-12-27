@@ -34,7 +34,15 @@ from benchmarks._defect_tools import RAYS, THREADS, TRAILS, peer_folder
 from torchsky_harness.subject import identify_subject, sha256
 
 SETS = {
-    "rays": ("megacam", "omegacam", "lco"),
+    "rays": (
+        "megacam",
+        "omegacam",
+        "lco",
+        "darks-fors2-thin",
+        "darks-fors2-thick",
+        "darks-vimos",
+        "darks-wfi",
+    ),
     "trails": (
         "trails-known",
         "trails-random",

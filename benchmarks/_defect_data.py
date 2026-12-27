@@ -2,7 +2,8 @@
 
 ``campaigns/defects/frames.json`` lists the frames and where they come from. The labels lie
 beside it, except those that come with the frames of Las Cumbres Observatory. The frames
-themselves stay outside Git: :func:`stage` fetches them.
+themselves stay outside Git: :func:`stage` fetches them. To some exposures the hits of dark
+frames of the same detector are added, see :func:`_with_hits`.
 """
 
 from __future__ import annotations
@@ -38,6 +39,28 @@ MEGACAM_AMPLIFIERS = ((0, 1024), (1024, 2048))
 # That of OmegaCAM starts at another row on half of its detectors. The columns before it
 # show the bias.
 OMEGACAM_SHAPE, OMEGACAM_BIAS = (4100, 2048), slice(5, 40)
+# Raw frames of three more cameras of ESO: the rows and columns that see the sky, those that
+# show the bias, and the amplifiers.
+ESO_CAMERAS = {
+    "FORS2": (
+        (slice(5, 1029), slice(0, 2048)),
+        (np.r_[0:4, 1030:1034], slice(None)),
+        ((0, 1024), (1024, 2048)),
+    ),
+    "VIMOS": (
+        (slice(None), slice(50, 2098)),
+        (slice(None), slice(2110, 2145)),
+        ((0, 2048),),
+    ),
+    "WFI": (
+        (slice(0, 4098), slice(48, 2094)),
+        (slice(0, 4090), slice(2100, 2138)),
+        ((0, 2046),),
+    ),
+}
+# Electrons per unit of the eight detectors of WFI, measured from pairs of flats, because
+# half of the headers say 0, and the read noise, which none of them tells.
+WFI_GAINS, WFI_READ_NOISE = (1.92, 1.97, 2.23, 2.62, 1.96, 2.11, 2.17, 2.15), 5.0
 # An image of MeerLICHT has 10560 x 10560 pixels. The tools get a window as large as a CCD.
 MEERLICHT_SHAPE = 4096, 2048
 # The labels of Las Cumbres leave out ("ignore") with these reasons, one bit each.
@@ -167,10 +190,17 @@ class _Remote(io.RawIOBase):
         return len(data)
 
 
+def _raw(exposure: str, folder: Path) -> Path:
+    """Where a raw frame of FORS2, VIMOS or WFI lies."""
+    return folder / "eso" / f"{exposure}.fits"
+
+
 def _place(name: str, folder: Path) -> Path:
     """Where the file of a frame lies."""
     which, key = name.split("/")
     entry = manifest()[which]["frames"][key]
+    if which.startswith("darks-"):
+        return _raw(entry["exposure"], folder)
     if which == "lco":
         return folder / which / entry["file"]
     if which == "trails-meerlicht":
@@ -234,6 +264,15 @@ def stage(which: str, folder: Path, keep=None) -> list[Path]:
             missing = [path for path in entry if not path.exists()]
             list(pool.map(lambda path: _window(path, entry[path]), missing))
         return list(paths.values())
+    if which.startswith("darks-"):
+        flats = manifest()[which]["flats"]
+        need = {entries[name.split("/")[1]]["flat"] for name in wanted}
+        files = {_raw(e, folder): e for flat in sorted(need) for e in flats[flat]}
+        files |= {p: entries[n.split("/")[1]]["exposure"] for n, p in paths.items()}
+        for path, exposure in files.items():
+            with _alone(path):
+                _unpack(fetch(ESO + exposure, path))
+        return list(paths.values())
     for name, path in paths.items():
         entry = entries[name.split("/")[1]]
         with _alone(path):
@@ -254,6 +293,9 @@ def load(name: str, folder: Path) -> Frame:
         return _las_cumbres(name, path, entry["frame"])
     if which == "trails-meerlicht":
         return _meerlicht(name, path, (entry["column"], entry["row"]))
+    if which.startswith("darks-"):
+        flats = [_raw(e, folder) for e in manifest()[which]["flats"][entry["flat"]]]
+        return _with_hits(name, path, entry["extension"], flats)
     if entry["exposure"].startswith("OMEGA"):
         return _omegacam(name, path, entry["extension"])
     return _megacam(name, path)
@@ -305,6 +347,45 @@ def _omegacam(name: str, path: str, number: int) -> Frame:
         full=60000.0 - float(bias),
         amplifiers=((0, width),),
         **_labels(name, image.shape, (left, first)),
+    )
+
+
+def _electrons(path: Path | str, number: int) -> tuple[np.ndarray, float, float]:
+    """The part of a raw frame of FORS2, VIMOS or WFI that sees the sky, in electrons and
+    without its bias, with the gain and the read noise of the detector."""
+    import torchfits
+
+    camera = Path(path).name.split(".")[0]
+    sky, bias, amplifiers = ESO_CAMERAS[camera]
+    if camera == "WFI":
+        gain, noise = WFI_GAINS[number - 1], WFI_READ_NOISE
+    else:
+        header = torchfits.read_header(str(path), hdu=number)
+        gain, noise = (float(header[f"ESO DET OUT1 {k}"]) for k in ("CONAD", "RON"))
+    raw = torchfits.read(str(path), hdu=number).float().numpy()
+    dark = raw[bias]
+    halves = [raw[:, a:b] - np.median(dark[:, a:b]) for a, b in amplifiers]
+    whole = np.concatenate(halves, 1) if len(halves) > 1 else raw - np.median(dark)
+    return whole[sky] * gain, gain, noise
+
+
+def _with_hits(name: str, path: str, number: int, flats: list[Path]) -> Frame:
+    """An exposure of the sky with the hits of a dark frame of the same detector. The charge
+    of the hits comes with the labels. Both go through the flat field, the median of some
+    exposures of the bright sky."""
+    electrons, gain, noise = _electrons(path, number)
+    bright = [_electrons(flat, number)[0] for flat in flats]
+    flat = np.median(np.stack([one / np.median(one) for one in bright]), 0)
+    with np.load(CAMPAIGN / "labels" / f"{name.replace('/', '_')}.npz") as file:
+        electrons.flat[file["place"]] += file["charge"]
+    return Frame(
+        name,
+        np.ascontiguousarray(electrons / np.maximum(flat, 0.3) / gain, np.float32),
+        gain=gain,
+        read_noise=noise,
+        full=0.95 * 64000.0,
+        amplifiers=ESO_CAMERAS[Path(path).name.split(".")[0]][2],
+        **_labels(name, electrons.shape, (0, 0)),
     )
 
 

@@ -1,16 +1,19 @@
 # Defect finders on public frames
 
 For cosmic rays torchsky is the best tool, or within two points of the best, on all five groups of
-frames. Cosmic-CoNN is that on four of them and deepCR on two. For trails on MegaCam and OmegaCAM
-torchsky finds 167 of the 180 labelled pieces and draws 5 lines that have no label. The next tools
-that do not fill every frame with lines are the network of ASTA, with 123 pieces and 91 such lines,
-and findsat-mrt, with 121 and 29. On MeerLICHT torchsky finds 64 of 68 pieces and draws 7 such lines.
-There weightmask is next, with 55 pieces and 5 lines.
+frames. Cosmic-CoNN is that on four of them and deepCR on two. On hits of dark frames, added to
+exposures of three cameras that no tool learned from, torchsky finds the most on VIMOS and WFI. On
+FORS2 deepCR finds more, and on its thick detectors Cosmic-CoNN does too. For trails on MegaCam and
+OmegaCAM torchsky finds 167 of the 180 labelled pieces and draws 5 lines that have no label. The
+next tools that do not fill every frame with lines are the network of ASTA, with 123 pieces and 91
+such lines, and findsat-mrt, with 121 and 29. On MeerLICHT torchsky finds 64 of 68 pieces and draws
+7 such lines. There weightmask is next, with 55 pieces and 5 lines.
 
 Two versions of torchsky are in the tables: the one of this commit, and the one that was in main on
-26 December 2026 (*before*). `trails-omegacam-2` and `trails-meerlicht` were kept aside while torchsky
-was changed, and each version was asked about them once. What the version before missed on MeerLICHT,
-trails along the columns, led to a new search, which was written on other images of that camera.
+26 December 2026 (*before*). `trails-omegacam-2` and `trails-meerlicht` were kept aside while
+torchsky was changed, and each version was asked about them once. What the version before missed on
+MeerLICHT, trails along the columns, led to a new search, which was written on other images of that
+camera.
 
 Every tool got the same pixels and was judged on the same labels, with its defaults, on one CPU
 thread. The frames, the labels, the scores and what torchsky had seen of the frames are described
@@ -64,6 +67,58 @@ False hits per million pixels / pixels of stars that are flagged:
 - With their defaults, the two versions of L.A.Cosmic flag thousands of star pixels where stars are
   sharp.
 
+### Hits of dark frames
+
+What nobody but the detector made: hits of dark frames of half an hour, added to exposures of the sky
+with the same detector. No tool learned from these cameras. Share of the pixels of hits that a tool
+finds where 95% of its flags are right (– if it has no threshold at which they are):
+
+| tool | FORS2, thin | FORS2, thick | VIMOS | WFI |
+| --- | ---: | ---: | ---: | ---: |
+| `torchsky` | 86.6% | 96.6% | 97.7% | 99.0% |
+| `torchsky`, before | 86.9% | 96.6% | 95.7% | 99.5% |
+| `cosmic-conn` | – | 99.5% | 93.0% | 97.4% |
+| `deepcr-acs` | 90.9% | 98.6% | 79.0% | 48.7% |
+| `deepcr-decam` | – | 98.3% | – | – |
+| `maximask` | 1.4% | 6.5% | 93.8% | 90.1% |
+
+Pixels of hits found / flagged pixels that are hits, at the default of each tool:
+
+| tool | FORS2, thin | FORS2, thick | VIMOS | WFI |
+| --- | ---: | ---: | ---: | ---: |
+| `torchsky` | 83.0% / 99.3% | 94.9% / 99.7% | 95.0% / 99.7% | 98.4% / 98.9% |
+| `torchsky`, before | 85.7% / 98.5% | 95.7% / 99.9% | 91.9% / 99.2% | 99.2% / 99.2% |
+| `cosmic-conn` | 21.3% / 45.5% | 84.0% / 100.0% | 78.5% / 99.5% | 72.8% / 99.9% |
+| `deepcr-acs` | 93.4% / 92.4% | 97.8% / 98.3% | 82.5% / 90.5% | 93.3% / 65.0% |
+| `deepcr-decam` | 91.3% / 17.2% | 97.8% / 96.4% | 98.1% / 39.4% | 92.7% / 23.9% |
+| `maximask` | 11.4% / 29.5% | 24.9% / 64.2% | 82.1% / 99.7% | 81.6% / 99.7% |
+| `astroscrappy` | 87.4% / 70.8% | 93.0% / 98.4% | 84.0% / 87.4% | 83.1% / 69.4% |
+| `lacosmic` | 93.8% / 63.5% | 98.1% / 95.8% | 87.5% / 57.0% | 93.4% / 42.0% |
+
+False hits per million pixels / pixels of stars that are flagged:
+
+| tool | FORS2, thin | FORS2, thick | VIMOS | WFI |
+| --- | ---: | ---: | ---: | ---: |
+| `torchsky` | 1.5 / 54 | 0.46 / 38 | 0.58 / 55 | 1.8 / 2 |
+| `torchsky`, before | 4.1 / 102 | 0.8 / 33 | 3.1 / 97 | 1.0 / 4 |
+| `cosmic-conn` | 25 / 2370 | 0 / 0 | 0.32 / 138 | 0 / 0 |
+| `deepcr-acs` | 18 / 428 | 11 / 95 | 0.82 / 2411 | 0.075 / 178 |
+| `deepcr-decam` | 151 / 9451 | 4.5 / 226 | 48 / 23164 | 1.3 / 77 |
+| `maximask` | 55 / 86 | 47 / 23 | 0.5 / 62 | 0.056 / 3 |
+| `astroscrappy` | 12 / 3098 | 4.8 / 6 | 9.4 / 271 | 9.2 / 124 |
+| `lacosmic` | 2.4 / 3280 | 4.2 / 348 | 8.9 / 22468 | 8.9 / 617 |
+
+- FORS2 sees more than its field of view, so the light ends on its detectors. Near that sharp edge
+  the sky that this version of torchsky takes off is wrong by up to a hundred times the noise, and
+  hits drown there. The cure, a sky of its own for the shaded part, was written on seven other frames of
+  FORS2 after the answers in these tables, and is not in this version. Asked again with it, torchsky
+  finds 96.2% on the thin detectors, 99.7% on the thick ones, 98.5% on VIMOS and 99.0% on WFI where
+  95% of its flags are right.
+- Cosmic-CoNN flags no pixel of a star on the thick detectors and on WFI, but 2,370 on the thin ones.
+  deepCR with its model for Hubble ACS flags 2,411 on VIMOS, and the two versions of L.A.Cosmic
+  thousands on the thin detectors, on VIMOS or on both.
+- MaxiMask finds one hit pixel in four or fewer on FORS2, and four in five on VIMOS and WFI.
+
 ## Trails
 
 Labelled pieces found, and after the plus sign the lines that match no label:
@@ -76,7 +131,7 @@ Labelled pieces found, and after the plus sign the lines that match no label:
 | `weightmask` | 48 | 4 | 31 | 32 + 10 | 55 + 5 | 115 + 10 |
 | `asta` | 42 + 9 | 4 + 9 | 24 + 79 | 31 + 1 | 31 + 82 | 101 + 98 |
 | `asta-network` | 52 + 21 | 5 + 16 | 34 + 51 | 32 + 3 | 54 + 19 | 123 + 91 |
-| `maximask` | 36 | 1 | 19 | 12 |  | 68 + 0 |
+| `maximask` | 36 | 1 | 19 | 12 | 31 | 68 + 0 |
 | `astride` | 25 + 138 | 2 + 250 | 27 + 51 | 21 + 33 | 43 + 77 | 75 + 472 |
 | `rubin-kht` | 19 | 1 + 1 | 22 | 19 | 47 + 23 | 61 + 1 |
 | `satdet` | 28 | 2 + 37 | 6 | 14 | 30 | 50 + 37 |
@@ -88,11 +143,11 @@ Labelled pieces found, and after the plus sign the lines that match no label:
 - pyradon covers 169 of the 180 pieces, but at the threshold of its own demonstration it draws some 40
   lines on every CCD.
 - On MegaCam and OmegaCAM, MaxiMask and the Hough transform of Rubin draw next to no line without a
-  label and weightmask ten, but they miss the faint trails.
+  label and weightmask ten, but they miss the faint trails. On MeerLICHT, too, MaxiMask draws none.
 - ASTA learned from the images of `trails-meerlicht`. Its network marks 54 of their 68 pieces, but its
   search for lines then drops what has fewer than 3,000 pixels, and 31 are left.
-- odle has no answers yet, because a package that it needs was missing, and MaxiMask and pyradon have
-  none on MeerLICHT. The bootstrap installs that package now.
+- odle has no answers yet, because a package that it needs was missing, and pyradon has none on
+  MeerLICHT. The bootstrap installs that package now.
 
 ## Time
 

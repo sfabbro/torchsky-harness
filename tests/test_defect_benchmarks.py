@@ -101,11 +101,22 @@ def test_a_finder_can_be_judged_at_a_higher_threshold():
 
 def test_every_frame_has_its_labels():
     sets = data.manifest()
-    for which in ("megacam", "omegacam"):
-        for name in sets[which]["frames"]:
+    shapes = {"FORS2": (1024, 2048), "VIMOS": (2440, 2048), "WFI": (4098, 2046)}
+    for which in bench.SETS["rays"]:
+        for name, entry in sets[which]["frames"].items():
+            if which == "lco":  # these bring their labels along
+                continue
             with np.load(data.CAMPAIGN / "labels" / f"{which}_{name}.npz") as file:
                 label = file["label"]
-                assert label.shape in ((4612, 2048), (4100, 2048))
+                if which.startswith("darks-"):
+                    assert label.shape == shapes[entry["exposure"].split(".")[0]]
+                    assert len(sets[which]["flats"][entry["flat"]]) >= 3
+                    # Only charge that drowns in the noise leaves a pixel clean.
+                    added = label.flat[file["place"]]
+                    assert (added[file["charge"] >= 60] > 0).all()
+                    assert set(np.unique(label)) == {0, 1, 2, 3}
+                else:
+                    assert label.shape in ((4612, 2048), (4100, 2048))
                 assert set(np.unique(label)) <= {0, 1, 2, 3}
                 assert (label == 1).any()
                 assert file["star"].shape == (label.shape[0], 256)
@@ -160,6 +171,51 @@ def test_frames_are_fetched_once(monkeypatch, tmp_path):
 
     assert len(asked) == 1
     assert all(paths == staged[0] for paths in staged)
+
+
+def test_an_exposure_gets_the_hits_of_a_dark_frame(monkeypatch, tmp_path):
+    torch, torchfits = pytest.importorskip("torch"), pytest.importorskip("torchfits")
+    # A detector of VIMOS: half of its columns are half as sensitive, the bias is 200.
+    sensitive = np.ones((64, 2148), np.float32)
+    sensitive[:, :800] = 0.5
+    sensitive[:, 2098:] = 0
+    header = {"ESO DET OUT1 CONAD": 2.0, "ESO DET OUT1 RON": 4.0}
+    raw = {"VIMOS.sky": 100}
+    raw |= {f"VIMOS.flat{k}": 10_000 + 500 * k for k in range(3)}
+
+    def fetch(url, path):
+        if not path.exists():
+            level = raw[url.removeprefix(data.ESO)]
+            image = torch.from_numpy(200 + level * sensitive)
+            torchfits.write(str(path), image, header=header)
+        return path
+
+    flats = [name for name in raw if "flat" in name]
+    entry = {"exposure": "VIMOS.sky", "extension": 0, "flat": "a"}
+    sets = {"darks-vimos": {"flats": {"a": flats}, "frames": {"a_0": entry}}}
+    monkeypatch.setattr(data, "manifest", lambda: sets)
+    monkeypatch.setattr(data, "fetch", fetch)
+    monkeypatch.setattr(data, "CAMPAIGN", tmp_path)
+    label = np.zeros((64, 2048), np.uint8)
+    label[7, 10], label[7, 1500] = 1, 1
+    (tmp_path / "labels").mkdir()
+    np.savez(
+        tmp_path / "labels" / "darks-vimos_a_0.npz",
+        label=label,
+        star=np.packbits(label == 2, axis=1),
+        place=np.flatnonzero(label).astype(np.uint32),
+        charge=np.array([60, 60], np.uint32),
+    )
+
+    data.stage("darks-vimos", tmp_path)
+    frame = data.load("darks-vimos/a_0", tmp_path)
+
+    # 60 electrons are 30 units, and the flat field makes 60 of them where it halves.
+    expected = np.full((64, 2048), 100.0)
+    expected[7, 10], expected[7, 1500] = 160, 130
+    np.testing.assert_allclose(frame.image, expected, rtol=1e-6)
+    assert (frame.gain, frame.read_noise) == (2.0, 4.0)
+    assert (frame.label == label).all() and not frame.star.any()
 
 
 def test_a_window_is_cut_out_of_a_large_image(monkeypatch, tmp_path):
