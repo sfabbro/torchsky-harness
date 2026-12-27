@@ -6,7 +6,8 @@ or to a mask. A finder of trails maps it to a mask and to its lines
 runs with its own defaults. Where a frame had to be prepared for it, its text says so.
 
 ``pixi run defects-bench-bootstrap`` installs them outside this repository, those that are
-not on PyPI as checkouts at the commits in ``campaigns/defects/peers.json``.
+not on PyPI as checkouts of the repositories in ``campaigns/defects/peers.json``. Every answer
+says which versions gave it.
 """
 
 from __future__ import annotations
@@ -57,6 +58,8 @@ class Tool:
         required: the comparison fails without its answer.
         rank: for a finder of cosmic rays whose ``run`` gives a mask alone, the chance of
             every pixel, which is not timed.
+        strict: for a finder of trails, whether the last value of its lines is what its
+            threshold cuts, so that it can also be judged at a higher one.
     """
 
     run: Callable[[Frame], Any]
@@ -64,6 +67,7 @@ class Tool:
     peers: tuple[str, ...] = ()
     required: bool = True
     rank: Callable[[Frame], np.ndarray] | None = None
+    strict: bool = False
 
     def missing(self) -> str | None:
         """Why it cannot run here, or ``None``."""
@@ -78,13 +82,22 @@ class Tool:
         return None
 
     def versions(self) -> dict[str, str]:
+        """What is installed here, a checkout by its commit."""
         found = {name: metadata.version(name) for name in self.modules}
-        return found | {name: peers()[name]["commit"] for name in self.peers}
+        return found | {name: commit_of(peer_folder() / name) for name in self.peers}
 
 
 def peers() -> dict[str, dict]:
-    """The tools that are not on PyPI, with their pinned commits."""
+    """The tools that are not on PyPI."""
     return json.loads((CAMPAIGN / "peers.json").read_text())
+
+
+def commit_of(checkout: Path) -> str:
+    """Which commit a checkout holds."""
+    command = ("git", "-C", str(checkout), "rev-parse", "HEAD")
+    return subprocess.run(
+        command, text=True, capture_output=True, check=True
+    ).stdout.strip()
 
 
 def peer_folder() -> Path:
@@ -780,6 +793,6 @@ TRAILS = {
     "weightmask": Tool(_weightmask, ("weightmask",)),
     # These take minutes for one CCD of 2k x 4k on one core.
     "odle": Tool(_odle, ("torch", "tensorboardX"), ("odle",), required=False),
-    "pyradon": Tool(_pyradon, ("sep",), ("pyradon",), required=False),
+    "pyradon": Tool(_pyradon, ("sep",), ("pyradon",), required=False, strict=True),
     "maximask": Tool(_maximask_trails, ("MaxiMask", "tensorflow"), required=False),
 }

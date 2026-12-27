@@ -1,16 +1,19 @@
 from __future__ import annotations
 
 import csv
+import io
 import json
 import subprocess
 import sys
 import time
 import venv
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
+from PIL import Image
 
 from benchmarks import _defect_data as data
 from benchmarks import _defect_scores as scores
@@ -76,6 +79,26 @@ def test_lines_and_masks_are_scored_alike():
     assert (empty["covered"], empty["unmatched"]) == ([0.0], [])
 
 
+def test_a_finder_can_be_judged_at_a_higher_threshold():
+    trail, mask = (10.0, 20.0, 590.0, 320.0), np.zeros((400, 600), bool)
+    halves = [(10.0, 20.0, 300.0, 170.0, 9.0), (300.0, 170.0, 590.0, 320.0, 7.0)]
+    third = (10.0, 20.0, 200.0, 118.3, 20.0)
+    elsewhere = [
+        (0.0, y, 599.0, y, strength) for y, strength in ((390.0, 8.0), (5.0, 6.0))
+    ]
+    both = scores.trail_counts(mask, [third, *halves, *elsewhere], [trail])
+    assert both["strengths"] == [9.0]
+    assert sorted(line[4] for line in both["unmatched"]) == [6.0, 8.0]
+    weak = scores.trail_counts(mask, [halves[1], third], [trail])
+    assert weak["strengths"] == [7.0]
+    none = scores.trail_counts(mask, [third], [trail])
+    assert none["strengths"] == [None]
+    # Ten frames may have one line without a label: the limit is the second strongest.
+    assert scores.found_when_strict([both, weak, *[none] * 8]) == 2
+    assert scores.found_when_strict([both, weak, none]) == 1
+    assert scores.found_when_strict([weak, none]) == 1
+
+
 def test_every_frame_has_its_labels():
     sets = data.manifest()
     for which in ("megacam", "omegacam"):
@@ -98,11 +121,20 @@ def test_every_frame_has_its_labels():
             )
             if omegacam and entry["extension"] in (*range(9, 17), *range(25, 33)):
                 corner = (48, 100)
+            if which == "trails-meerlicht":
+                shape, corner = data.MEERLICHT_SHAPE, (entry["column"], entry["row"])
             found = data._labels(f"{which}/{name}", shape, corner)
             seen.discard((which, entry["exposure"], entry["extension"]))
-            for line in found["trails"] + found["unsure"]:
-                assert scores.inside(line, shape), (which, name, line)
-            assert found["trails"] or not omegacam
+            lines = found["trails"] + found["unsure"]
+            if which == "trails-meerlicht":  # its labels are those of the whole image
+                assert any(scores.inside(line, shape) for line in lines), name
+            else:
+                for line in lines:
+                    assert scores.inside(line, shape), (which, name, line)
+            # On this one the labelled trail only cuts a corner.
+            corner_cut = name == "20220626_165956"
+            some = found["trails"] or corner_cut
+            assert some or which in ("trails-known", "trails-random"), (which, name)
     assert not seen  # every labelled trail is on one of the frames
 
 
@@ -128,6 +160,27 @@ def test_frames_are_fetched_once(monkeypatch, tmp_path):
 
     assert len(asked) == 1
     assert all(paths == staged[0] for paths in staged)
+
+
+def test_a_window_is_cut_out_of_a_large_image(monkeypatch, tmp_path):
+    whole = np.random.default_rng(1).integers(0, 256, (60, 50), np.uint8)
+    picture, archive = io.BytesIO(), io.BytesIO()
+    Image.fromarray(whole).save(picture, format="PNG")
+    with zipfile.ZipFile(archive, "w") as file:
+        file.writestr("Processed/ML1_a_red.fits_full.png", picture.getvalue())
+    entry = {"exposure": "ML1_a_red", "extension": 0, "row": 7, "column": 5}
+    sets = {"trails-meerlicht": {"frames": {"a": entry}}}
+    monkeypatch.setattr(data, "manifest", lambda: sets)
+    monkeypatch.setattr(data, "MEERLICHT_SHAPE", (40, 20))
+    monkeypatch.setattr(data, "_Remote", lambda url: archive)
+
+    (path,) = data.stage("trails-meerlicht", tmp_path)
+    before = path.stat().st_mtime_ns
+    assert data.stage("trails-meerlicht", tmp_path) == [path]
+    assert path.stat().st_mtime_ns == before  # it is there, so nobody is asked again
+    frame = data.load("trails-meerlicht/a", tmp_path)
+
+    np.testing.assert_array_equal(frame.image, whole[7:47, 5:25])
 
 
 def test_a_run_goes_on_where_it_stopped(monkeypatch, tmp_path):
@@ -205,9 +258,24 @@ def test_a_tool_that_is_not_there_says_so(monkeypatch, tmp_path):
     assert "not installed" in Tool(print, ("no-such-distribution",)).missing()
     assert "no checkout of ASTA" in Tool(print, peers=("ASTA",)).missing()
     (tmp_path / "ASTA").mkdir()
-    tool = Tool(print, ("numpy",), ("ASTA",))
-    assert tool.missing() is None
-    assert set(tool.versions()) == {"numpy", "ASTA"}
+    assert Tool(print, ("numpy",), ("ASTA",)).missing() is None
+
+
+def test_a_checkout_has_the_newest_commit_and_the_answers_name_it(
+    monkeypatch, tmp_path
+):
+    source, call = tmp_path / "source", bootstrap._call
+    someone = ("-c", "user.name=someone", "-c", "user.email=nobody@example.org")
+    call("git", "init", "-q", source)
+    for text in ("first", "second"):
+        commit = ("commit", "-q", "--allow-empty", "-m", text)
+        call("git", *someone, *commit, folder=source)
+        place = bootstrap.checkout("ASTA", {"url": source}, tmp_path / "peers")
+        assert tools.commit_of(place) == tools.commit_of(source)
+
+    monkeypatch.setenv("TORCHSKY_DEFECT_PEERS", str(tmp_path / "peers"))
+    versions = Tool(print, ("numpy",), ("ASTA",)).versions()
+    assert versions == {"numpy": np.__version__, "ASTA": tools.commit_of(source)}
 
 
 def test_a_tool_that_cannot_answer_is_told_from_the_others(monkeypatch, capsys):

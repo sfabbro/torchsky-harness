@@ -18,6 +18,7 @@ import subprocess
 import time
 import urllib.request
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import quote
@@ -29,6 +30,7 @@ CAMPAIGN = Path(__file__).resolve().parents[1] / "campaigns" / "defects"
 CADC = "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/raven/files/cadc:CFHT/"
 ESO = "https://dataportal.eso.org/dataPortal/file/"
 LCO = "https://zenodo.org/api/records/5034763/files/LCO_CR_dataset.zip/content"
+MEERLICHT = "https://zenodo.org/api/records/11642424/files/Processed.zip/content"
 AGENT = {"User-Agent": "python-urllib"}
 # The part of a MegaCam detector that sees the sky, and its two amplifiers.
 MEGACAM = slice(0, 4612), slice(32, 2080)
@@ -36,6 +38,8 @@ MEGACAM_AMPLIFIERS = ((0, 1024), (1024, 2048))
 # That of OmegaCAM starts at another row on half of its detectors. The columns before it
 # show the bias.
 OMEGACAM_SHAPE, OMEGACAM_BIAS = (4100, 2048), slice(5, 40)
+# An image of MeerLICHT has 10560 x 10560 pixels. The tools get a window as large as a CCD.
+MEERLICHT_SHAPE = 4096, 2048
 # The labels of Las Cumbres leave out ("ignore") with these reasons, one bit each.
 SOURCE, HOT_PIXEL = 4, 8
 
@@ -169,6 +173,8 @@ def _place(name: str, folder: Path) -> Path:
     entry = manifest()[which]["frames"][key]
     if which == "lco":
         return folder / which / entry["file"]
+    if which == "trails-meerlicht":
+        return folder / "meerlicht" / f"{key}.png"
     if entry["exposure"].startswith("OMEGA"):
         return folder / "omegacam" / f"{entry['exposure']}.fits.fz"
     return folder / "megacam" / f"{key}.fits.fz"
@@ -185,6 +191,23 @@ def _members(missing: dict[str, Path]) -> None:
                 part = path.with_name(path.name + ".part")
                 part.write_bytes(archive.read(member))
                 part.replace(path)
+
+
+def _window(path: Path, entry: dict) -> None:
+    """Fetch an image out of the archive of MeerLICHT, and keep the window that its entry
+    names."""
+    from PIL import Image
+
+    Image.MAX_IMAGE_PIXELS = None
+    with zipfile.ZipFile(io.BufferedReader(_Remote(MEERLICHT), 1 << 20)) as archive:
+        packed = archive.read(f"Processed/{entry['exposure']}.fits_full.png")
+    height, width = MEERLICHT_SHAPE
+    first, left = entry["row"], entry["column"]
+    part = path.with_name(path.name + ".part")
+    with Image.open(io.BytesIO(packed)) as whole:
+        window = whole.crop((left, first, left + width, first + height))
+        window.save(part, format="PNG")
+    part.replace(path)
 
 
 def stage(which: str, folder: Path, keep=None) -> list[Path]:
@@ -205,6 +228,12 @@ def stage(which: str, folder: Path, keep=None) -> list[Path]:
         with _alone(folder / which / "members"):
             _members({p.name: p for p in paths.values() if not p.exists()})
         return list(paths.values())
+    if which == "trails-meerlicht":
+        entry = {path: entries[name.split("/")[1]] for name, path in paths.items()}
+        with _alone(folder / "meerlicht" / "windows"), ThreadPoolExecutor(6) as pool:
+            missing = [path for path in entry if not path.exists()]
+            list(pool.map(lambda path: _window(path, entry[path]), missing))
+        return list(paths.values())
     for name, path in paths.items():
         entry = entries[name.split("/")[1]]
         with _alone(path):
@@ -223,6 +252,8 @@ def load(name: str, folder: Path) -> Frame:
     path = str(_place(name, folder))
     if which == "lco":
         return _las_cumbres(name, path, entry["frame"])
+    if which == "trails-meerlicht":
+        return _meerlicht(name, path, (entry["column"], entry["row"]))
     if entry["exposure"].startswith("OMEGA"):
         return _omegacam(name, path, entry["extension"])
     return _megacam(name, path)
@@ -313,6 +344,25 @@ def _las_cumbres(name: str, path: str, number: int) -> Frame:
         amplifiers=((0, image.shape[1]),),
         label=label,
         star=star,
+    )
+
+
+def _meerlicht(name: str, path: str, corner: tuple[int, int]) -> Frame:
+    """A window of an image of MeerLICHT. Its authors took the sky off and stretched the rest
+    over 8 bits: one unit of the noise is about 26 levels, and what is brighter than about six
+    units has the highest one. A level is about an electron."""
+    from PIL import Image
+
+    with Image.open(path) as file:
+        image = np.asarray(file, dtype=np.float32)
+    return Frame(
+        name,
+        image,
+        gain=1.0,
+        read_noise=26.0,
+        full=65000.0,  # no well is full in such an image, its bright pixels are cut off
+        amplifiers=((0, image.shape[1]),),
+        **_labels(name, image.shape, corner),
     )
 
 

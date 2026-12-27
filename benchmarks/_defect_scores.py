@@ -177,18 +177,21 @@ def trail_counts(
 
     Args:
         mask: the pixels that the tool marks.
-        lines: its lines ``(x0, y0, x1, y1, ...)``, or ``None`` if it gives a mask only.
+        lines: its lines ``(x0, y0, x1, y1, strength)``, or ``None`` if it gives a mask only.
         trails: the labelled ones, ``(x0, y0, x1, y1, ...)``.
         unsure: lines that a tool may mark or not.
 
     Returns:
         For each labelled piece inside the frame the share of its centre line that is
-        marked, the lines of the tool that match no label, and the number of pixels that it
-        marks far from all trails.
+        marked, and the strength of the weakest line that is needed to cover half of it
+        (``None`` if all of them do not), the lines of the tool that match no label, and the
+        number of pixels that it marks far from all trails.
     """
     trails = [part for trail in trails if (part := inside(trail, mask.shape))]
     given = pieces(mask) if lines is None else lines
-    given = [part for line in given if (part := inside(line, mask.shape))]
+    given = [
+        (*part, *line[4:5]) for line in given if (part := inside(line, mask.shape))
+    ]
     marked = np.argwhere(mask)[:, ::-1].astype(float)
     # The distance of every pixel to the nearest marked one.
     reach = ndi.distance_transform_edt(~mask) if trails and len(marked) else None
@@ -207,10 +210,33 @@ def trail_counts(
     far = int((distance(marked, known) > FAR).sum())
     return {
         "covered": shares,
+        "strengths": [_strength(trail, given) for trail in trails],
         "unmatched": unmatched,
         "pixels_off_trails": far,
         "pixels": int(mask.size),
     }
+
+
+def _strength(trail, lines: list) -> float | None:
+    """The strength of the weakest line that is needed to cover half of a trail, beginning
+    with the strongest."""
+    points = along(trail)
+    covered = np.zeros(len(points), bool)
+    for line in sorted((q for q in lines if len(q) > 4), key=lambda q: -q[4]):
+        covered |= distance(points, [line]) <= NEAR
+        if covered.mean() >= 0.5:
+            return line[4]
+    return None
+
+
+def found_when_strict(frames: list[dict], rate: float = 0.1) -> int:
+    """The pieces that a tool finds if its threshold is so high that no more than ``rate``
+    lines per frame match no label. Its lines must hold what its threshold cuts."""
+    wrong = sorted((q[4] for frame in frames for q in frame["unmatched"]), reverse=True)
+    allowed = int(rate * len(frames))
+    limit = wrong[allowed] if len(wrong) > allowed else -math.inf
+    strengths = [value for frame in frames for value in frame["strengths"]]
+    return sum(value is not None and value > limit for value in strengths)
 
 
 def trail_scores(frames: list[dict]) -> dict:

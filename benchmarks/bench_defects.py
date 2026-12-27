@@ -40,6 +40,7 @@ SETS = {
         "trails-random",
         "trails-omegacam",
         "trails-omegacam-2",
+        "trails-meerlicht",
     ),
 }
 TOOLS = {"rays": RAYS, "trails": TRAILS}
@@ -189,6 +190,12 @@ def report(task: str, tools: list[str], names: list[str], out: Path) -> dict:
                 **total(list(results.values())),
             }
             if task == "trails":
+                ranked = TOOLS[task][tool].strict and all(
+                    "strengths" in result for result in results.values()
+                )
+                row["trails_found_strict"] = (
+                    scores.found_when_strict(list(results.values())) if ranked else None
+                )
                 # To look at: a line without a label can be a trail that nobody has seen.
                 row["unmatched"] = {
                     name: result["unmatched"]
@@ -215,6 +222,7 @@ COLUMNS = {
         "trails": "of",
         "unmatched_lines": "lines without a label",
         "frames_with_unmatched_lines": "on frames",
+        "trails_found_strict": "found with one such line on ten frames",
         "masked_off_trails": "masked off the trails",
         "late": "too slow",
         "seconds": "seconds",

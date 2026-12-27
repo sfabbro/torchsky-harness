@@ -2,9 +2,10 @@
 """Install the public finders of cosmic rays and trails that ``bench_defects`` asks.
 
 They get a virtual environment of their own, on top of the one that runs this script, so that
-neither ``pixi.lock`` nor the installed torchsky changes. Packages from PyPI have pinned
-versions. The other tools are checkouts at the commits in ``campaigns/defects/peers.json``,
-and Rubin's kernel Hough transform is compiled. All of it goes into one folder outside this
+neither ``pixi.lock`` nor the installed torchsky changes. No version is fixed: packages from
+PyPI have the oldest one that was tried, and the other tools are checkouts of the newest commit
+of the repositories in ``campaigns/defects/peers.json``. Every answer says which versions gave
+it. Rubin's kernel Hough transform is compiled. All of it goes into one folder outside this
 repository, ``TORCHSKY_DEFECT_PEERS``. Several of the tools are under the GPL: they are run
 for a comparison, and nothing of them goes into torchsky.
 """
@@ -25,30 +26,30 @@ from benchmarks import _defect_tools as tools
 from scripts.install_subject import RECORD_NAME
 
 PACKAGES = (
-    "acstools==3.8.2",
-    "astroscrappy==1.3.0",
-    "ccdproc==2.5.1",
-    "cosmic-conn==0.6.1",
-    "deepCR==0.3.1",
-    "lacosmic==1.4.0",
-    "MaxiMask==1.4.1",
-    "sep==1.4.1",
-    "tensorflow==2.22.1",
-    "tf-keras==2.22.0",
-    "weightmask==0.4.1",
+    "acstools>=3.8.2",
+    "astroscrappy>=1.3.0",
+    "ccdproc>=2.5.1",
+    "cosmic-conn>=0.6.1",
+    "deepCR>=0.3.1",
+    "lacosmic>=1.4.0",
+    "MaxiMask>=1.4.1",
+    "sep>=1.4.1",
+    "tensorflow>=2.22.1",
+    "tf-keras>=2.22.0",
+    "weightmask>=0.4.1",
     # What the checkouts import.
-    "docopt==0.6.2",
+    "docopt",
     "h5py",
     "matplotlib",
-    "opencv-python-headless==5.1.0.95",
+    "opencv-python-headless",
     "pandas",
     "photutils",
-    "pybind11==3.1.0",
-    "scikit-image==0.26.0",
-    "scikit-learn==1.10.0",
+    "pybind11",
+    "scikit-image",
+    "scikit-learn",
     "sgp4",
     "skyfield",
-    "tensorboardX==2.6.5",
+    "tensorboardX",
 )
 
 
@@ -85,14 +86,13 @@ def environment(folder: Path) -> Path:
 
 
 def checkout(name: str, peer: dict, folder: Path) -> Path:
-    """The source of a tool at its pinned commit."""
+    """The newest source of a tool."""
     place = folder / name
     if not (place / ".git").exists():
         place.mkdir(parents=True, exist_ok=True)
         _call("git", "init", "-q", folder=place)
-    commit = peer["commit"]
-    _call("git", "fetch", "-q", "--depth", "1", peer["url"], commit, folder=place)
-    _call("git", "checkout", "-q", "--detach", commit, folder=place)
+    _call("git", "fetch", "-q", "--depth", "1", peer["url"], "HEAD", folder=place)
+    _call("git", "checkout", "-q", "--detach", "FETCH_HEAD", folder=place)
     for file in peer.get("files", []):
         path = data.fetch(file["url"], place / file["name"])
         if hashlib.md5(path.read_bytes()).hexdigest() != file["md5"]:
@@ -123,7 +123,7 @@ def main() -> int:
         place = checkout(name, peer, folder)
         if name == "kht":
             build_kht(place, python)
-        print(f"{name}: {peer['commit']}")
+        print(f"{name}: {tools.commit_of(place)}")
     print(f"run the comparison with {python} -m benchmarks.bench_defects")
     return 0
 
