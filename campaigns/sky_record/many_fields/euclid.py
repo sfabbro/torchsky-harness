@@ -19,6 +19,7 @@ import math
 import re
 import urllib.parse
 import urllib.request
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
@@ -31,7 +32,7 @@ from filters import FILTERS
 from torch.nn import functional as F
 from torchsky.experimental.record import Exposure, Response
 from torchsky.experimental.render import PSFModes
-from torchsky.sphere.healpix import pix2ang
+from torchsky.sphere.healpix import lonlat_to_xyz, pix2ang
 from torchsky.wcs import WCS
 
 ARCHIVE = "https://nasa-irsa-euclid-dr1.s3.us-east-1.amazonaws.com"
@@ -326,6 +327,34 @@ def detector_headers(file: str) -> list[dict]:
     with ThreadPoolExecutor(16) as pool:
         count = range(DETECTORS[file[4:7]])
         return [*pool.map(lambda k: values_of(cards(url, top + k * step)), count)]
+
+
+def bent(header: dict) -> torch.Tensor:
+    """How far 81 pixels of a detector are from where a flat sky would have them, ``(81, 2)`` in pixels."""
+    n = torch.linspace(0, 1, 9, dtype=torch.float64)
+    rows = torch.meshgrid(n * header["NAXIS2"], n * header["NAXIS1"], indexing="ij")
+    y, x = (m.flatten() for m in rows)
+    there = torch.stack(lonlat_to_xyz(*WCS(header).pixel_to_world(x, y)), 1)
+    flat = there / (there @ there[40])[:, None]  # the plane that touches the sky there
+    pixel = torch.stack([x, y], 1)
+    return pixel - flat @ torch.linalg.lstsq(flat, pixel).solution
+
+
+def misplaced(images: dict[str, tuple[tuple, dict]]) -> list[str]:
+    """The names of the images whose place on the sky is wrong, from the filter and the detector of each and its header.
+
+    The archive fits the distortion of a detector anew for every visit, some of them to six stars. It should be the same
+    in all exposures of a filter. In twelve visits of the near-infrared camera it is so to 0.05 pixels as a rule and 0.7 at
+    most, but for one of the 564 fits. That one bends by five pixels and is off by 18 arcsec at an end of the detector."""
+    alike = defaultdict(dict)
+    for name, (kind, header) in images.items():
+        alike[kind][name] = bent(header)
+    out = []
+    for some in alike.values():
+        each = torch.stack([*some.values()])
+        far = (each - each.median(0).values).norm(dim=-1).amax(1)
+        out += [name for name, most in zip(some, far.tolist(), strict=True) if most > 1]
+    return out
 
 
 def parts(file: str, ra: float, dec: float) -> list[str]:

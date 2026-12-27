@@ -20,12 +20,10 @@ from torchsky.experimental.learned import (
     Learned,
     Rule,
     Seen,
-    Solved,
     Squares,
     Sure,
     complete,
     look,
-    settle,
 )
 from torchsky.experimental.record import (
     Exposure,
@@ -52,10 +50,11 @@ def load(path: Path, device: str = "cpu") -> Rule:
 
 
 def load_sure(path: Path, device: str = "cpu") -> Sure:
-    """The network that ``sure.py`` wrote."""
+    """The network that ``sure.py`` wrote, without the error that it learned beside the share."""
     saved = torch.load(path, map_location=device, weights_only=True)
     sure = Sure(saved["hidden"]).to(device)
-    sure.load_state_dict(saved["net"])
+    here = sure.state_dict()
+    sure.load_state_dict({k: v[: len(here[k])] for k, v in saved["net"].items()})
     return sure.eval().requires_grad_(False)
 
 
@@ -82,12 +81,6 @@ def own_sky(seen: Seen, record: Record, *bands: str) -> Sky:
         b = [record.bands.index(band) for band in bands]
         seen, record = Seen(*(m[b] for m in seen)), some(record, *bands)
     return complete(seen, record)[0]
-
-
-def final_sky(solved: Solved, sure: Sure) -> Sky:
-    """What the second network makes of the last solve."""
-    mean, variance = settle(solved, sure)
-    return replace(solved.final, mean=mean, variance=variance)
 
 
 def level(exposures: Sequence[Exposure], sky: Sky) -> float:

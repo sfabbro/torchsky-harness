@@ -286,6 +286,7 @@ def without(d: Detector, about: dict, field: dict[str, Filter]) -> tuple[list, T
     """The exposures of a detector without the pattern, cut out again, and the shares that they had."""
     wide = on_detector(d, field)
     cell = min(field[b].fwhm for b, _ in d.members) / SHARP
+    target = square(about, cell, about["size"], (0.0, 0.0))
     rows, cuts = [], []
     for e, (band, k), (row, column) in zip(wide, d.members, d.corners, strict=True):
         light = torch.zeros_like(e.data)
@@ -297,9 +298,9 @@ def without(d: Detector, about: dict, field: dict[str, Filter]) -> tuple[list, T
         light[cut] = field[band].everything[k]
         faint = e.keep & (light < FAINT * e.variance.sqrt())
         noise = torch.where(faint, e.variance, 0.0)
-        rows.append(_remainder(e, light, noise))
+        rows.append(_remainder(e, target, light, noise))
         cuts.append(cut)
-    blocks = _apart(wide, square(about, cell, about["size"], (0.0, 0.0)))
+    blocks = _apart(wide, target)
     # Nobody knows yet which exposures will be given together. So the variance of each is that of one alone.
     alone = [b._replace(alike=torch.zeros_like(b.alike)) for b in blocks]
     new, share = _parted(wide, rows, alone)

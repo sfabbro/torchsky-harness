@@ -6,7 +6,7 @@ number of the proposal "One Sky and the torchsky API: what limits us, and a stro
 
 | File | What it holds |
 | --- | --- |
-| `many_fields/` | The training and the tests of the learned prior of the library: it learned from 197 public fields of JWST, Hubble, CFHT and WISE. 45 others test it, 11 of them from Euclid |
+| `many_fields/` | The training and the tests of the learned prior of the library: it learned from 197 public fields of JWST, Hubble, CFHT and WISE. 45 others test it, 11 of them from Euclid. `SURVEY.md` there describes a map of a square degree that the same rule made |
 | `tasks_smacs.py`, `tasks_smacs_today.py` | Everyday tasks on nine full JWST exposures, with the library's record and with torchsky's current functions |
 | `exactness.py` | Chi-square differences between skies on the same exposures, from the pixels and from the record |
 | `two_epochs.py`, `two_epochs_motion.py`, `two_epochs_picture.py` | What changed and what moved in a deep field in a year, with the library's record |
@@ -39,8 +39,10 @@ sky = infer(gather(exposures, target, sky=sky), Learned())  # once more, for bri
 It learned from 197 public fields: 100 of JWST with the filters of Hubble and MegaCam where there are some, 49 of MegaCam alone
 and 48 of WISE. It was tested on 45 others, 11 of them of Euclid, a telescope that the training never saw. With the last solve,
 its sky has less squared error than the best classical one in 1,331 of 1,542 cases, a case being one filter of one field in one
-class of brightness. The median ratio of the two errors is 0.57 for JWST and Hubble, 0.74 for MegaCam, 0.72 for WISE and 0.44
-for Euclid. `many_fields/README.md` has the tables, says how the rule is trained, and what still fails.
+class of brightness. The median ratio of the two errors is 0.58 for JWST and Hubble, 0.74 for MegaCam, 0.72 for WISE and 0.44
+for Euclid. `many_fields/README.md` has the tables, says how the rule is trained, and what still fails. `many_fields/SURVEY.md`
+has what the rule made of a square degree of Euclid's exposures: 4,983 tiles, held against Gaia and JADES, and what changed there
+in half a year.
 
 It was also held against the older models of this folder, on places that it never read, with the networks of torchsky 0.7.0.
 
@@ -342,6 +344,6 @@ the STScI point-spread tables.
 | The stated error of the final sky | In `rule_scripts/errors/`: `collect_final.py`, `train_final.py`, `eval_final.py`. The error of the rule alone: `train_err.py`, `eval_err.py` |
 | A band with no exposure | In `rule_scripts/colour/`: `pre.py`, `train_colour.py`, `eval_colour.py` |
 | Two epochs of a deep field | `two_epochs.py` per filter, then `two_epochs_motion.py` and `two_epochs_picture.py`. They read the public `_cal.fits` files of program 2079: visits 004002 and 001002 (F277W), 004003 and 001003 (F356W), module b |
-| Many fields | See `many_fields/README.md` |
+| Many fields, and a map in tiles | See `many_fields/README.md` and `many_fields/SURVEY.md` |
 | The rule of the many fields, on the three fields above | `fields_library.py`: the library's line, twice, on the regions and exposures of the first rule. `new_rule.py`: the same for any file with weights, with the last solve of the first rule. `classical_fits.py`: long positive fits. The new rule never saw any of the three |
 | The rule of the many fields, in the One Sky box | `box_library.py`: the library's line, twice. Then `box_score.py` |

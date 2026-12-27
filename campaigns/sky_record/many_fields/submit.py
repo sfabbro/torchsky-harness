@@ -136,8 +136,8 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     jobs = ["prepare", "add", "ground", "noise", "pattern", "clean", "train", "sure"]
-    jobs += ["learn", "squares", "reads", "hidden", "score", "picture", "patch", "map"]
-    jobs += ["dates", "report", "curves", "motions", "blur"]
+    jobs += ["learn", "squares", "answers", "reads", "score", "picture", "survey"]
+    jobs += ["compare", "atlas", "pictures", "blur"]
     p.add_argument("what", choices=["fields", *jobs, "jobs", "later"])
     p.add_argument("rest", nargs="+")
     p.add_argument("--torchsky", type=Path)

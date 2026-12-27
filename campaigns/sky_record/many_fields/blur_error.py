@@ -6,8 +6,7 @@ ways of their own. What remains of the difference beside bright light, beyond th
 usage: blur_error.py sample FIELDS_DIR RULE.pt SURE.pt OUT_DIR SCRATCH_DIR [--names a,b+c] [--member 0 --of 14]
            keeps the difference at a sample of places of every filter, in units of its noise, beside what could explain
            it: how the light varies in windows of several sizes, how much of it there is, and how steep it is. ``b+c``
-           are two fields of the same place, taken together. With ``--dates`` the fields are files of ``dates.py
-           places``, and the weights are not used.
+           are two fields of the same place, taken together
        blur_error.py fit OUT.json OUT_DIR...
            the share of a point source that one date gets wrong, for each camera, with torchsky's law, and how well
            this law explains the differences beside others. ``open_exposures`` of torchsky states these shares.
@@ -28,7 +27,6 @@ import nircam
 import torch
 from filters import camera, is_long, telescope
 from networks import fitted, load, load_sure, passes
-from patch import STEP
 from score import SHARP, Filter, only, open_field, square
 from torch import Tensor
 from torch.nn import functional as F
@@ -51,8 +49,6 @@ TURNED, LATER = 3.0, 3.0  # degrees and days that make another group
 PAIRS = 3  # of groups, the largest ones first
 KEPT = 1000  # places of a pair in each class of the light
 CLASSES = 0, 3, 30, 100, 300, math.inf  # borders, of the light around a place and on it
-# arcsec, the side of a square with the noise of a point source
-EUCLID = {"Euclid VIS": 0.32, "Euclid Y": 0.585, "Euclid J": 0.656, "Euclid H": 0.742}
 GAUSSIANS = 0.12, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0
 MOFFATS = (1.25, 0.35), (1.5, 0.2), (1.5, 0.35), (1.5, 0.5), (2.0, 0.35), (2.0, 0.7)
 NAMES = [
@@ -132,7 +128,6 @@ def sample(
     by: Tensor,
     width: float,
     draw: torch.Generator,
-    most: int,
 ) -> Tensor:
     """A difference ``(H, W)`` with this information at some places, in the order of ``NAMES``, ``(len(NAMES), N)``. All are
     fluxes of a point source in units of the error. ``by`` is what could explain it, and ``width`` that of the blur."""
@@ -153,7 +148,7 @@ def sample(
         ):
             at = ok & (by_this >= low) & (by_this < high)
             at = at.flatten().nonzero()[:, 0].cpu()
-            keep.append(at[torch.randperm(len(at), generator=draw)[:most]])
+            keep.append(at[torch.randperm(len(at), generator=draw)[:KEPT]])
     return parts.flatten(1)[:, torch.cat(keep).unique().to(flux.device)].float().cpu()
 
 
@@ -162,27 +157,7 @@ def of_change(change: Record, by: Tensor, draw: torch.Generator) -> Tensor:
     kernel, (h, w) = change.kernel[0], change.target.shape
     flux = _Blur(kernel, (h, w)).back(change.data)[0] / info.clamp(min=1e-30)
     width = float((kernel[0] ** 2).sum()) ** -0.5
-    return sample(flux, info, by, width, draw, KEPT)
-
-
-def of_dates(path: Path, draw: torch.Generator) -> dict:
-    """The same from a file of ``dates.py places``, which holds whole maps."""
-    part = torch.load(path, weights_only=True, mmap=True)
-    step, out = part["step"], {}
-    cell = STEP / step
-    edge = (part["sky"].shape[-1] - step) // 2
-    inner = slice(edge, edge + step)
-    for k, band in enumerate(part["bands"]):
-        width = EUCLID[band] / cell
-        o = torch.arange(-math.ceil(1.5 * width), math.ceil(1.5 * width) + 1)
-        kernel = torch.exp(-2 * math.pi * (o[:, None] ** 2 + o**2) / width**2)
-        by = explain(part["sky"][k].clone(), kernel / kernel.sum()) * cell**2
-        error = part["noise"][k].float() * part["usual noise"][k]
-        info = torch.where(torch.isfinite(error) & (error > 0), error, math.inf) ** -2
-        flux = torch.nan_to_num(part["change"][k].float()) * error.nan_to_num(0, 0, 0)
-        found = sample(flux, info, by[:, inner, inner], width, draw, KEPT // 4)
-        out[band] = [{"width": EUCLID[band], "sample": found}]
-    return {"about": part["about"], "names": NAMES, "filters": out}
+    return sample(flux, info, by, width, draw)
 
 
 def one_place(
@@ -361,7 +336,6 @@ def main() -> None:
     q.add_argument("--names", default="", help="these fields, not all of the training")
     q.add_argument("--member", type=int, default=0, help="which share of the fields")
     q.add_argument("--of", type=int, default=1, help="number of shares")
-    q.add_argument("--dates", action="store_true")
     q.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = p.parse_args()
     if a.what == "fit":
@@ -371,17 +345,12 @@ def main() -> None:
         folder.mkdir(parents=True, exist_ok=True)
     prior = Learned(rule=load(a.rule, a.device), sure=load_sure(a.sure, a.device))
     chosen = list(filter(None, a.names.split(",")))
-    if a.dates:
-        chosen = sorted(p.stem for p in a.fields.glob("*.pt"))
     for name in (chosen or some(a.fields, set()))[a.member :: a.of]:
         start, out = time.time(), a.out / f"{name}.pt"
         if out.exists():
             continue
         paths = [a.fields / f"{n}.pt" for n in name.split("+")]
-        if a.dates:
-            found = of_dates(paths[0], torch.Generator().manual_seed(0))
-        else:
-            found = one_place(paths, prior, a.scratch, a.device)
+        found = one_place(paths, prior, a.scratch, a.device)
         torch.save(found, out)
         told = " ".join(f"{b} {len(pairs)}" for b, pairs in found["filters"].items())
         print(name, told, round(time.time() - start), "s", flush=True)

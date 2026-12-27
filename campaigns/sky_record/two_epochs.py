@@ -240,7 +240,7 @@ def main(
     rough = infer(gather([*epochs[new], empty(epochs[old][0])], target), Learned())
     shifts = {}
     for k, v in epochs.items():
-        epochs[k], shifts[k] = calibrate(v, rough)
+        epochs[k], shifts[k] = calibrate(v, rough, pointing_error=0.3)
         for way in ("dx_arcsec", "dy_arcsec"):
             print(k, way, shifts[k][way].numpy().round(4))
     everything = epochs[old] + epochs[new]

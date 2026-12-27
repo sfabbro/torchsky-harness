@@ -19,7 +19,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import torch
-from law import factor
+from law import ratios
 from networks import load, load_squares, load_sure, passes
 from prepare import empty
 from score import (
@@ -221,7 +221,7 @@ def make(a: argparse.Namespace) -> None:
 
 
 def judge(a: argparse.Namespace) -> None:
-    """The factor that the stated variances would need, see ``law.factor``: one is right. Also the share of the sums whose
+    """The squared errors over the stated ones, in the middle row: one is right. Also the share of the sums whose
     difference from the held-out exposures is within one and two of its own errors, noise included: 68 and 95% if right."""
     groups: dict[tuple, list] = defaultdict(list)
     for path in a.made:
@@ -239,7 +239,8 @@ def judge(a: argparse.Namespace) -> None:
                     for c in of.unique():
                         groups[kind, blurs, int(c)].append(s[:, of == c])
     print(
-        "sum, radius in blurs, class of brightness, rows, sums; factor, that of independent cells; within one, within two"
+        "sum, radius in blurs, class of brightness, rows, sums; squared error over the stated one, over that of independent cells; "
+        "within one, within two"
     )
     for (kind, blurs, c), rows in sorted(groups.items()):
         if len(rows) < a.least:
@@ -250,7 +251,9 @@ def judge(a: argparse.Namespace) -> None:
         )
         _, one, two, *noise, stated, alone, _ = s
         information = 1 / torch.stack(noise)
-        found = [factor(v, one * two, information, row) for v in (stated, alone)]
+        found = [
+            ratios(v, one * two, information, row).median() for v in (stated, alone)
+        ]
         # the mean of both halves, each counted by its information
         total = information.sum(0)
         left = (one * information[0] + two * information[1]) / total
