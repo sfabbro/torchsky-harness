@@ -2032,5 +2032,502 @@
     "column": 1610
    }
   }
+ },
+ "trails-orbits": {
+  "about": "CCDs of CFHT MegaCam that a satellite, a rocket stage or a piece of debris crossed in sunlight while the shutter was open, according to its orbit (elements of the date from SatChecker of the IAU CPS). The exposures were drawn at random, the CCDs from the orbits alone. A piece is labelled where light stands out next to the predicted path. No finder of trails had a part in the choice or in the labels.",
+  "frames": {
+   "2427004p_17": {
+    "exposure": "2427004p",
+    "extension": 17
+   },
+   "2427086p_10": {
+    "exposure": "2427086p",
+    "extension": 10
+   },
+   "2427913p_31": {
+    "exposure": "2427913p",
+    "extension": 31
+   },
+   "2428133p_21": {
+    "exposure": "2428133p",
+    "extension": 21
+   },
+   "2428982p_21": {
+    "exposure": "2428982p",
+    "extension": 21
+   },
+   "2428982p_22": {
+    "exposure": "2428982p",
+    "extension": 22
+   },
+   "2429804p_04": {
+    "exposure": "2429804p",
+    "extension": 4
+   },
+   "2430335p_20": {
+    "exposure": "2430335p",
+    "extension": 20
+   },
+   "2430459p_22": {
+    "exposure": "2430459p",
+    "extension": 22
+   },
+   "2433733p_32": {
+    "exposure": "2433733p",
+    "extension": 32
+   },
+   "2452688p_13": {
+    "exposure": "2452688p",
+    "extension": 13
+   },
+   "2452891p_08": {
+    "exposure": "2452891p",
+    "extension": 8
+   },
+   "2452891p_19": {
+    "exposure": "2452891p",
+    "extension": 19
+   },
+   "2453349p_08": {
+    "exposure": "2453349p",
+    "extension": 8
+   },
+   "2453630p_08": {
+    "exposure": "2453630p",
+    "extension": 8
+   },
+   "2463028p_32": {
+    "exposure": "2463028p",
+    "extension": 32
+   },
+   "2468351p_35": {
+    "exposure": "2468351p",
+    "extension": 35
+   },
+   "2480986p_01": {
+    "exposure": "2480986p",
+    "extension": 1
+   },
+   "2484005p_05": {
+    "exposure": "2484005p",
+    "extension": 5
+   },
+   "2488885p_23": {
+    "exposure": "2488885p",
+    "extension": 23
+   },
+   "2489265p_13": {
+    "exposure": "2489265p",
+    "extension": 13
+   },
+   "2490147p_23": {
+    "exposure": "2490147p",
+    "extension": 23
+   },
+   "2490867p_10": {
+    "exposure": "2490867p",
+    "extension": 10
+   },
+   "2490867p_20": {
+    "exposure": "2490867p",
+    "extension": 20
+   },
+   "2490926p_20": {
+    "exposure": "2490926p",
+    "extension": 20
+   },
+   "2491121p_02": {
+    "exposure": "2491121p",
+    "extension": 2
+   },
+   "2496573p_05": {
+    "exposure": "2496573p",
+    "extension": 5
+   },
+   "2496724p_26": {
+    "exposure": "2496724p",
+    "extension": 26
+   },
+   "2497092p_25": {
+    "exposure": "2497092p",
+    "extension": 25
+   },
+   "2501484p_08": {
+    "exposure": "2501484p",
+    "extension": 8
+   },
+   "2505467p_18": {
+    "exposure": "2505467p",
+    "extension": 18
+   },
+   "2505602p_24": {
+    "exposure": "2505602p",
+    "extension": 24
+   },
+   "2506479p_04": {
+    "exposure": "2506479p",
+    "extension": 4
+   },
+   "2506479p_13": {
+    "exposure": "2506479p",
+    "extension": 13
+   },
+   "2506629p_09": {
+    "exposure": "2506629p",
+    "extension": 9
+   },
+   "2506862p_34": {
+    "exposure": "2506862p",
+    "extension": 34
+   },
+   "2506879p_10": {
+    "exposure": "2506879p",
+    "extension": 10
+   },
+   "2507103p_22": {
+    "exposure": "2507103p",
+    "extension": 22
+   },
+   "2507103p_32": {
+    "exposure": "2507103p",
+    "extension": 32
+   },
+   "2514142p_24": {
+    "exposure": "2514142p",
+    "extension": 24
+   },
+   "2514142p_30": {
+    "exposure": "2514142p",
+    "extension": 30
+   },
+   "2514781p_22": {
+    "exposure": "2514781p",
+    "extension": 22
+   },
+   "2539069p_08": {
+    "exposure": "2539069p",
+    "extension": 8
+   },
+   "2541115p_14": {
+    "exposure": "2541115p",
+    "extension": 14
+   },
+   "2541115p_33": {
+    "exposure": "2541115p",
+    "extension": 33
+   },
+   "2541281p_33": {
+    "exposure": "2541281p",
+    "extension": 33
+   },
+   "2570945p_15": {
+    "exposure": "2570945p",
+    "extension": 15
+   },
+   "2575046p_17": {
+    "exposure": "2575046p",
+    "extension": 17
+   },
+   "2575705p_04": {
+    "exposure": "2575705p",
+    "extension": 4
+   },
+   "2576430p_09": {
+    "exposure": "2576430p",
+    "extension": 9
+   },
+   "2576431p_29": {
+    "exposure": "2576431p",
+    "extension": 29
+   },
+   "2586318p_12": {
+    "exposure": "2586318p",
+    "extension": 12
+   },
+   "2586363p_10": {
+    "exposure": "2586363p",
+    "extension": 10
+   },
+   "2603070p_09": {
+    "exposure": "2603070p",
+    "extension": 9
+   },
+   "2603934p_09": {
+    "exposure": "2603934p",
+    "extension": 9
+   },
+   "2604096p_36": {
+    "exposure": "2604096p",
+    "extension": 36
+   },
+   "2604442p_06": {
+    "exposure": "2604442p",
+    "extension": 6
+   },
+   "2605172p_26": {
+    "exposure": "2605172p",
+    "extension": 26
+   },
+   "2605751p_01": {
+    "exposure": "2605751p",
+    "extension": 1
+   },
+   "2605751p_33": {
+    "exposure": "2605751p",
+    "extension": 33
+   },
+   "2608480p_29": {
+    "exposure": "2608480p",
+    "extension": 29
+   },
+   "2609372p_06": {
+    "exposure": "2609372p",
+    "extension": 6
+   },
+   "2615590p_17": {
+    "exposure": "2615590p",
+    "extension": 17
+   },
+   "2616043p_11": {
+    "exposure": "2616043p",
+    "extension": 11
+   },
+   "2616043p_36": {
+    "exposure": "2616043p",
+    "extension": 36
+   },
+   "2617554p_14": {
+    "exposure": "2617554p",
+    "extension": 14
+   },
+   "2617766p_11": {
+    "exposure": "2617766p",
+    "extension": 11
+   },
+   "2621973p_18": {
+    "exposure": "2621973p",
+    "extension": 18
+   },
+   "2622088p_08": {
+    "exposure": "2622088p",
+    "extension": 8
+   },
+   "2622253p_08": {
+    "exposure": "2622253p",
+    "extension": 8
+   },
+   "2622257p_27": {
+    "exposure": "2622257p",
+    "extension": 27
+   },
+   "2622815p_21": {
+    "exposure": "2622815p",
+    "extension": 21
+   },
+   "2628897p_07": {
+    "exposure": "2628897p",
+    "extension": 7
+   },
+   "2629491p_36": {
+    "exposure": "2629491p",
+    "extension": 36
+   },
+   "2634568p_34": {
+    "exposure": "2634568p",
+    "extension": 34
+   },
+   "2634589p_25": {
+    "exposure": "2634589p",
+    "extension": 25
+   },
+   "2635338p_03": {
+    "exposure": "2635338p",
+    "extension": 3
+   },
+   "2635338p_06": {
+    "exposure": "2635338p",
+    "extension": 6
+   },
+   "2635338p_10": {
+    "exposure": "2635338p",
+    "extension": 10
+   },
+   "2666019p_29": {
+    "exposure": "2666019p",
+    "extension": 29
+   },
+   "2694967p_27": {
+    "exposure": "2694967p",
+    "extension": 27
+   },
+   "2695052p_11": {
+    "exposure": "2695052p",
+    "extension": 11
+   },
+   "2710499p_16": {
+    "exposure": "2710499p",
+    "extension": 16
+   },
+   "2710638p_27": {
+    "exposure": "2710638p",
+    "extension": 27
+   },
+   "2711563p_27": {
+    "exposure": "2711563p",
+    "extension": 27
+   },
+   "2745272p_23": {
+    "exposure": "2745272p",
+    "extension": 23
+   },
+   "2760377p_28": {
+    "exposure": "2760377p",
+    "extension": 28
+   },
+   "2760803p_14": {
+    "exposure": "2760803p",
+    "extension": 14
+   },
+   "2761466p_16": {
+    "exposure": "2761466p",
+    "extension": 16
+   },
+   "2761615p_30": {
+    "exposure": "2761615p",
+    "extension": 30
+   },
+   "2764561p_10": {
+    "exposure": "2764561p",
+    "extension": 10
+   },
+   "2764872p_19": {
+    "exposure": "2764872p",
+    "extension": 19
+   },
+   "2765063p_11": {
+    "exposure": "2765063p",
+    "extension": 11
+   },
+   "2765063p_28": {
+    "exposure": "2765063p",
+    "extension": 28
+   },
+   "2765065p_27": {
+    "exposure": "2765065p",
+    "extension": 27
+   },
+   "2765144p_10": {
+    "exposure": "2765144p",
+    "extension": 10
+   },
+   "2765144p_20": {
+    "exposure": "2765144p",
+    "extension": 20
+   },
+   "2765318p_08": {
+    "exposure": "2765318p",
+    "extension": 8
+   },
+   "2765448p_12": {
+    "exposure": "2765448p",
+    "extension": 12
+   },
+   "2765448p_18": {
+    "exposure": "2765448p",
+    "extension": 18
+   },
+   "2765448p_26": {
+    "exposure": "2765448p",
+    "extension": 26
+   },
+   "2771729p_15": {
+    "exposure": "2771729p",
+    "extension": 15
+   },
+   "2771729p_26": {
+    "exposure": "2771729p",
+    "extension": 26
+   },
+   "2771804p_01": {
+    "exposure": "2771804p",
+    "extension": 1
+   },
+   "2771804p_06": {
+    "exposure": "2771804p",
+    "extension": 6
+   },
+   "2771804p_26": {
+    "exposure": "2771804p",
+    "extension": 26
+   },
+   "2771804p_34": {
+    "exposure": "2771804p",
+    "extension": 34
+   },
+   "2771954p_32": {
+    "exposure": "2771954p",
+    "extension": 32
+   },
+   "2773822p_23": {
+    "exposure": "2773822p",
+    "extension": 23
+   },
+   "2773835p_09": {
+    "exposure": "2773835p",
+    "extension": 9
+   },
+   "2773891p_08": {
+    "exposure": "2773891p",
+    "extension": 8
+   },
+   "2773899p_34": {
+    "exposure": "2773899p",
+    "extension": 34
+   },
+   "2773932p_05": {
+    "exposure": "2773932p",
+    "extension": 5
+   },
+   "2773932p_27": {
+    "exposure": "2773932p",
+    "extension": 27
+   },
+   "2778144p_18": {
+    "exposure": "2778144p",
+    "extension": 18
+   },
+   "2778144p_24": {
+    "exposure": "2778144p",
+    "extension": 24
+   },
+   "2778662p_01": {
+    "exposure": "2778662p",
+    "extension": 1
+   },
+   "2778762p_36": {
+    "exposure": "2778762p",
+    "extension": 36
+   },
+   "2781438p_16": {
+    "exposure": "2781438p",
+    "extension": 16
+   },
+   "2884789p_08": {
+    "exposure": "2884789p",
+    "extension": 8
+   },
+   "3140124p_20": {
+    "exposure": "3140124p",
+    "extension": 20
+   },
+   "3142100p_10": {
+    "exposure": "3142100p",
+    "extension": 10
+   },
+   "3303899p_09": {
+    "exposure": "3303899p",
+    "extension": 9
+   }
+  }
  }
 }

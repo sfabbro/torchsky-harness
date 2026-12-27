@@ -49,6 +49,7 @@ SETS = {
         "trails-omegacam",
         "trails-omegacam-2",
         "trails-meerlicht",
+        "trails-orbits",
     ),
 }
 TOOLS = {"rays": RAYS, "trails": TRAILS}
