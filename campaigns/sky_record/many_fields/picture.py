@@ -19,10 +19,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from networks import load, load_sure, passes
-from patch import alike, coloured
 from score import SHARP, coadd, covering, empty, open_field, square
 from torchsky.experimental.learned import Learned
 from torchsky.experimental.record import gather
+from zoom import alike, coloured
 
 SOFT = 1.0  # cells, the window of the coadds
 STRETCH = (
