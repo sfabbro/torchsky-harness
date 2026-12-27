@@ -1,0 +1,5762 @@
+{
+ "schema": "torchsky-harness.defects-scorecard.v1",
+ "date": "2026-12-27",
+ "subject": {
+  "install_record": null,
+  "distribution": "torchsky",
+  "version": "0.7.0",
+  "import_path": "/home/user/work/sota/env/lib/python3.12/site-packages/torchsky/__init__.py",
+  "package_content_sha256": "0a71ee06a86dfdd33eae4a3e8c8ac107be0cc63849503c6bf0e422ed1b74299f",
+  "direct_url": {
+   "url": "file:///home/user/torchsky",
+   "dir_info": {}
+  },
+  "source": {
+   "kind": "source_tree",
+   "url": "file:///home/user/torchsky",
+   "revision": "ebb5a8b14f3944dc16b4110a5600559aa1f75a40",
+   "dirty": false,
+   "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+ },
+ "threads": 1,
+ "machine": "a CANFAR session",
+ "frames_sha256": "2392cea58c8237b499e245aa3d8905fdb1a641a610219e0cbea90104e679a8a2",
+ "trails_sha256": "73e030fd9108add7624e344a6a71b7f0968e448ca5f032a7e3f06d8ef49645bb",
+ "rays": [
+  {
+   "tool": "torchsky",
+   "camera": "megacam",
+   "seconds": 3.781934,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.970478,
+   "pure": 0.99467,
+   "hits_found": 0.983367,
+   "star_pixels_flagged": 0,
+   "false_groups_per_million_pixels": 0.02734,
+   "pure_at_90_found": 0.999315,
+   "found_at_90_pure": 0.980753,
+   "pure_at_95_found": 0.99739,
+   "found_at_95_pure": 0.978538
+  },
+  {
+   "tool": "torchsky",
+   "camera": "omegacam",
+   "seconds": 3.01883,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.933202,
+   "pure": 0.997963,
+   "hits_found": 0.956105,
+   "star_pixels_flagged": 0,
+   "false_groups_per_million_pixels": 0.0,
+   "pure_at_90_found": 0.998896,
+   "found_at_90_pure": 0.948099,
+   "pure_at_95_found": 0.833343,
+   "found_at_95_pure": 0.945174
+  },
+  {
+   "tool": "torchsky",
+   "camera": "lco-0m4",
+   "seconds": 2.055194,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.957094,
+   "pure": 0.974451,
+   "hits_found": 0.961799,
+   "star_pixels_flagged": 51,
+   "false_groups_per_million_pixels": 1.040205,
+   "pure_at_90_found": 0.987153,
+   "found_at_90_pure": 0.967886,
+   "pure_at_95_found": 0.974451,
+   "found_at_95_pure": 0.962973
+  },
+  {
+   "tool": "torchsky",
+   "camera": "lco-1m0",
+   "seconds": 7.065755,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.997838,
+   "pure": 0.991882,
+   "hits_found": 0.998863,
+   "star_pixels_flagged": 24,
+   "false_groups_per_million_pixels": 0.097852,
+   "pure_at_90_found": 0.998534,
+   "found_at_90_pure": 0.998559,
+   "pure_at_95_found": 0.998534,
+   "found_at_95_pure": 0.998319
+  },
+  {
+   "tool": "torchsky",
+   "camera": "lco-2m0",
+   "seconds": 1.195637,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.992167,
+   "pure": 0.993464,
+   "hits_found": 0.998777,
+   "star_pixels_flagged": 34,
+   "false_groups_per_million_pixels": 0.191568,
+   "pure_at_90_found": 0.99638,
+   "found_at_90_pure": 0.9931,
+   "pure_at_95_found": 0.99638,
+   "found_at_95_pure": 0.9931
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "megacam",
+   "seconds": 16.331028,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.810197,
+   "pure": 0.688199,
+   "hits_found": 0.987014,
+   "star_pixels_flagged": 98,
+   "false_groups_per_million_pixels": 11.065946,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "omegacam",
+   "seconds": 14.581261,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.799878,
+   "pure": 0.289838,
+   "hits_found": 0.961382,
+   "star_pixels_flagged": 159,
+   "false_groups_per_million_pixels": 8.972044,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "lco-0m4",
+   "seconds": 10.825383,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.642625,
+   "pure": 0.082208,
+   "hits_found": 0.949476,
+   "star_pixels_flagged": 2612,
+   "false_groups_per_million_pixels": 553.31213,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "lco-1m0",
+   "seconds": 30.026199,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.894739,
+   "pure": 0.659513,
+   "hits_found": 0.998863,
+   "star_pixels_flagged": 17197,
+   "false_groups_per_million_pixels": 24.854295,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "lco-2m0",
+   "seconds": 6.753481,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.964938,
+   "pure": 0.795755,
+   "hits_found": 0.998777,
+   "star_pixels_flagged": 2941,
+   "false_groups_per_million_pixels": 18.821593,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "megacam",
+   "seconds": 71.016562,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.854592,
+   "pure": 0.578412,
+   "hits_found": 0.952853,
+   "star_pixels_flagged": 3888,
+   "false_groups_per_million_pixels": 10.85406,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "omegacam",
+   "seconds": 59.966421,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.885314,
+   "pure": 0.271084,
+   "hits_found": 0.949868,
+   "star_pixels_flagged": 1278,
+   "false_groups_per_million_pixels": 13.33553,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "lco-0m4",
+   "seconds": 47.58883,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.472405,
+   "pure": 0.036586,
+   "hits_found": 0.667899,
+   "star_pixels_flagged": 1172,
+   "false_groups_per_million_pixels": 546.377428,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "lco-1m0",
+   "seconds": 123.888997,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.84492,
+   "pure": 0.483731,
+   "hits_found": 0.937464,
+   "star_pixels_flagged": 11533,
+   "false_groups_per_million_pixels": 25.637107,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "lco-2m0",
+   "seconds": 29.814979,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.990489,
+   "pure": 0.671259,
+   "hits_found": 0.998165,
+   "star_pixels_flagged": 2310,
+   "false_groups_per_million_pixels": 18.96527,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "megacam",
+   "seconds": 19.864615,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.941223,
+   "pure": 0.998439,
+   "hits_found": 0.97825,
+   "star_pixels_flagged": 1,
+   "false_groups_per_million_pixels": 0.04101,
+   "pure_at_90_found": 0.999596,
+   "found_at_90_pure": 0.979043,
+   "pure_at_95_found": 0.997558,
+   "found_at_95_pure": 0.976674
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "omegacam",
+   "seconds": 17.846999,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.912319,
+   "pure": 0.97855,
+   "hits_found": 0.951547,
+   "star_pixels_flagged": 1,
+   "false_groups_per_million_pixels": 1.249272,
+   "pure_at_90_found": 0.982356,
+   "found_at_90_pure": 0.943813,
+   "pure_at_95_found": 0.571318,
+   "found_at_95_pure": 0.937419
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "lco-0m4",
+   "seconds": 13.167441,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.608581,
+   "pure": 0.355784,
+   "hits_found": 0.807763,
+   "star_pixels_flagged": 343,
+   "false_groups_per_million_pixels": 91.024379,
+   "pure_at_90_found": 0.013145,
+   "found_at_90_pure": 0.303501,
+   "pure_at_95_found": 0.006423,
+   "found_at_95_pure": 0.263929
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "lco-1m0",
+   "seconds": 35.333911,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.992217,
+   "pure": 0.993841,
+   "hits_found": 0.994883,
+   "star_pixels_flagged": 1884,
+   "false_groups_per_million_pixels": 0.355824,
+   "pure_at_90_found": 0.999734,
+   "found_at_90_pure": 0.996685,
+   "pure_at_95_found": 0.999243,
+   "found_at_95_pure": 0.996109
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "lco-2m0",
+   "seconds": 8.320301,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.991608,
+   "pure": 0.200581,
+   "hits_found": 0.998777,
+   "star_pixels_flagged": 1097,
+   "false_groups_per_million_pixels": 47.221606,
+   "pure_at_90_found": 0.92155,
+   "found_at_90_pure": 0.905632,
+   "pure_at_95_found": 0.712512,
+   "found_at_95_pure": 0.879896
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "megacam",
+   "seconds": 19.279692,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.957175,
+   "pure": 0.947519,
+   "hits_found": 0.984647,
+   "star_pixels_flagged": 220,
+   "false_groups_per_million_pixels": 1.250814,
+   "pure_at_90_found": 0.990102,
+   "found_at_90_pure": 0.966707,
+   "pure_at_95_found": 0.960146,
+   "found_at_95_pure": 0.955479
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "omegacam",
+   "seconds": 17.861186,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.918033,
+   "pure": 0.627021,
+   "hits_found": 0.966179,
+   "star_pixels_flagged": 2491,
+   "false_groups_per_million_pixels": 2.349109,
+   "pure_at_90_found": 0.662133,
+   "found_at_90_pure": 0.684307,
+   "pure_at_95_found": 0.510127,
+   "found_at_95_pure": 0.587171
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "lco-0m4",
+   "seconds": 13.086716,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.98833,
+   "pure": 0.070345,
+   "hits_found": 0.993222,
+   "star_pixels_flagged": 553,
+   "false_groups_per_million_pixels": 741.396646,
+   "pure_at_90_found": 0.418426,
+   "found_at_90_pure": null,
+   "pure_at_95_found": 0.25937,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "lco-1m0",
+   "seconds": 34.612771,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.975595,
+   "pure": 0.822112,
+   "hits_found": 0.99602,
+   "star_pixels_flagged": 2955,
+   "false_groups_per_million_pixels": 3.954092,
+   "pure_at_90_found": 0.95882,
+   "found_at_90_pure": 0.958299,
+   "pure_at_95_found": 0.922285,
+   "found_at_95_pure": 0.923469
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "lco-2m0",
+   "seconds": 8.208086,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.964565,
+   "pure": 0.086012,
+   "hits_found": 0.992661,
+   "star_pixels_flagged": 1626,
+   "false_groups_per_million_pixels": 26.029354,
+   "pure_at_90_found": 0.095029,
+   "found_at_90_pure": null,
+   "pure_at_95_found": 0.094463,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "megacam",
+   "seconds": 31.075243,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.736855,
+   "pure": 0.999981,
+   "hits_found": 0.808726,
+   "star_pixels_flagged": 0,
+   "false_groups_per_million_pixels": 0.0,
+   "pure_at_90_found": 0.997794,
+   "found_at_90_pure": 0.976352,
+   "pure_at_95_found": 0.989099,
+   "found_at_95_pure": 0.97209
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "omegacam",
+   "seconds": 28.118323,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.681654,
+   "pure": 0.997412,
+   "hits_found": 0.702806,
+   "star_pixels_flagged": 19,
+   "false_groups_per_million_pixels": 0.02391,
+   "pure_at_90_found": 0.979714,
+   "found_at_90_pure": 0.935243,
+   "pure_at_95_found": 0.366835,
+   "found_at_95_pure": 0.924223
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "lco-0m4",
+   "seconds": 19.521323,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.897078,
+   "pure": 0.997755,
+   "hits_found": 0.94085,
+   "star_pixels_flagged": 2,
+   "false_groups_per_million_pixels": 0.12842,
+   "pure_at_90_found": 0.997571,
+   "found_at_90_pure": 0.994209,
+   "pure_at_95_found": 0.99413,
+   "found_at_95_pure": 0.990436
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "lco-1m0",
+   "seconds": 53.476362,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.960509,
+   "pure": 0.9991,
+   "hits_found": 0.99602,
+   "star_pixels_flagged": 2,
+   "false_groups_per_million_pixels": 0.022239,
+   "pure_at_90_found": 0.99968,
+   "found_at_90_pure": 0.999952,
+   "pure_at_95_found": 0.999193,
+   "found_at_95_pure": 0.999664
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "lco-2m0",
+   "seconds": 13.197425,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.951324,
+   "pure": 0.998239,
+   "hits_found": 0.983486,
+   "star_pixels_flagged": 0,
+   "false_groups_per_million_pixels": 0.047892,
+   "pure_at_90_found": 0.998761,
+   "found_at_90_pure": 0.995338,
+   "pure_at_95_found": 0.998239,
+   "found_at_95_pure": 0.994219
+  },
+  {
+   "tool": "maximask",
+   "camera": "megacam",
+   "seconds": 237.779101,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.852503,
+   "pure": 0.982043,
+   "hits_found": 0.798042,
+   "star_pixels_flagged": 0,
+   "false_groups_per_million_pixels": 0.082021,
+   "pure_at_90_found": 0.939406,
+   "found_at_90_pure": 0.916509,
+   "pure_at_95_found": 0.615404,
+   "found_at_95_pure": 0.894178
+  },
+  {
+   "tool": "maximask",
+   "camera": "omegacam",
+   "seconds": 120.915574,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.767975,
+   "pure": 0.976813,
+   "hits_found": 0.674502,
+   "star_pixels_flagged": 2,
+   "false_groups_per_million_pixels": 0.298869,
+   "pure_at_90_found": 0.383337,
+   "found_at_90_pure": 0.830624,
+   "pure_at_95_found": 0.003715,
+   "found_at_95_pure": 0.801034
+  },
+  {
+   "tool": "maximask",
+   "camera": "lco-0m4",
+   "seconds": 152.095652,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.657629,
+   "pure": 0.915029,
+   "hits_found": 0.799137,
+   "star_pixels_flagged": 4,
+   "false_groups_per_million_pixels": 4.289241,
+   "pure_at_90_found": 0.172803,
+   "found_at_90_pure": 0.66693,
+   "pure_at_95_found": 0.069054,
+   "found_at_95_pure": 0.594104
+  },
+  {
+   "tool": "maximask",
+   "camera": "lco-1m0",
+   "seconds": 240.836491,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.954264,
+   "pure": 0.98816,
+   "hits_found": 0.97527,
+   "star_pixels_flagged": 11,
+   "false_groups_per_million_pixels": 0.26242,
+   "pure_at_90_found": 0.996915,
+   "found_at_90_pure": 0.980927,
+   "pure_at_95_found": 0.989606,
+   "found_at_95_pure": 0.974874
+  },
+  {
+   "tool": "maximask",
+   "camera": "lco-2m0",
+   "seconds": 88.465495,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.892391,
+   "pure": 0.98174,
+   "hits_found": 0.88318,
+   "star_pixels_flagged": 16,
+   "false_groups_per_million_pixels": 0.431029,
+   "pure_at_90_found": 0.975232,
+   "found_at_90_pure": 0.947781,
+   "pure_at_95_found": 0.895292,
+   "found_at_95_pure": 0.929131
+  }
+ ],
+ "trails": [
+  {
+   "tool": "torchsky",
+   "camera": "trails-known",
+   "seconds": 5.840344,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 60,
+   "unmatched_lines": 2,
+   "frames_with_unmatched_lines": 2,
+   "masked_off_trails": 9e-06,
+   "trails_found_strict": null,
+   "unmatched": {
+    "trails-known/2785842p_26": [
+     [
+      2046.9467315324862,
+      3001.0,
+      1893.4321179011417,
+      4415.0,
+      7.2825103560179425
+     ]
+    ],
+    "trails-known/2785842p_27": [
+     [
+      236.1582546117764,
+      0.0,
+      162.5550733375772,
+      4611.0,
+      16.545658439815956
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "torchsky",
+   "camera": "trails-random",
+   "seconds": 5.391459,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 15,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 1e-06,
+   "trails_found_strict": null,
+   "unmatched": {}
+  },
+  {
+   "tool": "torchsky",
+   "camera": "trails-omegacam",
+   "seconds": 5.997337,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 50,
+   "unmatched_lines": 2,
+   "frames_with_unmatched_lines": 2,
+   "masked_off_trails": 0.000563,
+   "trails_found_strict": null,
+   "unmatched": {
+    "trails-omegacam/2016-11-10T01:22:53_32": [
+     [
+      274.3322269833561,
+      0.0,
+      0.04672179777571728,
+      597.0,
+      15.582870948887905
+     ]
+    ],
+    "trails-omegacam/2021-09-08T09:06:43_11": [
+     [
+      1605.7942123624796,
+      1.5,
+      3.6053781178327426,
+      1777.5,
+      16.61587263767349
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "torchsky",
+   "camera": "trails-omegacam-2",
+   "seconds": 11.77305,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 42,
+   "unmatched_lines": 1,
+   "frames_with_unmatched_lines": 1,
+   "masked_off_trails": 4e-06,
+   "trails_found_strict": null,
+   "unmatched": {
+    "trails-omegacam-2/2017-05-02T04:48:33_06": [
+     [
+      1656.5029305212024,
+      1.5,
+      2.164665487525326,
+      3929.5,
+      18.39121974965423
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "torchsky",
+   "camera": "trails-meerlicht",
+   "seconds": 11.356939,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 64,
+   "unmatched_lines": 7,
+   "frames_with_unmatched_lines": 6,
+   "masked_off_trails": 9.7e-05,
+   "trails_found_strict": null,
+   "unmatched": {
+    "trails-meerlicht/20170902_022840": [
+     [
+      581.7663977595785,
+      1184.0,
+      1698.9487943548284,
+      2303.0,
+      26.374284305150486
+     ]
+    ],
+    "trails-meerlicht/20200617_174808": [
+     [
+      0.0,
+      988.01824308322,
+      993.0,
+      0.786521322843555,
+      14.605635131461286
+     ]
+    ],
+    "trails-meerlicht/20210709_180009": [
+     [
+      0.0,
+      337.7850145903311,
+      335.0,
+      0.20001578120366048,
+      17.331240278886668
+     ]
+    ],
+    "trails-meerlicht/20211211_005626": [
+     [
+      1618.305584630259,
+      3040.0,
+      1617.5360415313503,
+      3519.0,
+      75.10927123940988
+     ],
+     [
+      2046.2726015884305,
+      3269.0,
+      1223.0536259408534,
+      4095.0,
+      58.579159427335796
+     ]
+    ],
+    "trails-meerlicht/20220525_172514": [
+     [
+      0.4852176257422798,
+      3635.0,
+      457.39948426315823,
+      4095.0,
+      9.821669925544116
+     ]
+    ],
+    "trails-meerlicht/20220601_195233": [
+     [
+      1437.0,
+      0.9446331056332724,
+      2047.0,
+      612.8710883491358,
+      17.23784016016061
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "findsat-mrt",
+   "camera": "trails-known",
+   "seconds": 119.615679,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2",
+    "ccdproc": "2.5.1"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 50,
+   "unmatched_lines": 12,
+   "frames_with_unmatched_lines": 9,
+   "masked_off_trails": 0.00352,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "findsat-mrt",
+   "camera": "trails-random",
+   "seconds": 117.173862,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2",
+    "ccdproc": "2.5.1"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 5,
+   "unmatched_lines": 8,
+   "frames_with_unmatched_lines": 5,
+   "masked_off_trails": 0.002307,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "findsat-mrt",
+   "camera": "trails-omegacam",
+   "seconds": 97.457225,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2",
+    "ccdproc": "2.5.1"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 34,
+   "unmatched_lines": 3,
+   "frames_with_unmatched_lines": 3,
+   "masked_off_trails": 0.001657,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "findsat-mrt",
+   "camera": "trails-omegacam-2",
+   "seconds": 99.309193,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2",
+    "ccdproc": "2.5.1"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 32,
+   "unmatched_lines": 6,
+   "frames_with_unmatched_lines": 4,
+   "masked_off_trails": 0.002768,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "satdet",
+   "camera": "trails-known",
+   "seconds": 1.778253,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 28,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.0,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "satdet",
+   "camera": "trails-random",
+   "seconds": 1.820581,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 2,
+   "unmatched_lines": 37,
+   "frames_with_unmatched_lines": 1,
+   "masked_off_trails": 0.000305,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "satdet",
+   "camera": "trails-omegacam",
+   "seconds": 1.452268,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 6,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.0,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "satdet",
+   "camera": "trails-omegacam-2",
+   "seconds": 1.46739,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 14,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.0,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "rubin-kht",
+   "camera": "trails-known",
+   "seconds": 4.385719,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "kht": "af53c9a03438aac7f343f6e182f859d2c8c4f9c2",
+    "meas_algorithms": "0b2f5f379837250f1b70acfd897e44d616a05b9f"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 19,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.0,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "rubin-kht",
+   "camera": "trails-random",
+   "seconds": 2.544302,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "kht": "af53c9a03438aac7f343f6e182f859d2c8c4f9c2",
+    "meas_algorithms": "0b2f5f379837250f1b70acfd897e44d616a05b9f"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 1,
+   "unmatched_lines": 1,
+   "frames_with_unmatched_lines": 1,
+   "masked_off_trails": 0.000158,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "rubin-kht",
+   "camera": "trails-omegacam",
+   "seconds": 2.968617,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "kht": "af53c9a03438aac7f343f6e182f859d2c8c4f9c2",
+    "meas_algorithms": "0b2f5f379837250f1b70acfd897e44d616a05b9f"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 22,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.000443,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "rubin-kht",
+   "camera": "trails-omegacam-2",
+   "seconds": 2.884887,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "kht": "af53c9a03438aac7f343f6e182f859d2c8c4f9c2",
+    "meas_algorithms": "0b2f5f379837250f1b70acfd897e44d616a05b9f"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 19,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 3e-06,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta",
+   "camera": "trails-known",
+   "seconds": 3.792283,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 42,
+   "unmatched_lines": 9,
+   "frames_with_unmatched_lines": 8,
+   "masked_off_trails": 0.000125,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta",
+   "camera": "trails-random",
+   "seconds": 3.629927,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 4,
+   "unmatched_lines": 9,
+   "frames_with_unmatched_lines": 8,
+   "masked_off_trails": 0.000124,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta",
+   "camera": "trails-omegacam",
+   "seconds": 3.266913,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 24,
+   "unmatched_lines": 79,
+   "frames_with_unmatched_lines": 19,
+   "masked_off_trails": 0.001736,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta",
+   "camera": "trails-omegacam-2",
+   "seconds": 3.287864,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 31,
+   "unmatched_lines": 1,
+   "frames_with_unmatched_lines": 1,
+   "masked_off_trails": 1.7e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "astride",
+   "camera": "trails-known",
+   "seconds": 2.448462,
+   "late": 1,
+   "versions": {
+    "scikit-image": "0.26.0",
+    "ASTRiDE": "8774e413419aec03c4a7bce4b6dd62921e81e158"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 25,
+   "unmatched_lines": 138,
+   "frames_with_unmatched_lines": 46,
+   "masked_off_trails": 0.001175,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "astride",
+   "camera": "trails-random",
+   "seconds": 1.647503,
+   "late": 0,
+   "versions": {
+    "scikit-image": "0.26.0",
+    "ASTRiDE": "8774e413419aec03c4a7bce4b6dd62921e81e158"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 2,
+   "unmatched_lines": 250,
+   "frames_with_unmatched_lines": 44,
+   "masked_off_trails": 0.001963,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "astride",
+   "camera": "trails-omegacam",
+   "seconds": 2.104261,
+   "late": 0,
+   "versions": {
+    "scikit-image": "0.26.0",
+    "ASTRiDE": "8774e413419aec03c4a7bce4b6dd62921e81e158"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 27,
+   "unmatched_lines": 51,
+   "frames_with_unmatched_lines": 22,
+   "masked_off_trails": 0.000298,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "astride",
+   "camera": "trails-omegacam-2",
+   "seconds": 1.673741,
+   "late": 0,
+   "versions": {
+    "scikit-image": "0.26.0",
+    "ASTRiDE": "8774e413419aec03c4a7bce4b6dd62921e81e158"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 21,
+   "unmatched_lines": 33,
+   "frames_with_unmatched_lines": 15,
+   "masked_off_trails": 0.000364,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "trails-known",
+   "seconds": 12.114183,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 48,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.0,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "trails-random",
+   "seconds": 11.306842,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 4,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.0,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "trails-omegacam",
+   "seconds": 10.888524,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 31,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 5.1e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "trails-omegacam-2",
+   "seconds": 10.373214,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 32,
+   "unmatched_lines": 10,
+   "frames_with_unmatched_lines": 3,
+   "masked_off_trails": 0.000279,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "pyradon",
+   "camera": "trails-known",
+   "seconds": 196.391847,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "pyradon": "6a1a43096b30ba99cdfea5593dc5cad0f35d36a3"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 60,
+   "unmatched_lines": 2268,
+   "frames_with_unmatched_lines": 57,
+   "masked_off_trails": 0.083619,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "pyradon",
+   "camera": "trails-random",
+   "seconds": 200.18467,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "pyradon": "6a1a43096b30ba99cdfea5593dc5cad0f35d36a3"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 13,
+   "unmatched_lines": 2512,
+   "frames_with_unmatched_lines": 59,
+   "masked_off_trails": 0.091751,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "pyradon",
+   "camera": "trails-omegacam",
+   "seconds": 166.301868,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "pyradon": "6a1a43096b30ba99cdfea5593dc5cad0f35d36a3"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 52,
+   "unmatched_lines": 1895,
+   "frames_with_unmatched_lines": 52,
+   "masked_off_trails": 0.079477,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "pyradon",
+   "camera": "trails-omegacam-2",
+   "seconds": 121.617071,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "pyradon": "6a1a43096b30ba99cdfea5593dc5cad0f35d36a3"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 44,
+   "unmatched_lines": 1293,
+   "frames_with_unmatched_lines": 47,
+   "masked_off_trails": 0.072813,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "maximask",
+   "camera": "trails-known",
+   "seconds": 247.330018,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 36,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 1.7e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "maximask",
+   "camera": "trails-random",
+   "seconds": 260.147356,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 1,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 2.1e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "maximask",
+   "camera": "trails-omegacam",
+   "seconds": 152.903123,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 19,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 1.4e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "maximask",
+   "camera": "trails-omegacam-2",
+   "seconds": 144.046638,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 12,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 2.3e-05,
+   "trails_found_strict": null
+  }
+ ],
+ "missing": {
+  "rays": [],
+  "trails": [
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20170902_022840",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20171023_014550",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20181231_194444",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20190123_223503",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20190602_181454",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20190621_043445",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20190822_034309",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20191016_181148",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20191103_190023",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20191107_185205",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20191124_200820",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20191226_003258",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20200320_183621",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20200331_025417",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20200617_174808",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20200824_193057",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20210107_194623",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20210223_005326",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20210412_184413",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20210423_180056",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20210509_170723",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20210526_171735",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20210709_180009",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20211005_184426",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20211211_005626",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220223_184524",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220227_210515",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220302_010746",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220316_202756",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220427_175806",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220501_202145",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220524_030720",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220525_172514",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220527_211055",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220530_165110",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220530_172512",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220531_190959",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220531_195035",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220601_185236",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220601_195233",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220601_201409",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220605_165123",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220605_174538",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220605_222411",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220626_165956",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220627_215441",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220628_203651",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220704_164537",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220721_180025",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220724_174430",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220724_190246",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220727_180037",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220727_181356",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220727_185824",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20220727_191142",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20221116_013325",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20221210_013713",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20230101_193754",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20230110_184239",
+    "reason": "no answer"
+   },
+   {
+    "tool": "findsat-mrt",
+    "frame": "trails-meerlicht/20230227_020410",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20170902_022840",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20171023_014550",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20181231_194444",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20190123_223503",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20190602_181454",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20190621_043445",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20190822_034309",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20191016_181148",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20191103_190023",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20191107_185205",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20191124_200820",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20191226_003258",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20200320_183621",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20200331_025417",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20200617_174808",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20200824_193057",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20210107_194623",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20210223_005326",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20210412_184413",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20210423_180056",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20210509_170723",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20210526_171735",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20210709_180009",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20211005_184426",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20211211_005626",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220223_184524",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220227_210515",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220302_010746",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220316_202756",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220427_175806",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220501_202145",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220524_030720",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220525_172514",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220527_211055",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220530_165110",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220530_172512",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220531_190959",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220531_195035",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220601_185236",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220601_195233",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220601_201409",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220605_165123",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220605_174538",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220605_222411",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220626_165956",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220627_215441",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220628_203651",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220704_164537",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220721_180025",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220724_174430",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220724_190246",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220727_180037",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220727_181356",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220727_185824",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20220727_191142",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20221116_013325",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20221210_013713",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20230101_193754",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20230110_184239",
+    "reason": "no answer"
+   },
+   {
+    "tool": "satdet",
+    "frame": "trails-meerlicht/20230227_020410",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20170902_022840",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20171023_014550",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20181231_194444",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20190123_223503",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20190602_181454",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20190621_043445",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20190822_034309",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20191016_181148",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20191103_190023",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20191107_185205",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20191124_200820",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20191226_003258",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20200320_183621",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20200331_025417",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20200617_174808",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20200824_193057",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20210107_194623",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20210223_005326",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20210412_184413",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20210423_180056",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20210509_170723",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20210526_171735",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20210709_180009",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20211005_184426",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20211211_005626",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220223_184524",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220227_210515",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220302_010746",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220316_202756",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220427_175806",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220501_202145",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220524_030720",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220525_172514",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220527_211055",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220530_165110",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220530_172512",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220531_190959",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220531_195035",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220601_185236",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220601_195233",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220601_201409",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220605_165123",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220605_174538",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220605_222411",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220626_165956",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220627_215441",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220628_203651",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220704_164537",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220721_180025",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220724_174430",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220724_190246",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220727_180037",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220727_181356",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220727_185824",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20220727_191142",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20221116_013325",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20221210_013713",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20230101_193754",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20230110_184239",
+    "reason": "no answer"
+   },
+   {
+    "tool": "rubin-kht",
+    "frame": "trails-meerlicht/20230227_020410",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20170902_022840",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20171023_014550",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20181231_194444",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20190123_223503",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20190602_181454",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20190621_043445",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20190822_034309",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20191016_181148",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20191103_190023",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20191107_185205",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20191124_200820",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20191226_003258",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20200320_183621",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20200331_025417",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20200617_174808",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20200824_193057",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20210107_194623",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20210223_005326",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20210412_184413",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20210423_180056",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20210509_170723",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20210526_171735",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20210709_180009",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20211005_184426",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20211211_005626",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220223_184524",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220227_210515",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220302_010746",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220316_202756",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220427_175806",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220501_202145",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220524_030720",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220525_172514",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220527_211055",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220530_165110",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220530_172512",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220531_190959",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220531_195035",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220601_185236",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220601_195233",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220601_201409",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220605_165123",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220605_174538",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220605_222411",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220626_165956",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220627_215441",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220628_203651",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220704_164537",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220721_180025",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220724_174430",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220724_190246",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220727_180037",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220727_181356",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220727_185824",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20220727_191142",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20221116_013325",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20221210_013713",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20230101_193754",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20230110_184239",
+    "reason": "no answer"
+   },
+   {
+    "tool": "asta",
+    "frame": "trails-meerlicht/20230227_020410",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20170902_022840",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20171023_014550",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20181231_194444",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20190123_223503",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20190602_181454",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20190621_043445",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20190822_034309",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20191016_181148",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20191103_190023",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20191107_185205",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20191124_200820",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20191226_003258",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20200320_183621",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20200331_025417",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20200617_174808",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20200824_193057",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20210107_194623",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20210223_005326",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20210412_184413",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20210423_180056",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20210509_170723",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20210526_171735",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20210709_180009",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20211005_184426",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20211211_005626",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220223_184524",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220227_210515",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220302_010746",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220316_202756",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220427_175806",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220501_202145",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220524_030720",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220525_172514",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220527_211055",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220530_165110",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220530_172512",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220531_190959",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220531_195035",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220601_185236",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220601_195233",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220601_201409",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220605_165123",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220605_174538",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220605_222411",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220626_165956",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220627_215441",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220628_203651",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220704_164537",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220721_180025",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220724_174430",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220724_190246",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220727_180037",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220727_181356",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220727_185824",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20220727_191142",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20221116_013325",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20221210_013713",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20230101_193754",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20230110_184239",
+    "reason": "no answer"
+   },
+   {
+    "tool": "astride",
+    "frame": "trails-meerlicht/20230227_020410",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20170902_022840",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20171023_014550",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20181231_194444",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20190123_223503",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20190602_181454",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20190621_043445",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20190822_034309",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20191016_181148",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20191103_190023",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20191107_185205",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20191124_200820",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20191226_003258",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20200320_183621",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20200331_025417",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20200617_174808",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20200824_193057",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20210107_194623",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20210223_005326",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20210412_184413",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20210423_180056",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20210509_170723",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20210526_171735",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20210709_180009",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20211005_184426",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20211211_005626",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220223_184524",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220227_210515",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220302_010746",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220316_202756",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220427_175806",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220501_202145",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220524_030720",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220525_172514",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220527_211055",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220530_165110",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220530_172512",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220531_190959",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220531_195035",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220601_185236",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220601_195233",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220601_201409",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220605_165123",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220605_174538",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220605_222411",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220626_165956",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220627_215441",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220628_203651",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220704_164537",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220721_180025",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220724_174430",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220724_190246",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220727_180037",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220727_181356",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220727_185824",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20220727_191142",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20221116_013325",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20221210_013713",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20230101_193754",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20230110_184239",
+    "reason": "no answer"
+   },
+   {
+    "tool": "weightmask",
+    "frame": "trails-meerlicht/20230227_020410",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/2781439p_10",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/2781439p_19",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/2781439p_20",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/2781439p_21",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/2781439p_31",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/2781439p_32",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/2781439p_33",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/2781439p_37",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/2785842p_18",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/2785842p_26",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/2785842p_27",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/2785842p_34",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/2785842p_35",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/2785842p_38",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3015869p_07",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3015869p_15",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3015869p_24",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3015869p_32",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3015869p_33",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3015877p_10",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3015877p_19",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3015877p_20",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3015877p_21",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3015877p_22",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3015877p_31",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3015877p_32",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3015877p_33",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_02",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_03",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_04",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_05",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_06",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_07",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_08",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_09",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_18",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_22",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_23",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_33",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_34",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_35",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_36",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/3092612p_38",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/831147p_04",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/831147p_05",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/831147p_06",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/831147p_07",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/831147p_08",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/831147p_09",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/831147p_10",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/831147p_11",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/831147p_12",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/931329p_01",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/931329p_02",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/931329p_03",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/931329p_04",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-known/931329p_05",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/1630707p_14",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/1631787p_06",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/1657087p_34",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/1853337p_05",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/1918267p_30",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/1925397p_18",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/1927567p_22",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/1928097p_26",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/1938477p_09",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2007107p_11",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2007307p_33",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2078847p_19",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2091107p_24",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2158897p_08",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2166447p_12",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2170777p_27",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2236637p_29",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2237177p_31",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2295927p_22",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2299597p_34",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2300777p_35",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2328187p_08",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2365107p_14",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2365137p_03",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2365337p_24",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2424107p_35",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2428197p_15",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2428647p_12",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2428727p_34",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2452447p_19",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2480727p_15",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2490997p_12",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2514917p_14",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2570787p_27",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2575657p_08",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2604477p_07",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2605187p_34",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2616637p_12",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2635957p_27",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2761467p_32",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2770927p_26",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/2772137p_09",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/724377p_01",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/733367p_19",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/739567p_19",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/754107p_21",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/836087p_23",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/850347p_04",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/860457p_29",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/874597p_14",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/890577p_22",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/905867p_34",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/917967p_02",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/935017p_30",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/963187p_30",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/979397p_04",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/987737p_03",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/995227p_34",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-random/996617p_18",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2011-04-14T05:54:03_32",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2012-07-05T08:43:24_03",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2012-07-05T08:43:24_07",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2012-07-05T08:43:24_11",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2012-07-05T08:43:24_15",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2013-05-05T09:15:02_31",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2013-12-21T01:37:26_24",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2014-09-21T05:54:19_03",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2016-01-28T01:19:30_02",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2016-01-28T01:19:30_06",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2016-01-28T01:19:30_10",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2016-01-28T01:19:30_14",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2016-11-10T01:22:53_05",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2016-11-10T01:22:53_06",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2016-11-10T01:22:53_07",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2016-11-10T01:22:53_08",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2016-11-10T01:22:53_12",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2016-11-10T01:22:53_25",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2016-11-10T01:22:53_26",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2016-11-10T01:22:53_27",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2016-11-10T01:22:53_28",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2016-11-10T01:22:53_32",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2018-02-08T05:17:13_05",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2018-02-08T05:17:13_06",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2018-02-08T05:17:13_07",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2019-03-17T05:22:32_04",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2019-03-17T05:22:32_12",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2019-03-17T05:22:32_17",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2019-03-17T05:22:32_18",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2019-03-17T05:22:32_19",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2019-03-17T05:22:32_23",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2019-03-17T05:22:32_24",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2019-03-17T05:22:32_25",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2019-03-17T05:22:32_26",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2019-03-17T05:22:32_31",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2019-03-17T05:22:32_32",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2019-12-26T05:54:44_06",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2019-12-26T05:54:44_07",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2021-09-08T09:06:43_01",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2021-09-08T09:06:43_02",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2021-09-08T09:06:43_03",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2021-09-08T09:06:43_07",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2021-09-08T09:06:43_10",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2021-09-08T09:06:43_11",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2021-09-08T09:06:43_13",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2021-09-08T09:06:43_14",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2021-09-08T09:06:43_16",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2021-09-08T09:06:43_18",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2021-09-08T09:06:43_24",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2021-09-08T09:06:43_27",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2021-09-08T09:06:43_28",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam/2021-09-08T09:06:43_31",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2012-01-28T04:31:33_10",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2012-01-28T04:31:33_11",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2012-01-28T04:31:33_12",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2012-01-28T04:31:33_28",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2012-10-20T01:03:55_15",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2012-10-20T01:03:55_18",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2012-10-20T01:03:55_19",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2013-09-23T00:48:02_12",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2013-09-23T00:48:02_16",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2013-09-23T00:48:02_18",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2013-09-23T00:48:02_21",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2013-09-23T00:48:02_22",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2013-09-23T00:48:02_25",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2014-04-13T08:01:42_05",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2014-04-13T08:01:42_06",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2014-04-13T08:01:42_07",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2014-04-13T08:01:42_08",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2014-04-13T08:01:42_21",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2014-04-13T08:01:42_22",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2014-04-13T08:01:42_23",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2014-04-13T08:01:42_24",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2015-05-21T04:03:25_27",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2016-02-21T04:52:07_01",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2016-02-21T04:52:07_02",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2016-02-21T04:52:07_03",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2016-02-21T04:52:07_04",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2017-05-02T04:48:33_05",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2017-05-02T04:48:33_06",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2017-05-02T04:48:33_07",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2017-05-02T04:48:33_12",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2017-05-02T04:48:33_15",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2017-05-02T04:48:33_16",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2017-05-02T04:48:33_32",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2018-08-23T06:16:19_19",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2018-08-23T06:16:19_22",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2018-08-23T06:16:19_23",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2018-08-23T06:16:19_26",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2018-08-23T06:16:19_29",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2018-08-23T06:16:19_30",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2019-09-02T05:31:47_14",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2020-03-01T05:39:25_04",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2020-03-01T05:39:25_20",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2022-01-17T07:59:04_04",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2022-01-17T07:59:04_08",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2022-01-17T07:59:04_14",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2022-01-17T07:59:04_15",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-omegacam-2/2022-01-17T07:59:04_17",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20170902_022840",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20171023_014550",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20181231_194444",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20190123_223503",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20190602_181454",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20190621_043445",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20190822_034309",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20191016_181148",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20191103_190023",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20191107_185205",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20191124_200820",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20191226_003258",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20200320_183621",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20200331_025417",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20200617_174808",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20200824_193057",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20210107_194623",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20210223_005326",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20210412_184413",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20210423_180056",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20210509_170723",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20210526_171735",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20210709_180009",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20211005_184426",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20211211_005626",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220223_184524",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220227_210515",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220302_010746",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220316_202756",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220427_175806",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220501_202145",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220524_030720",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220525_172514",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220527_211055",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220530_165110",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220530_172512",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220531_190959",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220531_195035",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220601_185236",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220601_195233",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220601_201409",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220605_165123",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220605_174538",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220605_222411",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220626_165956",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220627_215441",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220628_203651",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220704_164537",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220721_180025",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220724_174430",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220724_190246",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220727_180037",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220727_181356",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220727_185824",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20220727_191142",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20221116_013325",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20221210_013713",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20230101_193754",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20230110_184239",
+    "reason": "no answer"
+   },
+   {
+    "tool": "odle",
+    "frame": "trails-meerlicht/20230227_020410",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20170902_022840",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20171023_014550",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20181231_194444",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20190123_223503",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20190602_181454",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20190621_043445",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20190822_034309",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20191016_181148",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20191103_190023",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20191107_185205",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20191124_200820",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20191226_003258",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20200320_183621",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20200331_025417",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20200617_174808",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20200824_193057",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20210107_194623",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20210223_005326",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20210412_184413",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20210423_180056",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20210509_170723",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20210526_171735",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20210709_180009",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20211005_184426",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20211211_005626",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220223_184524",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220227_210515",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220302_010746",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220316_202756",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220427_175806",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220501_202145",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220524_030720",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220525_172514",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220527_211055",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220530_165110",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220530_172512",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220531_190959",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220531_195035",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220601_185236",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220601_195233",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220601_201409",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220605_165123",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220605_174538",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220605_222411",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220626_165956",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220627_215441",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220628_203651",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220704_164537",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220721_180025",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220724_174430",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220724_190246",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220727_180037",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220727_181356",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220727_185824",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20220727_191142",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20221116_013325",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20221210_013713",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20230101_193754",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20230110_184239",
+    "reason": "no answer"
+   },
+   {
+    "tool": "pyradon",
+    "frame": "trails-meerlicht/20230227_020410",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20170902_022840",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20171023_014550",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20181231_194444",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20190123_223503",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20190602_181454",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20190621_043445",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20190822_034309",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20191016_181148",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20191103_190023",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20191107_185205",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20191124_200820",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20191226_003258",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20200320_183621",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20200331_025417",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20200617_174808",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20200824_193057",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20210107_194623",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20210223_005326",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20210412_184413",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20210423_180056",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20210509_170723",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20210526_171735",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20210709_180009",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20211005_184426",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20211211_005626",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220223_184524",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220227_210515",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220302_010746",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220316_202756",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220427_175806",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220501_202145",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220524_030720",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220525_172514",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220527_211055",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220530_165110",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220530_172512",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220531_190959",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220531_195035",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220601_185236",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220601_195233",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220601_201409",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220605_165123",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220605_174538",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220605_222411",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220626_165956",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220627_215441",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220628_203651",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220704_164537",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220721_180025",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220724_174430",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220724_190246",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220727_180037",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220727_181356",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220727_185824",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20220727_191142",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20221116_013325",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20221210_013713",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20230101_193754",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20230110_184239",
+    "reason": "no answer"
+   },
+   {
+    "tool": "maximask",
+    "frame": "trails-meerlicht/20230227_020410",
+    "reason": "no answer"
+   }
+  ]
+ },
+ "seconds_alone": {
+  "torchsky, before": {
+   "megacam": 3.49,
+   "omegacam": 3.55,
+   "lco-0m4": 2.29,
+   "lco-1m0": 5.57,
+   "lco-2m0": 1.38,
+   "trails-random": 4.98,
+   "trails-omegacam": 4.34
+  },
+  "astroscrappy": {
+   "megacam": 15.13,
+   "omegacam": 12.77,
+   "lco-0m4": 9.32,
+   "lco-1m0": 25.73,
+   "lco-2m0": 6.19
+  },
+  "lacosmic": {
+   "megacam": 67.07,
+   "omegacam": 52.77,
+   "lco-0m4": 40.32,
+   "lco-1m0": 107.24,
+   "lco-2m0": 26.91
+  },
+  "deepcr-acs": {
+   "megacam": 16.79,
+   "omegacam": 14.26,
+   "lco-0m4": 10.54,
+   "lco-1m0": 28.17,
+   "lco-2m0": 6.93
+  },
+  "deepcr-decam": {
+   "megacam": 16.14,
+   "omegacam": 13.95,
+   "lco-0m4": 10.39,
+   "lco-1m0": 27.67,
+   "lco-2m0": 6.79
+  },
+  "cosmic-conn": {
+   "megacam": 25.25,
+   "omegacam": 22.1,
+   "lco-0m4": 15.92,
+   "lco-1m0": 43.1,
+   "lco-2m0": 10.39
+  },
+  "maximask": {
+   "megacam": 243.23,
+   "omegacam": 121.04,
+   "lco-0m4": 155.26,
+   "lco-1m0": 240.64,
+   "lco-2m0": 89.2,
+   "trails-random": 239.48,
+   "trails-omegacam": 121.56
+  },
+  "pyradon": {
+   "trails-random": 186.81,
+   "trails-omegacam": 191.65
+  },
+  "astride": {
+   "trails-random": 9.97,
+   "trails-omegacam": 1.53
+  },
+  "findsat-mrt": {
+   "trails-random": 124.15,
+   "trails-omegacam": 92.75
+  },
+  "satdet": {
+   "trails-random": 1.56,
+   "trails-omegacam": 1.22
+  },
+  "rubin-kht": {
+   "trails-random": 2.73,
+   "trails-omegacam": 2.05
+  },
+  "asta": {
+   "trails-random": 3.98,
+   "trails-omegacam": 3.32
+  },
+  "weightmask": {
+   "trails-random": 14.7,
+   "trails-omegacam": 9.05
+  }
+ },
+ "earlier": {
+  "subject": {
+   "install_record": {
+    "requested": "/scratch/torchsky-src",
+    "kind": "source_tree",
+    "revision": "96543d85290540a3c6d347e0b25c59cd31676a16",
+    "dirty": false,
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "import_path": "/scratch/venv-defects/lib/python3.13/site-packages/torchsky/__init__.py",
+    "version": "0.7.0"
+   },
+   "distribution": "torchsky",
+   "version": "0.7.0",
+   "import_path": "/scratch/venv-defects/lib/python3.13/site-packages/torchsky/__init__.py",
+   "package_content_sha256": "9106f4474de03b695917cc9a506fd70e211e8d54256542cd5aaa418547343e09",
+   "direct_url": {
+    "dir_info": {},
+    "url": "file:///scratch/tmp/torchsky-subject-t_7ts35f/src"
+   },
+   "source": {
+    "requested": "/scratch/torchsky-src",
+    "kind": "source_tree",
+    "revision": "96543d85290540a3c6d347e0b25c59cd31676a16",
+    "dirty": false,
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "python": "3.13.18 (main, Nov 24 2026, 05:01:16) [GCC 14.2.0]",
+   "platform": "Linux-5.14.0-741.37.2.el9_9.x86_64-x86_64-with-glibc2.41"
+  },
+  "rays": [
+   {
+    "tool": "torchsky",
+    "camera": "megacam",
+    "seconds": 4.002132,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 19,
+    "judged_pixels": 146304705,
+    "hit_pixels": 71337,
+    "hits": 15632,
+    "star_pixels": 343123,
+    "found": 0.971487,
+    "pure": 0.982645,
+    "hits_found": 0.990276,
+    "star_pixels_flagged": 1,
+    "false_groups_per_million_pixels": 0.724515,
+    "pure_at_90_found": 0.998793,
+    "found_at_90_pure": 0.977978,
+    "pure_at_95_found": 0.993045,
+    "found_at_95_pure": 0.977978
+   },
+   {
+    "tool": "torchsky",
+    "camera": "omegacam",
+    "seconds": 3.536786,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 35,
+    "judged_pixels": 167297441,
+    "hit_pixels": 14701,
+    "hits": 4169,
+    "star_pixels": 559826,
+    "found": 0.937419,
+    "pure": 0.982953,
+    "hits_found": 0.963061,
+    "star_pixels_flagged": 5,
+    "false_groups_per_million_pixels": 0.567851,
+    "pure_at_90_found": 0.993139,
+    "found_at_90_pure": 0.945242,
+    "pure_at_95_found": 0.821271,
+    "found_at_95_pure": 0.937419
+   },
+   {
+    "tool": "torchsky",
+    "camera": "lco-0m4",
+    "seconds": 2.385305,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 15,
+    "judged_pixels": 77869249,
+    "hit_pixels": 11397,
+    "hits": 1623,
+    "star_pixels": 182867,
+    "found": 0.883039,
+    "pure": 0.330824,
+    "hits_found": 0.965496,
+    "star_pixels_flagged": 91,
+    "false_groups_per_million_pixels": 226.546425,
+    "pure_at_90_found": 0.251988,
+    "found_at_90_pure": 0.257612,
+    "pure_at_95_found": 0.085433,
+    "found_at_95_pure": null
+   },
+   {
+    "tool": "torchsky",
+    "camera": "lco-1m0",
+    "seconds": 6.922221,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 15,
+    "judged_pixels": 224830357,
+    "hit_pixels": 20815,
+    "hits": 3518,
+    "star_pixels": 994505,
+    "found": 0.990151,
+    "pure": 0.958204,
+    "hits_found": 0.998863,
+    "star_pixels_flagged": 112,
+    "false_groups_per_million_pixels": 1.917001,
+    "pure_at_90_found": 0.997378,
+    "found_at_90_pure": 0.994091,
+    "pure_at_95_found": 0.994609,
+    "found_at_95_pure": 0.990151
+   },
+   {
+    "tool": "torchsky",
+    "camera": "lco-2m0",
+    "seconds": 1.501509,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 13,
+    "judged_pixels": 41760545,
+    "hit_pixels": 5362,
+    "hits": 1635,
+    "star_pixels": 373519,
+    "found": 0.991048,
+    "pure": 0.960767,
+    "hits_found": 0.998777,
+    "star_pixels_flagged": 70,
+    "false_groups_per_million_pixels": 3.448231,
+    "pure_at_90_found": 0.995433,
+    "found_at_90_pure": 0.99254,
+    "pure_at_95_found": 0.993092,
+    "found_at_95_pure": 0.991048
+   }
+  ],
+  "trails": [
+   {
+    "tool": "torchsky",
+    "camera": "trails-known",
+    "seconds": 4.750584,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 57,
+    "trails": 61,
+    "trails_found": 58,
+    "unmatched_lines": 0,
+    "frames_with_unmatched_lines": 0,
+    "masked_off_trails": 1.9e-05,
+    "trails_found_strict": null,
+    "unmatched": {}
+   },
+   {
+    "tool": "torchsky",
+    "camera": "trails-random",
+    "seconds": 4.26569,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 59,
+    "trails": 16,
+    "trails_found": 15,
+    "unmatched_lines": 0,
+    "frames_with_unmatched_lines": 0,
+    "masked_off_trails": 5e-06,
+    "trails_found_strict": null,
+    "unmatched": {}
+   },
+   {
+    "tool": "torchsky",
+    "camera": "trails-omegacam",
+    "seconds": 4.590457,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 52,
+    "trails": 55,
+    "trails_found": 45,
+    "unmatched_lines": 1,
+    "frames_with_unmatched_lines": 1,
+    "masked_off_trails": 0.000534,
+    "trails_found_strict": null,
+    "unmatched": {
+     "trails-omegacam/2016-11-10T01:22:53_32": [
+      [
+       274.3322269903455,
+       0.0,
+       0.04672189801294735,
+       597.0
+      ]
+     ]
+    }
+   },
+   {
+    "tool": "torchsky",
+    "camera": "trails-omegacam-2",
+    "seconds": 4.1552,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 47,
+    "trails": 48,
+    "trails_found": 39,
+    "unmatched_lines": 1,
+    "frames_with_unmatched_lines": 1,
+    "masked_off_trails": 1.4e-05,
+    "trails_found_strict": null,
+    "unmatched": {
+     "trails-omegacam-2/2017-05-02T04:48:33_06": [
+      [
+       1656.5044514799285,
+       1.5,
+       2.168487801525089,
+       3929.5
+      ]
+     ]
+    }
+   },
+   {
+    "tool": "torchsky",
+    "camera": "trails-meerlicht",
+    "seconds": 10.568744,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 60,
+    "trails": 68,
+    "trails_found": 56,
+    "unmatched_lines": 6,
+    "frames_with_unmatched_lines": 6,
+    "masked_off_trails": 0.000118,
+    "trails_found_strict": null,
+    "unmatched": {
+     "trails-meerlicht/20170902_022840": [
+      [
+       582.3621671247926,
+       1184.0,
+       1668.1242729066262,
+       2271.0,
+       30.074519536343818
+      ]
+     ],
+     "trails-meerlicht/20200617_174808": [
+      [
+       0.0,
+       988.01824308322,
+       993.0,
+       0.786521322843555,
+       14.605635131461286
+      ]
+     ],
+     "trails-meerlicht/20210709_180009": [
+      [
+       0.0,
+       337.7850324110939,
+       335.0,
+       0.20557193592867407,
+       15.102194842939562
+      ]
+     ],
+     "trails-meerlicht/20211211_005626": [
+      [
+       2046.2726015884264,
+       3269.0,
+       1223.0536259408548,
+       4095.0,
+       58.579159427335796
+      ]
+     ],
+     "trails-meerlicht/20220525_172514": [
+      [
+       0.3979738695059041,
+       3635.0,
+       457.4057316293938,
+       4095.0,
+       9.821669925544116
+      ]
+     ],
+     "trails-meerlicht/20220601_195233": [
+      [
+       1437.0,
+       0.9446331056331587,
+       2047.0,
+       612.8710883491358,
+       17.23784016016061
+      ]
+     ]
+    }
+   }
+  ]
+ }
+}
