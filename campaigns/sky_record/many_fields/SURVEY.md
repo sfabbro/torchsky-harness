@@ -334,6 +334,7 @@ size. The two supernovae that JWST saw are in none of these lists. The Transient
 | Changes are looked for in the visible camera alone | What changes only in the infrared, such as a supernova behind much dust, is not in the list. The light of each change in the infrared is |
 | Wings and spikes of bright stars | They are not in the blur, so they stay in the sky and in the list. `GLARE` tells which sources they touch |
 | The scale of the light | The gains of the detectors are not fitted. They hold to one percent |
+| Light of sources beside a bright star, in the lists of the dates | `flux`, `flux error` and `share in the blur` there were measured with one level for each part of a tile. The light of a bright star just outside of a part spoils this level, so some fluxes are far off. torchsky is repaired. The table of the map does not have this, and the changes with their light and kinds do not depend on it |
 | Light that the sky of both dates does not hold | In VIS the light of a change is 2% too small, and motions are too small, as said above. torchsky is repaired, and the tiles would have to be made again |
 
 ## Run it

@@ -51,3 +51,13 @@ Now public: `torchsky.map.coadd_image_plane`, `torchsky.map.ImageObservation`,
 (now `_gauss_newton`, white-box import in the SMACS joint-fit benchmark),
 `sphere.chord_radius` (the catalog-scale contract computes the chord directly).
 The frozen `campaigns/adass2026/jobs` keep their original imports.
+
+## Update for torchsky after 0.7.0
+
+[torchsky's pull request 42](https://github.com/sfabbro/torchsky/pull/42) retires `torchsky.instrument`,
+`torchsky.map.exposure_fit`, `torchsky.experimental.exposure_fit` and `torchsky.experimental.scene_fit`.
+What the harness used of them, the bands of NIRCam and the timing of its exposures, is
+`torchsky_harness.nircam` now. With it, the 415 names that `src`, `scripts`, `benchmarks` and `tests`
+import from torchsky exist before and after that pull request.
+`campaigns/continuous_sky` and `campaigns/onesky_v7` keep their imports of the two fits, as they ran.
+They need torchsky 0.7.0.

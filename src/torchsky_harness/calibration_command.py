@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 import torch
-from torchsky.instrument import (
+from torchsky_harness.nircam import (
     NIRCAM_METADATA_SOURCES,
     jwst_exposure_timing,
     nircam_imaging_band,

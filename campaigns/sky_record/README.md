@@ -8,6 +8,7 @@ number of the proposal "One Sky and the torchsky API: what limits us, and a stro
 | --- | --- |
 | `many_fields/` | The training and the tests of the learned prior of the library: it learned from 197 public fields of JWST, Hubble, CFHT and WISE. 45 others test it, 11 of them from Euclid. `SURVEY.md` there describes a map of a square degree that the same rule made |
 | `tasks_smacs.py`, `tasks_smacs_today.py` | Everyday tasks on nine full JWST exposures, with the library's record and with torchsky's current functions |
+| `instruments/` | One test for every camera: does its entry in torchsky's table of instruments hold on real files, in noise, place, light and blur? With the results for 15 cameras, from X-rays to the infrared |
 | `exactness.py` | Chi-square differences between skies on the same exposures, from the pixels and from the record |
 | `two_epochs.py`, `two_epochs_motion.py`, `two_epochs_picture.py` | What changed and what moved in a deep field in a year, with the library's record |
 | `rule_scripts/` | The first rule, trained on one to three fields: the scripts that prepared the data, trained it and scored it, as they ran. Only the paths were changed: they read `$SKY_RECORD_DATA` |
