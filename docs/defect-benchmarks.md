@@ -39,6 +39,7 @@ tool that has none, and every answer names the versions that gave it.
 | `satdet` | edges and Hough transform of acstools | | BSD-3 |
 | `rubin-kht` | [`maskStreaks.py`](https://github.com/lsst/meas_algorithms) of the Rubin pipeline with its [kernel Hough transform](https://github.com/lsst/kht) | | GPL-3 |
 | `asta` | [ASTA](https://github.com/FiorenSt/ASTA), a U-Net and a Hough transform | MeerLICHT | Apache-2.0 |
+| `asta-network` | the U-Net of ASTA alone, before its search for lines | MeerLICHT | Apache-2.0 |
 | `odle` | [network of Rachith and others](https://github.com/elisabethrachith/odle), line detector and classifier | OmegaCAM | MIT |
 | `pyradon` | [fast Radon transform](https://github.com/guynir42/pyradon) of Nir and others ([paper](https://doi.org/10.3847/1538-3881/aaddff)) | | cite the paper |
 | `astride` | [ASTRiDE](https://github.com/dwkim78/ASTRiDE), contours and their shapes | | MIT |
@@ -53,7 +54,9 @@ images, and got these prepared, see the texts in `benchmarks/_defect_tools.py`:
 - Rubin's search runs on difference images and pyradon on images without stars. Both get the image
   in units of its noise without round sources, which costs them the trail where it crosses a star.
 - findsat-mrt gets bins of 2 pixels and full wells left out, as in its wrapper for ACS.
-- ASTA needs whole patches of 528 pixels, so the image is filled up with its median.
+- ASTA needs whole patches of 528 pixels, so the image is filled up with its median. Its search for
+  lines drops what has fewer than 3,000 pixels. That is little on the images of 10,560 pixels that it
+  was made for, but much on one CCD, so its network is judged alone as well.
 - A tool that needs more than 15 minutes for a frame has found nothing there (`--limit`). ASTRiDE
   does that where a field is crowded.
 

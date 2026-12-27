@@ -341,9 +341,9 @@ def _asta_model():
         return importlib.import_module("ASTA").ASTA(str(folder / "model-best.h5"))
 
 
-def _asta(frame: Frame):
-    """ASTA (Stoppa and others 2024). It takes whole patches of 528 pixels, so the image is
-    filled up with its median."""
+def _asta_answer(frame: Frame):
+    """Mask, table of lines and output of the network of ASTA (Stoppa and others 2024). It
+    takes whole patches of 528 pixels, so the image is filled up with its median."""
     from astropy.io import fits
 
     height, width = frame.image.shape
@@ -351,12 +351,28 @@ def _asta(frame: Frame):
     image = np.full(whole, np.median(frame.image), np.float32)
     image[:height, :width] = frame.image
     with _quiet():
-        mask, table, *_ = _asta_model().process_image(image, fits.Header())
+        mask, table, network, _ = _asta_model().process_image(
+            image, fits.Header(), save_predicted_mask=True
+        )
+    mask, network = (np.asarray(map_)[:height, :width] for map_ in (mask, network))
+    return mask > 0, table, network
+
+
+def _asta(frame: Frame):
+    """The answer of ASTA as it is."""
+    mask, table, _ = _asta_answer(frame)
     lines = [
         (row.StartX, row.StartY, row.EndX, row.EndY, row.SNR)
         for row in table.itertuples()
     ]
-    return np.asarray(mask)[:height, :width] > 0, lines
+    return mask, lines
+
+
+def _asta_network(frame: Frame):
+    """The pixels that the network of ASTA marks, before its search for lines. That search
+    drops what has fewer than 3000 pixels, which is little on the images of 10560 pixels
+    that it was made for, but much on one CCD."""
+    return _asta_answer(frame)[2] > 0.58, None
 
 
 @cache
@@ -789,6 +805,7 @@ TRAILS = {
     "satdet": Tool(_satdet, ("acstools",)),
     "rubin-kht": Tool(_rubin, ("sep",), ("kht", "meas_algorithms")),
     "asta": Tool(_asta, ("tensorflow",), ("ASTA",)),
+    "asta-network": Tool(_asta_network, ("tensorflow",), ("ASTA",)),
     "astride": Tool(_astride, ("scikit-image",), ("ASTRiDE",)),
     "weightmask": Tool(_weightmask, ("weightmask",)),
     # These take minutes for one CCD of 2k x 4k on one core.

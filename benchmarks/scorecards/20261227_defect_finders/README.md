@@ -2,9 +2,10 @@
 
 For cosmic rays torchsky is the best tool, or within two points of the best, on all five groups of
 frames. Cosmic-CoNN is that on four of them and deepCR on two. For trails on MegaCam and OmegaCAM
-torchsky finds 167 of the 180 labelled pieces and draws 5 lines that have no label. The next tool that
-does not fill every frame with lines is findsat-mrt, with 121 pieces and 29 such lines. On MeerLICHT,
-where only torchsky has been asked so far, it finds 64 of 68 pieces and draws 7 such lines.
+torchsky finds 167 of the 180 labelled pieces and draws 5 lines that have no label. The next tools
+that do not fill every frame with lines are the network of ASTA, with 123 pieces and 91 such lines,
+and findsat-mrt, with 121 and 29. On MeerLICHT torchsky finds 64 of 68 pieces and draws 7 such lines.
+There weightmask is next, with 55 pieces and 5 lines.
 
 Two versions of torchsky are in the tables: the one of this commit, and the one that was in main on
 26 December 2026 (*before*). `trails-omegacam-2` and `trails-meerlicht` were kept aside while torchsky
@@ -71,13 +72,14 @@ Labelled pieces found, and after the plus sign the lines that match no label:
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `torchsky` | 60 + 2 | 15 | 50 + 2 | 42 + 1 | 64 + 7 | 167 + 5 |
 | `torchsky`, before | 58 | 15 | 45 + 1 | 39 + 1 | 56 + 6 | 157 + 2 |
-| `findsat-mrt` | 50 + 12 | 5 + 8 | 34 + 3 | 32 + 6 |  | 121 + 29 |
-| `weightmask` | 48 | 4 | 31 | 32 + 10 |  | 115 + 10 |
-| `asta` | 42 + 9 | 4 + 9 | 24 + 79 | 31 + 1 |  | 101 + 98 |
+| `findsat-mrt` | 50 + 12 | 5 + 8 | 34 + 3 | 32 + 6 | 43 + 15 | 121 + 29 |
+| `weightmask` | 48 | 4 | 31 | 32 + 10 | 55 + 5 | 115 + 10 |
+| `asta` | 42 + 9 | 4 + 9 | 24 + 79 | 31 + 1 | 31 + 82 | 101 + 98 |
+| `asta-network` | 52 + 21 | 5 + 16 | 34 + 51 | 32 + 3 | 54 + 19 | 123 + 91 |
 | `maximask` | 36 | 1 | 19 | 12 |  | 68 + 0 |
-| `astride` | 25 + 138 | 2 + 250 | 27 + 51 | 21 + 33 |  | 75 + 472 |
-| `rubin-kht` | 19 | 1 + 1 | 22 | 19 |  | 61 + 1 |
-| `satdet` | 28 | 2 + 37 | 6 | 14 |  | 50 + 37 |
+| `astride` | 25 + 138 | 2 + 250 | 27 + 51 | 21 + 33 | 43 + 77 | 75 + 472 |
+| `rubin-kht` | 19 | 1 + 1 | 22 | 19 | 47 + 23 | 61 + 1 |
+| `satdet` | 28 | 2 + 37 | 6 | 14 | 30 | 50 + 37 |
 | `pyradon` | 60 + 2268 | 13 + 2512 | 52 + 1895 | 44 + 1293 |  | 169 + 7968 |
 
 - Of the 12 lines of torchsky without a label, two are pieces of faint real trails that go on across
@@ -85,10 +87,12 @@ Labelled pieces found, and after the plus sign the lines that match no label:
   and two may be trails or not: an even ridge, and a streak at a tenth of the noise.
 - pyradon covers 169 of the 180 pieces, but at the threshold of its own demonstration it draws some 40
   lines on every CCD.
-- MaxiMask and the Hough transform of Rubin draw next to no line without a label and weightmask ten,
-  but they miss the faint trails.
-- odle has no answers in this run, because a package that it needs was missing. The bootstrap installs
-  it now.
+- On MegaCam and OmegaCAM, MaxiMask and the Hough transform of Rubin draw next to no line without a
+  label and weightmask ten, but they miss the faint trails.
+- ASTA learned from the images of `trails-meerlicht`. Its network marks 54 of their 68 pieces, but its
+  search for lines then drops what has fewer than 3,000 pixels, and 31 are left.
+- odle has no answers yet, because a package that it needs was missing, and MaxiMask and pyradon have
+  none on MeerLICHT. The bootstrap installs that package now.
 
 ## Time
 

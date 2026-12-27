@@ -6,7 +6,7 @@
   "distribution": "torchsky",
   "version": "0.7.0",
   "import_path": "/home/user/work/sota/env/lib/python3.12/site-packages/torchsky/__init__.py",
-  "package_content_sha256": "0a71ee06a86dfdd33eae4a3e8c8ac107be0cc63849503c6bf0e422ed1b74299f",
+  "package_content_sha256": "2a85343f11799f17b67c02ea98e958e795cf8aece8b2714fe8df8f3f7bf3f538",
   "direct_url": {
    "url": "file:///home/user/torchsky",
    "dir_info": {}
@@ -14,7 +14,7 @@
   "source": {
    "kind": "source_tree",
    "url": "file:///home/user/torchsky",
-   "revision": "ebb5a8b14f3944dc16b4110a5600559aa1f75a40",
+   "revision": "60cd1f952e514ab1e2475878469bde68071833fa",
    "dirty": false,
    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
@@ -1117,6 +1117,23 @@
    "trails_found_strict": null
   },
   {
+   "tool": "findsat-mrt",
+   "camera": "trails-meerlicht",
+   "seconds": 145.788615,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2",
+    "ccdproc": "2.5.1"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 43,
+   "unmatched_lines": 15,
+   "frames_with_unmatched_lines": 10,
+   "masked_off_trails": 0.005363,
+   "trails_found_strict": null
+  },
+  {
    "tool": "satdet",
    "camera": "trails-known",
    "seconds": 1.778253,
@@ -1178,6 +1195,22 @@
    "unmatched_lines": 0,
    "frames_with_unmatched_lines": 0,
    "masked_off_trails": 0.0,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "satdet",
+   "camera": "trails-meerlicht",
+   "seconds": 2.555099,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 30,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 5e-06,
    "trails_found_strict": null
   },
   {
@@ -1253,6 +1286,24 @@
    "trails_found_strict": null
   },
   {
+   "tool": "rubin-kht",
+   "camera": "trails-meerlicht",
+   "seconds": 3.799581,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "kht": "af53c9a03438aac7f343f6e182f859d2c8c4f9c2",
+    "meas_algorithms": "0b2f5f379837250f1b70acfd897e44d616a05b9f"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 47,
+   "unmatched_lines": 23,
+   "frames_with_unmatched_lines": 18,
+   "masked_off_trails": 0.002607,
+   "trails_found_strict": null
+  },
+  {
    "tool": "asta",
    "camera": "trails-known",
    "seconds": 3.792283,
@@ -1318,6 +1369,108 @@
    "unmatched_lines": 1,
    "frames_with_unmatched_lines": 1,
    "masked_off_trails": 1.7e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta",
+   "camera": "trails-meerlicht",
+   "seconds": 3.352618,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 31,
+   "unmatched_lines": 82,
+   "frames_with_unmatched_lines": 36,
+   "masked_off_trails": 0.000901,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta-network",
+   "camera": "trails-known",
+   "seconds": 6.175969,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 52,
+   "unmatched_lines": 21,
+   "frames_with_unmatched_lines": 8,
+   "masked_off_trails": 0.0004,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta-network",
+   "camera": "trails-random",
+   "seconds": 5.936783,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 5,
+   "unmatched_lines": 16,
+   "frames_with_unmatched_lines": 9,
+   "masked_off_trails": 0.000402,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta-network",
+   "camera": "trails-omegacam",
+   "seconds": 3.133107,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 34,
+   "unmatched_lines": 51,
+   "frames_with_unmatched_lines": 15,
+   "masked_off_trails": 0.002176,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta-network",
+   "camera": "trails-omegacam-2",
+   "seconds": 3.211543,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 32,
+   "unmatched_lines": 3,
+   "frames_with_unmatched_lines": 3,
+   "masked_off_trails": 0.000226,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta-network",
+   "camera": "trails-meerlicht",
+   "seconds": 4.67048,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 54,
+   "unmatched_lines": 19,
+   "frames_with_unmatched_lines": 13,
+   "masked_off_trails": 0.0029,
    "trails_found_strict": null
   },
   {
@@ -1389,6 +1542,23 @@
    "trails_found_strict": null
   },
   {
+   "tool": "astride",
+   "camera": "trails-meerlicht",
+   "seconds": 2.44914,
+   "late": 0,
+   "versions": {
+    "scikit-image": "0.26.0",
+    "ASTRiDE": "8774e413419aec03c4a7bce4b6dd62921e81e158"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 43,
+   "unmatched_lines": 77,
+   "frames_with_unmatched_lines": 29,
+   "masked_off_trails": 9.1e-05,
+   "trails_found_strict": null
+  },
+  {
    "tool": "weightmask",
    "camera": "trails-known",
    "seconds": 12.114183,
@@ -1450,6 +1620,22 @@
    "unmatched_lines": 10,
    "frames_with_unmatched_lines": 3,
    "masked_off_trails": 0.000279,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "trails-meerlicht",
+   "seconds": 13.344704,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 55,
+   "unmatched_lines": 5,
+   "frames_with_unmatched_lines": 2,
+   "masked_off_trails": 9.6e-05,
    "trails_found_strict": null
   },
   {
@@ -1592,1806 +1778,6 @@
  "missing": {
   "rays": [],
   "trails": [
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20170902_022840",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20171023_014550",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20181231_194444",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20190123_223503",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20190602_181454",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20190621_043445",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20190822_034309",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20191016_181148",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20191103_190023",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20191107_185205",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20191124_200820",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20191226_003258",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20200320_183621",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20200331_025417",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20200617_174808",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20200824_193057",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20210107_194623",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20210223_005326",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20210412_184413",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20210423_180056",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20210509_170723",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20210526_171735",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20210709_180009",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20211005_184426",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20211211_005626",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220223_184524",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220227_210515",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220302_010746",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220316_202756",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220427_175806",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220501_202145",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220524_030720",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220525_172514",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220527_211055",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220530_165110",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220530_172512",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220531_190959",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220531_195035",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220601_185236",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220601_195233",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220601_201409",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220605_165123",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220605_174538",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220605_222411",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220626_165956",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220627_215441",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220628_203651",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220704_164537",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220721_180025",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220724_174430",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220724_190246",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220727_180037",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220727_181356",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220727_185824",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20220727_191142",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20221116_013325",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20221210_013713",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20230101_193754",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20230110_184239",
-    "reason": "no answer"
-   },
-   {
-    "tool": "findsat-mrt",
-    "frame": "trails-meerlicht/20230227_020410",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20170902_022840",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20171023_014550",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20181231_194444",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20190123_223503",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20190602_181454",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20190621_043445",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20190822_034309",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20191016_181148",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20191103_190023",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20191107_185205",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20191124_200820",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20191226_003258",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20200320_183621",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20200331_025417",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20200617_174808",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20200824_193057",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20210107_194623",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20210223_005326",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20210412_184413",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20210423_180056",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20210509_170723",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20210526_171735",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20210709_180009",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20211005_184426",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20211211_005626",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220223_184524",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220227_210515",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220302_010746",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220316_202756",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220427_175806",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220501_202145",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220524_030720",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220525_172514",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220527_211055",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220530_165110",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220530_172512",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220531_190959",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220531_195035",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220601_185236",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220601_195233",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220601_201409",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220605_165123",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220605_174538",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220605_222411",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220626_165956",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220627_215441",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220628_203651",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220704_164537",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220721_180025",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220724_174430",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220724_190246",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220727_180037",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220727_181356",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220727_185824",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20220727_191142",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20221116_013325",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20221210_013713",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20230101_193754",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20230110_184239",
-    "reason": "no answer"
-   },
-   {
-    "tool": "satdet",
-    "frame": "trails-meerlicht/20230227_020410",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20170902_022840",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20171023_014550",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20181231_194444",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20190123_223503",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20190602_181454",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20190621_043445",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20190822_034309",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20191016_181148",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20191103_190023",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20191107_185205",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20191124_200820",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20191226_003258",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20200320_183621",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20200331_025417",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20200617_174808",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20200824_193057",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20210107_194623",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20210223_005326",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20210412_184413",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20210423_180056",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20210509_170723",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20210526_171735",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20210709_180009",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20211005_184426",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20211211_005626",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220223_184524",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220227_210515",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220302_010746",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220316_202756",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220427_175806",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220501_202145",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220524_030720",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220525_172514",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220527_211055",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220530_165110",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220530_172512",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220531_190959",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220531_195035",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220601_185236",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220601_195233",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220601_201409",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220605_165123",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220605_174538",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220605_222411",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220626_165956",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220627_215441",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220628_203651",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220704_164537",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220721_180025",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220724_174430",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220724_190246",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220727_180037",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220727_181356",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220727_185824",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20220727_191142",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20221116_013325",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20221210_013713",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20230101_193754",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20230110_184239",
-    "reason": "no answer"
-   },
-   {
-    "tool": "rubin-kht",
-    "frame": "trails-meerlicht/20230227_020410",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20170902_022840",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20171023_014550",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20181231_194444",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20190123_223503",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20190602_181454",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20190621_043445",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20190822_034309",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20191016_181148",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20191103_190023",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20191107_185205",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20191124_200820",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20191226_003258",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20200320_183621",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20200331_025417",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20200617_174808",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20200824_193057",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20210107_194623",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20210223_005326",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20210412_184413",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20210423_180056",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20210509_170723",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20210526_171735",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20210709_180009",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20211005_184426",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20211211_005626",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220223_184524",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220227_210515",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220302_010746",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220316_202756",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220427_175806",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220501_202145",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220524_030720",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220525_172514",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220527_211055",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220530_165110",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220530_172512",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220531_190959",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220531_195035",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220601_185236",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220601_195233",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220601_201409",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220605_165123",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220605_174538",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220605_222411",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220626_165956",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220627_215441",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220628_203651",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220704_164537",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220721_180025",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220724_174430",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220724_190246",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220727_180037",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220727_181356",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220727_185824",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20220727_191142",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20221116_013325",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20221210_013713",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20230101_193754",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20230110_184239",
-    "reason": "no answer"
-   },
-   {
-    "tool": "asta",
-    "frame": "trails-meerlicht/20230227_020410",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20170902_022840",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20171023_014550",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20181231_194444",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20190123_223503",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20190602_181454",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20190621_043445",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20190822_034309",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20191016_181148",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20191103_190023",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20191107_185205",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20191124_200820",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20191226_003258",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20200320_183621",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20200331_025417",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20200617_174808",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20200824_193057",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20210107_194623",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20210223_005326",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20210412_184413",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20210423_180056",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20210509_170723",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20210526_171735",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20210709_180009",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20211005_184426",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20211211_005626",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220223_184524",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220227_210515",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220302_010746",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220316_202756",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220427_175806",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220501_202145",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220524_030720",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220525_172514",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220527_211055",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220530_165110",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220530_172512",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220531_190959",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220531_195035",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220601_185236",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220601_195233",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220601_201409",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220605_165123",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220605_174538",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220605_222411",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220626_165956",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220627_215441",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220628_203651",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220704_164537",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220721_180025",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220724_174430",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220724_190246",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220727_180037",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220727_181356",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220727_185824",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20220727_191142",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20221116_013325",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20221210_013713",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20230101_193754",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20230110_184239",
-    "reason": "no answer"
-   },
-   {
-    "tool": "astride",
-    "frame": "trails-meerlicht/20230227_020410",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20170902_022840",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20171023_014550",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20181231_194444",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20190123_223503",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20190602_181454",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20190621_043445",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20190822_034309",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20191016_181148",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20191103_190023",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20191107_185205",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20191124_200820",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20191226_003258",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20200320_183621",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20200331_025417",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20200617_174808",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20200824_193057",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20210107_194623",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20210223_005326",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20210412_184413",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20210423_180056",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20210509_170723",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20210526_171735",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20210709_180009",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20211005_184426",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20211211_005626",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220223_184524",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220227_210515",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220302_010746",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220316_202756",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220427_175806",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220501_202145",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220524_030720",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220525_172514",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220527_211055",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220530_165110",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220530_172512",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220531_190959",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220531_195035",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220601_185236",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220601_195233",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220601_201409",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220605_165123",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220605_174538",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220605_222411",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220626_165956",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220627_215441",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220628_203651",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220704_164537",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220721_180025",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220724_174430",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220724_190246",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220727_180037",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220727_181356",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220727_185824",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20220727_191142",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20221116_013325",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20221210_013713",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20230101_193754",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20230110_184239",
-    "reason": "no answer"
-   },
-   {
-    "tool": "weightmask",
-    "frame": "trails-meerlicht/20230227_020410",
-    "reason": "no answer"
-   },
    {
     "tool": "odle",
     "frame": "trails-known/2781439p_10",
