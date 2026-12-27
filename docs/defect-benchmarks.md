@@ -9,14 +9,14 @@ pixi run defects-bench rays --json-out benchmark_results/defects_rays.json
 pixi run defects-bench trails --json-out benchmark_results/defects_trails.json
 ```
 
-The frames (15 GB to download) are fetched into `~/.cache/torchsky-harness/defects`. Every answer
+The frames (16 GB to download) are fetched into `~/.cache/torchsky-harness/defects`. Every answer
 is kept in a small file under `benchmark_results/defects_<task>/<tool>/`, so a run goes on where it
 stopped, and `--part 0/8` to `--part 7/8` share the work between processes. `--tools`, `--sets` and
 `--like` choose a part of it, `--score-only` prints the tables again. `--check` asks every tool about
 a small image of noise, to see in two minutes whether all are installed as they should be. The exit
 code is 1 if a required tool has no answer for a frame. MaxiMask, the OmegaCAM network and the fast
 Radon transform need minutes for a CCD on one core and are not required. All tools on all frames take
-about 85 core hours: `scripts/canfar/run_defects.sh` runs them in one CANFAR session. With
+about 87 core hours: `scripts/canfar/run_defects.sh` runs them in one CANFAR session. With
 `EARLIER=<folder of an earlier run>` it takes over the answers of the other tools and asks only
 torchsky again.
 
@@ -72,13 +72,17 @@ public weights.
 
 ## Frames and labels
 
-`campaigns/defects/frames.json` lists them, 372 in all, all public.
+`campaigns/defects/frames.json` lists them, 411 in all, all public.
 
 | set | frames | labels | whose home ground |
 | --- | ---: | --- | --- |
 | `megacam` | 19 CCDs of CFHT MegaCam | cosmic rays, from repeated exposures of one field | torchsky, MaxiMask |
 | `omegacam` | 35 CCDs of OmegaCAM | the same | MaxiMask |
 | `lco` | 43 frames of Las Cumbres telescopes of 0.4, 1 and 2 m | cosmic rays, by [Xu and others](https://zenodo.org/records/5034763) (CC BY 2.0), their test set | cosmic-conn, in part torchsky |
+| `darks-fors2-thin` | 9 frames of two blue detectors of FORS2 | cosmic rays: hits of dark frames, added | nobody's |
+| `darks-fors2-thick` | 8 of two red detectors of FORS2 | the same | nobody's |
+| `darks-vimos` | 14 of four detectors of VIMOS | the same | nobody's |
+| `darks-wfi` | 8 of the eight detectors of WFI | the same | nobody's |
 | `trails-known` | 57 CCDs of MegaCam with 61 pieces of trails | by eye, before torchsky had a finder | torchsky was tuned on them |
 | `trails-random` | 59 CCDs of MegaCam drawn at random, 16 pieces | by eye, with what torchsky marks in view | see below |
 | `trails-omegacam` | 52 CCDs of OmegaCAM with 55 pieces | by eye, by [Rachith and others](https://github.com/elisabethrachith/odle), every ninth of their exposures | odle, whose training set they come from |
@@ -93,6 +97,16 @@ touches a hit without being hit, and what is above 3 sigma, is in doubt and coun
 Where fewer than three other exposures look, or a well is full, nothing is judged. So no tool had a
 part in the labels. The median image also tells which pixels hold the light of a star: a flag there
 costs photometry, and is counted apart.
+
+**Cosmic rays from dark frames** (`darks-*`). In a dark frame of half an hour nothing stands out but
+hits, once the pixels that do so in the other dark frames of the night are set aside. The charge of
+these hits, as the detector recorded it, is added to a raw exposure of the sky with the same detector,
+at other rows and columns, and both go through the flat field. So it is known which pixels were hit and
+by how much, and no tool had a part in it. A pixel counts as hit from 5 sigma of its own noise on, or
+from 2.5 sigma if it touches such a one. What touches a hit, and what got more than half a sigma, is in
+doubt. The exposure has hits of its own as well: the others of its sequence, laid on it, tell where its
+light does not repeat. Nothing is judged there, nor where they do not look. That leaves 78 to 89% of
+the pixels of VIMOS and WFI, and 29 to 70% of those of FORS2, whose detectors are larger than its field.
 
 **MeerLICHT.** These are pictures, not counts. Their authors took the sky off and stretched the rest
 over 8 bits, so one unit of the noise is 26 levels, and all that is brighter than about six units has
@@ -113,6 +127,8 @@ This comparison comes from the makers of torchsky, so here is what its finder kn
 - `megacam`, `omegacam` and `lco`: nothing. No frame of them was used for training or to choose a
   threshold. That was done on 59 others: other exposures of the two mosaics, and frames of the
   training set of Las Cumbres.
+- `darks-*`: the network never learned from these cameras. The rules were also tried on twelve other
+  frames, of one detector of FORS2 in g and of one of VIMOS in I. The frames here were asked about once.
 - `trails-known`: torchsky was tuned on them.
 - `trails-random` and `trails-omegacam`: the pieces that an earlier version missed led to the
   second part of its search, which looks for faint trails without the pixels of sources.

@@ -402,6 +402,392 @@
    }
   }
  },
+ "darks-fors2-thin": {
+  "about": "Exposures with FORS2 at the VLT, blue detectors (E2V, thinned), g and R, with the hits of dark frames of 1800 s of the same detector added. What nobody added is known from the other exposures of the field, and not judged. No tool learned from this camera. The makers of torchsky chose thresholds on other frames of one of the two detectors, in g.",
+  "flats": {
+   "Marlene-R": [
+    "FORS2.2014-02-24T00:03:26.102",
+    "FORS2.2014-02-24T00:06:10.937",
+    "FORS2.2014-02-24T00:09:19.004",
+    "FORS2.2014-02-24T23:48:21.887",
+    "FORS2.2014-02-24T23:48:55.890"
+   ],
+   "NormaIII-R": [
+    "FORS2.2014-02-24T00:03:26.101",
+    "FORS2.2014-02-24T00:06:10.936",
+    "FORS2.2014-02-24T00:09:19.003",
+    "FORS2.2014-02-24T23:48:21.886",
+    "FORS2.2014-02-24T23:48:55.889"
+   ],
+   "NormaIII-g": [
+    "FORS2.2014-02-23T23:56:46.855",
+    "FORS2.2014-02-23T23:58:38.015",
+    "FORS2.2014-02-24T00:00:55.027",
+    "FORS2.2014-02-24T23:44:17.894",
+    "FORS2.2014-02-24T23:45:13.900"
+   ]
+  },
+  "frames": {
+   "Marlene-R_0": {
+    "exposure": "FORS2.2014-02-24T08:22:58.031",
+    "extension": 0,
+    "flat": "Marlene-R",
+    "dark": "fors2Marlene_0.npz"
+   },
+   "Marlene-R_1": {
+    "exposure": "FORS2.2014-02-24T08:33:01.023",
+    "extension": 0,
+    "flat": "Marlene-R",
+    "dark": "fors2Marlene_1.npz"
+   },
+   "Marlene-R_2": {
+    "exposure": "FORS2.2014-02-24T08:43:32.978",
+    "extension": 0,
+    "flat": "Marlene-R",
+    "dark": "fors2Marlene_2.npz"
+   },
+   "NormaIII-R_0": {
+    "exposure": "FORS2.2014-02-24T08:22:58.030",
+    "extension": 0,
+    "flat": "NormaIII-R",
+    "dark": "fors2NormaIII_0.npz"
+   },
+   "NormaIII-R_1": {
+    "exposure": "FORS2.2014-02-24T08:33:01.022",
+    "extension": 0,
+    "flat": "NormaIII-R",
+    "dark": "fors2NormaIII_1.npz"
+   },
+   "NormaIII-R_2": {
+    "exposure": "FORS2.2014-02-24T08:43:32.977",
+    "extension": 0,
+    "flat": "NormaIII-R",
+    "dark": "fors2NormaIII_2.npz"
+   },
+   "NormaIII-g_0": {
+    "exposure": "FORS2.2014-02-24T07:48:18.620",
+    "extension": 0,
+    "flat": "NormaIII-g",
+    "dark": "fors2NormaIII_0.npz"
+   },
+   "NormaIII-g_1": {
+    "exposure": "FORS2.2014-02-24T07:58:18.681",
+    "extension": 0,
+    "flat": "NormaIII-g",
+    "dark": "fors2NormaIII_1.npz"
+   },
+   "NormaIII-g_2": {
+    "exposure": "FORS2.2014-02-24T08:08:45.955",
+    "extension": 0,
+    "flat": "NormaIII-g",
+    "dark": "fors2NormaIII_2.npz"
+   }
+  }
+ },
+ "darks-fors2-thick": {
+  "about": "The same with the red detectors of FORS2 (MIT, thicker), I. No tool learned from this camera, and nobody chose a threshold on them.",
+  "flats": {
+   "CCID20-14-5-3-I": [
+    "FORS2.2014-02-01T00:00:08.373",
+    "FORS2.2014-02-01T00:00:40.386",
+    "FORS2.2014-02-03T00:12:29.045",
+    "FORS2.2014-02-03T00:13:11.258",
+    "FORS2.2014-02-03T00:13:55.242"
+   ],
+   "CCID20-14-5-6-I": [
+    "FORS2.2014-02-01T00:00:08.374",
+    "FORS2.2014-02-01T00:00:40.387",
+    "FORS2.2014-02-03T00:12:29.046",
+    "FORS2.2014-02-03T00:13:11.259",
+    "FORS2.2014-02-03T00:13:55.243"
+   ]
+  },
+  "frames": {
+   "CCID20-14-5-3-I_0": {
+    "exposure": "FORS2.2014-02-02T06:34:16.291",
+    "extension": 0,
+    "flat": "CCID20-14-5-3-I",
+    "dark": "fors2CCID20-14-5-3_0.npz"
+   },
+   "CCID20-14-5-3-I_1": {
+    "exposure": "FORS2.2014-02-03T06:16:27.723",
+    "extension": 0,
+    "flat": "CCID20-14-5-3-I",
+    "dark": "fors2CCID20-14-5-3_1.npz"
+   },
+   "CCID20-14-5-3-I_2": {
+    "exposure": "FORS2.2014-02-03T06:34:26.996",
+    "extension": 0,
+    "flat": "CCID20-14-5-3-I",
+    "dark": "fors2CCID20-14-5-3_2.npz"
+   },
+   "CCID20-14-5-3-I_3": {
+    "exposure": "FORS2.2014-02-03T06:52:29.001",
+    "extension": 0,
+    "flat": "CCID20-14-5-3-I",
+    "dark": "fors2CCID20-14-5-3_0.npz"
+   },
+   "CCID20-14-5-6-I_0": {
+    "exposure": "FORS2.2014-02-02T06:34:16.292",
+    "extension": 0,
+    "flat": "CCID20-14-5-6-I",
+    "dark": "fors2CCID20-14-5-6_0.npz"
+   },
+   "CCID20-14-5-6-I_1": {
+    "exposure": "FORS2.2014-02-03T06:16:27.724",
+    "extension": 0,
+    "flat": "CCID20-14-5-6-I",
+    "dark": "fors2CCID20-14-5-6_1.npz"
+   },
+   "CCID20-14-5-6-I_2": {
+    "exposure": "FORS2.2014-02-03T06:34:26.997",
+    "extension": 0,
+    "flat": "CCID20-14-5-6-I",
+    "dark": "fors2CCID20-14-5-6_2.npz"
+   },
+   "CCID20-14-5-6-I_3": {
+    "exposure": "FORS2.2014-02-03T06:52:29.002",
+    "extension": 0,
+    "flat": "CCID20-14-5-6-I",
+    "dark": "fors2CCID20-14-5-6_0.npz"
+   }
+  }
+ },
+ "darks-vimos": {
+  "about": "The same with VIMOS at the VLT, B and I. The makers of torchsky chose thresholds on other frames of one of its four detectors, in I.",
+  "flats": {
+   "BRIAN-B": [
+    "VIMOS.2014-03-08T23:37:13.631",
+    "VIMOS.2014-03-08T23:37:56.896",
+    "VIMOS.2014-03-08T23:38:48.882",
+    "VIMOS.2014-03-08T23:39:44.840",
+    "VIMOS.2014-03-08T23:40:44.023"
+   ],
+   "DAVID-B": [
+    "VIMOS.2014-03-08T23:37:13.630",
+    "VIMOS.2014-03-08T23:37:56.895",
+    "VIMOS.2014-03-08T23:38:48.881",
+    "VIMOS.2014-03-08T23:39:44.837",
+    "VIMOS.2014-03-08T23:40:44.024"
+   ],
+   "DAVID-I": [
+    "VIMOS.2014-04-04T13:03:06.456",
+    "VIMOS.2014-04-04T13:04:04.572",
+    "VIMOS.2014-04-04T13:05:02.579",
+    "VIMOS.2014-04-04T13:06:00.586",
+    "VIMOS.2014-04-04T13:06:58.583"
+   ],
+   "Keith-B": [
+    "VIMOS.2014-03-08T23:37:13.639",
+    "VIMOS.2014-03-08T23:37:56.897",
+    "VIMOS.2014-03-08T23:38:48.884",
+    "VIMOS.2014-03-08T23:39:44.839",
+    "VIMOS.2014-03-08T23:40:44.026"
+   ],
+   "Keith-I": [
+    "VIMOS.2014-04-04T13:03:06.459",
+    "VIMOS.2014-04-04T13:04:04.575",
+    "VIMOS.2014-04-04T13:05:02.570",
+    "VIMOS.2014-04-04T13:06:00.588",
+    "VIMOS.2014-04-04T13:06:58.575"
+   ],
+   "Tom-B": [
+    "VIMOS.2014-03-08T23:37:13.640",
+    "VIMOS.2014-03-08T23:37:56.898",
+    "VIMOS.2014-03-08T23:38:48.883",
+    "VIMOS.2014-03-08T23:39:44.838",
+    "VIMOS.2014-03-08T23:40:44.027"
+   ],
+   "Tom-I": [
+    "VIMOS.2014-04-04T13:03:06.458",
+    "VIMOS.2014-04-04T13:04:04.574",
+    "VIMOS.2014-04-04T13:05:02.571",
+    "VIMOS.2014-04-04T13:06:00.589",
+    "VIMOS.2014-04-04T13:06:58.576"
+   ]
+  },
+  "frames": {
+   "BRIAN-B_0": {
+    "exposure": "VIMOS.2014-03-07T08:40:20.879",
+    "extension": 0,
+    "flat": "BRIAN-B",
+    "dark": "vimosBRIAN_0.npz"
+   },
+   "BRIAN-B_1": {
+    "exposure": "VIMOS.2014-03-07T08:53:42.879",
+    "extension": 0,
+    "flat": "BRIAN-B",
+    "dark": "vimosBRIAN_1.npz"
+   },
+   "DAVID-B_0": {
+    "exposure": "VIMOS.2014-03-07T08:40:20.880",
+    "extension": 0,
+    "flat": "DAVID-B",
+    "dark": "vimosDAVID_0.npz"
+   },
+   "DAVID-B_1": {
+    "exposure": "VIMOS.2014-03-07T08:53:42.882",
+    "extension": 0,
+    "flat": "DAVID-B",
+    "dark": "vimosDAVID_1.npz"
+   },
+   "DAVID-I_0": {
+    "exposure": "VIMOS.2014-04-03T05:50:08.857",
+    "extension": 0,
+    "flat": "DAVID-I",
+    "dark": "vimosDAVID_0.npz"
+   },
+   "DAVID-I_1": {
+    "exposure": "VIMOS.2014-04-03T06:08:31.809",
+    "extension": 0,
+    "flat": "DAVID-I",
+    "dark": "vimosDAVID_1.npz"
+   },
+   "Keith-B_0": {
+    "exposure": "VIMOS.2014-03-07T08:40:20.872",
+    "extension": 0,
+    "flat": "Keith-B",
+    "dark": "vimosKeith_0.npz"
+   },
+   "Keith-B_1": {
+    "exposure": "VIMOS.2014-03-07T08:53:42.881",
+    "extension": 0,
+    "flat": "Keith-B",
+    "dark": "vimosKeith_1.npz"
+   },
+   "Keith-I_0": {
+    "exposure": "VIMOS.2014-04-03T05:50:08.850",
+    "extension": 0,
+    "flat": "Keith-I",
+    "dark": "vimosKeith_0.npz"
+   },
+   "Keith-I_1": {
+    "exposure": "VIMOS.2014-04-03T06:08:31.802",
+    "extension": 0,
+    "flat": "Keith-I",
+    "dark": "vimosKeith_1.npz"
+   },
+   "Tom-B_0": {
+    "exposure": "VIMOS.2014-03-07T08:40:20.873",
+    "extension": 0,
+    "flat": "Tom-B",
+    "dark": "vimosTom_0.npz"
+   },
+   "Tom-B_1": {
+    "exposure": "VIMOS.2014-03-07T08:53:42.880",
+    "extension": 0,
+    "flat": "Tom-B",
+    "dark": "vimosTom_1.npz"
+   },
+   "Tom-I_0": {
+    "exposure": "VIMOS.2014-04-03T05:50:08.849",
+    "extension": 0,
+    "flat": "Tom-I",
+    "dark": "vimosTom_0.npz"
+   },
+   "Tom-I_1": {
+    "exposure": "VIMOS.2014-04-03T06:08:31.803",
+    "extension": 0,
+    "flat": "Tom-I",
+    "dark": "vimosTom_1.npz"
+   }
+  }
+ },
+ "darks-wfi": {
+  "about": "The same with the Wide Field Imager at the 2.2 m telescope of ESO and the MPG, B, one frame for each of its eight detectors. Nobody chose a threshold on them.",
+  "flats": {
+   "wfi1-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ],
+   "wfi2-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ],
+   "wfi3-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ],
+   "wfi4-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ],
+   "wfi5-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ],
+   "wfi6-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ],
+   "wfi7-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ],
+   "wfi8-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ]
+  },
+  "frames": {
+   "wfi1-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 1,
+    "flat": "wfi1-B",
+    "dark": "wfi1_0.npz"
+   },
+   "wfi2-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 2,
+    "flat": "wfi2-B",
+    "dark": "wfi2_0.npz"
+   },
+   "wfi3-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 3,
+    "flat": "wfi3-B",
+    "dark": "wfi3_0.npz"
+   },
+   "wfi4-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 4,
+    "flat": "wfi4-B",
+    "dark": "wfi4_0.npz"
+   },
+   "wfi5-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 5,
+    "flat": "wfi5-B",
+    "dark": "wfi5_0.npz"
+   },
+   "wfi6-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 6,
+    "flat": "wfi6-B",
+    "dark": "wfi6_0.npz"
+   },
+   "wfi7-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 7,
+    "flat": "wfi7-B",
+    "dark": "wfi7_0.npz"
+   },
+   "wfi8-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 8,
+    "flat": "wfi8-B",
+    "dark": "wfi8_0.npz"
+   }
+  }
+ },
  "trails-known": {
   "about": "CCDs of CFHT MegaCam with trails that were labelled for weightmask before torchsky had a finder.",
   "frames": {
