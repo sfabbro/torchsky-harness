@@ -104,7 +104,7 @@ from torchsky.field import (
 )
 from torchsky.map.field.bandpass import bandpass_quadrature  # noqa: E402
 from torchsky.map.field.forwarding import type_method_accepts_kwarg  # noqa: E402
-from torchsky.instrument import nircam_imaging_band  # noqa: E402
+from torchsky_harness.nircam import nircam_imaging_band  # noqa: E402
 from torchsky.map.operators import (  # noqa: E402
     apply_learned_psf_spec_adjoint,
     apply_psf_spec,

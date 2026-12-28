@@ -20,7 +20,7 @@ import polish as P
 sys.path.append(HERE)
 import many_sky
 from filters import FILTERS
-from learned import load
+from networks import load
 
 torch.set_num_threads(int(th))
 net = load(ck)

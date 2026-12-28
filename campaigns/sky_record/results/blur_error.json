@@ -1,0 +1,698 @@
+{
+ "CFHT": {
+  "pairs of dates": 369,
+  "places": 55,
+  "share that one date gets wrong": 0.00815042061094573,
+  "noise over stated": 1.0834752559661869,
+  "loss above the best": {
+   "light": 0.023438905680585154,
+   "slope": 0.019763707849851375,
+   "gauss 0.12": 0.025712573288652174,
+   "gauss 0.25": 0.023935457786562586,
+   "gauss 0.5": 0.012563340496451914,
+   "gauss 1": 0.010625479452990638,
+   "gauss 2": 0.01751997819071116,
+   "gauss 4": 0.024176385716275894,
+   "gauss 8": 0.030264660896691553,
+   "moffat 1.25 0.35": 0.014796740610348746,
+   "moffat 1.5 0.2": 0.006555239884307729,
+   "moffat 1.5 0.35": 0.009223346883241779,
+   "moffat 1.5 0.5": 0.011429909000854055,
+   "moffat 2 0.35": 0.0,
+   "moffat 2 0.7": 0.005972919813069466,
+   "record": 0.003747195063061315
+  },
+  "classes": {
+   "blank": {
+    "count": 147931,
+    "as stated": {
+     "scatter": 1.0834752559661869,
+     "above five": 207
+    },
+    "with this error": {
+     "scatter": 1.082175991299427,
+     "above five": 207
+    }
+   },
+   "beside a source": {
+    "count": 39711,
+    "as stated": {
+     "scatter": 1.2899767795483523,
+     "above five": 848
+    },
+    "with this error": {
+     "scatter": 0.9115338605052357,
+     "above five": 23
+    }
+   },
+   "30 to 100": {
+    "count": 56777,
+    "as stated": {
+     "scatter": 1.3360537276106077,
+     "above five": 752
+    },
+    "with this error": {
+     "scatter": 1.1141329630995105,
+     "above five": 417
+    }
+   },
+   "100 to 300": {
+    "count": 16941,
+    "as stated": {
+     "scatter": 1.9236358315585034,
+     "above five": 1180
+    },
+    "with this error": {
+     "scatter": 0.9480723170030992,
+     "above five": 205
+    }
+   },
+   "300 to inf": {
+    "count": 3466,
+    "as stated": {
+     "scatter": 5.449574834787548,
+     "above five": 1211
+    },
+    "with this error": {
+     "scatter": 0.9450575706483874,
+     "above five": 25
+    }
+   }
+  }
+ },
+ "Euclid NISP": {
+  "pairs of dates": 300,
+  "places": 100,
+  "share that one date gets wrong": 0.00794578818113223,
+  "noise over stated": 1.047951182392089,
+  "loss above the best": {
+   "light": 0.0093699538437928,
+   "slope": 0.009497682725167489,
+   "gauss 0.12": 0.009481306749383966,
+   "gauss 0.25": 0.009479964587604806,
+   "gauss 0.5": 0.008374828022533753,
+   "gauss 1": 0.0019132323510594462,
+   "gauss 2": 0.0005580565666727377,
+   "gauss 4": 0.005132271166636282,
+   "gauss 8": 0.008139846373264259,
+   "moffat 1.25 0.35": 0.002495134389585929,
+   "moffat 1.5 0.2": 0.0011870366744165528,
+   "moffat 1.5 0.35": 0.0012278699863746967,
+   "moffat 1.5 0.5": 0.0012969178248132263,
+   "moffat 2 0.35": 8.447660912935806e-05,
+   "moffat 2 0.7": 0.0,
+   "record": 0.001239163173976987
+  },
+  "classes": {
+   "blank": {
+    "count": 85886,
+    "as stated": {
+     "scatter": 1.047951182392089,
+     "above five": 1
+    },
+    "with this error": {
+     "scatter": 1.046747882586338,
+     "above five": 1
+    }
+   },
+   "beside a source": {
+    "count": 27029,
+    "as stated": {
+     "scatter": 1.169426144177498,
+     "above five": 38
+    },
+    "with this error": {
+     "scatter": 0.9261433578442541,
+     "above five": 0
+    }
+   },
+   "30 to 100": {
+    "count": 36171,
+    "as stated": {
+     "scatter": 1.2549509262097918,
+     "above five": 496
+    },
+    "with this error": {
+     "scatter": 1.0695313996701468,
+     "above five": 277
+    }
+   },
+   "100 to 300": {
+    "count": 4465,
+    "as stated": {
+     "scatter": 1.6973377619108032,
+     "above five": 94
+    },
+    "with this error": {
+     "scatter": 0.9902124756159285,
+     "above five": 6
+    }
+   }
+  }
+ },
+ "Euclid VIS": {
+  "pairs of dates": 100,
+  "places": 100,
+  "share that one date gets wrong": 0.01080719015953946,
+  "noise over stated": 0.9831499793173096,
+  "loss above the best": {
+   "light": 0.0,
+   "slope": 0.03926308430022141,
+   "gauss 0.12": 0.04554739847492306,
+   "gauss 0.25": 0.04124849344510795,
+   "gauss 0.5": 0.03222641996808051,
+   "gauss 1": 0.045264843272662225,
+   "gauss 2": 0.03547816187333508,
+   "gauss 4": 0.02617992808639369,
+   "gauss 8": 0.034434941647081385,
+   "moffat 1.25 0.35": 0.024211928183456854,
+   "moffat 1.5 0.2": 0.02120735382754979,
+   "moffat 1.5 0.35": 0.02252981655837505,
+   "moffat 1.5 0.5": 0.02337436411915672,
+   "moffat 2 0.35": 0.018269392072692514,
+   "moffat 2 0.7": 0.02341921842108341,
+   "record": 0.012658904008440719
+  },
+  "classes": {
+   "blank": {
+    "count": 57815,
+    "as stated": {
+     "scatter": 0.9831499793173096,
+     "above five": 4
+    },
+    "with this error": {
+     "scatter": 0.9810031465662673,
+     "above five": 3
+    }
+   },
+   "beside a source": {
+    "count": 31503,
+    "as stated": {
+     "scatter": 1.1172511508292755,
+     "above five": 79
+    },
+    "with this error": {
+     "scatter": 0.6927154885732811,
+     "above five": 0
+    }
+   },
+   "30 to 100": {
+    "count": 39561,
+    "as stated": {
+     "scatter": 1.5381760736845134,
+     "above five": 4278
+    },
+    "with this error": {
+     "scatter": 1.153336875376365,
+     "above five": 2999
+    }
+   },
+   "100 to 300": {
+    "count": 10661,
+    "as stated": {
+     "scatter": 1.7226585685453026,
+     "above five": 1155
+    },
+    "with this error": {
+     "scatter": 0.7458749778280361,
+     "above five": 421
+    }
+   },
+   "300 to inf": {
+    "count": 279,
+    "as stated": {
+     "scatter": 3.555777692828043,
+     "above five": 46
+    },
+    "with this error": {
+     "scatter": 0.5896730677500154,
+     "above five": 0
+    }
+   }
+  }
+ },
+ "Hubble ACS": {
+  "pairs of dates": 29,
+  "places": 13,
+  "share that one date gets wrong": 0.022595389328671445,
+  "noise over stated": 1.0289169854403784,
+  "loss above the best": {
+   "light": 0.02391370640846635,
+   "slope": 0.01196365398218413,
+   "gauss 0.12": 0.02081823641530489,
+   "gauss 0.25": 0.017028421218682532,
+   "gauss 0.5": 0.010164276781693737,
+   "gauss 1": 0.016481302220976435,
+   "gauss 2": 0.013861184536145044,
+   "gauss 4": 0.013906464198327972,
+   "gauss 8": 0.017909312772184438,
+   "moffat 1.25 0.35": 0.010236337737969836,
+   "moffat 1.5 0.2": 0.00616414771755569,
+   "moffat 1.5 0.35": 0.008117583324635302,
+   "moffat 1.5 0.5": 0.009212190354912497,
+   "moffat 2 0.35": 0.0,
+   "moffat 2 0.7": 0.007087367049223192,
+   "record": 0.002868506977833696
+  },
+  "classes": {
+   "blank": {
+    "count": 61342,
+    "as stated": {
+     "scatter": 1.0289169854403784,
+     "above five": 141
+    },
+    "with this error": {
+     "scatter": 1.026531476261973,
+     "above five": 141
+    }
+   },
+   "beside a source": {
+    "count": 1649,
+    "as stated": {
+     "scatter": 1.595700317380066,
+     "above five": 39
+    },
+    "with this error": {
+     "scatter": 0.6627441451026951,
+     "above five": 0
+    }
+   },
+   "30 to 100": {
+    "count": 3897,
+    "as stated": {
+     "scatter": 2.293030379403298,
+     "above five": 297
+    },
+    "with this error": {
+     "scatter": 1.147750548147679,
+     "above five": 27
+    }
+   },
+   "100 to 300": {
+    "count": 855,
+    "as stated": {
+     "scatter": 5.2343332606906285,
+     "above five": 293
+    },
+    "with this error": {
+     "scatter": 0.9683075931757574,
+     "above five": 0
+    }
+   },
+   "300 to inf": {
+    "count": 101,
+    "as stated": {
+     "scatter": 7.1476026242729525,
+     "above five": 49
+    },
+    "with this error": {
+     "scatter": 0.579949644054377,
+     "above five": 0
+    }
+   }
+  }
+ },
+ "Hubble IR": {
+  "pairs of dates": 49,
+  "places": 16,
+  "share that one date gets wrong": 0.013313092764292378,
+  "noise over stated": 1.0812071390357365,
+  "loss above the best": {
+   "light": 0.009029385369573428,
+   "slope": 0.013552618486731394,
+   "gauss 0.12": 0.01914234519570235,
+   "gauss 0.25": 0.016335273192064514,
+   "gauss 0.5": 0.011989883343508922,
+   "gauss 1": 0.025787573491926175,
+   "gauss 2": 0.016258231276081392,
+   "gauss 4": 0.015509013483517187,
+   "gauss 8": 0.023271139332046498,
+   "moffat 1.25 0.35": 0.011365257657668049,
+   "moffat 1.5 0.2": 0.005420212265132007,
+   "moffat 1.5 0.35": 0.008436763157471439,
+   "moffat 1.5 0.5": 0.010086881324600672,
+   "moffat 2 0.35": 0.0,
+   "moffat 2 0.7": 0.008611872299164491,
+   "record": 0.0007460409971475901
+  },
+  "classes": {
+   "blank": {
+    "count": 114342,
+    "as stated": {
+     "scatter": 1.0812071390357365,
+     "above five": 430
+    },
+    "with this error": {
+     "scatter": 1.0774092522457763,
+     "above five": 420
+    }
+   },
+   "beside a source": {
+    "count": 16995,
+    "as stated": {
+     "scatter": 1.4332905311984199,
+     "above five": 424
+    },
+    "with this error": {
+     "scatter": 0.9396143888310087,
+     "above five": 63
+    }
+   },
+   "30 to 100": {
+    "count": 34223,
+    "as stated": {
+     "scatter": 1.5884369391631503,
+     "above five": 1508
+    },
+    "with this error": {
+     "scatter": 1.102550207496835,
+     "above five": 497
+    }
+   },
+   "100 to 300": {
+    "count": 8548,
+    "as stated": {
+     "scatter": 2.906530527864833,
+     "above five": 1213
+    },
+    "with this error": {
+     "scatter": 0.9381665792073844,
+     "above five": 109
+    }
+   },
+   "300 to inf": {
+    "count": 906,
+    "as stated": {
+     "scatter": 8.621461828507101,
+     "above five": 471
+    },
+    "with this error": {
+     "scatter": 1.055162984965436,
+     "above five": 32
+    }
+   }
+  }
+ },
+ "Hubble UVIS": {
+  "pairs of dates": 8,
+  "places": 5,
+  "share that one date gets wrong": 0.0248761009224836,
+  "noise over stated": 0.977109821917719,
+  "loss above the best": {
+   "light": 0.019809020967666124,
+   "slope": 0.0023294226247109195,
+   "gauss 0.12": 0.0059829149394841075,
+   "gauss 0.25": 0.0,
+   "gauss 0.5": 0.005519825863304573,
+   "gauss 1": 0.03935452509182413,
+   "gauss 2": 0.04295358935277194,
+   "gauss 4": 0.04329737342821849,
+   "gauss 8": 0.04400100570967336,
+   "moffat 1.25 0.35": 0.03838821352533561,
+   "moffat 1.5 0.2": 0.02568931117722495,
+   "moffat 1.5 0.35": 0.03151528186252728,
+   "moffat 1.5 0.5": 0.03571057722460169,
+   "moffat 2 0.35": 0.014107731539926505,
+   "moffat 2 0.7": 0.02906301755768681,
+   "record": 0.019344014453678615
+  },
+  "classes": {
+   "blank": {
+    "count": 20495,
+    "as stated": {
+     "scatter": 0.977109821917719,
+     "above five": 11
+    },
+    "with this error": {
+     "scatter": 0.9700543987143138,
+     "above five": 11
+    }
+   },
+   "beside a source": {
+    "count": 537,
+    "as stated": {
+     "scatter": 1.434474368095398,
+     "above five": 0
+    },
+    "with this error": {
+     "scatter": 0.7867336965317075,
+     "above five": 0
+    }
+   },
+   "30 to 100": {
+    "count": 1318,
+    "as stated": {
+     "scatter": 1.9458012877335595,
+     "above five": 118
+    },
+    "with this error": {
+     "scatter": 1.0658905460640413,
+     "above five": 30
+    }
+   }
+  }
+ },
+ "JWST": {
+  "pairs of dates": 107,
+  "places": 29,
+  "share that one date gets wrong": 0.018510142002014618,
+  "noise over stated": 1.1600812662661877,
+  "loss above the best": {
+   "light": 0.04982760599505942,
+   "slope": 0.058024745851770976,
+   "gauss 0.12": 0.06165971432323003,
+   "gauss 0.25": 0.05827342364318089,
+   "gauss 0.5": 0.055305331847250616,
+   "gauss 1": 0.04492462080778015,
+   "gauss 2": 0.016883790732553083,
+   "gauss 4": 0.006119516328812136,
+   "gauss 8": 0.021061011864845103,
+   "moffat 1.25 0.35": 0.003758879034003626,
+   "moffat 1.5 0.2": 0.0015785469255491513,
+   "moffat 1.5 0.35": 0.0018547578940817377,
+   "moffat 1.5 0.5": 0.002423335984323538,
+   "moffat 2 0.35": 0.005766880379020289,
+   "moffat 2 0.7": 0.005348014095640674,
+   "record": 0.0
+  },
+  "classes": {
+   "blank": {
+    "count": 117330,
+    "as stated": {
+     "scatter": 1.1600812662661877,
+     "above five": 969
+    },
+    "with this error": {
+     "scatter": 1.1534207945688153,
+     "above five": 957
+    }
+   },
+   "beside a source": {
+    "count": 29515,
+    "as stated": {
+     "scatter": 1.9726064391279778,
+     "above five": 2223
+    },
+    "with this error": {
+     "scatter": 0.9845909360871479,
+     "above five": 224
+    }
+   },
+   "30 to 100": {
+    "count": 57301,
+    "as stated": {
+     "scatter": 1.8148540980833643,
+     "above five": 4058
+    },
+    "with this error": {
+     "scatter": 1.0656088104725383,
+     "above five": 1296
+    }
+   },
+   "100 to 300": {
+    "count": 12969,
+    "as stated": {
+     "scatter": 3.697195297684681,
+     "above five": 2986
+    },
+    "with this error": {
+     "scatter": 0.9414082470162107,
+     "above five": 265
+    }
+   },
+   "300 to inf": {
+    "count": 790,
+    "as stated": {
+     "scatter": 4.722509281247704,
+     "above five": 230
+    },
+    "with this error": {
+     "scatter": 0.4932196835148944,
+     "above five": 4
+    }
+   }
+  }
+ },
+ "JWST, between two tables": {
+  "pairs of dates": 31,
+  "places": 21,
+  "share that one date gets wrong": 0.03985502631348936,
+  "noise over stated": 1.2475680522520403,
+  "loss above the best": {
+   "light": 0.016203346880530267,
+   "slope": 0.10901571803921084,
+   "gauss 0.12": 0.12934282884142334,
+   "gauss 0.25": 0.12563754004361583,
+   "gauss 0.5": 0.10938342284057279,
+   "gauss 1": 0.0960635611862175,
+   "gauss 2": 0.09833378420473071,
+   "gauss 4": 0.053659530386568344,
+   "gauss 8": 0.04825622418811282,
+   "moffat 1.25 0.35": 0.02931541935772941,
+   "moffat 1.5 0.2": 0.01599303304495847,
+   "moffat 1.5 0.35": 0.02102565727996497,
+   "moffat 1.5 0.5": 0.025859448109594618,
+   "moffat 2 0.35": 0.018370877435931687,
+   "moffat 2 0.7": 0.022832795013198126,
+   "record": 0.0
+  },
+  "classes": {
+   "blank": {
+    "count": 66158,
+    "as stated": {
+     "scatter": 1.2475680522520403,
+     "above five": 1391
+    },
+    "with this error": {
+     "scatter": 1.2032475807106195,
+     "above five": 1220
+    }
+   },
+   "beside a source": {
+    "count": 9476,
+    "as stated": {
+     "scatter": 3.386879158286489,
+     "above five": 1898
+    },
+    "with this error": {
+     "scatter": 0.8328485180402074,
+     "above five": 33
+    }
+   },
+   "30 to 100": {
+    "count": 22317,
+    "as stated": {
+     "scatter": 3.2188077974848266,
+     "above five": 4507
+    },
+    "with this error": {
+     "scatter": 0.9973899470992194,
+     "above five": 571
+    }
+   },
+   "100 to 300": {
+    "count": 6482,
+    "as stated": {
+     "scatter": 8.95580446847156,
+     "above five": 3388
+    },
+    "with this error": {
+     "scatter": 1.0800301474774427,
+     "above five": 74
+    }
+   },
+   "300 to inf": {
+    "count": 582,
+    "as stated": {
+     "scatter": 9.946235916047542,
+     "above five": 328
+    },
+    "with this error": {
+     "scatter": 0.3788237193368252,
+     "above five": 0
+    }
+   }
+  }
+ },
+ "WISE": {
+  "pairs of dates": 88,
+  "places": 18,
+  "share that one date gets wrong": 0.005250764961601817,
+  "noise over stated": 1.2385559569607394,
+  "loss above the best": {
+   "light": 0.0,
+   "slope": 0.008161485281573122,
+   "gauss 0.12": 0.009868134830320896,
+   "gauss 0.25": 0.00877433781738679,
+   "gauss 0.5": 0.012281415879455637,
+   "gauss 1": 0.016909723346264394,
+   "gauss 2": 0.014009403425989775,
+   "gauss 4": 0.011254768503966783,
+   "gauss 8": 0.012015674704990209,
+   "moffat 1.25 0.35": 0.010316538445358514,
+   "moffat 1.5 0.2": 0.008685574936868945,
+   "moffat 1.5 0.35": 0.009621390262524732,
+   "moffat 1.5 0.5": 0.01022612874685791,
+   "moffat 2 0.35": 0.006394026212778625,
+   "moffat 2 0.7": 0.01019992827634486,
+   "record": 0.007633876833708864
+  },
+  "classes": {
+   "blank": {
+    "count": 92028,
+    "as stated": {
+     "scatter": 1.2385559569607394,
+     "above five": 304
+    },
+    "with this error": {
+     "scatter": 1.2381296246894034,
+     "above five": 304
+    }
+   },
+   "beside a source": {
+    "count": 22575,
+    "as stated": {
+     "scatter": 1.272779017356142,
+     "above five": 109
+    },
+    "with this error": {
+     "scatter": 1.013852484538492,
+     "above five": 6
+    }
+   },
+   "30 to 100": {
+    "count": 38114,
+    "as stated": {
+     "scatter": 1.3877095029614244,
+     "above five": 212
+    },
+    "with this error": {
+     "scatter": 1.2757828945292358,
+     "above five": 127
+    }
+   },
+   "100 to 300": {
+    "count": 11428,
+    "as stated": {
+     "scatter": 1.6413901032368303,
+     "above five": 422
+    },
+    "with this error": {
+     "scatter": 1.0833063585291478,
+     "above five": 137
+    }
+   },
+   "300 to inf": {
+    "count": 3039,
+    "as stated": {
+     "scatter": 3.083389693255242,
+     "above five": 510
+    },
+    "with this error": {
+     "scatter": 0.8013956111248415,
+     "above five": 42
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "fields": [
+  "f002",
+  "f033",
+  "f053",
+  "f127",
+  "f128",
+  "f174",
+  "u05",
+  "u20",
+  "u35",
+  "w04",
+  "w07"
+ ],
+ "stops at a step of this share of the error of a point source": 0.03,
+ "steps before": {
+  "one pass": 40,
+  "about a sky": 160
+ },
+ "by signal to noise of a cell": {
+  "final sky": {
+   "1 exposure": {
+    "below 1": {
+     "filters and squares": 170,
+     "squared error over that of the fixed steps": 1.0
+    },
+    "1 to 3": {
+     "filters and squares": 183,
+     "squared error over that of the fixed steps": 1.0001
+    },
+    "3 to 10": {
+     "filters and squares": 187,
+     "squared error over that of the fixed steps": 1.0004,
+     "stated over real variance": 1.125,
+     "the same with the fixed steps": 1.126
+    },
+    "10 to 50": {
+     "filters and squares": 188,
+     "squared error over that of the fixed steps": 1.0,
+     "stated over real variance": 1.159,
+     "the same with the fixed steps": 1.159
+    },
+    "50 to 200": {
+     "filters and squares": 168,
+     "squared error over that of the fixed steps": 0.9997,
+     "stated over real variance": 1.503,
+     "the same with the fixed steps": 1.503
+    },
+    "above 200": {
+     "filters and squares": 127,
+     "squared error over that of the fixed steps": 0.9866,
+     "stated over real variance": 1.101,
+     "the same with the fixed steps": 1.086
+    }
+   },
+   "3 exposures": {
+    "below 1": {
+     "filters and squares": 127,
+     "squared error over that of the fixed steps": 1.0
+    },
+    "1 to 3": {
+     "filters and squares": 139,
+     "squared error over that of the fixed steps": 1.0001
+    },
+    "3 to 10": {
+     "filters and squares": 143,
+     "squared error over that of the fixed steps": 1.0006,
+     "stated over real variance": 0.712,
+     "the same with the fixed steps": 0.713
+    },
+    "10 to 50": {
+     "filters and squares": 146,
+     "squared error over that of the fixed steps": 0.9997,
+     "stated over real variance": 1.334,
+     "the same with the fixed steps": 1.333
+    },
+    "50 to 200": {
+     "filters and squares": 136,
+     "squared error over that of the fixed steps": 0.9966,
+     "stated over real variance": 1.932,
+     "the same with the fixed steps": 1.926
+    },
+    "above 200": {
+     "filters and squares": 120,
+     "squared error over that of the fixed steps": 0.9753,
+     "stated over real variance": 1.474,
+     "the same with the fixed steps": 1.438
+    }
+   }
+  },
+  "one pass": {
+   "1 exposure": {
+    "below 1": {
+     "filters and squares": 170,
+     "squared error over that of the fixed steps": 1.0
+    },
+    "1 to 3": {
+     "filters and squares": 183,
+     "squared error over that of the fixed steps": 1.0
+    },
+    "3 to 10": {
+     "filters and squares": 187,
+     "squared error over that of the fixed steps": 1.0004,
+     "stated over real variance": 0.924,
+     "the same with the fixed steps": 0.925
+    },
+    "10 to 50": {
+     "filters and squares": 188,
+     "squared error over that of the fixed steps": 1.0018,
+     "stated over real variance": 0.983,
+     "the same with the fixed steps": 0.987
+    },
+    "50 to 200": {
+     "filters and squares": 168,
+     "squared error over that of the fixed steps": 1.0091,
+     "stated over real variance": 1.036,
+     "the same with the fixed steps": 1.067
+    },
+    "above 200": {
+     "filters and squares": 127,
+     "squared error over that of the fixed steps": 0.9654,
+     "stated over real variance": 0.359,
+     "the same with the fixed steps": 0.352
+    }
+   },
+   "3 exposures": {
+    "below 1": {
+     "filters and squares": 127,
+     "squared error over that of the fixed steps": 1.0
+    },
+    "1 to 3": {
+     "filters and squares": 139,
+     "squared error over that of the fixed steps": 1.0
+    },
+    "3 to 10": {
+     "filters and squares": 143,
+     "squared error over that of the fixed steps": 1.0003,
+     "stated over real variance": 0.596,
+     "the same with the fixed steps": 0.597
+    },
+    "10 to 50": {
+     "filters and squares": 146,
+     "squared error over that of the fixed steps": 1.0011,
+     "stated over real variance": 1.023,
+     "the same with the fixed steps": 1.027
+    },
+    "50 to 200": {
+     "filters and squares": 136,
+     "squared error over that of the fixed steps": 1.0022,
+     "stated over real variance": 1.266,
+     "the same with the fixed steps": 1.293
+    },
+    "above 200": {
+     "filters and squares": 120,
+     "squared error over that of the fixed steps": 0.9965,
+     "stated over real variance": 0.947,
+     "the same with the fixed steps": 0.961
+    }
+   }
+  }
+ }
+}
