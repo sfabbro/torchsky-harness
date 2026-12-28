@@ -1,0 +1,3073 @@
+{
+ "megacam": {
+  "about": "Cosmic rays on CCDs of CFHT MegaCam, labelled from repeated exposures of the same field. The network of torchsky learned from hits of this camera, on other exposures, and MaxiMask from hits on its dark frames.",
+  "frames": {
+   "844489p_04": {
+    "exposure": "844489p",
+    "extension": 4
+   },
+   "844489p_14": {
+    "exposure": "844489p",
+    "extension": 14
+   },
+   "844489p_23": {
+    "exposure": "844489p",
+    "extension": 23
+   },
+   "844489p_33": {
+    "exposure": "844489p",
+    "extension": 33
+   },
+   "844490p_04": {
+    "exposure": "844490p",
+    "extension": 4
+   },
+   "844490p_14": {
+    "exposure": "844490p",
+    "extension": 14
+   },
+   "844490p_23": {
+    "exposure": "844490p",
+    "extension": 23
+   },
+   "844490p_33": {
+    "exposure": "844490p",
+    "extension": 33
+   },
+   "844491p_04": {
+    "exposure": "844491p",
+    "extension": 4
+   },
+   "844491p_23": {
+    "exposure": "844491p",
+    "extension": 23
+   },
+   "844491p_33": {
+    "exposure": "844491p",
+    "extension": 33
+   },
+   "844492p_04": {
+    "exposure": "844492p",
+    "extension": 4
+   },
+   "844492p_14": {
+    "exposure": "844492p",
+    "extension": 14
+   },
+   "844492p_23": {
+    "exposure": "844492p",
+    "extension": 23
+   },
+   "844492p_33": {
+    "exposure": "844492p",
+    "extension": 33
+   },
+   "844493p_04": {
+    "exposure": "844493p",
+    "extension": 4
+   },
+   "844493p_14": {
+    "exposure": "844493p",
+    "extension": 14
+   },
+   "844493p_23": {
+    "exposure": "844493p",
+    "extension": 23
+   },
+   "844493p_33": {
+    "exposure": "844493p",
+    "extension": 33
+   }
+  }
+ },
+ "omegacam": {
+  "about": "Cosmic rays on CCDs of OmegaCAM at the VST, labelled from repeated exposures of the same field. MaxiMask learned from hits of this camera, on dark frames; no other tool did.",
+  "frames": {
+   "0_01": {
+    "exposure": "OMEGA.2014-01-28T04:00:13.327",
+    "extension": 1
+   },
+   "0_06": {
+    "exposure": "OMEGA.2014-01-28T04:00:13.327",
+    "extension": 6
+   },
+   "0_16": {
+    "exposure": "OMEGA.2014-01-28T04:00:13.327",
+    "extension": 16
+   },
+   "0_17": {
+    "exposure": "OMEGA.2014-01-28T04:00:13.327",
+    "extension": 17
+   },
+   "0_22": {
+    "exposure": "OMEGA.2014-01-28T04:00:13.327",
+    "extension": 22
+   },
+   "0_27": {
+    "exposure": "OMEGA.2014-01-28T04:00:13.327",
+    "extension": 27
+   },
+   "0_32": {
+    "exposure": "OMEGA.2014-01-28T04:00:13.327",
+    "extension": 32
+   },
+   "1_01": {
+    "exposure": "OMEGA.2014-01-28T04:06:57.698",
+    "extension": 1
+   },
+   "1_06": {
+    "exposure": "OMEGA.2014-01-28T04:06:57.698",
+    "extension": 6
+   },
+   "1_16": {
+    "exposure": "OMEGA.2014-01-28T04:06:57.698",
+    "extension": 16
+   },
+   "1_17": {
+    "exposure": "OMEGA.2014-01-28T04:06:57.698",
+    "extension": 17
+   },
+   "1_22": {
+    "exposure": "OMEGA.2014-01-28T04:06:57.698",
+    "extension": 22
+   },
+   "1_27": {
+    "exposure": "OMEGA.2014-01-28T04:06:57.698",
+    "extension": 27
+   },
+   "1_32": {
+    "exposure": "OMEGA.2014-01-28T04:06:57.698",
+    "extension": 32
+   },
+   "2_01": {
+    "exposure": "OMEGA.2014-01-28T04:13:42.108",
+    "extension": 1
+   },
+   "2_06": {
+    "exposure": "OMEGA.2014-01-28T04:13:42.108",
+    "extension": 6
+   },
+   "2_16": {
+    "exposure": "OMEGA.2014-01-28T04:13:42.108",
+    "extension": 16
+   },
+   "2_17": {
+    "exposure": "OMEGA.2014-01-28T04:13:42.108",
+    "extension": 17
+   },
+   "2_22": {
+    "exposure": "OMEGA.2014-01-28T04:13:42.108",
+    "extension": 22
+   },
+   "2_27": {
+    "exposure": "OMEGA.2014-01-28T04:13:42.108",
+    "extension": 27
+   },
+   "2_32": {
+    "exposure": "OMEGA.2014-01-28T04:13:42.108",
+    "extension": 32
+   },
+   "3_01": {
+    "exposure": "OMEGA.2014-01-28T04:20:26.370",
+    "extension": 1
+   },
+   "3_06": {
+    "exposure": "OMEGA.2014-01-28T04:20:26.370",
+    "extension": 6
+   },
+   "3_16": {
+    "exposure": "OMEGA.2014-01-28T04:20:26.370",
+    "extension": 16
+   },
+   "3_17": {
+    "exposure": "OMEGA.2014-01-28T04:20:26.370",
+    "extension": 17
+   },
+   "3_22": {
+    "exposure": "OMEGA.2014-01-28T04:20:26.370",
+    "extension": 22
+   },
+   "3_27": {
+    "exposure": "OMEGA.2014-01-28T04:20:26.370",
+    "extension": 27
+   },
+   "3_32": {
+    "exposure": "OMEGA.2014-01-28T04:20:26.370",
+    "extension": 32
+   },
+   "4_01": {
+    "exposure": "OMEGA.2014-01-28T04:27:10.901",
+    "extension": 1
+   },
+   "4_06": {
+    "exposure": "OMEGA.2014-01-28T04:27:10.901",
+    "extension": 6
+   },
+   "4_16": {
+    "exposure": "OMEGA.2014-01-28T04:27:10.901",
+    "extension": 16
+   },
+   "4_17": {
+    "exposure": "OMEGA.2014-01-28T04:27:10.901",
+    "extension": 17
+   },
+   "4_22": {
+    "exposure": "OMEGA.2014-01-28T04:27:10.901",
+    "extension": 22
+   },
+   "4_27": {
+    "exposure": "OMEGA.2014-01-28T04:27:10.901",
+    "extension": 27
+   },
+   "4_32": {
+    "exposure": "OMEGA.2014-01-28T04:27:10.901",
+    "extension": 32
+   }
+  }
+ },
+ "lco": {
+  "about": "Cosmic rays on frames of the test set of Las Cumbres Observatory (Xu and others 2021, doi 10.5281/zenodo.5034763, CC BY 2.0), with the labels of its authors. Cosmic-CoNN learned from the training set of the same telescopes.",
+  "frames": {
+   "coj0m403-kb24-20190515-0123-e91": {
+    "file": "coj0m403-kb24-20190515-0123-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "coj1m003-fa11-20190509-0073-e91": {
+    "file": "coj1m003-fa11-20190509-0073-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "coj2m002-fs01-20190429-0066-e91": {
+    "file": "coj2m002-fs01-20190429-0066-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "coj2m002-fs01-20190526-0104-e91": {
+    "file": "coj2m002-fs01-20190526-0104-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "coj2m002-fs01-20190626-0060-e91": {
+    "file": "coj2m002-fs01-20190626-0060-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "coj2m002-fs01-20190828-0115-e91": {
+    "file": "coj2m002-fs01-20190828-0115-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "coj2m002-fs01-20190924-0086-e91": {
+    "file": "coj2m002-fs01-20190924-0086-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "coj2m002-fs01-20191021-0118-e91": {
+    "file": "coj2m002-fs01-20191021-0118-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt0m407-kb84-20190708-0180-e91": {
+    "file": "cpt0m407-kb84-20190708-0180-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt0m407-kb84-20190725-0385-e91": {
+    "file": "cpt0m407-kb84-20190725-0385-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt0m407-kb84-20190804-0111-e91": {
+    "file": "cpt0m407-kb84-20190804-0111-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt0m407-kb84-20190901-0118-e91": {
+    "file": "cpt0m407-kb84-20190901-0118-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt0m407-kb84-20191006-0124-e91": {
+    "file": "cpt0m407-kb84-20191006-0124-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt1m010-fa16-20181228-0010-e91": {
+    "file": "cpt1m010-fa16-20181228-0010-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt1m010-fa16-20190305-0212-e91": {
+    "file": "cpt1m010-fa16-20190305-0212-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "cpt1m013-fa14-20190926-0065-e91": {
+    "file": "cpt1m013-fa14-20190926-0065-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20181101-0165-e91": {
+    "file": "elp1m008-fa05-20181101-0165-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20190326-0046-e91": {
+    "file": "elp1m008-fa05-20190326-0046-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20190401-0189-e91": {
+    "file": "elp1m008-fa05-20190401-0189-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20190407-0065-e91": {
+    "file": "elp1m008-fa05-20190407-0065-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20190426-0204-e91": {
+    "file": "elp1m008-fa05-20190426-0204-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20190501-0078-e91": {
+    "file": "elp1m008-fa05-20190501-0078-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20190503-0068-e91": {
+    "file": "elp1m008-fa05-20190503-0068-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "elp1m008-fa05-20190928-0096-e91": {
+    "file": "elp1m008-fa05-20190928-0096-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "lsc0m412-kb26-20190304-0236-e91": {
+    "file": "lsc0m412-kb26-20190304-0236-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "lsc1m004-fa03-20181208-0317-e91": {
+    "file": "lsc1m004-fa03-20181208-0317-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "lsc1m005-fa15-20190104-0089-e91": {
+    "file": "lsc1m005-fa15-20190104-0089-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "lsc1m005-fa15-20190629-0271-e91": {
+    "file": "lsc1m005-fa15-20190629-0271-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg0m404-kb82-20190423-0182-e91": {
+    "file": "ogg0m404-kb82-20190423-0182-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg0m404-kb82-20190425-0217-e91": {
+    "file": "ogg0m404-kb82-20190425-0217-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg0m406-kb27-20190508-0121-e91": {
+    "file": "ogg0m406-kb27-20190508-0121-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg0m406-kb27-20190715-0116-e91": {
+    "file": "ogg0m406-kb27-20190715-0116-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg2m001-fs02-20181204-0071-e91": {
+    "file": "ogg2m001-fs02-20181204-0071-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg2m001-fs02-20190103-0434-e91": {
+    "file": "ogg2m001-fs02-20190103-0434-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg2m001-fs02-20190313-0052-e91": {
+    "file": "ogg2m001-fs02-20190313-0052-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg2m001-fs02-20190704-0098-e91": {
+    "file": "ogg2m001-fs02-20190704-0098-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg2m001-fs02-20190803-0046-e91": {
+    "file": "ogg2m001-fs02-20190803-0046-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg2m001-fs02-20190926-0036-e91": {
+    "file": "ogg2m001-fs02-20190926-0036-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "ogg2m001-fs02-20191007-0107-e91": {
+    "file": "ogg2m001-fs02-20191007-0107-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "tfn0m414-kb25-20190108-0221-e91": {
+    "file": "tfn0m414-kb25-20190108-0221-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "tfn0m414-kb25-20190127-0241-e91": {
+    "file": "tfn0m414-kb25-20190127-0241-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "tfn0m414-kb25-20190508-0197-e91": {
+    "file": "tfn0m414-kb25-20190508-0197-e91_11frms_masks.fits",
+    "frame": 1
+   },
+   "tfn0m414-kb81-20190929-0111-e91": {
+    "file": "tfn0m414-kb81-20190929-0111-e91_11frms_masks.fits",
+    "frame": 1
+   }
+  }
+ },
+ "darks-fors2-thin": {
+  "about": "Exposures with FORS2 at the VLT, blue detectors (E2V, thinned), g and R, with the hits of dark frames of 1800 s of the same detector added. What nobody added is known from the other exposures of the field, and not judged. No tool learned from this camera. The makers of torchsky chose thresholds on other frames of one of the two detectors, in g.",
+  "flats": {
+   "Marlene-R": [
+    "FORS2.2014-02-24T00:03:26.102",
+    "FORS2.2014-02-24T00:06:10.937",
+    "FORS2.2014-02-24T00:09:19.004",
+    "FORS2.2014-02-24T23:48:21.887",
+    "FORS2.2014-02-24T23:48:55.890"
+   ],
+   "NormaIII-R": [
+    "FORS2.2014-02-24T00:03:26.101",
+    "FORS2.2014-02-24T00:06:10.936",
+    "FORS2.2014-02-24T00:09:19.003",
+    "FORS2.2014-02-24T23:48:21.886",
+    "FORS2.2014-02-24T23:48:55.889"
+   ],
+   "NormaIII-g": [
+    "FORS2.2014-02-23T23:56:46.855",
+    "FORS2.2014-02-23T23:58:38.015",
+    "FORS2.2014-02-24T00:00:55.027",
+    "FORS2.2014-02-24T23:44:17.894",
+    "FORS2.2014-02-24T23:45:13.900"
+   ]
+  },
+  "frames": {
+   "Marlene-R_0": {
+    "exposure": "FORS2.2014-02-24T08:22:58.031",
+    "extension": 0,
+    "flat": "Marlene-R",
+    "dark": "fors2Marlene_0.npz"
+   },
+   "Marlene-R_1": {
+    "exposure": "FORS2.2014-02-24T08:33:01.023",
+    "extension": 0,
+    "flat": "Marlene-R",
+    "dark": "fors2Marlene_1.npz"
+   },
+   "Marlene-R_2": {
+    "exposure": "FORS2.2014-02-24T08:43:32.978",
+    "extension": 0,
+    "flat": "Marlene-R",
+    "dark": "fors2Marlene_2.npz"
+   },
+   "NormaIII-R_0": {
+    "exposure": "FORS2.2014-02-24T08:22:58.030",
+    "extension": 0,
+    "flat": "NormaIII-R",
+    "dark": "fors2NormaIII_0.npz"
+   },
+   "NormaIII-R_1": {
+    "exposure": "FORS2.2014-02-24T08:33:01.022",
+    "extension": 0,
+    "flat": "NormaIII-R",
+    "dark": "fors2NormaIII_1.npz"
+   },
+   "NormaIII-R_2": {
+    "exposure": "FORS2.2014-02-24T08:43:32.977",
+    "extension": 0,
+    "flat": "NormaIII-R",
+    "dark": "fors2NormaIII_2.npz"
+   },
+   "NormaIII-g_0": {
+    "exposure": "FORS2.2014-02-24T07:48:18.620",
+    "extension": 0,
+    "flat": "NormaIII-g",
+    "dark": "fors2NormaIII_0.npz"
+   },
+   "NormaIII-g_1": {
+    "exposure": "FORS2.2014-02-24T07:58:18.681",
+    "extension": 0,
+    "flat": "NormaIII-g",
+    "dark": "fors2NormaIII_1.npz"
+   },
+   "NormaIII-g_2": {
+    "exposure": "FORS2.2014-02-24T08:08:45.955",
+    "extension": 0,
+    "flat": "NormaIII-g",
+    "dark": "fors2NormaIII_2.npz"
+   }
+  }
+ },
+ "darks-fors2-thick": {
+  "about": "The same with the red detectors of FORS2 (MIT, thicker), I. No tool learned from this camera, and nobody chose a threshold on them.",
+  "flats": {
+   "CCID20-14-5-3-I": [
+    "FORS2.2014-02-01T00:00:08.373",
+    "FORS2.2014-02-01T00:00:40.386",
+    "FORS2.2014-02-03T00:12:29.045",
+    "FORS2.2014-02-03T00:13:11.258",
+    "FORS2.2014-02-03T00:13:55.242"
+   ],
+   "CCID20-14-5-6-I": [
+    "FORS2.2014-02-01T00:00:08.374",
+    "FORS2.2014-02-01T00:00:40.387",
+    "FORS2.2014-02-03T00:12:29.046",
+    "FORS2.2014-02-03T00:13:11.259",
+    "FORS2.2014-02-03T00:13:55.243"
+   ]
+  },
+  "frames": {
+   "CCID20-14-5-3-I_0": {
+    "exposure": "FORS2.2014-02-02T06:34:16.291",
+    "extension": 0,
+    "flat": "CCID20-14-5-3-I",
+    "dark": "fors2CCID20-14-5-3_0.npz"
+   },
+   "CCID20-14-5-3-I_1": {
+    "exposure": "FORS2.2014-02-03T06:16:27.723",
+    "extension": 0,
+    "flat": "CCID20-14-5-3-I",
+    "dark": "fors2CCID20-14-5-3_1.npz"
+   },
+   "CCID20-14-5-3-I_2": {
+    "exposure": "FORS2.2014-02-03T06:34:26.996",
+    "extension": 0,
+    "flat": "CCID20-14-5-3-I",
+    "dark": "fors2CCID20-14-5-3_2.npz"
+   },
+   "CCID20-14-5-3-I_3": {
+    "exposure": "FORS2.2014-02-03T06:52:29.001",
+    "extension": 0,
+    "flat": "CCID20-14-5-3-I",
+    "dark": "fors2CCID20-14-5-3_0.npz"
+   },
+   "CCID20-14-5-6-I_0": {
+    "exposure": "FORS2.2014-02-02T06:34:16.292",
+    "extension": 0,
+    "flat": "CCID20-14-5-6-I",
+    "dark": "fors2CCID20-14-5-6_0.npz"
+   },
+   "CCID20-14-5-6-I_1": {
+    "exposure": "FORS2.2014-02-03T06:16:27.724",
+    "extension": 0,
+    "flat": "CCID20-14-5-6-I",
+    "dark": "fors2CCID20-14-5-6_1.npz"
+   },
+   "CCID20-14-5-6-I_2": {
+    "exposure": "FORS2.2014-02-03T06:34:26.997",
+    "extension": 0,
+    "flat": "CCID20-14-5-6-I",
+    "dark": "fors2CCID20-14-5-6_2.npz"
+   },
+   "CCID20-14-5-6-I_3": {
+    "exposure": "FORS2.2014-02-03T06:52:29.002",
+    "extension": 0,
+    "flat": "CCID20-14-5-6-I",
+    "dark": "fors2CCID20-14-5-6_0.npz"
+   }
+  }
+ },
+ "darks-vimos": {
+  "about": "The same with VIMOS at the VLT, B and I. The makers of torchsky chose thresholds on other frames of one of its four detectors, in I.",
+  "flats": {
+   "BRIAN-B": [
+    "VIMOS.2014-03-08T23:37:13.631",
+    "VIMOS.2014-03-08T23:37:56.896",
+    "VIMOS.2014-03-08T23:38:48.882",
+    "VIMOS.2014-03-08T23:39:44.840",
+    "VIMOS.2014-03-08T23:40:44.023"
+   ],
+   "DAVID-B": [
+    "VIMOS.2014-03-08T23:37:13.630",
+    "VIMOS.2014-03-08T23:37:56.895",
+    "VIMOS.2014-03-08T23:38:48.881",
+    "VIMOS.2014-03-08T23:39:44.837",
+    "VIMOS.2014-03-08T23:40:44.024"
+   ],
+   "DAVID-I": [
+    "VIMOS.2014-04-04T13:03:06.456",
+    "VIMOS.2014-04-04T13:04:04.572",
+    "VIMOS.2014-04-04T13:05:02.579",
+    "VIMOS.2014-04-04T13:06:00.586",
+    "VIMOS.2014-04-04T13:06:58.583"
+   ],
+   "Keith-B": [
+    "VIMOS.2014-03-08T23:37:13.639",
+    "VIMOS.2014-03-08T23:37:56.897",
+    "VIMOS.2014-03-08T23:38:48.884",
+    "VIMOS.2014-03-08T23:39:44.839",
+    "VIMOS.2014-03-08T23:40:44.026"
+   ],
+   "Keith-I": [
+    "VIMOS.2014-04-04T13:03:06.459",
+    "VIMOS.2014-04-04T13:04:04.575",
+    "VIMOS.2014-04-04T13:05:02.570",
+    "VIMOS.2014-04-04T13:06:00.588",
+    "VIMOS.2014-04-04T13:06:58.575"
+   ],
+   "Tom-B": [
+    "VIMOS.2014-03-08T23:37:13.640",
+    "VIMOS.2014-03-08T23:37:56.898",
+    "VIMOS.2014-03-08T23:38:48.883",
+    "VIMOS.2014-03-08T23:39:44.838",
+    "VIMOS.2014-03-08T23:40:44.027"
+   ],
+   "Tom-I": [
+    "VIMOS.2014-04-04T13:03:06.458",
+    "VIMOS.2014-04-04T13:04:04.574",
+    "VIMOS.2014-04-04T13:05:02.571",
+    "VIMOS.2014-04-04T13:06:00.589",
+    "VIMOS.2014-04-04T13:06:58.576"
+   ]
+  },
+  "frames": {
+   "BRIAN-B_0": {
+    "exposure": "VIMOS.2014-03-07T08:40:20.879",
+    "extension": 0,
+    "flat": "BRIAN-B",
+    "dark": "vimosBRIAN_0.npz"
+   },
+   "BRIAN-B_1": {
+    "exposure": "VIMOS.2014-03-07T08:53:42.879",
+    "extension": 0,
+    "flat": "BRIAN-B",
+    "dark": "vimosBRIAN_1.npz"
+   },
+   "DAVID-B_0": {
+    "exposure": "VIMOS.2014-03-07T08:40:20.880",
+    "extension": 0,
+    "flat": "DAVID-B",
+    "dark": "vimosDAVID_0.npz"
+   },
+   "DAVID-B_1": {
+    "exposure": "VIMOS.2014-03-07T08:53:42.882",
+    "extension": 0,
+    "flat": "DAVID-B",
+    "dark": "vimosDAVID_1.npz"
+   },
+   "DAVID-I_0": {
+    "exposure": "VIMOS.2014-04-03T05:50:08.857",
+    "extension": 0,
+    "flat": "DAVID-I",
+    "dark": "vimosDAVID_0.npz"
+   },
+   "DAVID-I_1": {
+    "exposure": "VIMOS.2014-04-03T06:08:31.809",
+    "extension": 0,
+    "flat": "DAVID-I",
+    "dark": "vimosDAVID_1.npz"
+   },
+   "Keith-B_0": {
+    "exposure": "VIMOS.2014-03-07T08:40:20.872",
+    "extension": 0,
+    "flat": "Keith-B",
+    "dark": "vimosKeith_0.npz"
+   },
+   "Keith-B_1": {
+    "exposure": "VIMOS.2014-03-07T08:53:42.881",
+    "extension": 0,
+    "flat": "Keith-B",
+    "dark": "vimosKeith_1.npz"
+   },
+   "Keith-I_0": {
+    "exposure": "VIMOS.2014-04-03T05:50:08.850",
+    "extension": 0,
+    "flat": "Keith-I",
+    "dark": "vimosKeith_0.npz"
+   },
+   "Keith-I_1": {
+    "exposure": "VIMOS.2014-04-03T06:08:31.802",
+    "extension": 0,
+    "flat": "Keith-I",
+    "dark": "vimosKeith_1.npz"
+   },
+   "Tom-B_0": {
+    "exposure": "VIMOS.2014-03-07T08:40:20.873",
+    "extension": 0,
+    "flat": "Tom-B",
+    "dark": "vimosTom_0.npz"
+   },
+   "Tom-B_1": {
+    "exposure": "VIMOS.2014-03-07T08:53:42.880",
+    "extension": 0,
+    "flat": "Tom-B",
+    "dark": "vimosTom_1.npz"
+   },
+   "Tom-I_0": {
+    "exposure": "VIMOS.2014-04-03T05:50:08.849",
+    "extension": 0,
+    "flat": "Tom-I",
+    "dark": "vimosTom_0.npz"
+   },
+   "Tom-I_1": {
+    "exposure": "VIMOS.2014-04-03T06:08:31.803",
+    "extension": 0,
+    "flat": "Tom-I",
+    "dark": "vimosTom_1.npz"
+   }
+  }
+ },
+ "darks-wfi": {
+  "about": "The same with the Wide Field Imager at the 2.2 m telescope of ESO and the MPG, B, one frame for each of its eight detectors. Nobody chose a threshold on them.",
+  "flats": {
+   "wfi1-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ],
+   "wfi2-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ],
+   "wfi3-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ],
+   "wfi4-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ],
+   "wfi5-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ],
+   "wfi6-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ],
+   "wfi7-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ],
+   "wfi8-B": [
+    "WFI.2014-03-05T10:04:55.951",
+    "WFI.2014-03-05T10:06:31.172",
+    "WFI.2014-03-05T10:07:53.101"
+   ]
+  },
+  "frames": {
+   "wfi1-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 1,
+    "flat": "wfi1-B",
+    "dark": "wfi1_0.npz"
+   },
+   "wfi2-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 2,
+    "flat": "wfi2-B",
+    "dark": "wfi2_0.npz"
+   },
+   "wfi3-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 3,
+    "flat": "wfi3-B",
+    "dark": "wfi3_0.npz"
+   },
+   "wfi4-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 4,
+    "flat": "wfi4-B",
+    "dark": "wfi4_0.npz"
+   },
+   "wfi5-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 5,
+    "flat": "wfi5-B",
+    "dark": "wfi5_0.npz"
+   },
+   "wfi6-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 6,
+    "flat": "wfi6-B",
+    "dark": "wfi6_0.npz"
+   },
+   "wfi7-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 7,
+    "flat": "wfi7-B",
+    "dark": "wfi7_0.npz"
+   },
+   "wfi8-B_0": {
+    "exposure": "WFI.2014-03-06T04:35:08.124",
+    "extension": 8,
+    "flat": "wfi8-B",
+    "dark": "wfi8_0.npz"
+   }
+  }
+ },
+ "trails-known": {
+  "about": "CCDs of CFHT MegaCam with trails that were labelled for weightmask before torchsky had a finder.",
+  "frames": {
+   "2781439p_10": {
+    "exposure": "2781439p",
+    "extension": 10
+   },
+   "2781439p_19": {
+    "exposure": "2781439p",
+    "extension": 19
+   },
+   "2781439p_20": {
+    "exposure": "2781439p",
+    "extension": 20
+   },
+   "2781439p_21": {
+    "exposure": "2781439p",
+    "extension": 21
+   },
+   "2781439p_31": {
+    "exposure": "2781439p",
+    "extension": 31
+   },
+   "2781439p_32": {
+    "exposure": "2781439p",
+    "extension": 32
+   },
+   "2781439p_33": {
+    "exposure": "2781439p",
+    "extension": 33
+   },
+   "2781439p_37": {
+    "exposure": "2781439p",
+    "extension": 37
+   },
+   "2785842p_18": {
+    "exposure": "2785842p",
+    "extension": 18
+   },
+   "2785842p_26": {
+    "exposure": "2785842p",
+    "extension": 26
+   },
+   "2785842p_27": {
+    "exposure": "2785842p",
+    "extension": 27
+   },
+   "2785842p_34": {
+    "exposure": "2785842p",
+    "extension": 34
+   },
+   "2785842p_35": {
+    "exposure": "2785842p",
+    "extension": 35
+   },
+   "2785842p_38": {
+    "exposure": "2785842p",
+    "extension": 38
+   },
+   "3015869p_07": {
+    "exposure": "3015869p",
+    "extension": 7
+   },
+   "3015869p_15": {
+    "exposure": "3015869p",
+    "extension": 15
+   },
+   "3015869p_24": {
+    "exposure": "3015869p",
+    "extension": 24
+   },
+   "3015869p_32": {
+    "exposure": "3015869p",
+    "extension": 32
+   },
+   "3015869p_33": {
+    "exposure": "3015869p",
+    "extension": 33
+   },
+   "3015877p_10": {
+    "exposure": "3015877p",
+    "extension": 10
+   },
+   "3015877p_19": {
+    "exposure": "3015877p",
+    "extension": 19
+   },
+   "3015877p_20": {
+    "exposure": "3015877p",
+    "extension": 20
+   },
+   "3015877p_21": {
+    "exposure": "3015877p",
+    "extension": 21
+   },
+   "3015877p_22": {
+    "exposure": "3015877p",
+    "extension": 22
+   },
+   "3015877p_31": {
+    "exposure": "3015877p",
+    "extension": 31
+   },
+   "3015877p_32": {
+    "exposure": "3015877p",
+    "extension": 32
+   },
+   "3015877p_33": {
+    "exposure": "3015877p",
+    "extension": 33
+   },
+   "3092612p_02": {
+    "exposure": "3092612p",
+    "extension": 2
+   },
+   "3092612p_03": {
+    "exposure": "3092612p",
+    "extension": 3
+   },
+   "3092612p_04": {
+    "exposure": "3092612p",
+    "extension": 4
+   },
+   "3092612p_05": {
+    "exposure": "3092612p",
+    "extension": 5
+   },
+   "3092612p_06": {
+    "exposure": "3092612p",
+    "extension": 6
+   },
+   "3092612p_07": {
+    "exposure": "3092612p",
+    "extension": 7
+   },
+   "3092612p_08": {
+    "exposure": "3092612p",
+    "extension": 8
+   },
+   "3092612p_09": {
+    "exposure": "3092612p",
+    "extension": 9
+   },
+   "3092612p_18": {
+    "exposure": "3092612p",
+    "extension": 18
+   },
+   "3092612p_22": {
+    "exposure": "3092612p",
+    "extension": 22
+   },
+   "3092612p_23": {
+    "exposure": "3092612p",
+    "extension": 23
+   },
+   "3092612p_33": {
+    "exposure": "3092612p",
+    "extension": 33
+   },
+   "3092612p_34": {
+    "exposure": "3092612p",
+    "extension": 34
+   },
+   "3092612p_35": {
+    "exposure": "3092612p",
+    "extension": 35
+   },
+   "3092612p_36": {
+    "exposure": "3092612p",
+    "extension": 36
+   },
+   "3092612p_38": {
+    "exposure": "3092612p",
+    "extension": 38
+   },
+   "831147p_04": {
+    "exposure": "831147p",
+    "extension": 4
+   },
+   "831147p_05": {
+    "exposure": "831147p",
+    "extension": 5
+   },
+   "831147p_06": {
+    "exposure": "831147p",
+    "extension": 6
+   },
+   "831147p_07": {
+    "exposure": "831147p",
+    "extension": 7
+   },
+   "831147p_08": {
+    "exposure": "831147p",
+    "extension": 8
+   },
+   "831147p_09": {
+    "exposure": "831147p",
+    "extension": 9
+   },
+   "831147p_10": {
+    "exposure": "831147p",
+    "extension": 10
+   },
+   "831147p_11": {
+    "exposure": "831147p",
+    "extension": 11
+   },
+   "831147p_12": {
+    "exposure": "831147p",
+    "extension": 12
+   },
+   "931329p_01": {
+    "exposure": "931329p",
+    "extension": 1
+   },
+   "931329p_02": {
+    "exposure": "931329p",
+    "extension": 2
+   },
+   "931329p_03": {
+    "exposure": "931329p",
+    "extension": 3
+   },
+   "931329p_04": {
+    "exposure": "931329p",
+    "extension": 4
+   },
+   "931329p_05": {
+    "exposure": "931329p",
+    "extension": 5
+   }
+  }
+ },
+ "trails-random": {
+  "about": "CCDs of CFHT MegaCam drawn at random. All CCDs were looked at together with what the finder of torchsky marks, so trails that it misses may lack a label: look at lines without a label before calling them false.",
+  "frames": {
+   "1630707p_14": {
+    "exposure": "1630707p",
+    "extension": 14
+   },
+   "1631787p_06": {
+    "exposure": "1631787p",
+    "extension": 6
+   },
+   "1657087p_34": {
+    "exposure": "1657087p",
+    "extension": 34
+   },
+   "1853337p_05": {
+    "exposure": "1853337p",
+    "extension": 5
+   },
+   "1918267p_30": {
+    "exposure": "1918267p",
+    "extension": 30
+   },
+   "1925397p_18": {
+    "exposure": "1925397p",
+    "extension": 18
+   },
+   "1927567p_22": {
+    "exposure": "1927567p",
+    "extension": 22
+   },
+   "1928097p_26": {
+    "exposure": "1928097p",
+    "extension": 26
+   },
+   "1938477p_09": {
+    "exposure": "1938477p",
+    "extension": 9
+   },
+   "2007107p_11": {
+    "exposure": "2007107p",
+    "extension": 11
+   },
+   "2007307p_33": {
+    "exposure": "2007307p",
+    "extension": 33
+   },
+   "2078847p_19": {
+    "exposure": "2078847p",
+    "extension": 19
+   },
+   "2091107p_24": {
+    "exposure": "2091107p",
+    "extension": 24
+   },
+   "2158897p_08": {
+    "exposure": "2158897p",
+    "extension": 8
+   },
+   "2166447p_12": {
+    "exposure": "2166447p",
+    "extension": 12
+   },
+   "2170777p_27": {
+    "exposure": "2170777p",
+    "extension": 27
+   },
+   "2236637p_29": {
+    "exposure": "2236637p",
+    "extension": 29
+   },
+   "2237177p_31": {
+    "exposure": "2237177p",
+    "extension": 31
+   },
+   "2295927p_22": {
+    "exposure": "2295927p",
+    "extension": 22
+   },
+   "2299597p_34": {
+    "exposure": "2299597p",
+    "extension": 34
+   },
+   "2300777p_35": {
+    "exposure": "2300777p",
+    "extension": 35
+   },
+   "2328187p_08": {
+    "exposure": "2328187p",
+    "extension": 8
+   },
+   "2365107p_14": {
+    "exposure": "2365107p",
+    "extension": 14
+   },
+   "2365137p_03": {
+    "exposure": "2365137p",
+    "extension": 3
+   },
+   "2365337p_24": {
+    "exposure": "2365337p",
+    "extension": 24
+   },
+   "2424107p_35": {
+    "exposure": "2424107p",
+    "extension": 35
+   },
+   "2428197p_15": {
+    "exposure": "2428197p",
+    "extension": 15
+   },
+   "2428647p_12": {
+    "exposure": "2428647p",
+    "extension": 12
+   },
+   "2428727p_34": {
+    "exposure": "2428727p",
+    "extension": 34
+   },
+   "2452447p_19": {
+    "exposure": "2452447p",
+    "extension": 19
+   },
+   "2480727p_15": {
+    "exposure": "2480727p",
+    "extension": 15
+   },
+   "2490997p_12": {
+    "exposure": "2490997p",
+    "extension": 12
+   },
+   "2514917p_14": {
+    "exposure": "2514917p",
+    "extension": 14
+   },
+   "2570787p_27": {
+    "exposure": "2570787p",
+    "extension": 27
+   },
+   "2575657p_08": {
+    "exposure": "2575657p",
+    "extension": 8
+   },
+   "2604477p_07": {
+    "exposure": "2604477p",
+    "extension": 7
+   },
+   "2605187p_34": {
+    "exposure": "2605187p",
+    "extension": 34
+   },
+   "2616637p_12": {
+    "exposure": "2616637p",
+    "extension": 12
+   },
+   "2635957p_27": {
+    "exposure": "2635957p",
+    "extension": 27
+   },
+   "2761467p_32": {
+    "exposure": "2761467p",
+    "extension": 32
+   },
+   "2770927p_26": {
+    "exposure": "2770927p",
+    "extension": 26
+   },
+   "2772137p_09": {
+    "exposure": "2772137p",
+    "extension": 9
+   },
+   "724377p_01": {
+    "exposure": "724377p",
+    "extension": 1
+   },
+   "733367p_19": {
+    "exposure": "733367p",
+    "extension": 19
+   },
+   "739567p_19": {
+    "exposure": "739567p",
+    "extension": 19
+   },
+   "754107p_21": {
+    "exposure": "754107p",
+    "extension": 21
+   },
+   "836087p_23": {
+    "exposure": "836087p",
+    "extension": 23
+   },
+   "850347p_04": {
+    "exposure": "850347p",
+    "extension": 4
+   },
+   "860457p_29": {
+    "exposure": "860457p",
+    "extension": 29
+   },
+   "874597p_14": {
+    "exposure": "874597p",
+    "extension": 14
+   },
+   "890577p_22": {
+    "exposure": "890577p",
+    "extension": 22
+   },
+   "905867p_34": {
+    "exposure": "905867p",
+    "extension": 34
+   },
+   "917967p_02": {
+    "exposure": "917967p",
+    "extension": 2
+   },
+   "935017p_30": {
+    "exposure": "935017p",
+    "extension": 30
+   },
+   "963187p_30": {
+    "exposure": "963187p",
+    "extension": 30
+   },
+   "979397p_04": {
+    "exposure": "979397p",
+    "extension": 4
+   },
+   "987737p_03": {
+    "exposure": "987737p",
+    "extension": 3
+   },
+   "995227p_34": {
+    "exposure": "995227p",
+    "extension": 34
+   },
+   "996617p_18": {
+    "exposure": "996617p",
+    "extension": 18
+   }
+  }
+ },
+ "trails-omegacam": {
+  "about": "CCDs of OmegaCAM at the VST with the trails that Rachith and others (2026) labelled by eye to train their network (annotations.json of their repository, MIT licence): those of every ninth of their 99 exposures.",
+  "frames": {
+   "2011-04-14T05:54:03_32": {
+    "exposure": "OMEGA.2011-04-14T05:54:03.676",
+    "extension": 32
+   },
+   "2012-07-05T08:43:24_03": {
+    "exposure": "OMEGA.2012-07-05T08:43:24.507",
+    "extension": 3
+   },
+   "2012-07-05T08:43:24_07": {
+    "exposure": "OMEGA.2012-07-05T08:43:24.507",
+    "extension": 7
+   },
+   "2012-07-05T08:43:24_11": {
+    "exposure": "OMEGA.2012-07-05T08:43:24.507",
+    "extension": 11
+   },
+   "2012-07-05T08:43:24_15": {
+    "exposure": "OMEGA.2012-07-05T08:43:24.507",
+    "extension": 15
+   },
+   "2013-05-05T09:15:02_31": {
+    "exposure": "OMEGA.2013-05-05T09:15:02.235",
+    "extension": 31
+   },
+   "2013-12-21T01:37:26_24": {
+    "exposure": "OMEGA.2013-12-21T01:37:26.386",
+    "extension": 24
+   },
+   "2014-09-21T05:54:19_03": {
+    "exposure": "OMEGA.2014-09-21T05:54:19.229",
+    "extension": 3
+   },
+   "2016-01-28T01:19:30_02": {
+    "exposure": "OMEGA.2016-01-28T01:19:30.195",
+    "extension": 2
+   },
+   "2016-01-28T01:19:30_06": {
+    "exposure": "OMEGA.2016-01-28T01:19:30.195",
+    "extension": 6
+   },
+   "2016-01-28T01:19:30_10": {
+    "exposure": "OMEGA.2016-01-28T01:19:30.195",
+    "extension": 10
+   },
+   "2016-01-28T01:19:30_14": {
+    "exposure": "OMEGA.2016-01-28T01:19:30.195",
+    "extension": 14
+   },
+   "2016-11-10T01:22:53_05": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 5
+   },
+   "2016-11-10T01:22:53_06": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 6
+   },
+   "2016-11-10T01:22:53_07": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 7
+   },
+   "2016-11-10T01:22:53_08": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 8
+   },
+   "2016-11-10T01:22:53_12": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 12
+   },
+   "2016-11-10T01:22:53_25": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 25
+   },
+   "2016-11-10T01:22:53_26": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 26
+   },
+   "2016-11-10T01:22:53_27": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 27
+   },
+   "2016-11-10T01:22:53_28": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 28
+   },
+   "2016-11-10T01:22:53_32": {
+    "exposure": "OMEGA.2016-11-10T01:22:53.982",
+    "extension": 32
+   },
+   "2018-02-08T05:17:13_05": {
+    "exposure": "OMEGA.2018-02-08T05:17:13.269",
+    "extension": 5
+   },
+   "2018-02-08T05:17:13_06": {
+    "exposure": "OMEGA.2018-02-08T05:17:13.269",
+    "extension": 6
+   },
+   "2018-02-08T05:17:13_07": {
+    "exposure": "OMEGA.2018-02-08T05:17:13.269",
+    "extension": 7
+   },
+   "2019-03-17T05:22:32_04": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 4
+   },
+   "2019-03-17T05:22:32_12": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 12
+   },
+   "2019-03-17T05:22:32_17": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 17
+   },
+   "2019-03-17T05:22:32_18": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 18
+   },
+   "2019-03-17T05:22:32_19": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 19
+   },
+   "2019-03-17T05:22:32_23": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 23
+   },
+   "2019-03-17T05:22:32_24": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 24
+   },
+   "2019-03-17T05:22:32_25": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 25
+   },
+   "2019-03-17T05:22:32_26": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 26
+   },
+   "2019-03-17T05:22:32_31": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 31
+   },
+   "2019-03-17T05:22:32_32": {
+    "exposure": "OMEGA.2019-03-17T05:22:32.686",
+    "extension": 32
+   },
+   "2019-12-26T05:54:44_06": {
+    "exposure": "OMEGA.2019-12-26T05:54:44.503",
+    "extension": 6
+   },
+   "2019-12-26T05:54:44_07": {
+    "exposure": "OMEGA.2019-12-26T05:54:44.503",
+    "extension": 7
+   },
+   "2021-09-08T09:06:43_01": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 1
+   },
+   "2021-09-08T09:06:43_02": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 2
+   },
+   "2021-09-08T09:06:43_03": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 3
+   },
+   "2021-09-08T09:06:43_07": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 7
+   },
+   "2021-09-08T09:06:43_10": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 10
+   },
+   "2021-09-08T09:06:43_11": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 11
+   },
+   "2021-09-08T09:06:43_13": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 13
+   },
+   "2021-09-08T09:06:43_14": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 14
+   },
+   "2021-09-08T09:06:43_16": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 16
+   },
+   "2021-09-08T09:06:43_18": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 18
+   },
+   "2021-09-08T09:06:43_24": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 24
+   },
+   "2021-09-08T09:06:43_27": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 27
+   },
+   "2021-09-08T09:06:43_28": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 28
+   },
+   "2021-09-08T09:06:43_31": {
+    "exposure": "OMEGA.2021-09-08T09:06:43.738",
+    "extension": 31
+   }
+  }
+ },
+ "trails-omegacam-2": {
+  "about": "A second sample of the same: of every ninth exposure from the fifth on. torchsky was changed after a look at what it missed in the first one, not after a look at these.",
+  "frames": {
+   "2012-01-28T04:31:33_10": {
+    "exposure": "OMEGA.2012-01-28T04:31:33.442",
+    "extension": 10
+   },
+   "2012-01-28T04:31:33_11": {
+    "exposure": "OMEGA.2012-01-28T04:31:33.442",
+    "extension": 11
+   },
+   "2012-01-28T04:31:33_12": {
+    "exposure": "OMEGA.2012-01-28T04:31:33.442",
+    "extension": 12
+   },
+   "2012-01-28T04:31:33_28": {
+    "exposure": "OMEGA.2012-01-28T04:31:33.442",
+    "extension": 28
+   },
+   "2012-10-20T01:03:55_15": {
+    "exposure": "OMEGA.2012-10-20T01:03:55.648",
+    "extension": 15
+   },
+   "2012-10-20T01:03:55_18": {
+    "exposure": "OMEGA.2012-10-20T01:03:55.648",
+    "extension": 18
+   },
+   "2012-10-20T01:03:55_19": {
+    "exposure": "OMEGA.2012-10-20T01:03:55.648",
+    "extension": 19
+   },
+   "2013-09-23T00:48:02_12": {
+    "exposure": "OMEGA.2013-09-23T00:48:02.729",
+    "extension": 12
+   },
+   "2013-09-23T00:48:02_16": {
+    "exposure": "OMEGA.2013-09-23T00:48:02.729",
+    "extension": 16
+   },
+   "2013-09-23T00:48:02_18": {
+    "exposure": "OMEGA.2013-09-23T00:48:02.729",
+    "extension": 18
+   },
+   "2013-09-23T00:48:02_21": {
+    "exposure": "OMEGA.2013-09-23T00:48:02.729",
+    "extension": 21
+   },
+   "2013-09-23T00:48:02_22": {
+    "exposure": "OMEGA.2013-09-23T00:48:02.729",
+    "extension": 22
+   },
+   "2013-09-23T00:48:02_25": {
+    "exposure": "OMEGA.2013-09-23T00:48:02.729",
+    "extension": 25
+   },
+   "2014-04-13T08:01:42_05": {
+    "exposure": "OMEGA.2014-04-13T08:01:42.636",
+    "extension": 5
+   },
+   "2014-04-13T08:01:42_06": {
+    "exposure": "OMEGA.2014-04-13T08:01:42.636",
+    "extension": 6
+   },
+   "2014-04-13T08:01:42_07": {
+    "exposure": "OMEGA.2014-04-13T08:01:42.636",
+    "extension": 7
+   },
+   "2014-04-13T08:01:42_08": {
+    "exposure": "OMEGA.2014-04-13T08:01:42.636",
+    "extension": 8
+   },
+   "2014-04-13T08:01:42_21": {
+    "exposure": "OMEGA.2014-04-13T08:01:42.636",
+    "extension": 21
+   },
+   "2014-04-13T08:01:42_22": {
+    "exposure": "OMEGA.2014-04-13T08:01:42.636",
+    "extension": 22
+   },
+   "2014-04-13T08:01:42_23": {
+    "exposure": "OMEGA.2014-04-13T08:01:42.636",
+    "extension": 23
+   },
+   "2014-04-13T08:01:42_24": {
+    "exposure": "OMEGA.2014-04-13T08:01:42.636",
+    "extension": 24
+   },
+   "2015-05-21T04:03:25_27": {
+    "exposure": "OMEGA.2015-05-21T04:03:25.017",
+    "extension": 27
+   },
+   "2016-02-21T04:52:07_01": {
+    "exposure": "OMEGA.2016-02-21T04:52:07.410",
+    "extension": 1
+   },
+   "2016-02-21T04:52:07_02": {
+    "exposure": "OMEGA.2016-02-21T04:52:07.410",
+    "extension": 2
+   },
+   "2016-02-21T04:52:07_03": {
+    "exposure": "OMEGA.2016-02-21T04:52:07.410",
+    "extension": 3
+   },
+   "2016-02-21T04:52:07_04": {
+    "exposure": "OMEGA.2016-02-21T04:52:07.410",
+    "extension": 4
+   },
+   "2017-05-02T04:48:33_05": {
+    "exposure": "OMEGA.2017-05-02T04:48:33.401",
+    "extension": 5
+   },
+   "2017-05-02T04:48:33_06": {
+    "exposure": "OMEGA.2017-05-02T04:48:33.401",
+    "extension": 6
+   },
+   "2017-05-02T04:48:33_07": {
+    "exposure": "OMEGA.2017-05-02T04:48:33.401",
+    "extension": 7
+   },
+   "2017-05-02T04:48:33_12": {
+    "exposure": "OMEGA.2017-05-02T04:48:33.401",
+    "extension": 12
+   },
+   "2017-05-02T04:48:33_15": {
+    "exposure": "OMEGA.2017-05-02T04:48:33.401",
+    "extension": 15
+   },
+   "2017-05-02T04:48:33_16": {
+    "exposure": "OMEGA.2017-05-02T04:48:33.401",
+    "extension": 16
+   },
+   "2017-05-02T04:48:33_32": {
+    "exposure": "OMEGA.2017-05-02T04:48:33.401",
+    "extension": 32
+   },
+   "2018-08-23T06:16:19_19": {
+    "exposure": "OMEGA.2018-08-23T06:16:19.083",
+    "extension": 19
+   },
+   "2018-08-23T06:16:19_22": {
+    "exposure": "OMEGA.2018-08-23T06:16:19.083",
+    "extension": 22
+   },
+   "2018-08-23T06:16:19_23": {
+    "exposure": "OMEGA.2018-08-23T06:16:19.083",
+    "extension": 23
+   },
+   "2018-08-23T06:16:19_26": {
+    "exposure": "OMEGA.2018-08-23T06:16:19.083",
+    "extension": 26
+   },
+   "2018-08-23T06:16:19_29": {
+    "exposure": "OMEGA.2018-08-23T06:16:19.083",
+    "extension": 29
+   },
+   "2018-08-23T06:16:19_30": {
+    "exposure": "OMEGA.2018-08-23T06:16:19.083",
+    "extension": 30
+   },
+   "2019-09-02T05:31:47_14": {
+    "exposure": "OMEGA.2019-09-02T05:31:47.892",
+    "extension": 14
+   },
+   "2020-03-01T05:39:25_04": {
+    "exposure": "OMEGA.2020-03-01T05:39:25.590",
+    "extension": 4
+   },
+   "2020-03-01T05:39:25_20": {
+    "exposure": "OMEGA.2020-03-01T05:39:25.590",
+    "extension": 20
+   },
+   "2022-01-17T07:59:04_04": {
+    "exposure": "OMEGA.2022-01-17T07:59:04.063",
+    "extension": 4
+   },
+   "2022-01-17T07:59:04_08": {
+    "exposure": "OMEGA.2022-01-17T07:59:04.063",
+    "extension": 8
+   },
+   "2022-01-17T07:59:04_14": {
+    "exposure": "OMEGA.2022-01-17T07:59:04.063",
+    "extension": 14
+   },
+   "2022-01-17T07:59:04_15": {
+    "exposure": "OMEGA.2022-01-17T07:59:04.063",
+    "extension": 15
+   },
+   "2022-01-17T07:59:04_17": {
+    "exposure": "OMEGA.2022-01-17T07:59:04.063",
+    "extension": 17
+   }
+  }
+ },
+ "trails-meerlicht": {
+  "about": "Windows of 4096 x 2048 pixels out of images of MeerLICHT, every third one of the 178 that Stoppa and others (2024) used to train ASTA (doi 10.5281/zenodo.11642424, CC BY 4.0). The lines follow their masks, which were drawn by hand. Each window was placed at random round a random point of a labelled trail.",
+  "frames": {
+   "20170902_022840": {
+    "exposure": "ML1_20170902_022840_red",
+    "extension": 0,
+    "row": 2308,
+    "column": 146
+   },
+   "20171023_014550": {
+    "exposure": "ML1_20171023_014550_red",
+    "extension": 0,
+    "row": 3255,
+    "column": 3716
+   },
+   "20181231_194444": {
+    "exposure": "ML1_20181231_194444_red",
+    "extension": 0,
+    "row": 64,
+    "column": 6948
+   },
+   "20190123_223503": {
+    "exposure": "ML1_20190123_223503_red",
+    "extension": 0,
+    "row": 2404,
+    "column": 8448
+   },
+   "20190602_181454": {
+    "exposure": "ML1_20190602_181454_red",
+    "extension": 0,
+    "row": 2269,
+    "column": 8448
+   },
+   "20190621_043445": {
+    "exposure": "ML1_20190621_043445_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 6016
+   },
+   "20190822_034309": {
+    "exposure": "ML1_20190822_034309_red",
+    "extension": 0,
+    "row": 5788,
+    "column": 7563
+   },
+   "20191016_181148": {
+    "exposure": "ML1_20191016_181148_red",
+    "extension": 0,
+    "row": 64,
+    "column": 227
+   },
+   "20191103_190023": {
+    "exposure": "ML1_20191103_190023_red",
+    "extension": 0,
+    "row": 4784,
+    "column": 8323
+   },
+   "20191107_185205": {
+    "exposure": "ML1_20191107_185205_red",
+    "extension": 0,
+    "row": 64,
+    "column": 5220
+   },
+   "20191124_200820": {
+    "exposure": "ML1_20191124_200820_red",
+    "extension": 0,
+    "row": 2997,
+    "column": 2165
+   },
+   "20191226_003258": {
+    "exposure": "ML1_20191226_003258_red",
+    "extension": 0,
+    "row": 3207,
+    "column": 7113
+   },
+   "20200320_183621": {
+    "exposure": "ML1_20200320_183621_red",
+    "extension": 0,
+    "row": 6225,
+    "column": 574
+   },
+   "20200331_025417": {
+    "exposure": "ML1_20200331_025417_red",
+    "extension": 0,
+    "row": 64,
+    "column": 3613
+   },
+   "20200617_174808": {
+    "exposure": "ML1_20200617_174808_red",
+    "extension": 0,
+    "row": 4054,
+    "column": 4511
+   },
+   "20200824_193057": {
+    "exposure": "ML1_20200824_193057_red",
+    "extension": 0,
+    "row": 5329,
+    "column": 5432
+   },
+   "20210107_194623": {
+    "exposure": "ML1_20210107_194623_red",
+    "extension": 0,
+    "row": 3331,
+    "column": 7402
+   },
+   "20210223_005326": {
+    "exposure": "ML1_20210223_005326_red",
+    "extension": 0,
+    "row": 221,
+    "column": 336
+   },
+   "20210412_184413": {
+    "exposure": "ML1_20210412_184413_red",
+    "extension": 0,
+    "row": 1256,
+    "column": 2506
+   },
+   "20210423_180056": {
+    "exposure": "ML1_20210423_180056_red",
+    "extension": 0,
+    "row": 2479,
+    "column": 4488
+   },
+   "20210509_170723": {
+    "exposure": "ML1_20210509_170723_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 4866
+   },
+   "20210526_171735": {
+    "exposure": "ML1_20210526_171735_red",
+    "extension": 0,
+    "row": 64,
+    "column": 8448
+   },
+   "20210709_180009": {
+    "exposure": "ML1_20210709_180009_red",
+    "extension": 0,
+    "row": 5168,
+    "column": 64
+   },
+   "20211005_184426": {
+    "exposure": "ML1_20211005_184426_red",
+    "extension": 0,
+    "row": 828,
+    "column": 5100
+   },
+   "20211211_005626": {
+    "exposure": "ML1_20211211_005626_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 4141
+   },
+   "20220223_184524": {
+    "exposure": "ML1_20220223_184524_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 4784
+   },
+   "20220227_210515": {
+    "exposure": "ML1_20220227_210515_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 8448
+   },
+   "20220302_010746": {
+    "exposure": "ML1_20220302_010746_red",
+    "extension": 0,
+    "row": 64,
+    "column": 8272
+   },
+   "20220316_202756": {
+    "exposure": "ML1_20220316_202756_red",
+    "extension": 0,
+    "row": 1536,
+    "column": 427
+   },
+   "20220427_175806": {
+    "exposure": "ML1_20220427_175806_red",
+    "extension": 0,
+    "row": 1293,
+    "column": 2701
+   },
+   "20220501_202145": {
+    "exposure": "ML1_20220501_202145_red",
+    "extension": 0,
+    "row": 2980,
+    "column": 64
+   },
+   "20220524_030720": {
+    "exposure": "ML1_20220524_030720_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 206
+   },
+   "20220525_172514": {
+    "exposure": "ML1_20220525_172514_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 64
+   },
+   "20220527_211055": {
+    "exposure": "ML1_20220527_211055_red",
+    "extension": 0,
+    "row": 5279,
+    "column": 3904
+   },
+   "20220530_165110": {
+    "exposure": "ML1_20220530_165110_red",
+    "extension": 0,
+    "row": 3632,
+    "column": 4983
+   },
+   "20220530_172512": {
+    "exposure": "ML1_20220530_172512_red",
+    "extension": 0,
+    "row": 6129,
+    "column": 3558
+   },
+   "20220531_190959": {
+    "exposure": "ML1_20220531_190959_red",
+    "extension": 0,
+    "row": 64,
+    "column": 8448
+   },
+   "20220531_195035": {
+    "exposure": "ML1_20220531_195035_red",
+    "extension": 0,
+    "row": 5150,
+    "column": 7416
+   },
+   "20220601_185236": {
+    "exposure": "ML1_20220601_185236_red",
+    "extension": 0,
+    "row": 2072,
+    "column": 1789
+   },
+   "20220601_195233": {
+    "exposure": "ML1_20220601_195233_red",
+    "extension": 0,
+    "row": 2936,
+    "column": 1091
+   },
+   "20220601_201409": {
+    "exposure": "ML1_20220601_201409_red",
+    "extension": 0,
+    "row": 1787,
+    "column": 4691
+   },
+   "20220605_165123": {
+    "exposure": "ML1_20220605_165123_red",
+    "extension": 0,
+    "row": 2954,
+    "column": 2214
+   },
+   "20220605_174538": {
+    "exposure": "ML1_20220605_174538_red",
+    "extension": 0,
+    "row": 1685,
+    "column": 6918
+   },
+   "20220605_222411": {
+    "exposure": "ML1_20220605_222411_red",
+    "extension": 0,
+    "row": 5792,
+    "column": 3859
+   },
+   "20220626_165956": {
+    "exposure": "ML1_20220626_165956_red",
+    "extension": 0,
+    "row": 64,
+    "column": 2615
+   },
+   "20220627_215441": {
+    "exposure": "ML1_20220627_215441_red",
+    "extension": 0,
+    "row": 1248,
+    "column": 64
+   },
+   "20220628_203651": {
+    "exposure": "ML1_20220628_203651_red",
+    "extension": 0,
+    "row": 64,
+    "column": 8069
+   },
+   "20220704_164537": {
+    "exposure": "ML1_20220704_164537_red",
+    "extension": 0,
+    "row": 2615,
+    "column": 4042
+   },
+   "20220721_180025": {
+    "exposure": "ML1_20220721_180025_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 64
+   },
+   "20220724_174430": {
+    "exposure": "ML1_20220724_174430_red",
+    "extension": 0,
+    "row": 3286,
+    "column": 64
+   },
+   "20220724_190246": {
+    "exposure": "ML1_20220724_190246_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 1682
+   },
+   "20220727_180037": {
+    "exposure": "ML1_20220727_180037_red",
+    "extension": 0,
+    "row": 2591,
+    "column": 3602
+   },
+   "20220727_181356": {
+    "exposure": "ML1_20220727_181356_red",
+    "extension": 0,
+    "row": 3954,
+    "column": 4708
+   },
+   "20220727_185824": {
+    "exposure": "ML1_20220727_185824_red",
+    "extension": 0,
+    "row": 64,
+    "column": 7045
+   },
+   "20220727_191142": {
+    "exposure": "ML1_20220727_191142_red",
+    "extension": 0,
+    "row": 6400,
+    "column": 7396
+   },
+   "20221116_013325": {
+    "exposure": "ML1_20221116_013325_red",
+    "extension": 0,
+    "row": 3468,
+    "column": 328
+   },
+   "20221210_013713": {
+    "exposure": "ML1_20221210_013713_red",
+    "extension": 0,
+    "row": 4913,
+    "column": 64
+   },
+   "20230101_193754": {
+    "exposure": "ML1_20230101_193754_red",
+    "extension": 0,
+    "row": 2348,
+    "column": 6770
+   },
+   "20230110_184239": {
+    "exposure": "ML1_20230110_184239_red",
+    "extension": 0,
+    "row": 1440,
+    "column": 4595
+   },
+   "20230227_020410": {
+    "exposure": "ML1_20230227_020410_red",
+    "extension": 0,
+    "row": 3556,
+    "column": 1610
+   }
+  }
+ },
+ "trails-orbits": {
+  "about": "CCDs of CFHT MegaCam that a satellite, a rocket stage or a piece of debris crossed in sunlight while the shutter was open, according to its orbit (elements of the date from SatChecker of the IAU CPS). The exposures were drawn at random, the CCDs from the orbits alone. A piece is labelled where light stands out next to the predicted path. No finder of trails had a part in the choice or in the labels.",
+  "frames": {
+   "2427004p_17": {
+    "exposure": "2427004p",
+    "extension": 17
+   },
+   "2427086p_10": {
+    "exposure": "2427086p",
+    "extension": 10
+   },
+   "2427913p_31": {
+    "exposure": "2427913p",
+    "extension": 31
+   },
+   "2428133p_21": {
+    "exposure": "2428133p",
+    "extension": 21
+   },
+   "2428982p_21": {
+    "exposure": "2428982p",
+    "extension": 21
+   },
+   "2428982p_22": {
+    "exposure": "2428982p",
+    "extension": 22
+   },
+   "2429804p_04": {
+    "exposure": "2429804p",
+    "extension": 4
+   },
+   "2430335p_20": {
+    "exposure": "2430335p",
+    "extension": 20
+   },
+   "2430459p_22": {
+    "exposure": "2430459p",
+    "extension": 22
+   },
+   "2433733p_32": {
+    "exposure": "2433733p",
+    "extension": 32
+   },
+   "2452688p_13": {
+    "exposure": "2452688p",
+    "extension": 13
+   },
+   "2452891p_08": {
+    "exposure": "2452891p",
+    "extension": 8
+   },
+   "2452891p_19": {
+    "exposure": "2452891p",
+    "extension": 19
+   },
+   "2453349p_08": {
+    "exposure": "2453349p",
+    "extension": 8
+   },
+   "2453630p_08": {
+    "exposure": "2453630p",
+    "extension": 8
+   },
+   "2463028p_32": {
+    "exposure": "2463028p",
+    "extension": 32
+   },
+   "2468351p_35": {
+    "exposure": "2468351p",
+    "extension": 35
+   },
+   "2480986p_01": {
+    "exposure": "2480986p",
+    "extension": 1
+   },
+   "2484005p_05": {
+    "exposure": "2484005p",
+    "extension": 5
+   },
+   "2488885p_23": {
+    "exposure": "2488885p",
+    "extension": 23
+   },
+   "2489265p_13": {
+    "exposure": "2489265p",
+    "extension": 13
+   },
+   "2490147p_23": {
+    "exposure": "2490147p",
+    "extension": 23
+   },
+   "2490867p_10": {
+    "exposure": "2490867p",
+    "extension": 10
+   },
+   "2490867p_20": {
+    "exposure": "2490867p",
+    "extension": 20
+   },
+   "2490926p_20": {
+    "exposure": "2490926p",
+    "extension": 20
+   },
+   "2491121p_02": {
+    "exposure": "2491121p",
+    "extension": 2
+   },
+   "2496573p_05": {
+    "exposure": "2496573p",
+    "extension": 5
+   },
+   "2496724p_26": {
+    "exposure": "2496724p",
+    "extension": 26
+   },
+   "2497092p_25": {
+    "exposure": "2497092p",
+    "extension": 25
+   },
+   "2501484p_08": {
+    "exposure": "2501484p",
+    "extension": 8
+   },
+   "2505467p_18": {
+    "exposure": "2505467p",
+    "extension": 18
+   },
+   "2505602p_24": {
+    "exposure": "2505602p",
+    "extension": 24
+   },
+   "2506479p_04": {
+    "exposure": "2506479p",
+    "extension": 4
+   },
+   "2506479p_13": {
+    "exposure": "2506479p",
+    "extension": 13
+   },
+   "2506629p_09": {
+    "exposure": "2506629p",
+    "extension": 9
+   },
+   "2506862p_34": {
+    "exposure": "2506862p",
+    "extension": 34
+   },
+   "2506879p_10": {
+    "exposure": "2506879p",
+    "extension": 10
+   },
+   "2507103p_22": {
+    "exposure": "2507103p",
+    "extension": 22
+   },
+   "2507103p_32": {
+    "exposure": "2507103p",
+    "extension": 32
+   },
+   "2514142p_24": {
+    "exposure": "2514142p",
+    "extension": 24
+   },
+   "2514142p_30": {
+    "exposure": "2514142p",
+    "extension": 30
+   },
+   "2514781p_22": {
+    "exposure": "2514781p",
+    "extension": 22
+   },
+   "2539069p_08": {
+    "exposure": "2539069p",
+    "extension": 8
+   },
+   "2541115p_14": {
+    "exposure": "2541115p",
+    "extension": 14
+   },
+   "2541115p_33": {
+    "exposure": "2541115p",
+    "extension": 33
+   },
+   "2541281p_33": {
+    "exposure": "2541281p",
+    "extension": 33
+   },
+   "2570945p_15": {
+    "exposure": "2570945p",
+    "extension": 15
+   },
+   "2575046p_17": {
+    "exposure": "2575046p",
+    "extension": 17
+   },
+   "2575705p_04": {
+    "exposure": "2575705p",
+    "extension": 4
+   },
+   "2576430p_09": {
+    "exposure": "2576430p",
+    "extension": 9
+   },
+   "2576431p_29": {
+    "exposure": "2576431p",
+    "extension": 29
+   },
+   "2586318p_12": {
+    "exposure": "2586318p",
+    "extension": 12
+   },
+   "2586363p_10": {
+    "exposure": "2586363p",
+    "extension": 10
+   },
+   "2603070p_09": {
+    "exposure": "2603070p",
+    "extension": 9
+   },
+   "2603934p_09": {
+    "exposure": "2603934p",
+    "extension": 9
+   },
+   "2604096p_36": {
+    "exposure": "2604096p",
+    "extension": 36
+   },
+   "2604442p_06": {
+    "exposure": "2604442p",
+    "extension": 6
+   },
+   "2605172p_26": {
+    "exposure": "2605172p",
+    "extension": 26
+   },
+   "2605751p_01": {
+    "exposure": "2605751p",
+    "extension": 1
+   },
+   "2605751p_33": {
+    "exposure": "2605751p",
+    "extension": 33
+   },
+   "2608480p_29": {
+    "exposure": "2608480p",
+    "extension": 29
+   },
+   "2609372p_06": {
+    "exposure": "2609372p",
+    "extension": 6
+   },
+   "2615590p_17": {
+    "exposure": "2615590p",
+    "extension": 17
+   },
+   "2616043p_11": {
+    "exposure": "2616043p",
+    "extension": 11
+   },
+   "2616043p_36": {
+    "exposure": "2616043p",
+    "extension": 36
+   },
+   "2617554p_14": {
+    "exposure": "2617554p",
+    "extension": 14
+   },
+   "2617766p_11": {
+    "exposure": "2617766p",
+    "extension": 11
+   },
+   "2621973p_18": {
+    "exposure": "2621973p",
+    "extension": 18
+   },
+   "2622088p_08": {
+    "exposure": "2622088p",
+    "extension": 8
+   },
+   "2622253p_08": {
+    "exposure": "2622253p",
+    "extension": 8
+   },
+   "2622257p_27": {
+    "exposure": "2622257p",
+    "extension": 27
+   },
+   "2622815p_21": {
+    "exposure": "2622815p",
+    "extension": 21
+   },
+   "2628897p_07": {
+    "exposure": "2628897p",
+    "extension": 7
+   },
+   "2629491p_36": {
+    "exposure": "2629491p",
+    "extension": 36
+   },
+   "2634568p_34": {
+    "exposure": "2634568p",
+    "extension": 34
+   },
+   "2634589p_25": {
+    "exposure": "2634589p",
+    "extension": 25
+   },
+   "2635338p_03": {
+    "exposure": "2635338p",
+    "extension": 3
+   },
+   "2635338p_06": {
+    "exposure": "2635338p",
+    "extension": 6
+   },
+   "2635338p_10": {
+    "exposure": "2635338p",
+    "extension": 10
+   },
+   "2666019p_29": {
+    "exposure": "2666019p",
+    "extension": 29
+   },
+   "2694967p_27": {
+    "exposure": "2694967p",
+    "extension": 27
+   },
+   "2695052p_11": {
+    "exposure": "2695052p",
+    "extension": 11
+   },
+   "2710499p_16": {
+    "exposure": "2710499p",
+    "extension": 16
+   },
+   "2710638p_27": {
+    "exposure": "2710638p",
+    "extension": 27
+   },
+   "2711563p_27": {
+    "exposure": "2711563p",
+    "extension": 27
+   },
+   "2745272p_23": {
+    "exposure": "2745272p",
+    "extension": 23
+   },
+   "2760377p_28": {
+    "exposure": "2760377p",
+    "extension": 28
+   },
+   "2760803p_14": {
+    "exposure": "2760803p",
+    "extension": 14
+   },
+   "2761466p_16": {
+    "exposure": "2761466p",
+    "extension": 16
+   },
+   "2761615p_30": {
+    "exposure": "2761615p",
+    "extension": 30
+   },
+   "2764561p_10": {
+    "exposure": "2764561p",
+    "extension": 10
+   },
+   "2764872p_19": {
+    "exposure": "2764872p",
+    "extension": 19
+   },
+   "2765063p_11": {
+    "exposure": "2765063p",
+    "extension": 11
+   },
+   "2765063p_28": {
+    "exposure": "2765063p",
+    "extension": 28
+   },
+   "2765065p_27": {
+    "exposure": "2765065p",
+    "extension": 27
+   },
+   "2765144p_10": {
+    "exposure": "2765144p",
+    "extension": 10
+   },
+   "2765144p_20": {
+    "exposure": "2765144p",
+    "extension": 20
+   },
+   "2765318p_08": {
+    "exposure": "2765318p",
+    "extension": 8
+   },
+   "2765448p_12": {
+    "exposure": "2765448p",
+    "extension": 12
+   },
+   "2765448p_18": {
+    "exposure": "2765448p",
+    "extension": 18
+   },
+   "2765448p_26": {
+    "exposure": "2765448p",
+    "extension": 26
+   },
+   "2771729p_15": {
+    "exposure": "2771729p",
+    "extension": 15
+   },
+   "2771729p_26": {
+    "exposure": "2771729p",
+    "extension": 26
+   },
+   "2771804p_01": {
+    "exposure": "2771804p",
+    "extension": 1
+   },
+   "2771804p_06": {
+    "exposure": "2771804p",
+    "extension": 6
+   },
+   "2771804p_26": {
+    "exposure": "2771804p",
+    "extension": 26
+   },
+   "2771804p_34": {
+    "exposure": "2771804p",
+    "extension": 34
+   },
+   "2771954p_32": {
+    "exposure": "2771954p",
+    "extension": 32
+   },
+   "2773822p_23": {
+    "exposure": "2773822p",
+    "extension": 23
+   },
+   "2773835p_09": {
+    "exposure": "2773835p",
+    "extension": 9
+   },
+   "2773891p_08": {
+    "exposure": "2773891p",
+    "extension": 8
+   },
+   "2773899p_34": {
+    "exposure": "2773899p",
+    "extension": 34
+   },
+   "2773932p_05": {
+    "exposure": "2773932p",
+    "extension": 5
+   },
+   "2773932p_27": {
+    "exposure": "2773932p",
+    "extension": 27
+   },
+   "2778144p_18": {
+    "exposure": "2778144p",
+    "extension": 18
+   },
+   "2778144p_24": {
+    "exposure": "2778144p",
+    "extension": 24
+   },
+   "2778662p_01": {
+    "exposure": "2778662p",
+    "extension": 1
+   },
+   "2778762p_36": {
+    "exposure": "2778762p",
+    "extension": 36
+   },
+   "2781438p_16": {
+    "exposure": "2781438p",
+    "extension": 16
+   },
+   "2884789p_08": {
+    "exposure": "2884789p",
+    "extension": 8
+   },
+   "3140124p_20": {
+    "exposure": "3140124p",
+    "extension": 20
+   },
+   "3142100p_10": {
+    "exposure": "3142100p",
+    "extension": 10
+   },
+   "3303899p_09": {
+    "exposure": "3303899p",
+    "extension": 9
+   }
+  }
+ },
+ "trails-acs": {
+  "about": "Chips of the Wide Field Channel of Hubble's Advanced Camera for Surveys, as calibrated by the archive (_flc). The 30 exposures were drawn at random from those of 100 s and more on which Kruk and others (2023, doi 10.5281/zenodo.7474191, CC BY 4.0) found a satellite, one for each visit. They say whether there is a trail, not where. So the trails were marked by eye on binned images, with no finder in view, and then fitted to the light. findsat-mrt and satdet were made for this camera.",
+  "frames": {
+   "j6fl9ltrq_1": {
+    "exposure": "j6fl9ltrq",
+    "extension": 1
+   },
+   "j6fl9ltrq_4": {
+    "exposure": "j6fl9ltrq",
+    "extension": 4
+   },
+   "j6mf52wkq_1": {
+    "exposure": "j6mf52wkq",
+    "extension": 1
+   },
+   "j6mf52wkq_4": {
+    "exposure": "j6mf52wkq",
+    "extension": 4
+   },
+   "j8f645uzq_1": {
+    "exposure": "j8f645uzq",
+    "extension": 1
+   },
+   "j8f645uzq_4": {
+    "exposure": "j8f645uzq",
+    "extension": 4
+   },
+   "j8oob1n5q_1": {
+    "exposure": "j8oob1n5q",
+    "extension": 1
+   },
+   "j8oob1n5q_4": {
+    "exposure": "j8oob1n5q",
+    "extension": 4
+   },
+   "j8pu13wwq_1": {
+    "exposure": "j8pu13wwq",
+    "extension": 1
+   },
+   "j8pu13wwq_4": {
+    "exposure": "j8pu13wwq",
+    "extension": 4
+   },
+   "j8pu7gc0q_1": {
+    "exposure": "j8pu7gc0q",
+    "extension": 1
+   },
+   "j8pu7gc0q_4": {
+    "exposure": "j8pu7gc0q",
+    "extension": 4
+   },
+   "j8q801mxq_1": {
+    "exposure": "j8q801mxq",
+    "extension": 1
+   },
+   "j8q801mxq_4": {
+    "exposure": "j8q801mxq",
+    "extension": 4
+   },
+   "j8qu08xlq_1": {
+    "exposure": "j8qu08xlq",
+    "extension": 1
+   },
+   "j8qu08xlq_4": {
+    "exposure": "j8qu08xlq",
+    "extension": 4
+   },
+   "j8xi12ztq_1": {
+    "exposure": "j8xi12ztq",
+    "extension": 1
+   },
+   "j8xi12ztq_4": {
+    "exposure": "j8xi12ztq",
+    "extension": 4
+   },
+   "j92c32dcq_1": {
+    "exposure": "j92c32dcq",
+    "extension": 1
+   },
+   "j92c32dcq_4": {
+    "exposure": "j92c32dcq",
+    "extension": 4
+   },
+   "j92c51skq_1": {
+    "exposure": "j92c51skq",
+    "extension": 1
+   },
+   "j92c51skq_4": {
+    "exposure": "j92c51skq",
+    "extension": 4
+   },
+   "j94sefyfq_1": {
+    "exposure": "j94sefyfq",
+    "extension": 1
+   },
+   "j94sefyfq_4": {
+    "exposure": "j94sefyfq",
+    "extension": 4
+   },
+   "j9p412m2q_1": {
+    "exposure": "j9p412m2q",
+    "extension": 1
+   },
+   "j9p412m2q_4": {
+    "exposure": "j9p412m2q",
+    "extension": 4
+   },
+   "j9r913knq_1": {
+    "exposure": "j9r913knq",
+    "extension": 1
+   },
+   "j9r913knq_4": {
+    "exposure": "j9r913knq",
+    "extension": 4
+   },
+   "jb5x05cgq_1": {
+    "exposure": "jb5x05cgq",
+    "extension": 1
+   },
+   "jb5x05cgq_4": {
+    "exposure": "jb5x05cgq",
+    "extension": 4
+   },
+   "jb5x4eb0q_1": {
+    "exposure": "jb5x4eb0q",
+    "extension": 1
+   },
+   "jb5x4eb0q_4": {
+    "exposure": "jb5x4eb0q",
+    "extension": 4
+   },
+   "jbeofsmuq_1": {
+    "exposure": "jbeofsmuq",
+    "extension": 1
+   },
+   "jbeofsmuq_4": {
+    "exposure": "jbeofsmuq",
+    "extension": 4
+   },
+   "jbew0yh4q_1": {
+    "exposure": "jbew0yh4q",
+    "extension": 1
+   },
+   "jbew0yh4q_4": {
+    "exposure": "jbew0yh4q",
+    "extension": 4
+   },
+   "jbkl07tqq_1": {
+    "exposure": "jbkl07tqq",
+    "extension": 1
+   },
+   "jbkl07tqq_4": {
+    "exposure": "jbkl07tqq",
+    "extension": 4
+   },
+   "jboe3be4q_1": {
+    "exposure": "jboe3be4q",
+    "extension": 1
+   },
+   "jboe3be4q_4": {
+    "exposure": "jboe3be4q",
+    "extension": 4
+   },
+   "jc7y03xtq_1": {
+    "exposure": "jc7y03xtq",
+    "extension": 1
+   },
+   "jc7y03xtq_4": {
+    "exposure": "jc7y03xtq",
+    "extension": 4
+   },
+   "jc8h12qyq_1": {
+    "exposure": "jc8h12qyq",
+    "extension": 1
+   },
+   "jc8h12qyq_4": {
+    "exposure": "jc8h12qyq",
+    "extension": 4
+   },
+   "jcat07byq_1": {
+    "exposure": "jcat07byq",
+    "extension": 1
+   },
+   "jcat07byq_4": {
+    "exposure": "jcat07byq",
+    "extension": 4
+   },
+   "jcdm76jyq_1": {
+    "exposure": "jcdm76jyq",
+    "extension": 1
+   },
+   "jcdm76jyq_4": {
+    "exposure": "jcdm76jyq",
+    "extension": 4
+   },
+   "jcn614y6q_1": {
+    "exposure": "jcn614y6q",
+    "extension": 1
+   },
+   "jcn614y6q_4": {
+    "exposure": "jcn614y6q",
+    "extension": 4
+   },
+   "jdm96ntrq_1": {
+    "exposure": "jdm96ntrq",
+    "extension": 1
+   },
+   "jdm96ntrq_4": {
+    "exposure": "jdm96ntrq",
+    "extension": 4
+   },
+   "jdxr29h0q_1": {
+    "exposure": "jdxr29h0q",
+    "extension": 1
+   },
+   "jdxr29h0q_4": {
+    "exposure": "jdxr29h0q",
+    "extension": 4
+   },
+   "jdz502j3q_1": {
+    "exposure": "jdz502j3q",
+    "extension": 1
+   },
+   "jdz502j3q_4": {
+    "exposure": "jdz502j3q",
+    "extension": 4
+   },
+   "je4n77z3q_1": {
+    "exposure": "je4n77z3q",
+    "extension": 1
+   },
+   "je4n77z3q_4": {
+    "exposure": "je4n77z3q",
+    "extension": 4
+   },
+   "jeex01wwq_1": {
+    "exposure": "jeex01wwq",
+    "extension": 1
+   },
+   "jeex01wwq_4": {
+    "exposure": "jeex01wwq",
+    "extension": 4
+   }
+  }
+ },
+ "trails-uvis": {
+  "about": "The same with the UVIS channel of the Wide Field Camera 3 of Hubble, 17 exposures. An 18th that was drawn was left out: its guiding was lost, so its lines are stars.",
+  "frames": {
+   "ib4a91crq_1": {
+    "exposure": "ib4a91crq",
+    "extension": 1
+   },
+   "ib4a91crq_4": {
+    "exposure": "ib4a91crq",
+    "extension": 4
+   },
+   "ib4r10zrq_1": {
+    "exposure": "ib4r10zrq",
+    "extension": 1
+   },
+   "ib4r10zrq_4": {
+    "exposure": "ib4r10zrq",
+    "extension": 4
+   },
+   "ibhf04pjq_1": {
+    "exposure": "ibhf04pjq",
+    "extension": 1
+   },
+   "ibhf04pjq_4": {
+    "exposure": "ibhf04pjq",
+    "extension": 4
+   },
+   "ibl502ncq_1": {
+    "exposure": "ibl502ncq",
+    "extension": 1
+   },
+   "ibl502ncq_4": {
+    "exposure": "ibl502ncq",
+    "extension": 4
+   },
+   "ibs321ffq_1": {
+    "exposure": "ibs321ffq",
+    "extension": 1
+   },
+   "ibs321ffq_4": {
+    "exposure": "ibs321ffq",
+    "extension": 4
+   },
+   "ic1344gmq_1": {
+    "exposure": "ic1344gmq",
+    "extension": 1
+   },
+   "ic1344gmq_4": {
+    "exposure": "ic1344gmq",
+    "extension": 4
+   },
+   "ic9l05zwq_1": {
+    "exposure": "ic9l05zwq",
+    "extension": 1
+   },
+   "ic9l05zwq_4": {
+    "exposure": "ic9l05zwq",
+    "extension": 4
+   },
+   "icb150feq_1": {
+    "exposure": "icb150feq",
+    "extension": 1
+   },
+   "icb150feq_4": {
+    "exposure": "icb150feq",
+    "extension": 4
+   },
+   "icdx7pq3q_1": {
+    "exposure": "icdx7pq3q",
+    "extension": 1
+   },
+   "icdx7pq3q_4": {
+    "exposure": "icdx7pq3q",
+    "extension": 4
+   },
+   "icphaqp6q_1": {
+    "exposure": "icphaqp6q",
+    "extension": 1
+   },
+   "icphaqp6q_4": {
+    "exposure": "icphaqp6q",
+    "extension": 4
+   },
+   "icvo05wpq_1": {
+    "exposure": "icvo05wpq",
+    "extension": 1
+   },
+   "icvo05wpq_4": {
+    "exposure": "icvo05wpq",
+    "extension": 4
+   },
+   "idgg38nvq_1": {
+    "exposure": "idgg38nvq",
+    "extension": 1
+   },
+   "idgg38nvq_4": {
+    "exposure": "idgg38nvq",
+    "extension": 4
+   },
+   "idxb09juq_1": {
+    "exposure": "idxb09juq",
+    "extension": 1
+   },
+   "idxb09juq_4": {
+    "exposure": "idxb09juq",
+    "extension": 4
+   },
+   "ie7431w6q_1": {
+    "exposure": "ie7431w6q",
+    "extension": 1
+   },
+   "ie7431w6q_4": {
+    "exposure": "ie7431w6q",
+    "extension": 4
+   },
+   "ie7v03y5q_1": {
+    "exposure": "ie7v03y5q",
+    "extension": 1
+   },
+   "ie7v03y5q_4": {
+    "exposure": "ie7v03y5q",
+    "extension": 4
+   },
+   "ie9m0aliq_1": {
+    "exposure": "ie9m0aliq",
+    "extension": 1
+   },
+   "ie9m0aliq_4": {
+    "exposure": "ie9m0aliq",
+    "extension": 4
+   },
+   "ieea18ueq_1": {
+    "exposure": "ieea18ueq",
+    "extension": 1
+   },
+   "ieea18ueq_4": {
+    "exposure": "ieea18ueq",
+    "extension": 4
+   }
+  }
+ },
+ "acs": {
+  "about": "Cosmic rays on the Wide Field Channel of Hubble's Advanced Camera for Surveys, 2003 to 2019, as calibrated by the archive (_flc): one window of 1024 x 2048 pixels out of each exposure, inside one amplifier. Labelled from the other exposures of the same pointing. The exposures were drawn at random from those of 300 s and more that were taken three times or oftener in the same place, one for each programme. deepCR and one network of Cosmic-CoNN learned from this camera.",
+  "frames": {
+   "j6fl3xitq_4": {
+    "exposure": "j6fl3xitq",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "j8eo04e9q_1": {
+    "exposure": "j8eo04e9q",
+    "extension": 1,
+    "row": 1024,
+    "column": 0
+   },
+   "j8q624dwq_1": {
+    "exposure": "j8q624dwq",
+    "extension": 1,
+    "row": 1024,
+    "column": 2048
+   },
+   "j91s02guq_1": {
+    "exposure": "j91s02guq",
+    "extension": 1,
+    "row": 0,
+    "column": 2048
+   },
+   "jb6f06ukq_4": {
+    "exposure": "jb6f06ukq",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "jbdz13evq_4": {
+    "exposure": "jbdz13evq",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "jbl70ztyq_4": {
+    "exposure": "jbl70ztyq",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "jbpj20i0q_4": {
+    "exposure": "jbpj20i0q",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "jbqa01hgq_4": {
+    "exposure": "jbqa01hgq",
+    "extension": 4,
+    "row": 0,
+    "column": 2048
+   },
+   "jcn651epq_1": {
+    "exposure": "jcn651epq",
+    "extension": 1,
+    "row": 1024,
+    "column": 0
+   },
+   "jcw828hcq_1": {
+    "exposure": "jcw828hcq",
+    "extension": 1,
+    "row": 0,
+    "column": 0
+   },
+   "jdwv02mnq_1": {
+    "exposure": "jdwv02mnq",
+    "extension": 1,
+    "row": 0,
+    "column": 0
+   }
+  }
+ },
+ "uvis": {
+  "about": "The same with the UVIS channel of the Wide Field Camera 3 of Hubble, 2009 to 2020. One network of deepCR learned from this camera.",
+  "frames": {
+   "ib2f03q8q_1": {
+    "exposure": "ib2f03q8q",
+    "extension": 1,
+    "row": 1024,
+    "column": 2048
+   },
+   "ib4m04a8q_4": {
+    "exposure": "ib4m04a8q",
+    "extension": 4,
+    "row": 0,
+    "column": 2048
+   },
+   "ibg804nhq_4": {
+    "exposure": "ibg804nhq",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "ibnd50muq_4": {
+    "exposure": "ibnd50muq",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "ibs337e7q_1": {
+    "exposure": "ibs337e7q",
+    "extension": 1,
+    "row": 0,
+    "column": 2048
+   },
+   "ic3i02upq_1": {
+    "exposure": "ic3i02upq",
+    "extension": 1,
+    "row": 1024,
+    "column": 0
+   },
+   "icdx7qqjq_1": {
+    "exposure": "icdx7qqjq",
+    "extension": 1,
+    "row": 0,
+    "column": 2048
+   },
+   "icdyfes7q_4": {
+    "exposure": "icdyfes7q",
+    "extension": 4,
+    "row": 0,
+    "column": 0
+   },
+   "icph6ac3q_1": {
+    "exposure": "icph6ac3q",
+    "extension": 1,
+    "row": 1024,
+    "column": 2048
+   },
+   "id1kf3w6q_1": {
+    "exposure": "id1kf3w6q",
+    "extension": 1,
+    "row": 0,
+    "column": 2048
+   },
+   "idq29iqhq_4": {
+    "exposure": "idq29iqhq",
+    "extension": 4,
+    "row": 1024,
+    "column": 0
+   },
+   "ie7v14lzq_1": {
+    "exposure": "ie7v14lzq",
+    "extension": 1,
+    "row": 0,
+    "column": 2048
+   }
+  }
+ }
+}

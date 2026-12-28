@@ -1,0 +1,38 @@
+{
+  "ASTA": {
+    "url": "https://github.com/FiorenSt/ASTA",
+    "licence": "Apache-2.0"
+  },
+  "ASTRiDE": {
+    "url": "https://github.com/dwkim78/ASTRiDE",
+    "licence": "MIT"
+  },
+  "odle": {
+    "url": "https://github.com/elisabethrachith/odle",
+    "licence": "MIT",
+    "files": [
+      {
+        "name": "omegacam_detection_model.pth",
+        "url": "https://zenodo.org/api/records/18097841/files/omegacam_detection_model.pth/content",
+        "md5": "03901d3a1d4971c2d32f41e22a5cca9a"
+      },
+      {
+        "name": "omegacam_classification_model.pt",
+        "url": "https://zenodo.org/api/records/18097841/files/omegacam_classification_model.pt/content",
+        "md5": "c61f472b32f0e19e209c0018dced560e"
+      }
+    ]
+  },
+  "pyradon": {
+    "url": "https://github.com/guynir42/pyradon",
+    "licence": "see its README, cite Nir et al. 2018"
+  },
+  "kht": {
+    "url": "https://github.com/lsst/kht",
+    "licence": "GPL-3.0"
+  },
+  "meas_algorithms": {
+    "url": "https://github.com/lsst/meas_algorithms",
+    "licence": "GPL-3.0"
+  }
+}

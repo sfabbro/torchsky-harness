@@ -78,7 +78,9 @@ Status vocabulary:
 | `stcal` | variance/outlier/cube build | gap | JWST pipeline not compared |
 | `jwst.cube_build` | IFU cubes | gap | useful real-data comparator |
 | T-PHOT / SCARLET / Tractor | forward/deblended photometry | gap | planned surfaces |
-| MaxiMask / WeightWatcher | defect/weight masks | gap | `torchsky.quality` target, no comparator |
+| MaxiMask, deepCR, Cosmic-CoNN, L.A.Cosmic (`astroscrappy`, `lacosmic`) | `torchsky.experimental.defects`, cosmic rays | covered | `defects-bench rays`, public frames of five cameras with labels, see [defect-benchmarks.md](defect-benchmarks.md); of the other classes of MaxiMask only trails are compared |
+| `acstools` (findsat_mrt, satdet), Rubin `maskStreaks`, ASTA, ASTRiDE, pyradon | `torchsky.experimental.defects`, trails | covered | `defects-bench trails`, same page |
+| WeightWatcher | `torchsky.quality` | gap | merges masks that others made, no comparator |
 
 ## 5. Detection, photometry, PSF, calibration
 
@@ -196,7 +198,7 @@ post-processing layers are not.**
 | Multi-band/cube/HEALPix coadds, variance propagation, tiling | **core** | stcal/JWST full variance contracts and real IFU cube-build comparison remain open |
 | casutools/imcore compatibility | **gap** | no comparator implementation |
 | T-PHOT/SCARLET/Tractor deblending/forward photometry | **gap** | these are catalog/forward-model surfaces, not yet implemented |
-| MaxiMask/WeightWatcher defect masks | **gap** | `torchsky.quality` is a target, no comparator |
+| Masks of cosmic rays and trails (MaxiMask, deepCR, Cosmic-CoNN, acstools) | **experimental, compared** | bad columns, hot pixels and persistence are not compared, WeightWatcher's merging of masks neither |
 | Source detection/photometry/PSF (SExtractor/SEP/photutils/PSFEx/stpsf) | **gap** | adjacent to mapmaking but required for an end-to-end replacement |
 
 Bottom line: **the resampling/coadd engine is close to a full replacement for
