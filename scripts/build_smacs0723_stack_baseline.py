@@ -22,7 +22,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 
-from torchsky.instrument import NIRCAM_UPDEC_BANDS, nircam_imaging_band  # noqa: E402
+from torchsky_harness.nircam import NIRCAM_UPDEC_BANDS, nircam_imaging_band  # noqa: E402
 from torchsky.map import coadd_cube as coadd_image_plane_cube  # noqa: E402
 from torchsky.scene import ImageObservation  # noqa: E402
 

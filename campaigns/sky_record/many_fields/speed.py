@@ -11,13 +11,13 @@ import argparse
 import json
 import time
 from collections.abc import Callable
-from dataclasses import replace
 from pathlib import Path
 
 import torch
-from learned import complete, load, wrong
-from score import SHARP, alone, covering, open_field, rule_for, square
-from torchsky.experimental.record import Around, gather, infer
+from networks import load, read, some
+from score import SHARP, covering, open_field, square
+from torchsky.experimental.learned import Learned, complete, last_solve
+from torchsky.experimental.record import gather, infer
 
 
 def main() -> None:
@@ -38,7 +38,7 @@ def main() -> None:
     exposures = [
         field[b].exposures[k] for b in names for k in covering(field[b], target)[:2]
     ]
-    rule = rule_for(load(a.rule), field)
+    rule = load(a.rule)
     cells = target.shape[0] * target.shape[1]
     out: dict[str, float | list[str]] = {"filters": names}
 
@@ -49,14 +49,12 @@ def main() -> None:
         return made
 
     record = gather(exposures, target)
-    one = alone(record, names[1])
-    timed("rule, one filter alone", cells, lambda: rule.look(one))
-    seen = timed("rule, three filters", 3 * cells, lambda: rule.look(record))
-    first = timed("one sharp image", 3 * cells, lambda: complete(seen, record))
-    prior = replace(first, variance=wrong(first))
-    record = gather(exposures, target, sky=prior)
-    last = Around(prior, start=prior, iterations=20)
-    timed("last solve, one of two passes", 3 * cells, lambda: infer(record, last))
+    one = some(record, names[1])
+    timed("rule, one filter alone", cells, lambda: read(rule, one))
+    seen = timed("rule, three filters", 3 * cells, lambda: read(rule, record))
+    timed("one sharp image", 3 * cells, lambda: complete(seen, record))
+    timed("last solve, with this image", 3 * cells, lambda: last_solve(seen, record))
+    timed("from a record to the sky", 3 * cells, lambda: infer(record, Learned()))
     print(json.dumps(out, indent=1))
 
 

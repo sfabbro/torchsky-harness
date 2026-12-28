@@ -7,11 +7,11 @@ from pathlib import Path
 
 import torch
 import torchfits
-from archive import Opened, background, fetch_first, read_table
+from archive import Opened, background, fetch_first, mixed, read_table
 from batches import SIDE
-from filters import FILTERS, PIXEL, camera
+from filters import FILTERS, PIXEL, camera, neighbours
+from torch import Tensor
 from torchsky.experimental.record import Exposure, Response
-from torchsky.experimental.render import PSFModes
 from torchsky.wcs import WCS, DistortionLookupTable
 
 TABLES = "https://www.stsci.edu/~jayander/HST1PASS/LIB/PSFs/STDPSFs"
@@ -30,6 +30,9 @@ FILES = {  # tables that are not named after their filter alone
     "UVIS F850LP": "F850L",
     "IR F139M": "F139M_1x1",
 }
+# The repair of ACS changed its blur, and two filters have a table for the time after it.
+REPAIR = 54967.0  # MJD
+REPAIRED = {"ACS F606W": "F606W_SM4", "ACS F814W": "F814W_SM4"}
 ARCHIVES = (
     "https://stpubdata.s3.us-east-1.amazonaws.com/hst/public/{program}/{visit}/{name}",
     "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HST/product/{name}",
@@ -52,30 +55,19 @@ def exposure_file(name: str, folder: Path) -> Path:
     )
 
 
-def mix(band: str) -> dict[str, float]:
-    """The filters whose blur tables make that of ``band``, with their shares: its own table, or a straight line in
-    wavelength between those on either side. Beyond the last table, that one."""
+def blur(band: str, folder: Path, repaired: bool = False) -> Response:
+    """The public blur of a filter, the mean over the detector. ``repaired`` asks for that of ACS since May 2009."""
+    detector = FOLDERS[camera(band)]
+
+    def read(near: str) -> Tensor:
+        name = FILES.get(near, near.split()[1])
+        if repaired:
+            name = REPAIRED.get(near, name)
+        name = f"STDPSF_{detector}_{name}.fits"
+        return read_table(f"{TABLES}/{detector}/{name}", folder / name)
+
     names = [f"{camera(band)} {name}" for name in BLURS[camera(band)].split()]
-    if band in names:
-        return {band: 1.0}
-    wave = FILTERS[band][0]
-    below = [n for n in names if FILTERS[n][0] <= wave][-1:]
-    above = [n for n in names if FILTERS[n][0] > wave][:1]
-    if not below or not above:
-        return dict.fromkeys(below + above, 1.0)
-    (a,), (b,) = below, above
-    t = (wave - FILTERS[a][0]) / (FILTERS[b][0] - FILTERS[a][0])
-    return {a: 1 - t, b: t}
-
-
-def blur(band: str, folder: Path) -> Response:
-    """The public blur table of a filter, the mean over the detector."""
-    detector, total = FOLDERS[camera(band)], 0.0
-    for near, share in mix(band).items():
-        name = f"STDPSF_{detector}_{FILES.get(near, near.split()[1])}.fits"
-        table = read_table(f"{TABLES}/{detector}/{name}", folder / name)
-        total = total + share * table / table.sum()
-    return Response(PSFModes(total, oversample=4, pixel_integrated=True))
+    return mixed(band, neighbours(band, names), read)
 
 
 def _tables(path: str, header: dict, parts: dict) -> dict[str, DistortionLookupTable]:
