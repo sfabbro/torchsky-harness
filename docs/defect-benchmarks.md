@@ -16,7 +16,7 @@ stopped, and `--part 0/8` to `--part 7/8` share the work between processes. `--t
 a small image of noise, to see in two minutes whether all are installed as they should be. The exit
 code is 1 if a required tool has no answer for a frame. MaxiMask, the OmegaCAM network and the fast
 Radon transform need minutes for a CCD on one core and are not required. All tools on all frames take
-about 100 core hours: `scripts/canfar/run_defects.sh` runs them in one CANFAR session. With
+about 120 core hours: `scripts/canfar/run_defects.sh` runs them in one CANFAR session. With
 `EARLIER=<folder of an earlier run>` it takes over the answers of the other tools and asks only
 torchsky again.
 
@@ -216,6 +216,11 @@ Times are the median over the frames. They mean something only from a run with o
 else on the machine.
 
 ## Results
+
+[28 December 2026](../benchmarks/scorecards/20261228_defect_finders/README.md): all thirteen public
+tools on all 652 frames, with Hubble, satellites known from their orbits and weightmask 0.4.1.
+torchsky was asked in the version of [pull request 49](https://github.com/sfabbro/torchsky/pull/49) and
+in that of pull request 43.
 
 [27 December 2026](../benchmarks/scorecards/20261227_defect_finders/README.md): torchsky in the version
 of [pull request 43](https://github.com/sfabbro/torchsky/pull/43) and in the one before it, and
