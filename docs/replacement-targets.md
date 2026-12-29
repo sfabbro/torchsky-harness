@@ -80,6 +80,7 @@ Status vocabulary:
 | T-PHOT / SCARLET / Tractor | forward/deblended photometry | gap | planned surfaces |
 | MaxiMask, deepCR, Cosmic-CoNN, L.A.Cosmic (`astroscrappy`, `lacosmic`) | `torchsky.experimental.defects`, cosmic rays | covered | `defects-bench rays`, public frames of five cameras with labels, see [defect-benchmarks.md](defect-benchmarks.md); of the other classes of MaxiMask only trails are compared |
 | `acstools` (findsat_mrt, satdet), Rubin `maskStreaks`, ASTA, ASTRiDE, pyradon | `torchsky.experimental.defects`, trails | covered | `defects-bench trails`, same page |
+| `stcal` (jump step, jumps of the likelihood fit) | `torchsky.experimental.ramps` | covered | `ramps-bench`, 16 public exposures of JWST that judge themselves, see [ramp-benchmarks.md](ramp-benchmarks.md) |
 | WeightWatcher | `torchsky.quality` | gap | merges masks that others made, no comparator |
 
 ## 5. Detection, photometry, PSF, calibration

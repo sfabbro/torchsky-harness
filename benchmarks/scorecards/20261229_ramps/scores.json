@@ -1,0 +1,3071 @@
+{
+ "subject": {
+  "install_record": null,
+  "distribution": "torchsky",
+  "version": "0.7.0",
+  "import_path": "/home/user/work/ramps/ts3/torchsky/__init__.py",
+  "package_content_sha256": "347719bf1315f327348804b66c7d286eb6f528ea2f805ad56d3be5b24439683d",
+  "direct_url": {
+   "url": "file:///home/user/torchsky",
+   "dir_info": {}
+  },
+  "source": {
+   "kind": "source_tree",
+   "url": "file:///home/user/torchsky",
+   "revision": "f5edafba70ff938d2024e195685eb3a6a077a58b",
+   "dirty": false,
+   "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+ },
+ "machine": "x86_64",
+ "versions": {
+  "nothing": {
+   "torchsky": "0.7.0",
+   "torch": "2.14.0+cpu"
+  },
+  "torchsky": {
+   "torchsky": "0.7.0",
+   "torch": "2.14.0+cpu"
+  },
+  "stcal-twopoint": {
+   "stcal": "1.22.1",
+   "torch": "2.14.0+cpu"
+  },
+  "stcal-likelihood": {
+   "stcal": "1.22.1",
+   "torch": "2.14.0+cpu"
+  }
+ },
+ "levels": [
+  4,
+  5,
+  7,
+  10,
+  20
+ ],
+ "missing": [],
+ "exposures": {
+  "jw01079004001_02101_00001_nis": {
+   "shape": [
+    3,
+    5,
+    512,
+    2048
+   ],
+   "unsteady": 8066,
+   "bright": 0.0077190399169921875,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3060689,
+      "bright": 12405
+     },
+     "above": {
+      "sky": [
+       24352,
+       18472,
+       12538,
+       8604,
+       4874
+      ],
+      "bright": [
+       2334,
+       1789,
+       994,
+       359,
+       13
+      ]
+     },
+     "below": {
+      "sky": [
+       10894,
+       6624,
+       2779,
+       743,
+       1
+      ],
+      "bright": [
+       2608,
+       2045,
+       1253,
+       551,
+       1
+      ]
+     },
+     "variance": 1.00023353099823,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.003160767999361269
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3060689,
+      "bright": 12405
+     },
+     "above": {
+      "sky": [
+       14051,
+       9015,
+       4213,
+       1514,
+       30
+      ],
+      "bright": [
+       2314,
+       1765,
+       973,
+       333,
+       2
+      ]
+     },
+     "below": {
+      "sky": [
+       11035,
+       6712,
+       2832,
+       769,
+       5
+      ],
+      "bright": [
+       2618,
+       2056,
+       1269,
+       577,
+       7
+      ]
+     },
+     "variance": 1.005571722984314,
+     "without_rate": 0,
+     "steps_left_out": 0.002620995044708252,
+     "seconds": 9.85375038499842
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3060689,
+      "bright": 12405
+     },
+     "above": {
+      "sky": [
+       12718,
+       7684,
+       3017,
+       612,
+       0
+      ],
+      "bright": [
+       1920,
+       1313,
+       492,
+       41,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       10007,
+       5914,
+       2330,
+       529,
+       0
+      ],
+      "bright": [
+       1873,
+       1296,
+       528,
+       69,
+       0
+      ]
+     },
+     "variance": 1.0249603986740112,
+     "without_rate": 24381,
+     "steps_left_out": 0.01671600341796875,
+     "seconds": 8.554553898999075
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3060689,
+      "bright": 12405
+     },
+     "above": {
+      "sky": [
+       13674,
+       8543,
+       3739,
+       1199,
+       18
+      ],
+      "bright": [
+       2227,
+       1662,
+       846,
+       222,
+       2
+      ]
+     },
+     "below": {
+      "sky": [
+       10750,
+       6523,
+       2752,
+       752,
+       4
+      ],
+      "bright": [
+       2577,
+       1993,
+       1169,
+       497,
+       5
+      ]
+     },
+     "variance": 1.066562294960022,
+     "without_rate": 6670,
+     "steps_left_out": 0.03531813621520996,
+     "seconds": 13.269685219000166
+    }
+   },
+   "files": {
+    "jw01079004001_02101_00001_nis_uncal.fits": "4da5b54891c54237eca58fc2820defb5bcc3d3d8ee7092fd7f4977955933678d",
+    "jwst_niriss_superbias_0183.fits": "ac962839bd474fd341f115db6bbcb39aea3eaea98227f6b0b7d504882f44ff2d",
+    "jwst_niriss_linearity_0016.fits": "651a2a4d847a2051c79894a4d1e8cbac27295d1e2d8ae6001b060346ddc71fd9",
+    "jwst_niriss_saturation_0014.fits": "37c1eb2651ebe6c3c179c65c83bfe49ccc38786b6ae3fb0d4d1f3ebe1cfec29c",
+    "jwst_niriss_readnoise_0005.fits": "d1e80ef9a9a26d22e60a3a885cb8da4295635ebe2f898a2ac0ab24e9e28913e3",
+    "jwst_niriss_gain_0006.fits": "9e84f65727e77635569401424a55c0ff80c758be83353ae17601fae653cfb9b8",
+    "jwst_niriss_mask_0016.fits": "188c8874e0f37beae2cab40cbdf918834e11f94df560d0d576d4271e4f4b61bf"
+   }
+  },
+  "jw01159002001_02104_00001_nrcalong": {
+   "shape": [
+    3,
+    4,
+    512,
+    2048
+   ],
+   "unsteady": 149,
+   "bright": 0.0042629241943359375,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3111578,
+      "bright": 13168
+     },
+     "above": {
+      "sky": [
+       10514,
+       9598,
+       8566,
+       7646,
+       6132
+      ],
+      "bright": [
+       35,
+       29,
+       28,
+       25,
+       19
+      ]
+     },
+     "below": {
+      "sky": [
+       241,
+       77,
+       19,
+       7,
+       3
+      ],
+      "bright": [
+       12,
+       6,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0001801252365112,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0019508570003381465
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3111578,
+      "bright": 13168
+     },
+     "above": {
+      "sky": [
+       315,
+       103,
+       16,
+       1,
+       1
+      ],
+      "bright": [
+       10,
+       3,
+       1,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       291,
+       95,
+       19,
+       2,
+       0
+      ],
+      "bright": [
+       16,
+       8,
+       1,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0128535032272339,
+     "without_rate": 0,
+     "steps_left_out": 0.001889944076538086,
+     "seconds": 5.844633761000296
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3111578,
+      "bright": 13168
+     },
+     "above": {
+      "sky": [
+       235,
+       52,
+       6,
+       0,
+       0
+      ],
+      "bright": [
+       3,
+       1,
+       1,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       226,
+       58,
+       7,
+       0,
+       0
+      ],
+      "bright": [
+       14,
+       6,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0320117473602295,
+     "without_rate": 747,
+     "steps_left_out": 0.005160391330718994,
+     "seconds": 7.456199666999964
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3111578,
+      "bright": 13168
+     },
+     "above": {
+      "sky": [
+       1303,
+       636,
+       192,
+       31,
+       5
+      ],
+      "bright": [
+       12,
+       2,
+       1,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       365,
+       103,
+       23,
+       1,
+       0
+      ],
+      "bright": [
+       15,
+       6,
+       1,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0413841009140015,
+     "without_rate": 725,
+     "steps_left_out": 0.008351266384124756,
+     "seconds": 8.235941363000165
+    }
+   },
+   "files": {
+    "jw01159002001_02104_00001_nrcalong_uncal.fits": "160cf34aba7afa7af40ee0088a420c9849ba5e1e07aea7c67093f8316a659648",
+    "jwst_nircam_superbias_0022.fits": "6b2264ddca0dba57040841be0952330d6bd1adaa9d52285d97253b945b36de4f",
+    "jwst_nircam_linearity_0052.fits": "3a55e85c0b837b34b96e7c1bc4f46f06faf0e244a53c796ffce5aaabbbbb9d9a",
+    "jwst_nircam_saturation_0097.fits": "72ca0696874af47a630a3f56c946517883cb0729cef69361980d6b5445109e72",
+    "jwst_nircam_readnoise_0042.fits": "d2b1f17e6b976f7e3f25442db5619e79aee8c2d53bb6f589acf39a3bd3e802b5",
+    "jwst_nircam_gain_0097.fits": "a6e7d0927e3c6a8b64bf9c3812e0abe5e2d821dce06fd80e699e4a3e6cbe6dac",
+    "jwst_nircam_mask_0052.fits": "d9785f429e4f3245b42b8a14bb236ce85d7b827474e87f1a2272e16e15c2e1d7"
+   }
+  },
+  "jw01334003001_04201_00004_nis": {
+   "shape": [
+    3,
+    10,
+    512,
+    2048
+   ],
+   "unsteady": 1773,
+   "bright": 0.0008392333984375,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3104946,
+      "bright": 2589
+     },
+     "above": {
+      "sky": [
+       109556,
+       100798,
+       89565,
+       79264,
+       61493
+      ],
+      "bright": [
+       89,
+       81,
+       71,
+       60,
+       43
+      ]
+     },
+     "below": {
+      "sky": [
+       618,
+       114,
+       69,
+       47,
+       18
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0004215240478516,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0056272780002473155
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3104946,
+      "bright": 2589
+     },
+     "above": {
+      "sky": [
+       782,
+       141,
+       22,
+       3,
+       0
+      ],
+      "bright": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       758,
+       193,
+       68,
+       20,
+       0
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0300006866455078,
+     "without_rate": 5,
+     "steps_left_out": 0.013512969017028809,
+     "seconds": 25.572988953001186
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3104946,
+      "bright": 2589
+     },
+     "above": {
+      "sky": [
+       2230,
+       704,
+       87,
+       2,
+       0
+      ],
+      "bright": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       600,
+       123,
+       43,
+       9,
+       0
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.043099284172058,
+     "without_rate": 191,
+     "steps_left_out": 0.018610239028930664,
+     "seconds": 21.517053743998986
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3104946,
+      "bright": 2589
+     },
+     "above": {
+      "sky": [
+       2038,
+       503,
+       92,
+       40,
+       34
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       743,
+       162,
+       47,
+       11,
+       0
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2264323234558105,
+     "without_rate": 150,
+     "steps_left_out": 0.08782589435577393,
+     "seconds": 47.542170626998995
+    }
+   },
+   "files": {
+    "jw01334003001_04201_00004_nis_uncal.fits": "a42688ab2202a4d184955b223d545fc2d9ccaf92f252a7899ccde60d73ceb3e3",
+    "jwst_niriss_superbias_0183.fits": "ac962839bd474fd341f115db6bbcb39aea3eaea98227f6b0b7d504882f44ff2d",
+    "jwst_niriss_linearity_0017.fits": "c719e058dc17f3c7e7c9b06b4dd8904d2b46167ceed964939ce8925325923ede",
+    "jwst_niriss_saturation_0015.fits": "3ee30ccc9742e9a896961f86ee773db9196a9bc5c2f6566d62510d0d855def4b",
+    "jwst_niriss_readnoise_0005.fits": "d1e80ef9a9a26d22e60a3a885cb8da4295635ebe2f898a2ac0ab24e9e28913e3",
+    "jwst_niriss_gain_0006.fits": "9e84f65727e77635569401424a55c0ff80c758be83353ae17601fae653cfb9b8",
+    "jwst_niriss_mask_0017.fits": "7b7733dae8c8180a52c9c3cb0b8f813ab7662b69e0e9172d177cec87b8407053"
+   }
+  },
+  "jw01335009001_03101_00003_mirimage": {
+   "shape": [
+    3,
+    38,
+    512,
+    1032
+   ],
+   "unsteady": 3282,
+   "bright": 0.0,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 1532550,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       85940,
+       70867,
+       49090,
+       31310,
+       15229
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       57504,
+       43247,
+       21732,
+       5559,
+       391
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.126598596572876,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.030654715999844484
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 1532550,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       29785,
+       21961,
+       11774,
+       4416,
+       200
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       45860,
+       31737,
+       14044,
+       3385,
+       133
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2501006126403809,
+     "without_rate": 4,
+     "steps_left_out": 0.013271927833557129,
+     "seconds": 79.19212069599962
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 1532550,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       26884,
+       19353,
+       9688,
+       3273,
+       116
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       44346,
+       30695,
+       12835,
+       2352,
+       30
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2617437839508057,
+     "without_rate": 1293,
+     "steps_left_out": 0.016081154346466064,
+     "seconds": 15.508489408999594
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 1532550,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       32628,
+       24075,
+       12483,
+       4026,
+       86
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       33517,
+       21568,
+       9164,
+       2616,
+       116
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2553560733795166,
+     "without_rate": 0,
+     "steps_left_out": 0.017085671424865723,
+     "seconds": 40.35949860599976
+    }
+   },
+   "files": {
+    "jw01335009001_03101_00003_mirimage_uncal.fits": "fe89f456f78cd758f22a2eead10d227c0300288b36b7bd65408fb825a8ec9c1f",
+    "jwst_miri_linearity_0032.fits": "ef9d329fc56aa76b7723fa3ea42e7a411be919c6e3f5125cd188fe1db364c9bd",
+    "jwst_miri_saturation_0034.fits": "5780f26eb605106a4acb5cf86756895fe0d6a7273ae028a05a90f8c29b0c6199",
+    "jwst_miri_readnoise_0059.fits": "b40bf0db1c58a87d1f58ed02e4fb8b86a7969767d0e95766cfc544c29b00be7c",
+    "jwst_miri_gain_0040.fits": "dc5d248331910d50dfc2bd5ba28ea5537da92d3e9d659970366ec66cfdddb0ba",
+    "jwst_miri_mask_0036.fits": "ce42fc468f155a4fb3ae114c0a6881be3973fb438a2e29a7959950d012c72235"
+   }
+  },
+  "jw01446003001_02201_00001_nis": {
+   "shape": [
+    3,
+    4,
+    512,
+    2048
+   ],
+   "unsteady": 858,
+   "bright": 0.021959304809570312,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3042247,
+      "bright": 66754
+     },
+     "above": {
+      "sky": [
+       9540,
+       8271,
+       7164,
+       6184,
+       4524
+      ],
+      "bright": [
+       172,
+       153,
+       128,
+       102,
+       66
+      ]
+     },
+     "below": {
+      "sky": [
+       385,
+       41,
+       16,
+       7,
+       3
+      ],
+      "bright": [
+       7,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0003970861434937,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.002037386999290902
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3042247,
+      "bright": 66754
+     },
+     "above": {
+      "sky": [
+       579,
+       67,
+       14,
+       5,
+       1
+      ],
+      "bright": [
+       9,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       377,
+       41,
+       12,
+       4,
+       1
+      ],
+      "bright": [
+       6,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0114808082580566,
+     "without_rate": 0,
+     "steps_left_out": 0.002070903778076172,
+     "seconds": 7.121786554998835
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3042247,
+      "bright": 66754
+     },
+     "above": {
+      "sky": [
+       512,
+       62,
+       7,
+       0,
+       0
+      ],
+      "bright": [
+       5,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       365,
+       31,
+       5,
+       0,
+       0
+      ],
+      "bright": [
+       4,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.4319401979446411,
+     "without_rate": 2412,
+     "steps_left_out": 0.08461689949035645,
+     "seconds": 10.496466433000023
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3042247,
+      "bright": 66754
+     },
+     "above": {
+      "sky": [
+       1650,
+       742,
+       281,
+       83,
+       13
+      ],
+      "bright": [
+       21,
+       8,
+       1,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       399,
+       38,
+       8,
+       3,
+       0
+      ],
+      "bright": [
+       7,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2330626249313354,
+     "without_rate": 381,
+     "steps_left_out": 0.04626941680908203,
+     "seconds": 11.775505964000331
+    }
+   },
+   "files": {
+    "jw01446003001_02201_00001_nis_uncal.fits": "14fcb8ac9834e99cdc1f1012d6570a43e8abf7fb1988c84b5fc8d04306f451a2",
+    "jwst_niriss_superbias_0183.fits": "ac962839bd474fd341f115db6bbcb39aea3eaea98227f6b0b7d504882f44ff2d",
+    "jwst_niriss_linearity_0017.fits": "c719e058dc17f3c7e7c9b06b4dd8904d2b46167ceed964939ce8925325923ede",
+    "jwst_niriss_saturation_0015.fits": "3ee30ccc9742e9a896961f86ee773db9196a9bc5c2f6566d62510d0d855def4b",
+    "jwst_niriss_readnoise_0005.fits": "d1e80ef9a9a26d22e60a3a885cb8da4295635ebe2f898a2ac0ab24e9e28913e3",
+    "jwst_niriss_gain_0006.fits": "9e84f65727e77635569401424a55c0ff80c758be83353ae17601fae653cfb9b8",
+    "jwst_niriss_mask_0016.fits": "188c8874e0f37beae2cab40cbdf918834e11f94df560d0d576d4271e4f4b61bf"
+   }
+  },
+  "jw01464003001_02101_00006_nrca1": {
+   "shape": [
+    5,
+    10,
+    512,
+    2048
+   ],
+   "unsteady": 220,
+   "bright": 0.018647193908691406,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 5103921,
+      "bright": 97460
+     },
+     "above": {
+      "sky": [
+       65918,
+       60637,
+       53861,
+       47544,
+       36950
+      ],
+      "bright": [
+       987,
+       900,
+       807,
+       720,
+       563
+      ]
+     },
+     "below": {
+      "sky": [
+       463,
+       209,
+       123,
+       81,
+       39
+      ],
+      "bright": [
+       24,
+       5,
+       3,
+       2,
+       1
+      ]
+     },
+     "variance": 1.001200556755066,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.022774750999815296
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 5103921,
+      "bright": 97460
+     },
+     "above": {
+      "sky": [
+       489,
+       120,
+       18,
+       1,
+       0
+      ],
+      "bright": [
+       23,
+       6,
+       2,
+       2,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       360,
+       106,
+       24,
+       5,
+       0
+      ],
+      "bright": [
+       24,
+       5,
+       2,
+       1,
+       0
+      ]
+     },
+     "variance": 1.0438592433929443,
+     "without_rate": 0,
+     "steps_left_out": 0.0030875802040100098,
+     "seconds": 36.604425235000235
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 5103921,
+      "bright": 97460
+     },
+     "above": {
+      "sky": [
+       898,
+       438,
+       146,
+       15,
+       0
+      ],
+      "bright": [
+       21,
+       7,
+       2,
+       1,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       359,
+       109,
+       27,
+       4,
+       0
+      ],
+      "bright": [
+       21,
+       3,
+       2,
+       1,
+       0
+      ]
+     },
+     "variance": 1.061065673828125,
+     "without_rate": 3089,
+     "steps_left_out": 0.004880845546722412,
+     "seconds": 26.804023413000323
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 5103921,
+      "bright": 97460
+     },
+     "above": {
+      "sky": [
+       5559,
+       2809,
+       660,
+       35,
+       0
+      ],
+      "bright": [
+       60,
+       17,
+       3,
+       2,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       404,
+       95,
+       19,
+       3,
+       0
+      ],
+      "bright": [
+       23,
+       4,
+       2,
+       1,
+       0
+      ]
+     },
+     "variance": 1.033909559249878,
+     "without_rate": 3068,
+     "steps_left_out": 0.002755880355834961,
+     "seconds": 20.5409052720006
+    }
+   },
+   "files": {
+    "jw01464003001_02101_00006_nrca1_uncal.fits": "96f44272a38070358ac426073c3910f4781a7dcabae054bcbd357d2cc17b6ed1",
+    "jwst_nircam_superbias_0237.fits": "9006cd7d3430f44022c0c990e4f2b92761b8840c14b178a49c718f4070847dfb",
+    "jwst_nircam_linearity_0056.fits": "cbf60d39fa99825db0c9d0ace04ece02ef2a4bcbd1e60c0d5933b7d78fc9faff",
+    "jwst_nircam_saturation_0101.fits": "d7fd42c0af728ef9421f37da8b05a48f1a5116ef978f499ce6fae231302cec1c",
+    "jwst_nircam_readnoise_0287.fits": "1097d7d44ab2646baf0429d55d2d9936e96057cd982ecd8e520f7a16886efb27",
+    "jwst_nircam_gain_0092.fits": "73cbd705a69ada509dfb5a0fba03c4ba6dc5b6e912ebdbbe3d8c27f4e499f18d",
+    "jwst_nircam_mask_0062.fits": "14bf642ccbd222c85b19a7f0bdcfd484e1e0fa21a0e454c06c814cbdbf6283d7"
+   }
+  },
+  "jw01465001001_02101_00001_nrcalong": {
+   "shape": [
+    3,
+    4,
+    512,
+    2048
+   ],
+   "unsteady": 113,
+   "bright": 0.0018014907836914062,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3113706,
+      "bright": 5543
+     },
+     "above": {
+      "sky": [
+       20424,
+       18937,
+       16910,
+       15096,
+       12016
+      ],
+      "bright": [
+       36,
+       32,
+       29,
+       27,
+       21
+      ]
+     },
+     "below": {
+      "sky": [
+       145,
+       52,
+       26,
+       16,
+       4
+      ],
+      "bright": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "variance": 1.0002562999725342,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0024450830005662283
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3113706,
+      "bright": 5543
+     },
+     "above": {
+      "sky": [
+       174,
+       49,
+       13,
+       1,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       139,
+       44,
+       9,
+       2,
+       0
+      ],
+      "bright": [
+       2,
+       1,
+       1,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0253173112869263,
+     "without_rate": 0,
+     "steps_left_out": 0.0036928653717041016,
+     "seconds": 5.967449728999782
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3113706,
+      "bright": 5543
+     },
+     "above": {
+      "sky": [
+       113,
+       22,
+       0,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       110,
+       24,
+       1,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0455797910690308,
+     "without_rate": 1420,
+     "steps_left_out": 0.006951689720153809,
+     "seconds": 10.65476466600012
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3113706,
+      "bright": 5543
+     },
+     "above": {
+      "sky": [
+       2003,
+       1047,
+       281,
+       46,
+       16
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       166,
+       39,
+       7,
+       0,
+       0
+      ],
+      "bright": [
+       2,
+       1,
+       1,
+       0,
+       0
+      ]
+     },
+     "variance": 1.021472692489624,
+     "without_rate": 1418,
+     "steps_left_out": 0.003478527069091797,
+     "seconds": 11.048851215999093
+    }
+   },
+   "files": {
+    "jw01465001001_02101_00001_nrcalong_uncal.fits": "0608ff028af208f754b2ee917fb819da127e148167ca826d15325cca6ad54c3c",
+    "jwst_nircam_superbias_0152.fits": "d48b4f397ac892e6468c45dac581eae1fedcc4cefa6386e69738558746574709",
+    "jwst_nircam_linearity_0052.fits": "3a55e85c0b837b34b96e7c1bc4f46f06faf0e244a53c796ffce5aaabbbbb9d9a",
+    "jwst_nircam_saturation_0097.fits": "72ca0696874af47a630a3f56c946517883cb0729cef69361980d6b5445109e72",
+    "jwst_nircam_readnoise_0184.fits": "c44d00730ae698d18fe1a9ee7277c7ee3e3261271ba353182219760a5717118f",
+    "jwst_nircam_gain_0097.fits": "a6e7d0927e3c6a8b64bf9c3812e0abe5e2d821dce06fd80e699e4a3e6cbe6dac",
+    "jwst_nircam_mask_0063.fits": "5e453d448e45df1d9f4f8a8b52da85b3ea6b34903e0ac636eae601e016413aaa"
+   }
+  },
+  "jw01764021001_06101_00001_mirimage": {
+   "shape": [
+    4,
+    55,
+    512,
+    1032
+   ],
+   "unsteady": 175,
+   "bright": 0.00034633901668712497,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2080186,
+      "bright": 684
+     },
+     "above": {
+      "sky": [
+       40622,
+       34703,
+       28815,
+       24532,
+       19015
+      ],
+      "bright": [
+       110,
+       84,
+       55,
+       30,
+       2
+      ]
+     },
+     "below": {
+      "sky": [
+       7393,
+       5125,
+       3109,
+       1755,
+       527
+      ],
+      "bright": [
+       45,
+       31,
+       17,
+       11,
+       4
+      ]
+     },
+     "variance": 1.1426137685775757,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.049851020999994944
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2080186,
+      "bright": 684
+     },
+     "above": {
+      "sky": [
+       5160,
+       2823,
+       1425,
+       760,
+       271
+      ],
+      "bright": [
+       98,
+       69,
+       44,
+       18,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       5349,
+       3177,
+       1609,
+       715,
+       148
+      ],
+      "bright": [
+       53,
+       36,
+       19,
+       13,
+       4
+      ]
+     },
+     "variance": 1.1611484289169312,
+     "without_rate": 0,
+     "steps_left_out": 0.0019685029983520508,
+     "seconds": 146.06403302499893
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 2080186,
+      "bright": 684
+     },
+     "above": {
+      "sky": [
+       6117,
+       3307,
+       1584,
+       826,
+       289
+      ],
+      "bright": [
+       106,
+       79,
+       48,
+       24,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       5996,
+       3950,
+       2121,
+       985,
+       149
+      ],
+      "bright": [
+       43,
+       31,
+       16,
+       11,
+       4
+      ]
+     },
+     "variance": 1.3107355833053589,
+     "without_rate": 194,
+     "steps_left_out": 0.0033299922943115234,
+     "seconds": 35.421462692000205
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2080186,
+      "bright": 684
+     },
+     "above": {
+      "sky": [
+       5645,
+       2837,
+       1353,
+       751,
+       277
+      ],
+      "bright": [
+       74,
+       52,
+       30,
+       13,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       5671,
+       3438,
+       1732,
+       732,
+       146
+      ],
+      "bright": [
+       71,
+       54,
+       20,
+       10,
+       2
+      ]
+     },
+     "variance": 1.1612910032272339,
+     "without_rate": 0,
+     "steps_left_out": 0.0037245750427246094,
+     "seconds": 48.760150638001505
+    }
+   },
+   "files": {
+    "jw01764021001_06101_00001_mirimage_uncal.fits": "2ba88d3949c9a90116419baf659b600ce87eab667c03373c8c7ed11646884a3d",
+    "jwst_miri_linearity_0032.fits": "ef9d329fc56aa76b7723fa3ea42e7a411be919c6e3f5125cd188fe1db364c9bd",
+    "jwst_miri_saturation_0034.fits": "5780f26eb605106a4acb5cf86756895fe0d6a7273ae028a05a90f8c29b0c6199",
+    "jwst_miri_readnoise_0093.fits": "5f699f694351e13e4d113f014b1f8c791fa2465baf838afff014d32f3f0ac70e",
+    "jwst_miri_gain_0039.fits": "171feb49f74c200788260bd378875bc3d311cf41dfea9612f1455570facb8e0a",
+    "jwst_miri_mask_0036.fits": "ce42fc468f155a4fb3ae114c0a6881be3973fb438a2e29a7959950d012c72235"
+   }
+  },
+  "jw02302127001_02103_00002_mirimage": {
+   "shape": [
+    3,
+    22,
+    512,
+    1032
+   ],
+   "unsteady": 57,
+   "bright": 0.0,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 1561043,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       8313,
+       6673,
+       5579,
+       4654,
+       2523
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1304,
+       527,
+       266,
+       144,
+       65
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.265966773033142,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.015702665999924648
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 1561043,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       2147,
+       662,
+       144,
+       57,
+       18
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1225,
+       448,
+       151,
+       45,
+       6
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2703076601028442,
+     "without_rate": 9,
+     "steps_left_out": 0.0011938214302062988,
+     "seconds": 27.90939208600321
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 1561043,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       1519,
+       364,
+       101,
+       48,
+       13
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1030,
+       331,
+       115,
+       32,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2796368598937988,
+     "without_rate": 171,
+     "steps_left_out": 0.0024827122688293457,
+     "seconds": 2.982363201001135
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 1561043,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       1470,
+       370,
+       112,
+       54,
+       17
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1187,
+       406,
+       140,
+       44,
+       6
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2715098857879639,
+     "without_rate": 0,
+     "steps_left_out": 0.0019642114639282227,
+     "seconds": 10.372404035999352
+    }
+   },
+   "files": {
+    "jw02302127001_02103_00002_mirimage_uncal.fits": "2d348c245bd25f7888974f41adf6ec3efa6348b21187667eb4ee5ffb750ba723",
+    "jwst_miri_linearity_0041.fits": "8325a7fd1718a386f9a6c80a17dc5408f66f8813a308b9e30114c1f6e3ccb55c",
+    "jwst_miri_saturation_0034.fits": "5780f26eb605106a4acb5cf86756895fe0d6a7273ae028a05a90f8c29b0c6199",
+    "jwst_miri_readnoise_0093.fits": "5f699f694351e13e4d113f014b1f8c791fa2465baf838afff014d32f3f0ac70e",
+    "jwst_miri_gain_0046.fits": "1ed29453c9eb28e1c5d528796962fe186a6be142cdd484d4d203f76766b76026",
+    "jwst_miri_mask_0036.fits": "ce42fc468f155a4fb3ae114c0a6881be3973fb438a2e29a7959950d012c72235"
+   }
+  },
+  "jw04471001001_18101_00002_nis": {
+   "shape": [
+    3,
+    5,
+    512,
+    2048
+   ],
+   "unsteady": 4471,
+   "bright": 0.07700061798095703,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2869998,
+      "bright": 229893
+     },
+     "above": {
+      "sky": [
+       7086,
+       6437,
+       5691,
+       4973,
+       3743
+      ],
+      "bright": [
+       431,
+       364,
+       318,
+       270,
+       189
+      ]
+     },
+     "below": {
+      "sky": [
+       80,
+       14,
+       7,
+       6,
+       2
+      ],
+      "bright": [
+       24,
+       5,
+       2,
+       1,
+       0
+      ]
+     },
+     "variance": 1.0017778873443604,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0025949900009436533
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2869998,
+      "bright": 229893
+     },
+     "above": {
+      "sky": [
+       100,
+       10,
+       2,
+       0,
+       0
+      ],
+      "bright": [
+       38,
+       6,
+       5,
+       3,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       91,
+       17,
+       4,
+       2,
+       0
+      ],
+      "bright": [
+       23,
+       4,
+       2,
+       1,
+       0
+      ]
+     },
+     "variance": 1.0073920488357544,
+     "without_rate": 0,
+     "steps_left_out": 0.0014535188674926758,
+     "seconds": 10.953235827000753
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 2869998,
+      "bright": 229893
+     },
+     "above": {
+      "sky": [
+       392,
+       184,
+       45,
+       0,
+       0
+      ],
+      "bright": [
+       38,
+       4,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       70,
+       8,
+       1,
+       1,
+       0
+      ],
+      "bright": [
+       36,
+       4,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0178593397140503,
+     "without_rate": 3391,
+     "steps_left_out": 0.005923211574554443,
+     "seconds": 8.607515570998657
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2869998,
+      "bright": 229893
+     },
+     "above": {
+      "sky": [
+       769,
+       391,
+       148,
+       35,
+       1
+      ],
+      "bright": [
+       107,
+       18,
+       8,
+       3,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       93,
+       17,
+       3,
+       1,
+       0
+      ],
+      "bright": [
+       56,
+       6,
+       2,
+       1,
+       0
+      ]
+     },
+     "variance": 1.2817180156707764,
+     "without_rate": 1229,
+     "steps_left_out": 0.07917666435241699,
+     "seconds": 22.15268294499947
+    }
+   },
+   "files": {
+    "jw04471001001_18101_00002_nis_uncal.fits": "4495cb6a0b6bbf37485334b2a72db80c26e831f511d71510d4da1b5cc79a4d90",
+    "jwst_niriss_superbias_0237.fits": "372543502a1de759f5b508eef5a57e777d7729004d1298fb63e2c40533b0445c",
+    "jwst_niriss_linearity_0017.fits": "c719e058dc17f3c7e7c9b06b4dd8904d2b46167ceed964939ce8925325923ede",
+    "jwst_niriss_saturation_0015.fits": "3ee30ccc9742e9a896961f86ee773db9196a9bc5c2f6566d62510d0d855def4b",
+    "jwst_niriss_readnoise_0005.fits": "d1e80ef9a9a26d22e60a3a885cb8da4295635ebe2f898a2ac0ab24e9e28913e3",
+    "jwst_niriss_gain_0006.fits": "9e84f65727e77635569401424a55c0ff80c758be83353ae17601fae653cfb9b8",
+    "jwst_niriss_mask_0038.fits": "485965c4145a316ec38cd080beefae75c272923de0a8ad83adb0afc30fdf467f"
+   }
+  },
+  "jw04519003001_02101_00002_nrcblong": {
+   "shape": [
+    3,
+    5,
+    512,
+    2048
+   ],
+   "unsteady": 480,
+   "bright": 0.006787300109863281,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3069485,
+      "bright": 20553
+     },
+     "above": {
+      "sky": [
+       14439,
+       13258,
+       11847,
+       10539,
+       8326
+      ],
+      "bright": [
+       81,
+       73,
+       68,
+       62,
+       50
+      ]
+     },
+     "below": {
+      "sky": [
+       176,
+       43,
+       10,
+       4,
+       3
+      ],
+      "bright": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0000641345977783,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0026733510003396077
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3069485,
+      "bright": 20553
+     },
+     "above": {
+      "sky": [
+       274,
+       48,
+       7,
+       2,
+       1
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       189,
+       51,
+       10,
+       4,
+       1
+      ],
+      "bright": [
+       2,
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0120437145233154,
+     "without_rate": 1,
+     "steps_left_out": 0.002752959728240967,
+     "seconds": 9.14620507699874
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3069485,
+      "bright": 20553
+     },
+     "above": {
+      "sky": [
+       206,
+       34,
+       1,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       202,
+       47,
+       8,
+       1,
+       0
+      ],
+      "bright": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0287282466888428,
+     "without_rate": 2105,
+     "steps_left_out": 0.007448792457580566,
+     "seconds": 20.558572891999574
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3069485,
+      "bright": 20553
+     },
+     "above": {
+      "sky": [
+       2384,
+       1697,
+       1217,
+       993,
+       767
+      ],
+      "bright": [
+       20,
+       15,
+       12,
+       9,
+       7
+      ]
+     },
+     "below": {
+      "sky": [
+       211,
+       43,
+       8,
+       3,
+       1
+      ],
+      "bright": [
+       4,
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.012632966041565,
+     "without_rate": 2219,
+     "steps_left_out": 0.003467738628387451,
+     "seconds": 20.22151457899963
+    }
+   },
+   "files": {
+    "jw04519003001_02101_00002_nrcblong_uncal.fits": "11587487fd138cdf00b860f39cd646a9bdce1ad244091d9a7e26fdae64429a54",
+    "jwst_nircam_superbias_0284.fits": "09344b992fa776d8572b6c41b49a30c00e11b5308807d4b34a59ea6443a49403",
+    "jwst_nircam_linearity_0049.fits": "f53cc8ef31956452435ec394ada47a1b658434aa37ff7784579b5a13aca8f8f5",
+    "jwst_nircam_saturation_0115.fits": "f0cd4618151f7959b66e5e3b365bc8a639417bb646657fedf049df0de1d267da",
+    "jwst_nircam_readnoise_0320.fits": "b8b6815d1b73ac518672084b0bb6aaceb543af2e80bbb3520dd9d475c8f1ae58",
+    "jwst_nircam_gain_0089.fits": "e0b537be98336049b63f40720420e33723533426a672aebb0503c06b0afa996a",
+    "jwst_nircam_mask_0087.fits": "aa452f5ffa0aa3d079bcd65769d9f098d317e9e51e3408fa778329dd7b23eceb"
+   }
+  },
+  "jw04552001001_05201_00003_nrcblong": {
+   "shape": [
+    5,
+    8,
+    512,
+    2048
+   ],
+   "unsteady": 13840,
+   "bright": 0.004689216613769531,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 4944673,
+      "bright": 24330
+     },
+     "above": {
+      "sky": [
+       249410,
+       231436,
+       207607,
+       184977,
+       145351
+      ],
+      "bright": [
+       954,
+       873,
+       768,
+       664,
+       515
+      ]
+     },
+     "below": {
+      "sky": [
+       343,
+       184,
+       126,
+       79,
+       30
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.000877857208252,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.017672227000730345
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 4944673,
+      "bright": 24330
+     },
+     "above": {
+      "sky": [
+       469,
+       103,
+       20,
+       4,
+       0
+      ],
+      "bright": [
+       2,
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       583,
+       272,
+       121,
+       49,
+       0
+      ],
+      "bright": [
+       5,
+       3,
+       1,
+       0,
+       0
+      ]
+     },
+     "variance": 1.030551552772522,
+     "without_rate": 0,
+     "steps_left_out": 0.021084725856781006,
+     "seconds": 28.55816216600215
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 4944673,
+      "bright": 24330
+     },
+     "above": {
+      "sky": [
+       302,
+       35,
+       0,
+       0,
+       0
+      ],
+      "bright": [
+       2,
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       437,
+       124,
+       24,
+       2,
+       0
+      ],
+      "bright": [
+       3,
+       2,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0518027544021606,
+     "without_rate": 10357,
+     "steps_left_out": 0.03668224811553955,
+     "seconds": 122.7413063389995
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 4944673,
+      "bright": 24330
+     },
+     "above": {
+      "sky": [
+       1672,
+       429,
+       155,
+       128,
+       101
+      ],
+      "bright": [
+       5,
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       489,
+       191,
+       72,
+       25,
+       0
+      ],
+      "bright": [
+       3,
+       2,
+       1,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0301707983016968,
+     "without_rate": 10300,
+     "steps_left_out": 0.02208554744720459,
+     "seconds": 117.00569288899896
+    }
+   },
+   "files": {
+    "jw04552001001_05201_00003_nrcblong_uncal.fits": "2211d86f952f6282b81502d7bad191fd915993033feab26ca71f1b80eb33ebc1",
+    "jwst_nircam_superbias_0354.fits": "13e5ccd30b42ed73652772c32c5785a91ceb6afeccfd62fcc1e7107d0fb67729",
+    "jwst_nircam_linearity_0049.fits": "f53cc8ef31956452435ec394ada47a1b658434aa37ff7784579b5a13aca8f8f5",
+    "jwst_nircam_saturation_0115.fits": "f0cd4618151f7959b66e5e3b365bc8a639417bb646657fedf049df0de1d267da",
+    "jwst_nircam_readnoise_0320.fits": "b8b6815d1b73ac518672084b0bb6aaceb543af2e80bbb3520dd9d475c8f1ae58",
+    "jwst_nircam_gain_0089.fits": "e0b537be98336049b63f40720420e33723533426a672aebb0503c06b0afa996a",
+    "jwst_nircam_mask_0097.fits": "ad6cbddbc3ee4856908a2b68b0fa6b9cbbf6649381faeac18bcfe397ca01b36e"
+   }
+  },
+  "jw04586004001_04101_00001_mirimage": {
+   "shape": [
+    4,
+    11,
+    512,
+    1032
+   ],
+   "unsteady": 720,
+   "bright": 0.0012869428610429168,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2075856,
+      "bright": 1769
+     },
+     "above": {
+      "sky": [
+       38686,
+       28734,
+       21467,
+       17864,
+       13701
+      ],
+      "bright": [
+       202,
+       142,
+       71,
+       27,
+       7
+      ]
+     },
+     "below": {
+      "sky": [
+       27496,
+       15228,
+       5097,
+       1484,
+       372
+      ],
+      "bright": [
+       69,
+       30,
+       8,
+       1,
+       1
+      ]
+     },
+     "variance": 2.2820775508880615,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0038580870004807366
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2075856,
+      "bright": 1769
+     },
+     "above": {
+      "sky": [
+       10660,
+       3559,
+       432,
+       64,
+       0
+      ],
+      "bright": [
+       164,
+       106,
+       35,
+       6,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       24900,
+       13057,
+       3795,
+       667,
+       4
+      ],
+      "bright": [
+       77,
+       39,
+       8,
+       0,
+       0
+      ]
+     },
+     "variance": 2.345517873764038,
+     "without_rate": 0,
+     "steps_left_out": 0.007180690765380859,
+     "seconds": 16.54590916199959
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 2075856,
+      "bright": 1769
+     },
+     "above": {
+      "sky": [
+       10620,
+       3444,
+       328,
+       19,
+       0
+      ],
+      "bright": [
+       74,
+       24,
+       3,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       24227,
+       12653,
+       3623,
+       626,
+       1
+      ],
+      "bright": [
+       42,
+       12,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 2.3588194847106934,
+     "without_rate": 931,
+     "steps_left_out": 0.007672548294067383,
+     "seconds": 5.672353220999867
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2075856,
+      "bright": 1769
+     },
+     "above": {
+      "sky": [
+       12109,
+       4217,
+       604,
+       95,
+       5
+      ],
+      "bright": [
+       145,
+       100,
+       40,
+       11,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       25575,
+       13405,
+       3778,
+       672,
+       3
+      ],
+      "bright": [
+       86,
+       43,
+       6,
+       0,
+       0
+      ]
+     },
+     "variance": 2.322970151901245,
+     "without_rate": 0,
+     "steps_left_out": 0.004941046237945557,
+     "seconds": 8.39188019500034
+    }
+   },
+   "files": {
+    "jw04586004001_04101_00001_mirimage_uncal.fits": "87bf8d2a294b3fdba03765703f0dd2c04cc27371b4b39978e1402ba4af0132e6",
+    "jwst_miri_linearity_0032.fits": "ef9d329fc56aa76b7723fa3ea42e7a411be919c6e3f5125cd188fe1db364c9bd",
+    "jwst_miri_saturation_0034.fits": "5780f26eb605106a4acb5cf86756895fe0d6a7273ae028a05a90f8c29b0c6199",
+    "jwst_miri_readnoise_0059.fits": "b40bf0db1c58a87d1f58ed02e4fb8b86a7969767d0e95766cfc544c29b00be7c",
+    "jwst_miri_gain_0039.fits": "171feb49f74c200788260bd378875bc3d311cf41dfea9612f1455570facb8e0a",
+    "jwst_miri_mask_0036.fits": "ce42fc468f155a4fb3ae114c0a6881be3973fb438a2e29a7959950d012c72235"
+   }
+  },
+  "jw05409001001_05201_00003_nrcb3": {
+   "shape": [
+    4,
+    8,
+    512,
+    2048
+   ],
+   "unsteady": 670,
+   "bright": 9.632110595703125e-05,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 4132833,
+      "bright": 404
+     },
+     "above": {
+      "sky": [
+       42474,
+       39464,
+       35324,
+       31269,
+       23829
+      ],
+      "bright": [
+       4,
+       4,
+       3,
+       3,
+       2
+      ]
+     },
+     "below": {
+      "sky": [
+       99,
+       50,
+       33,
+       20,
+       10
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.000138282775879,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.014281461999416933
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 4132833,
+      "bright": 404
+     },
+     "above": {
+      "sky": [
+       101,
+       20,
+       1,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       54,
+       13,
+       1,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0111677646636963,
+     "without_rate": 0,
+     "steps_left_out": 0.004029452800750732,
+     "seconds": 21.97181945400007
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 4132833,
+      "bright": 404
+     },
+     "above": {
+      "sky": [
+       107,
+       11,
+       0,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       69,
+       21,
+       4,
+       1,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0232689380645752,
+     "without_rate": 1997,
+     "steps_left_out": 0.009783446788787842,
+     "seconds": 43.69274297099946
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 4132833,
+      "bright": 404
+     },
+     "above": {
+      "sky": [
+       706,
+       180,
+       22,
+       3,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       60,
+       12,
+       0,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0094902515411377,
+     "without_rate": 1997,
+     "steps_left_out": 0.004229366779327393,
+     "seconds": 34.307786094999756
+    }
+   },
+   "files": {
+    "jw05409001001_05201_00003_nrcb3_uncal.fits": "65e73443c87fbe1a02dc449af3959cd272794b77536db40f3195e126ed75245a",
+    "jwst_nircam_superbias_0303.fits": "374c09129bdf4165110ee02ad0b8e9a57e909a6aac769d1f01cb3a542bd5ab8c",
+    "jwst_nircam_linearity_0054.fits": "e21ec1577441b7c581903dcc6b3630c9f02d1085b280245076b5271b73ff69c0",
+    "jwst_nircam_saturation_0109.fits": "482450645843d340fee62c50bdc5aa3b028a9b313900361f444b265ffacd5db3",
+    "jwst_nircam_readnoise_0323.fits": "a2f9ea1bbc96dcba3e415f07afd022e2ddc76b96d79929b75780e6200b91a4ce",
+    "jwst_nircam_gain_0094.fits": "6fdf5a66751d5eab49d771c6e5be7ff63b9e759cdcb9422f65c53f26dfcdffc0",
+    "jwst_nircam_mask_0080.fits": "76dd33de6443f13ad2597b4c19120a763094bec752597a9b7bd3ef6b5ef8d928"
+   }
+  },
+  "jw06434382001_02201_00013_nrcb1": {
+   "shape": [
+    3,
+    6,
+    512,
+    2048
+   ],
+   "unsteady": 2566,
+   "bright": 0.0002117156982421875,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3091187,
+      "bright": 666
+     },
+     "above": {
+      "sky": [
+       118420,
+       109056,
+       97422,
+       86777,
+       68725
+      ],
+      "bright": [
+       20,
+       19,
+       18,
+       14,
+       11
+      ]
+     },
+     "below": {
+      "sky": [
+       528,
+       260,
+       168,
+       115,
+       55
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0001624822616577,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.003601184000217472
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3091187,
+      "bright": 666
+     },
+     "above": {
+      "sky": [
+       622,
+       112,
+       9,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       391,
+       109,
+       19,
+       5,
+       1
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0614233016967773,
+     "without_rate": 35,
+     "steps_left_out": 0.02081608772277832,
+     "seconds": 16.334778365999227
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3091187,
+      "bright": 666
+     },
+     "above": {
+      "sky": [
+       338,
+       46,
+       6,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       423,
+       108,
+       21,
+       6,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.14132821559906,
+     "without_rate": 2461,
+     "steps_left_out": 0.04489123821258545,
+     "seconds": 42.76250990900007
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3091187,
+      "bright": 666
+     },
+     "above": {
+      "sky": [
+       4792,
+       2028,
+       633,
+       246,
+       121
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       468,
+       94,
+       12,
+       3,
+       1
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.078856110572815,
+     "without_rate": 2465,
+     "steps_left_out": 0.027026891708374023,
+     "seconds": 34.54823407599906
+    }
+   },
+   "files": {
+    "jw06434382001_02201_00013_nrcb1_uncal.fits": "9d973f4feed285720aa7a1e75b7b915672c8fad286eb913dca29521c8c2ae2c6",
+    "jwst_nircam_superbias_0317.fits": "01578f6a3112deacb998e82922e1fa56b8112c60efcd624d78824c8c35f5dea1",
+    "jwst_nircam_linearity_0057.fits": "4ff7bb26e3e35d18bdff3526397793f1d40da2902d6de97c50495b069f232a56",
+    "jwst_nircam_saturation_0106.fits": "460ce4e8acded2e5bea0aa9c964b731b56f2e2f8e12c2bca3a9a1f98bf51ddac",
+    "jwst_nircam_readnoise_0315.fits": "d43627533dab114fe4feacaddaa7145674a9d9f665f85f831a5f0ca4320c6def",
+    "jwst_nircam_gain_0090.fits": "dc2dc2e05ac42a0199df1baa81d9cec7c20687813ddcb9bb0830f5a117c7d78d",
+    "jwst_nircam_mask_0096.fits": "9f00847d679bd75d56f88379ea47d3133188deff78c772035907cd2c609c4f1b"
+   }
+  },
+  "jw06584005001_03101_00001_nrcb4": {
+   "shape": [
+    3,
+    5,
+    512,
+    2048
+   ],
+   "unsteady": 8,
+   "bright": 0.00037384033203125,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3083593,
+      "bright": 1176
+     },
+     "above": {
+      "sky": [
+       9443,
+       8648,
+       7736,
+       6865,
+       5464
+      ],
+      "bright": [
+       15,
+       11,
+       10,
+       8,
+       7
+      ]
+     },
+     "below": {
+      "sky": [
+       150,
+       45,
+       13,
+       8,
+       5
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0000231266021729,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0025973649990191916
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3083593,
+      "bright": 1176
+     },
+     "above": {
+      "sky": [
+       240,
+       66,
+       11,
+       3,
+       0
+      ],
+      "bright": [
+       5,
+       3,
+       2,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       141,
+       33,
+       4,
+       2,
+       0
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0135031938552856,
+     "without_rate": 0,
+     "steps_left_out": 0.00173872709274292,
+     "seconds": 8.811829116999434
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3083593,
+      "bright": 1176
+     },
+     "above": {
+      "sky": [
+       249,
+       68,
+       11,
+       3,
+       0
+      ],
+      "bright": [
+       5,
+       2,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       134,
+       24,
+       2,
+       1,
+       0
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.041556477546692,
+     "without_rate": 1914,
+     "steps_left_out": 0.00814586877822876,
+     "seconds": 28.14209130100062
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3083593,
+      "bright": 1176
+     },
+     "above": {
+      "sky": [
+       2587,
+       1958,
+       1483,
+       1188,
+       899
+      ],
+      "bright": [
+       8,
+       5,
+       1,
+       1,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       151,
+       42,
+       13,
+       8,
+       5
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.071805715560913,
+     "without_rate": 2040,
+     "steps_left_out": 0.01160198450088501,
+     "seconds": 33.039910952000355
+    }
+   },
+   "files": {
+    "jw06584005001_03101_00001_nrcb4_uncal.fits": "02513afbb1afd2f1afe83abb9ff170248c8d6d4a3edda4b8ae98a568ec673672",
+    "jwst_nircam_superbias_0358.fits": "b6f9c1d74438f51999b1c6c80a4c661da8f44a2ceac23ae5a5621cbdfa1f5f97",
+    "jwst_nircam_linearity_0050.fits": "45b9c572ac2f29608fee8f81eccd26d7d01d7cdd2e8d71d089aaadc52b9fecbd",
+    "jwst_nircam_saturation_0112.fits": "cd0850cf2698a73b9fc9ac30f3b7676fbe912eacecab9f7fb5f9b8ed82a1539b",
+    "jwst_nircam_readnoise_0324.fits": "31390f041a036b3164a5d5815ff9c550d94b6d5369a91d49ef3459f82076767f",
+    "jwst_nircam_gain_0095.fits": "ab2483be677912060026fd1e36f8686f948dcb89c0589acae88a100ca9a13f20",
+    "jwst_nircam_mask_0099.fits": "7461230ca72a3dd5af18c44c1878f42dfc40202d57c1f1efdce90b84fe891b7b"
+   }
+  }
+ }
+}

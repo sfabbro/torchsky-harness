@@ -1,0 +1,414 @@
+[
+ {
+  "name": "jw01079004001_02101_00001_nis",
+  "filter": "CLEAR",
+  "pupil": "F158M",
+  "pattern": "NISRAPID",
+  "groups": 5,
+  "integrations": 3,
+  "reads": 1,
+  "skipped": 0,
+  "read_time": 10.73677,
+  "group_time": 10.73677,
+  "detector": "NIS",
+  "fast_axis": -2,
+  "rows": [
+   108,
+   620
+  ],
+  "references": {
+   "superb": "jwst_niriss_superbias_0183.fits",
+   "linear": "jwst_niriss_linearity_0016.fits",
+   "satura": "jwst_niriss_saturation_0014.fits",
+   "readno": "jwst_niriss_readnoise_0005.fits",
+   "gain": "jwst_niriss_gain_0006.fits",
+   "mask": "jwst_niriss_mask_0016.fits"
+  }
+ },
+ {
+  "name": "jw01159002001_02104_00001_nrcalong",
+  "filter": "F444W",
+  "pupil": "F405N",
+  "pattern": "RAPID",
+  "groups": 4,
+  "integrations": 3,
+  "reads": 1,
+  "skipped": 0,
+  "read_time": 10.73677,
+  "group_time": 10.73677,
+  "detector": "NRCALONG",
+  "fast_axis": -1,
+  "rows": [
+   168,
+   680
+  ],
+  "references": {
+   "superb": "jwst_nircam_superbias_0022.fits",
+   "linear": "jwst_nircam_linearity_0052.fits",
+   "satura": "jwst_nircam_saturation_0097.fits",
+   "readno": "jwst_nircam_readnoise_0042.fits",
+   "gain": "jwst_nircam_gain_0097.fits",
+   "mask": "jwst_nircam_mask_0052.fits"
+  }
+ },
+ {
+  "name": "jw01334003001_04201_00004_nis",
+  "filter": "CLEAR",
+  "pupil": "F150W",
+  "pattern": "NIS",
+  "groups": 10,
+  "integrations": 3,
+  "reads": 4,
+  "skipped": 0,
+  "read_time": 10.73677,
+  "group_time": 42.947,
+  "detector": "NIS",
+  "fast_axis": -2,
+  "rows": [
+   628,
+   1140
+  ],
+  "references": {
+   "superb": "jwst_niriss_superbias_0183.fits",
+   "linear": "jwst_niriss_linearity_0017.fits",
+   "satura": "jwst_niriss_saturation_0015.fits",
+   "readno": "jwst_niriss_readnoise_0005.fits",
+   "gain": "jwst_niriss_gain_0006.fits",
+   "mask": "jwst_niriss_mask_0017.fits"
+  }
+ },
+ {
+  "name": "jw01335009001_03101_00003_mirimage",
+  "filter": "F1000W",
+  "pupil": null,
+  "pattern": "SLOWR1",
+  "groups": 38,
+  "integrations": 3,
+  "reads": 1,
+  "skipped": 0,
+  "read_time": 23.88992,
+  "group_time": 23.89,
+  "detector": "MIRIMAGE",
+  "fast_axis": 1,
+  "rows": [
+   4,
+   516
+  ],
+  "references": {
+   "linear": "jwst_miri_linearity_0032.fits",
+   "satura": "jwst_miri_saturation_0034.fits",
+   "readno": "jwst_miri_readnoise_0059.fits",
+   "gain": "jwst_miri_gain_0040.fits",
+   "mask": "jwst_miri_mask_0036.fits"
+  }
+ },
+ {
+  "name": "jw01446003001_02201_00001_nis",
+  "filter": "CLEAR",
+  "pupil": "F200W",
+  "pattern": "NISRAPID",
+  "groups": 4,
+  "integrations": 3,
+  "reads": 1,
+  "skipped": 0,
+  "read_time": 10.73677,
+  "group_time": 10.737,
+  "detector": "NIS",
+  "fast_axis": -2,
+  "rows": [
+   848,
+   1360
+  ],
+  "references": {
+   "superb": "jwst_niriss_superbias_0183.fits",
+   "linear": "jwst_niriss_linearity_0017.fits",
+   "satura": "jwst_niriss_saturation_0015.fits",
+   "readno": "jwst_niriss_readnoise_0005.fits",
+   "gain": "jwst_niriss_gain_0006.fits",
+   "mask": "jwst_niriss_mask_0016.fits"
+  }
+ },
+ {
+  "name": "jw01464003001_02101_00006_nrca1",
+  "filter": "F210M",
+  "pupil": "CLEAR",
+  "pattern": "BRIGHT1",
+  "groups": 10,
+  "integrations": 5,
+  "reads": 1,
+  "skipped": 1,
+  "read_time": 10.73677,
+  "group_time": 21.474,
+  "detector": "NRCA1",
+  "fast_axis": -1,
+  "rows": [
+   128,
+   640
+  ],
+  "references": {
+   "superb": "jwst_nircam_superbias_0237.fits",
+   "linear": "jwst_nircam_linearity_0056.fits",
+   "satura": "jwst_nircam_saturation_0101.fits",
+   "readno": "jwst_nircam_readnoise_0287.fits",
+   "gain": "jwst_nircam_gain_0092.fits",
+   "mask": "jwst_nircam_mask_0062.fits"
+  }
+ },
+ {
+  "name": "jw01465001001_02101_00001_nrcalong",
+  "filter": "F444W",
+  "pupil": "F405N",
+  "pattern": "BRIGHT1",
+  "groups": 4,
+  "integrations": 3,
+  "reads": 1,
+  "skipped": 1,
+  "read_time": 10.73677,
+  "group_time": 21.47354,
+  "detector": "NRCALONG",
+  "fast_axis": -1,
+  "rows": [
+   812,
+   1324
+  ],
+  "references": {
+   "superb": "jwst_nircam_superbias_0152.fits",
+   "linear": "jwst_nircam_linearity_0052.fits",
+   "satura": "jwst_nircam_saturation_0097.fits",
+   "readno": "jwst_nircam_readnoise_0184.fits",
+   "gain": "jwst_nircam_gain_0097.fits",
+   "mask": "jwst_nircam_mask_0063.fits"
+  }
+ },
+ {
+  "name": "jw01764021001_06101_00001_mirimage",
+  "filter": "F560W",
+  "pupil": null,
+  "pattern": "FASTR1",
+  "groups": 55,
+  "integrations": 4,
+  "reads": 1,
+  "skipped": 0,
+  "read_time": 2.77504,
+  "group_time": 2.775,
+  "detector": "MIRIMAGE",
+  "fast_axis": 1,
+  "rows": [
+   4,
+   516
+  ],
+  "references": {
+   "linear": "jwst_miri_linearity_0032.fits",
+   "satura": "jwst_miri_saturation_0034.fits",
+   "readno": "jwst_miri_readnoise_0093.fits",
+   "gain": "jwst_miri_gain_0039.fits",
+   "mask": "jwst_miri_mask_0036.fits"
+  }
+ },
+ {
+  "name": "jw02302127001_02103_00002_mirimage",
+  "filter": "F1800W",
+  "pupil": null,
+  "pattern": "FASTR1",
+  "groups": 22,
+  "integrations": 3,
+  "reads": 1,
+  "skipped": 0,
+  "read_time": 2.77504,
+  "group_time": 2.775,
+  "detector": "MIRIMAGE",
+  "fast_axis": 1,
+  "rows": [
+   4,
+   516
+  ],
+  "references": {
+   "linear": "jwst_miri_linearity_0041.fits",
+   "satura": "jwst_miri_saturation_0034.fits",
+   "readno": "jwst_miri_readnoise_0093.fits",
+   "gain": "jwst_miri_gain_0046.fits",
+   "mask": "jwst_miri_mask_0036.fits"
+  }
+ },
+ {
+  "name": "jw04471001001_18101_00002_nis",
+  "filter": "CLEAR",
+  "pupil": "F115W",
+  "pattern": "NISRAPID",
+  "groups": 5,
+  "integrations": 3,
+  "reads": 1,
+  "skipped": 0,
+  "read_time": 10.73677,
+  "group_time": 10.737,
+  "detector": "NIS",
+  "fast_axis": -2,
+  "rows": [
+   340,
+   852
+  ],
+  "references": {
+   "superb": "jwst_niriss_superbias_0237.fits",
+   "linear": "jwst_niriss_linearity_0017.fits",
+   "satura": "jwst_niriss_saturation_0015.fits",
+   "readno": "jwst_niriss_readnoise_0005.fits",
+   "gain": "jwst_niriss_gain_0006.fits",
+   "mask": "jwst_niriss_mask_0038.fits"
+  }
+ },
+ {
+  "name": "jw04519003001_02101_00002_nrcblong",
+  "filter": "F277W",
+  "pupil": "CLEAR",
+  "pattern": "BRIGHT2",
+  "groups": 5,
+  "integrations": 3,
+  "reads": 2,
+  "skipped": 0,
+  "read_time": 10.73677,
+  "group_time": 21.474,
+  "detector": "NRCBLONG",
+  "fast_axis": 1,
+  "rows": [
+   476,
+   988
+  ],
+  "references": {
+   "superb": "jwst_nircam_superbias_0284.fits",
+   "linear": "jwst_nircam_linearity_0049.fits",
+   "satura": "jwst_nircam_saturation_0115.fits",
+   "readno": "jwst_nircam_readnoise_0320.fits",
+   "gain": "jwst_nircam_gain_0089.fits",
+   "mask": "jwst_nircam_mask_0087.fits"
+  }
+ },
+ {
+  "name": "jw04552001001_05201_00003_nrcblong",
+  "filter": "F360M",
+  "pupil": "CLEAR",
+  "pattern": "MEDIUMDEEP8",
+  "groups": 8,
+  "integrations": 5,
+  "reads": 8,
+  "skipped": 7,
+  "read_time": 10.73677,
+  "group_time": 161.052,
+  "detector": "NRCBLONG",
+  "fast_axis": 1,
+  "rows": [
+   340,
+   852
+  ],
+  "references": {
+   "superb": "jwst_nircam_superbias_0354.fits",
+   "linear": "jwst_nircam_linearity_0049.fits",
+   "satura": "jwst_nircam_saturation_0115.fits",
+   "readno": "jwst_nircam_readnoise_0320.fits",
+   "gain": "jwst_nircam_gain_0089.fits",
+   "mask": "jwst_nircam_mask_0097.fits"
+  }
+ },
+ {
+  "name": "jw04586004001_04101_00001_mirimage",
+  "filter": "F560W",
+  "pupil": null,
+  "pattern": "SLOWR1",
+  "groups": 11,
+  "integrations": 4,
+  "reads": 1,
+  "skipped": 0,
+  "read_time": 23.88992,
+  "group_time": 23.89,
+  "detector": "MIRIMAGE",
+  "fast_axis": 1,
+  "rows": [
+   4,
+   516
+  ],
+  "references": {
+   "linear": "jwst_miri_linearity_0032.fits",
+   "satura": "jwst_miri_saturation_0034.fits",
+   "readno": "jwst_miri_readnoise_0059.fits",
+   "gain": "jwst_miri_gain_0039.fits",
+   "mask": "jwst_miri_mask_0036.fits"
+  }
+ },
+ {
+  "name": "jw05409001001_05201_00003_nrcb3",
+  "filter": "F182M",
+  "pupil": "CLEAR",
+  "pattern": "SHALLOW2",
+  "groups": 8,
+  "integrations": 4,
+  "reads": 2,
+  "skipped": 3,
+  "read_time": 10.73677,
+  "group_time": 53.684,
+  "detector": "NRCB3",
+  "fast_axis": 1,
+  "rows": [
+   496,
+   1008
+  ],
+  "references": {
+   "superb": "jwst_nircam_superbias_0303.fits",
+   "linear": "jwst_nircam_linearity_0054.fits",
+   "satura": "jwst_nircam_saturation_0109.fits",
+   "readno": "jwst_nircam_readnoise_0323.fits",
+   "gain": "jwst_nircam_gain_0094.fits",
+   "mask": "jwst_nircam_mask_0080.fits"
+  }
+ },
+ {
+  "name": "jw06434382001_02201_00013_nrcb1",
+  "filter": "F150W2",
+  "pupil": "F162M",
+  "pattern": "DEEP8",
+  "groups": 6,
+  "integrations": 3,
+  "reads": 8,
+  "skipped": 12,
+  "read_time": 10.73677,
+  "group_time": 214.735,
+  "detector": "NRCB1",
+  "fast_axis": 1,
+  "rows": [
+   492,
+   1004
+  ],
+  "references": {
+   "superb": "jwst_nircam_superbias_0317.fits",
+   "linear": "jwst_nircam_linearity_0057.fits",
+   "satura": "jwst_nircam_saturation_0106.fits",
+   "readno": "jwst_nircam_readnoise_0315.fits",
+   "gain": "jwst_nircam_gain_0090.fits",
+   "mask": "jwst_nircam_mask_0096.fits"
+  }
+ },
+ {
+  "name": "jw06584005001_03101_00001_nrcb4",
+  "filter": "F150W2",
+  "pupil": "F164N",
+  "pattern": "BRIGHT2",
+  "groups": 5,
+  "integrations": 3,
+  "reads": 2,
+  "skipped": 0,
+  "read_time": 10.73677,
+  "group_time": 21.474,
+  "detector": "NRCB4",
+  "fast_axis": -1,
+  "rows": [
+   20,
+   532
+  ],
+  "references": {
+   "superb": "jwst_nircam_superbias_0358.fits",
+   "linear": "jwst_nircam_linearity_0050.fits",
+   "satura": "jwst_nircam_saturation_0112.fits",
+   "readno": "jwst_nircam_readnoise_0324.fits",
+   "gain": "jwst_nircam_gain_0095.fits",
+   "mask": "jwst_nircam_mask_0099.fits"
+  }
+ }
+]
