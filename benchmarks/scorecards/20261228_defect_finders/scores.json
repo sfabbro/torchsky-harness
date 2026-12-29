@@ -1,0 +1,5099 @@
+{
+ "schema": "torchsky-harness.defects-scorecard.v1",
+ "date": "2026-12-28",
+ "subject": {
+  "install_record": null,
+  "distribution": "torchsky",
+  "version": "0.7.0",
+  "import_path": "torchsky/__init__.py",
+  "package_content_sha256": "b41e2cc35fd963551efe61ff93ecf5f11817b65a5bd6f14ef7b09235313226b0",
+  "source": {
+   "kind": "source_tree",
+   "url": "https://github.com/sfabbro/torchsky",
+   "revision": "0d578e5f230e6f4c3378c5fdc3672fc2e4f40c07",
+   "dirty": false
+  },
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+ },
+ "threads": 1,
+ "machine": "a CANFAR session",
+ "frames_sha256": "5e6d68bb97202f4af79fc3f7f98f58e6d1cc1071c8c9f3e1eb3773d6025ded43",
+ "trails_sha256": "5d9a97210ecd5ac35deeac5418aad5cf97965f8bebec8422c6e0549339c0970c",
+ "rays": [
+  {
+   "tool": "torchsky",
+   "camera": "megacam",
+   "seconds": 5.493823,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.970366,
+   "pure": 0.995513,
+   "hits_found": 0.984455,
+   "star_pixels_flagged": 0,
+   "false_groups_per_million_pixels": 0.061515,
+   "pure_at_90_found": 0.999361,
+   "found_at_90_pure": 0.980908,
+   "pure_at_95_found": 0.99778,
+   "found_at_95_pure": 0.978595
+  },
+  {
+   "tool": "torchsky",
+   "camera": "omegacam",
+   "seconds": 4.160915,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.937079,
+   "pure": 0.987385,
+   "hits_found": 0.958024,
+   "star_pixels_flagged": 4,
+   "false_groups_per_million_pixels": 0.035864,
+   "pure_at_90_found": 0.993637,
+   "found_at_90_pure": 0.948779,
+   "pure_at_95_found": 0.795289,
+   "found_at_95_pure": 0.946874
+  },
+  {
+   "tool": "torchsky",
+   "camera": "lco-0m4",
+   "seconds": 2.49223,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.956129,
+   "pure": 0.973033,
+   "hits_found": 0.958718,
+   "star_pixels_flagged": 94,
+   "false_groups_per_million_pixels": 1.117257,
+   "pure_at_90_found": 0.988114,
+   "found_at_90_pure": 0.966044,
+   "pure_at_95_found": 0.973033,
+   "found_at_95_pure": 0.961481
+  },
+  {
+   "tool": "torchsky",
+   "camera": "lco-1m0",
+   "seconds": 8.228202,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.998174,
+   "pure": 0.991979,
+   "hits_found": 0.998863,
+   "star_pixels_flagged": 35,
+   "false_groups_per_million_pixels": 0.128986,
+   "pure_at_90_found": 0.998498,
+   "found_at_90_pure": 0.998415,
+   "pure_at_95_found": 0.998498,
+   "found_at_95_pure": 0.998415
+  },
+  {
+   "tool": "torchsky",
+   "camera": "lco-2m0",
+   "seconds": 1.570395,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.991981,
+   "pure": 0.994391,
+   "hits_found": 0.998777,
+   "star_pixels_flagged": 43,
+   "false_groups_per_million_pixels": 0.215514,
+   "pure_at_90_found": 0.997737,
+   "found_at_90_pure": 0.992913,
+   "pure_at_95_found": 0.996777,
+   "found_at_95_pure": 0.992913
+  },
+  {
+   "tool": "torchsky",
+   "camera": "darks-fors2-thin",
+   "seconds": 1.393375,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 9,
+   "judged_pixels": 11571066,
+   "hit_pixels": 9370,
+   "hits": 5378,
+   "star_pixels": 216584,
+   "found": 0.937994,
+   "pure": 0.99221,
+   "hits_found": 0.970435,
+   "star_pixels_flagged": 106,
+   "false_groups_per_million_pixels": 2.074139,
+   "pure_at_90_found": 0.995502,
+   "found_at_90_pure": 0.971825,
+   "pure_at_95_found": 0.986717,
+   "found_at_95_pure": 0.964568
+  },
+  {
+   "tool": "torchsky",
+   "camera": "darks-fors2-thick",
+   "seconds": 1.998926,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 8,
+   "judged_pixels": 8720873,
+   "hit_pixels": 12466,
+   "hits": 4068,
+   "star_pixels": 18334,
+   "found": 0.98147,
+   "pure": 0.996985,
+   "hits_found": 0.997542,
+   "star_pixels_flagged": 38,
+   "false_groups_per_million_pixels": 1.146674,
+   "pure_at_90_found": 0.999386,
+   "found_at_90_pure": 0.996791,
+   "pure_at_95_found": 0.99857,
+   "found_at_95_pure": 0.996791
+  },
+  {
+   "tool": "torchsky",
+   "camera": "darks-vimos",
+   "seconds": 3.187861,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 14,
+   "judged_pixels": 60078610,
+   "hit_pixels": 45217,
+   "hits": 6121,
+   "star_pixels": 440471,
+   "found": 0.971449,
+   "pure": 0.997389,
+   "hits_found": 0.990361,
+   "star_pixels_flagged": 85,
+   "false_groups_per_million_pixels": 0.599215,
+   "pure_at_90_found": 0.999831,
+   "found_at_90_pure": 0.992967,
+   "pure_at_95_found": 0.999192,
+   "found_at_95_pure": 0.989495
+  },
+  {
+   "tool": "torchsky",
+   "camera": "darks-wfi",
+   "seconds": 5.027296,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 8,
+   "judged_pixels": 53671952,
+   "hit_pixels": 27818,
+   "hits": 7462,
+   "star_pixels": 40218,
+   "found": 0.984291,
+   "pure": 0.968211,
+   "hits_found": 0.996918,
+   "star_pixels_flagged": 1,
+   "false_groups_per_million_pixels": 6.241621,
+   "pure_at_90_found": 0.995152,
+   "found_at_90_pure": 0.99015,
+   "pure_at_95_found": 0.995152,
+   "found_at_95_pure": 0.984291
+  },
+  {
+   "tool": "torchsky",
+   "camera": "acs",
+   "seconds": 1.036429,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 12,
+   "judged_pixels": 22377854,
+   "hit_pixels": 309085,
+   "hits": 47326,
+   "star_pixels": 466817,
+   "found": 0.92767,
+   "pure": 0.985499,
+   "hits_found": 0.956958,
+   "star_pixels_flagged": 263,
+   "false_groups_per_million_pixels": 50.138856,
+   "pure_at_90_found": 0.990801,
+   "found_at_90_pure": 0.952421,
+   "pure_at_95_found": 0.952027,
+   "found_at_95_pure": 0.952421
+  },
+  {
+   "tool": "torchsky",
+   "camera": "uvis",
+   "seconds": 1.033181,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 12,
+   "judged_pixels": 22089027,
+   "hit_pixels": 475919,
+   "hits": 56168,
+   "star_pixels": 32268,
+   "found": 0.931751,
+   "pure": 0.996974,
+   "hits_found": 0.986807,
+   "star_pixels_flagged": 163,
+   "false_groups_per_million_pixels": 17.565283,
+   "pure_at_90_found": 0.998079,
+   "found_at_90_pure": 0.960317,
+   "pure_at_95_found": 0.988939,
+   "found_at_95_pure": 0.960317
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "megacam",
+   "seconds": 16.331028,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.810197,
+   "pure": 0.688199,
+   "hits_found": 0.987014,
+   "star_pixels_flagged": 98,
+   "false_groups_per_million_pixels": 11.065946,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "omegacam",
+   "seconds": 14.581261,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.799878,
+   "pure": 0.289838,
+   "hits_found": 0.961382,
+   "star_pixels_flagged": 159,
+   "false_groups_per_million_pixels": 8.972044,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "lco-0m4",
+   "seconds": 10.825383,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.642625,
+   "pure": 0.082208,
+   "hits_found": 0.949476,
+   "star_pixels_flagged": 2612,
+   "false_groups_per_million_pixels": 553.31213,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "lco-1m0",
+   "seconds": 30.026199,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.894739,
+   "pure": 0.659513,
+   "hits_found": 0.998863,
+   "star_pixels_flagged": 17197,
+   "false_groups_per_million_pixels": 24.854295,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "lco-2m0",
+   "seconds": 6.753481,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.964938,
+   "pure": 0.795755,
+   "hits_found": 0.998777,
+   "star_pixels_flagged": 2941,
+   "false_groups_per_million_pixels": 18.821593,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "darks-fors2-thin",
+   "seconds": 3.572846,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 9,
+   "judged_pixels": 11571066,
+   "hit_pixels": 9370,
+   "hits": 5378,
+   "star_pixels": 216584,
+   "found": 0.87428,
+   "pure": 0.708405,
+   "hits_found": 0.974712,
+   "star_pixels_flagged": 3098,
+   "false_groups_per_million_pixels": 11.58061,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "darks-fors2-thick",
+   "seconds": 3.577975,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 8,
+   "judged_pixels": 8720873,
+   "hit_pixels": 12466,
+   "hits": 4068,
+   "star_pixels": 18334,
+   "found": 0.929729,
+   "pure": 0.984122,
+   "hits_found": 0.999017,
+   "star_pixels_flagged": 6,
+   "false_groups_per_million_pixels": 4.816032,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "darks-vimos",
+   "seconds": 8.39987,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 14,
+   "judged_pixels": 60078610,
+   "hit_pixels": 45217,
+   "hits": 6121,
+   "star_pixels": 440471,
+   "found": 0.840392,
+   "pure": 0.874086,
+   "hits_found": 0.988401,
+   "star_pixels_flagged": 271,
+   "false_groups_per_million_pixels": 9.354411,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "darks-wfi",
+   "seconds": 13.96241,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 8,
+   "judged_pixels": 53671952,
+   "hit_pixels": 27818,
+   "hits": 7462,
+   "star_pixels": 40218,
+   "found": 0.831188,
+   "pure": 0.69425,
+   "hits_found": 0.996918,
+   "star_pixels_flagged": 124,
+   "false_groups_per_million_pixels": 9.241326,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "acs",
+   "seconds": 4.969983,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 12,
+   "judged_pixels": 22377854,
+   "hit_pixels": 309085,
+   "hits": 47326,
+   "star_pixels": 466817,
+   "found": 0.822266,
+   "pure": 0.584565,
+   "hits_found": 0.988019,
+   "star_pixels_flagged": 147945,
+   "false_groups_per_million_pixels": 303.64842,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "astroscrappy",
+   "camera": "uvis",
+   "seconds": 4.97477,
+   "late": 0,
+   "versions": {
+    "astroscrappy": "1.3.0"
+   },
+   "frames": 12,
+   "judged_pixels": 22089027,
+   "hit_pixels": 475919,
+   "hits": 56168,
+   "star_pixels": 32268,
+   "found": 0.799392,
+   "pure": 0.968944,
+   "hits_found": 0.988784,
+   "star_pixels_flagged": 3457,
+   "false_groups_per_million_pixels": 40.653669,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "megacam",
+   "seconds": 71.016562,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.854592,
+   "pure": 0.578412,
+   "hits_found": 0.952853,
+   "star_pixels_flagged": 3888,
+   "false_groups_per_million_pixels": 10.85406,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "omegacam",
+   "seconds": 59.966421,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.885314,
+   "pure": 0.271084,
+   "hits_found": 0.949868,
+   "star_pixels_flagged": 1278,
+   "false_groups_per_million_pixels": 13.33553,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "lco-0m4",
+   "seconds": 47.58883,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.472405,
+   "pure": 0.036586,
+   "hits_found": 0.667899,
+   "star_pixels_flagged": 1172,
+   "false_groups_per_million_pixels": 546.377428,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "lco-1m0",
+   "seconds": 123.888997,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.84492,
+   "pure": 0.483731,
+   "hits_found": 0.937464,
+   "star_pixels_flagged": 11533,
+   "false_groups_per_million_pixels": 25.637107,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "lco-2m0",
+   "seconds": 29.814979,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.990489,
+   "pure": 0.671259,
+   "hits_found": 0.998165,
+   "star_pixels_flagged": 2310,
+   "false_groups_per_million_pixels": 18.96527,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "darks-fors2-thin",
+   "seconds": 20.336481,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 9,
+   "judged_pixels": 11571066,
+   "hit_pixels": 9370,
+   "hits": 5378,
+   "star_pixels": 216584,
+   "found": 0.93778,
+   "pure": 0.635496,
+   "hits_found": 0.960022,
+   "star_pixels_flagged": 3280,
+   "false_groups_per_million_pixels": 2.419829,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "darks-fors2-thick",
+   "seconds": 28.097756,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 8,
+   "judged_pixels": 8720873,
+   "hit_pixels": 12466,
+   "hits": 4068,
+   "star_pixels": 18334,
+   "found": 0.981229,
+   "pure": 0.958395,
+   "hits_found": 0.998279,
+   "star_pixels_flagged": 348,
+   "false_groups_per_million_pixels": 4.242695,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "darks-vimos",
+   "seconds": 37.184152,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 14,
+   "judged_pixels": 60078610,
+   "hit_pixels": 45217,
+   "hits": 6121,
+   "star_pixels": 440471,
+   "found": 0.874627,
+   "pure": 0.569651,
+   "hits_found": 0.961934,
+   "star_pixels_flagged": 22468,
+   "false_groups_per_million_pixels": 8.905,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "darks-wfi",
+   "seconds": 60.511341,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 8,
+   "judged_pixels": 53671952,
+   "hit_pixels": 27818,
+   "hits": 7462,
+   "star_pixels": 40218,
+   "found": 0.933928,
+   "pure": 0.420028,
+   "hits_found": 0.990083,
+   "star_pixels_flagged": 617,
+   "false_groups_per_million_pixels": 8.924587,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "acs",
+   "seconds": 24.874379,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 12,
+   "judged_pixels": 22377854,
+   "hit_pixels": 309085,
+   "hits": 47326,
+   "star_pixels": 466817,
+   "found": 0.887105,
+   "pure": 0.647289,
+   "hits_found": 0.975531,
+   "star_pixels_flagged": 15383,
+   "false_groups_per_million_pixels": 198.902004,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "lacosmic",
+   "camera": "uvis",
+   "seconds": 23.868063,
+   "late": 0,
+   "versions": {
+    "lacosmic": "1.4.0"
+   },
+   "frames": 12,
+   "judged_pixels": 22089027,
+   "hit_pixels": 475919,
+   "hits": 56168,
+   "star_pixels": 32268,
+   "found": 0.89012,
+   "pure": 0.951346,
+   "hits_found": 0.988214,
+   "star_pixels_flagged": 642,
+   "false_groups_per_million_pixels": 28.837848,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "megacam",
+   "seconds": 19.864615,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.941223,
+   "pure": 0.998439,
+   "hits_found": 0.97825,
+   "star_pixels_flagged": 1,
+   "false_groups_per_million_pixels": 0.04101,
+   "pure_at_90_found": 0.999596,
+   "found_at_90_pure": 0.979043,
+   "pure_at_95_found": 0.997558,
+   "found_at_95_pure": 0.976674
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "omegacam",
+   "seconds": 17.846999,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.912319,
+   "pure": 0.97855,
+   "hits_found": 0.951547,
+   "star_pixels_flagged": 1,
+   "false_groups_per_million_pixels": 1.249272,
+   "pure_at_90_found": 0.982356,
+   "found_at_90_pure": 0.943813,
+   "pure_at_95_found": 0.571318,
+   "found_at_95_pure": 0.937419
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "lco-0m4",
+   "seconds": 13.167441,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.608581,
+   "pure": 0.355784,
+   "hits_found": 0.807763,
+   "star_pixels_flagged": 343,
+   "false_groups_per_million_pixels": 91.024379,
+   "pure_at_90_found": 0.013145,
+   "found_at_90_pure": 0.303501,
+   "pure_at_95_found": 0.006423,
+   "found_at_95_pure": 0.263929
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "lco-1m0",
+   "seconds": 35.333911,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.992217,
+   "pure": 0.993841,
+   "hits_found": 0.994883,
+   "star_pixels_flagged": 1884,
+   "false_groups_per_million_pixels": 0.355824,
+   "pure_at_90_found": 0.999734,
+   "found_at_90_pure": 0.996685,
+   "pure_at_95_found": 0.999243,
+   "found_at_95_pure": 0.996109
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "lco-2m0",
+   "seconds": 8.320301,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.991608,
+   "pure": 0.200581,
+   "hits_found": 0.998777,
+   "star_pixels_flagged": 1097,
+   "false_groups_per_million_pixels": 47.221606,
+   "pure_at_90_found": 0.92155,
+   "found_at_90_pure": 0.905632,
+   "pure_at_95_found": 0.712512,
+   "found_at_95_pure": 0.879896
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "darks-fors2-thin",
+   "seconds": 6.619454,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 9,
+   "judged_pixels": 11571066,
+   "hit_pixels": 9370,
+   "hits": 5378,
+   "star_pixels": 216584,
+   "found": 0.934045,
+   "pure": 0.924377,
+   "hits_found": 0.971365,
+   "star_pixels_flagged": 428,
+   "false_groups_per_million_pixels": 18.148717,
+   "pure_at_90_found": 0.953294,
+   "found_at_90_pure": 0.940982,
+   "pure_at_95_found": 0.783105,
+   "found_at_95_pure": 0.908858
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "darks-fors2-thick",
+   "seconds": 6.670887,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 8,
+   "judged_pixels": 8720873,
+   "hit_pixels": 12466,
+   "hits": 4068,
+   "star_pixels": 18334,
+   "found": 0.978341,
+   "pure": 0.982835,
+   "hits_found": 0.998771,
+   "star_pixels_flagged": 95,
+   "false_groups_per_million_pixels": 10.66407,
+   "pure_at_90_found": 0.994519,
+   "found_at_90_pure": 0.98893,
+   "pure_at_95_found": 0.993551,
+   "found_at_95_pure": 0.986122
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "darks-vimos",
+   "seconds": 18.090738,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 14,
+   "judged_pixels": 60078610,
+   "hit_pixels": 45217,
+   "hits": 6121,
+   "star_pixels": 440471,
+   "found": 0.824557,
+   "pure": 0.904666,
+   "hits_found": 0.94527,
+   "star_pixels_flagged": 2411,
+   "false_groups_per_million_pixels": 0.815598,
+   "pure_at_90_found": 0.688643,
+   "found_at_90_pure": 0.824557,
+   "pure_at_95_found": 0.351896,
+   "found_at_95_pure": 0.790123
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "darks-wfi",
+   "seconds": 26.368319,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 8,
+   "judged_pixels": 53671952,
+   "hit_pixels": 27818,
+   "hits": 7462,
+   "star_pixels": 40218,
+   "found": 0.932813,
+   "pure": 0.650269,
+   "hits_found": 0.991289,
+   "star_pixels_flagged": 178,
+   "false_groups_per_million_pixels": 0.074527,
+   "pure_at_90_found": 0.652561,
+   "found_at_90_pure": 0.506183,
+   "pure_at_95_found": 0.652269,
+   "found_at_95_pure": 0.487274
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "acs",
+   "seconds": 4.240904,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.16.0+cpu"
+   },
+   "frames": 12,
+   "judged_pixels": 22377854,
+   "hit_pixels": 309085,
+   "hits": 47326,
+   "star_pixels": 466817,
+   "found": 0.956436,
+   "pure": 0.990053,
+   "hits_found": 0.973714,
+   "star_pixels_flagged": 706,
+   "false_groups_per_million_pixels": 8.713972,
+   "pure_at_90_found": 0.998457,
+   "found_at_90_pure": 0.986884,
+   "pure_at_95_found": 0.992137,
+   "found_at_95_pure": 0.980232
+  },
+  {
+   "tool": "deepcr-acs",
+   "camera": "uvis",
+   "seconds": 4.112433,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.16.0+cpu"
+   },
+   "frames": 12,
+   "judged_pixels": 22089027,
+   "hit_pixels": 475919,
+   "hits": 56168,
+   "star_pixels": 32268,
+   "found": 0.926082,
+   "pure": 0.999177,
+   "hits_found": 0.993074,
+   "star_pixels_flagged": 417,
+   "false_groups_per_million_pixels": 0.045271,
+   "pure_at_90_found": 0.999502,
+   "found_at_90_pure": 0.989509,
+   "pure_at_95_found": 0.998245,
+   "found_at_95_pure": 0.984815
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "megacam",
+   "seconds": 19.279692,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.957175,
+   "pure": 0.947519,
+   "hits_found": 0.984647,
+   "star_pixels_flagged": 220,
+   "false_groups_per_million_pixels": 1.250814,
+   "pure_at_90_found": 0.990102,
+   "found_at_90_pure": 0.966707,
+   "pure_at_95_found": 0.960146,
+   "found_at_95_pure": 0.955479
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "omegacam",
+   "seconds": 17.861186,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.918033,
+   "pure": 0.627021,
+   "hits_found": 0.966179,
+   "star_pixels_flagged": 2491,
+   "false_groups_per_million_pixels": 2.349109,
+   "pure_at_90_found": 0.662133,
+   "found_at_90_pure": 0.684307,
+   "pure_at_95_found": 0.510127,
+   "found_at_95_pure": 0.587171
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "lco-0m4",
+   "seconds": 13.086716,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.98833,
+   "pure": 0.070345,
+   "hits_found": 0.993222,
+   "star_pixels_flagged": 553,
+   "false_groups_per_million_pixels": 741.396646,
+   "pure_at_90_found": 0.418426,
+   "found_at_90_pure": null,
+   "pure_at_95_found": 0.25937,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "lco-1m0",
+   "seconds": 34.612771,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.975595,
+   "pure": 0.822112,
+   "hits_found": 0.99602,
+   "star_pixels_flagged": 2955,
+   "false_groups_per_million_pixels": 3.954092,
+   "pure_at_90_found": 0.95882,
+   "found_at_90_pure": 0.958299,
+   "pure_at_95_found": 0.922285,
+   "found_at_95_pure": 0.923469
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "lco-2m0",
+   "seconds": 8.208086,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.964565,
+   "pure": 0.086012,
+   "hits_found": 0.992661,
+   "star_pixels_flagged": 1626,
+   "false_groups_per_million_pixels": 26.029354,
+   "pure_at_90_found": 0.095029,
+   "found_at_90_pure": null,
+   "pure_at_95_found": 0.094463,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "darks-fors2-thin",
+   "seconds": 6.583294,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 9,
+   "judged_pixels": 11571066,
+   "hit_pixels": 9370,
+   "hits": 5378,
+   "star_pixels": 216584,
+   "found": 0.9127,
+   "pure": 0.171882,
+   "hits_found": 0.936965,
+   "star_pixels_flagged": 9451,
+   "false_groups_per_million_pixels": 151.152884,
+   "pure_at_90_found": 0.179809,
+   "found_at_90_pure": null,
+   "pure_at_95_found": 0.134214,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "darks-fors2-thick",
+   "seconds": 6.468488,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 8,
+   "judged_pixels": 8720873,
+   "hit_pixels": 12466,
+   "hits": 4068,
+   "star_pixels": 18334,
+   "found": 0.977539,
+   "pure": 0.963777,
+   "hits_found": 0.994838,
+   "star_pixels_flagged": 226,
+   "false_groups_per_million_pixels": 4.472029,
+   "pure_at_90_found": 0.993096,
+   "found_at_90_pure": 0.989411,
+   "pure_at_95_found": 0.983151,
+   "found_at_95_pure": 0.982994
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "darks-vimos",
+   "seconds": 15.200282,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 14,
+   "judged_pixels": 60078610,
+   "hit_pixels": 45217,
+   "hits": 6121,
+   "star_pixels": 440471,
+   "found": 0.980649,
+   "pure": 0.39405,
+   "hits_found": 0.990524,
+   "star_pixels_flagged": 23164,
+   "false_groups_per_million_pixels": 47.787391,
+   "pure_at_90_found": 0.686183,
+   "found_at_90_pure": null,
+   "pure_at_95_found": 0.542824,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "darks-wfi",
+   "seconds": 26.045154,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 8,
+   "judged_pixels": 53671952,
+   "hit_pixels": 27818,
+   "hits": 7462,
+   "star_pixels": 40218,
+   "found": 0.927277,
+   "pure": 0.239175,
+   "hits_found": 0.995444,
+   "star_pixels_flagged": 77,
+   "false_groups_per_million_pixels": 1.322851,
+   "pure_at_90_found": 0.236054,
+   "found_at_90_pure": null,
+   "pure_at_95_found": 0.235269,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "acs",
+   "seconds": 3.472704,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.16.0+cpu"
+   },
+   "frames": 12,
+   "judged_pixels": 22377854,
+   "hit_pixels": 309085,
+   "hits": 47326,
+   "star_pixels": 466817,
+   "found": 0.898423,
+   "pure": 0.441174,
+   "hits_found": 0.968833,
+   "star_pixels_flagged": 135329,
+   "false_groups_per_million_pixels": 155.555577,
+   "pure_at_90_found": 0.437059,
+   "found_at_90_pure": null,
+   "pure_at_95_found": 0.344236,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "deepcr-decam",
+   "camera": "uvis",
+   "seconds": 4.158505,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.16.0+cpu"
+   },
+   "frames": 12,
+   "judged_pixels": 22089027,
+   "hit_pixels": 475919,
+   "hits": 56168,
+   "star_pixels": 32268,
+   "found": 0.832165,
+   "pure": 0.910425,
+   "hits_found": 0.985045,
+   "star_pixels_flagged": 10177,
+   "false_groups_per_million_pixels": 49.209954,
+   "pure_at_90_found": 0.880659,
+   "found_at_90_pure": 0.856452,
+   "pure_at_95_found": 0.830746,
+   "found_at_95_pure": 0.65906
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "megacam",
+   "seconds": 31.075243,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.736855,
+   "pure": 0.999981,
+   "hits_found": 0.808726,
+   "star_pixels_flagged": 0,
+   "false_groups_per_million_pixels": 0.0,
+   "pure_at_90_found": 0.997794,
+   "found_at_90_pure": 0.976352,
+   "pure_at_95_found": 0.989099,
+   "found_at_95_pure": 0.97209
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "omegacam",
+   "seconds": 28.118323,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.681654,
+   "pure": 0.997412,
+   "hits_found": 0.702806,
+   "star_pixels_flagged": 19,
+   "false_groups_per_million_pixels": 0.02391,
+   "pure_at_90_found": 0.979714,
+   "found_at_90_pure": 0.935243,
+   "pure_at_95_found": 0.366835,
+   "found_at_95_pure": 0.924223
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "lco-0m4",
+   "seconds": 19.521323,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.897078,
+   "pure": 0.997755,
+   "hits_found": 0.94085,
+   "star_pixels_flagged": 2,
+   "false_groups_per_million_pixels": 0.12842,
+   "pure_at_90_found": 0.997571,
+   "found_at_90_pure": 0.994209,
+   "pure_at_95_found": 0.99413,
+   "found_at_95_pure": 0.990436
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "lco-1m0",
+   "seconds": 53.476362,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.960509,
+   "pure": 0.9991,
+   "hits_found": 0.99602,
+   "star_pixels_flagged": 2,
+   "false_groups_per_million_pixels": 0.022239,
+   "pure_at_90_found": 0.99968,
+   "found_at_90_pure": 0.999952,
+   "pure_at_95_found": 0.999193,
+   "found_at_95_pure": 0.999664
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "lco-2m0",
+   "seconds": 13.197425,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.951324,
+   "pure": 0.998239,
+   "hits_found": 0.983486,
+   "star_pixels_flagged": 0,
+   "false_groups_per_million_pixels": 0.047892,
+   "pure_at_90_found": 0.998761,
+   "found_at_90_pure": 0.995338,
+   "pure_at_95_found": 0.998239,
+   "found_at_95_pure": 0.994219
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "darks-fors2-thin",
+   "seconds": 10.09947,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 9,
+   "judged_pixels": 11571066,
+   "hit_pixels": 9370,
+   "hits": 5378,
+   "star_pixels": 216584,
+   "found": 0.213127,
+   "pure": 0.455209,
+   "hits_found": 0.165117,
+   "star_pixels_flagged": 2370,
+   "false_groups_per_million_pixels": 25.494626,
+   "pure_at_90_found": 0.00081,
+   "found_at_90_pure": null,
+   "pure_at_95_found": 0.00081,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "darks-fors2-thick",
+   "seconds": 19.973175,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 8,
+   "judged_pixels": 8720873,
+   "hit_pixels": 12466,
+   "hits": 4068,
+   "star_pixels": 18334,
+   "found": 0.839724,
+   "pure": 1.0,
+   "hits_found": 0.810718,
+   "star_pixels_flagged": 0,
+   "false_groups_per_million_pixels": 0.0,
+   "pure_at_90_found": 1.0,
+   "found_at_90_pure": 0.995187,
+   "pure_at_95_found": 0.999494,
+   "found_at_95_pure": 0.994946
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "darks-vimos",
+   "seconds": 23.235645,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 14,
+   "judged_pixels": 60078610,
+   "hit_pixels": 45217,
+   "hits": 6121,
+   "star_pixels": 440471,
+   "found": 0.78486,
+   "pure": 0.994507,
+   "hits_found": 0.903774,
+   "star_pixels_flagged": 138,
+   "false_groups_per_million_pixels": 0.316252,
+   "pure_at_90_found": 0.973218,
+   "found_at_90_pure": 0.953336,
+   "pure_at_95_found": 0.90999,
+   "found_at_95_pure": 0.929783
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "darks-wfi",
+   "seconds": 37.280507,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 8,
+   "judged_pixels": 53671952,
+   "hit_pixels": 27818,
+   "hits": 7462,
+   "star_pixels": 40218,
+   "found": 0.727838,
+   "pure": 0.998718,
+   "hits_found": 0.775395,
+   "star_pixels_flagged": 0,
+   "false_groups_per_million_pixels": 0.0,
+   "pure_at_90_found": 0.991646,
+   "found_at_90_pure": 0.98447,
+   "pure_at_95_found": 0.976032,
+   "found_at_95_pure": 0.973902
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "acs",
+   "seconds": 5.670055,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.16.0+cpu"
+   },
+   "frames": 12,
+   "judged_pixels": 22377854,
+   "hit_pixels": 309085,
+   "hits": 47326,
+   "star_pixels": 466817,
+   "found": 0.650672,
+   "pure": 0.827997,
+   "hits_found": 0.862591,
+   "star_pixels_flagged": 74269,
+   "false_groups_per_million_pixels": 5.317757,
+   "pure_at_90_found": 0.737116,
+   "found_at_90_pure": 0.473132,
+   "pure_at_95_found": 0.680547,
+   "found_at_95_pure": 0.373169
+  },
+  {
+   "tool": "cosmic-conn",
+   "camera": "uvis",
+   "seconds": 6.761789,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.16.0+cpu"
+   },
+   "frames": 12,
+   "judged_pixels": 22089027,
+   "hit_pixels": 475919,
+   "hits": 56168,
+   "star_pixels": 32268,
+   "found": 0.607194,
+   "pure": 0.999664,
+   "hits_found": 0.933467,
+   "star_pixels_flagged": 860,
+   "false_groups_per_million_pixels": 0.045271,
+   "pure_at_90_found": 0.993655,
+   "found_at_90_pure": 0.976118,
+   "pure_at_95_found": 0.98538,
+   "found_at_95_pure": 0.976118
+  },
+  {
+   "tool": "maximask",
+   "camera": "megacam",
+   "seconds": 237.779101,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.852503,
+   "pure": 0.982043,
+   "hits_found": 0.798042,
+   "star_pixels_flagged": 0,
+   "false_groups_per_million_pixels": 0.082021,
+   "pure_at_90_found": 0.939406,
+   "found_at_90_pure": 0.916509,
+   "pure_at_95_found": 0.615404,
+   "found_at_95_pure": 0.894178
+  },
+  {
+   "tool": "maximask",
+   "camera": "omegacam",
+   "seconds": 120.915574,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.767975,
+   "pure": 0.976813,
+   "hits_found": 0.674502,
+   "star_pixels_flagged": 2,
+   "false_groups_per_million_pixels": 0.298869,
+   "pure_at_90_found": 0.383337,
+   "found_at_90_pure": 0.830624,
+   "pure_at_95_found": 0.003715,
+   "found_at_95_pure": 0.801034
+  },
+  {
+   "tool": "maximask",
+   "camera": "lco-0m4",
+   "seconds": 152.095652,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.657629,
+   "pure": 0.915029,
+   "hits_found": 0.799137,
+   "star_pixels_flagged": 4,
+   "false_groups_per_million_pixels": 4.289241,
+   "pure_at_90_found": 0.172803,
+   "found_at_90_pure": 0.66693,
+   "pure_at_95_found": 0.069054,
+   "found_at_95_pure": 0.594104
+  },
+  {
+   "tool": "maximask",
+   "camera": "lco-1m0",
+   "seconds": 240.836491,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.954264,
+   "pure": 0.98816,
+   "hits_found": 0.97527,
+   "star_pixels_flagged": 11,
+   "false_groups_per_million_pixels": 0.26242,
+   "pure_at_90_found": 0.996915,
+   "found_at_90_pure": 0.980927,
+   "pure_at_95_found": 0.989606,
+   "found_at_95_pure": 0.974874
+  },
+  {
+   "tool": "maximask",
+   "camera": "lco-2m0",
+   "seconds": 88.465495,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.892391,
+   "pure": 0.98174,
+   "hits_found": 0.88318,
+   "star_pixels_flagged": 16,
+   "false_groups_per_million_pixels": 0.431029,
+   "pure_at_90_found": 0.975232,
+   "found_at_90_pure": 0.947781,
+   "pure_at_95_found": 0.895292,
+   "found_at_95_pure": 0.929131
+  },
+  {
+   "tool": "maximask",
+   "camera": "darks-fors2-thin",
+   "seconds": 60.779284,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 9,
+   "judged_pixels": 11571066,
+   "hit_pixels": 9370,
+   "hits": 5378,
+   "star_pixels": 216584,
+   "found": 0.113874,
+   "pure": 0.294751,
+   "hits_found": 0.075679,
+   "star_pixels_flagged": 86,
+   "false_groups_per_million_pixels": 55.310375,
+   "pure_at_90_found": 0.00081,
+   "found_at_90_pure": 0.018356,
+   "pure_at_95_found": 0.00081,
+   "found_at_95_pure": 0.014301
+  },
+  {
+   "tool": "maximask",
+   "camera": "darks-fors2-thick",
+   "seconds": 40.321124,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 8,
+   "judged_pixels": 8720873,
+   "hit_pixels": 12466,
+   "hits": 4068,
+   "star_pixels": 18334,
+   "found": 0.249398,
+   "pure": 0.641692,
+   "hits_found": 0.223206,
+   "star_pixels_flagged": 23,
+   "false_groups_per_million_pixels": 47.242977,
+   "pure_at_90_found": 0.001429,
+   "found_at_90_pure": 0.105086,
+   "pure_at_95_found": 0.001429,
+   "found_at_95_pure": 0.064816
+  },
+  {
+   "tool": "maximask",
+   "camera": "darks-vimos",
+   "seconds": 92.112847,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 14,
+   "judged_pixels": 60078610,
+   "hit_pixels": 45217,
+   "hits": 6121,
+   "star_pixels": 440471,
+   "found": 0.82051,
+   "pure": 0.997446,
+   "hits_found": 0.874694,
+   "star_pixels_flagged": 62,
+   "false_groups_per_million_pixels": 0.499346,
+   "pure_at_90_found": 0.984338,
+   "found_at_90_pure": 0.955216,
+   "pure_at_95_found": 0.918696,
+   "found_at_95_pure": 0.938253
+  },
+  {
+   "tool": "maximask",
+   "camera": "darks-wfi",
+   "seconds": 135.279413,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 8,
+   "judged_pixels": 53671952,
+   "hit_pixels": 27818,
+   "hits": 7462,
+   "star_pixels": 40218,
+   "found": 0.816162,
+   "pure": 0.996707,
+   "hits_found": 0.710131,
+   "star_pixels_flagged": 3,
+   "false_groups_per_million_pixels": 0.055895,
+   "pure_at_90_found": 0.952538,
+   "found_at_90_pure": 0.91545,
+   "pure_at_95_found": 0.463186,
+   "found_at_95_pure": 0.901107
+  },
+  {
+   "tool": "maximask",
+   "camera": "acs",
+   "seconds": 38.013793,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 12,
+   "judged_pixels": 22377854,
+   "hit_pixels": 309085,
+   "hits": 47326,
+   "star_pixels": 466817,
+   "found": 0.888843,
+   "pure": 0.976248,
+   "hits_found": 0.865254,
+   "star_pixels_flagged": 910,
+   "false_groups_per_million_pixels": 10.680202,
+   "pure_at_90_found": 0.971224,
+   "found_at_90_pure": 0.952489,
+   "pure_at_95_found": 0.908452,
+   "found_at_95_pure": 0.92779
+  },
+  {
+   "tool": "maximask",
+   "camera": "uvis",
+   "seconds": 39.887717,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 12,
+   "judged_pixels": 22089027,
+   "hit_pixels": 475919,
+   "hits": 56168,
+   "star_pixels": 32268,
+   "found": 0.933638,
+   "pure": 0.989485,
+   "hits_found": 0.955437,
+   "star_pixels_flagged": 552,
+   "false_groups_per_million_pixels": 10.276596,
+   "pure_at_90_found": 0.994549,
+   "found_at_90_pure": 0.980993,
+   "pure_at_95_found": 0.981538,
+   "found_at_95_pure": 0.971602
+  },
+  {
+   "tool": "weightmask",
+   "camera": "megacam",
+   "seconds": 11.694709,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.882193,
+   "pure": 0.998905,
+   "hits_found": 0.956755,
+   "star_pixels_flagged": 8,
+   "false_groups_per_million_pixels": 0.0,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "omegacam",
+   "seconds": 9.417146,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.865859,
+   "pure": 0.990507,
+   "hits_found": 0.92924,
+   "star_pixels_flagged": 104,
+   "false_groups_per_million_pixels": 0.017932,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "lco-0m4",
+   "seconds": 7.230734,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.588839,
+   "pure": 0.898394,
+   "hits_found": 0.768946,
+   "star_pixels_flagged": 284,
+   "false_groups_per_million_pixels": 3.942506,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "lco-1m0",
+   "seconds": 19.005379,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.937833,
+   "pure": 0.991065,
+   "hits_found": 0.992041,
+   "star_pixels_flagged": 83,
+   "false_groups_per_million_pixels": 0.253524,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "lco-2m0",
+   "seconds": 5.29973,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.982842,
+   "pure": 0.998484,
+   "hits_found": 0.994495,
+   "star_pixels_flagged": 177,
+   "false_groups_per_million_pixels": 0.047892,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "darks-fors2-thin",
+   "seconds": 9.272579,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 9,
+   "judged_pixels": 11571066,
+   "hit_pixels": 9370,
+   "hits": 5378,
+   "star_pixels": 216584,
+   "found": 0.353682,
+   "pure": 0.99014,
+   "hits_found": 0.422648,
+   "star_pixels_flagged": 13,
+   "false_groups_per_million_pixels": 0.086422,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "darks-fors2-thick",
+   "seconds": 17.330802,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 8,
+   "judged_pixels": 8720873,
+   "hit_pixels": 12466,
+   "hits": 4068,
+   "star_pixels": 18334,
+   "found": 0.837077,
+   "pure": 0.994757,
+   "hits_found": 0.885939,
+   "star_pixels_flagged": 87,
+   "false_groups_per_million_pixels": 0.0,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "darks-vimos",
+   "seconds": 16.87709,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 14,
+   "judged_pixels": 60078610,
+   "hit_pixels": 45217,
+   "hits": 6121,
+   "star_pixels": 440471,
+   "found": 0.786253,
+   "pure": 0.994211,
+   "hits_found": 0.88711,
+   "star_pixels_flagged": 168,
+   "false_groups_per_million_pixels": 0.466056,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "darks-wfi",
+   "seconds": 12.292661,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 8,
+   "judged_pixels": 53671952,
+   "hit_pixels": 27818,
+   "hits": 7462,
+   "star_pixels": 40218,
+   "found": 0.902473,
+   "pure": 0.993903,
+   "hits_found": 0.987939,
+   "star_pixels_flagged": 6,
+   "false_groups_per_million_pixels": 0.670741,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "acs",
+   "seconds": 6.152852,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 12,
+   "judged_pixels": 22377854,
+   "hit_pixels": 309085,
+   "hits": 47326,
+   "star_pixels": 466817,
+   "found": 0.845324,
+   "pure": 0.986223,
+   "hits_found": 0.942928,
+   "star_pixels_flagged": 4478,
+   "false_groups_per_million_pixels": 1.20655,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "uvis",
+   "seconds": 5.902373,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 12,
+   "judged_pixels": 22089027,
+   "hit_pixels": 475919,
+   "hits": 56168,
+   "star_pixels": 32268,
+   "found": 0.860758,
+   "pure": 0.997271,
+   "hits_found": 0.984796,
+   "star_pixels_flagged": 1592,
+   "false_groups_per_million_pixels": 0.045271,
+   "pure_at_90_found": null,
+   "found_at_90_pure": null,
+   "pure_at_95_found": null,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "deepcr-uvis",
+   "camera": "megacam",
+   "seconds": 28.852822,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.939905,
+   "pure": 0.625677,
+   "hits_found": 0.954964,
+   "star_pixels_flagged": 1145,
+   "false_groups_per_million_pixels": 181.538933,
+   "pure_at_90_found": 0.906832,
+   "found_at_90_pure": 0.903654,
+   "pure_at_95_found": 0.295441,
+   "found_at_95_pure": 0.86282
+  },
+  {
+   "tool": "deepcr-uvis",
+   "camera": "omegacam",
+   "seconds": 22.835123,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.909802,
+   "pure": 0.260219,
+   "hits_found": 0.91149,
+   "star_pixels_flagged": 165,
+   "false_groups_per_million_pixels": 104.62802,
+   "pure_at_90_found": 0.337179,
+   "found_at_90_pure": 0.625944,
+   "pure_at_95_found": 0.008233,
+   "found_at_95_pure": 0.560506
+  },
+  {
+   "tool": "deepcr-uvis",
+   "camera": "lco-0m4",
+   "seconds": 16.173657,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.647012,
+   "pure": 0.031327,
+   "hits_found": 0.795441,
+   "star_pixels_flagged": 1844,
+   "false_groups_per_million_pixels": 2443.686082,
+   "pure_at_90_found": 0.001723,
+   "found_at_90_pure": 0.009827,
+   "pure_at_95_found": 0.000738,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "deepcr-uvis",
+   "camera": "lco-1m0",
+   "seconds": 44.264652,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.965506,
+   "pure": 0.562831,
+   "hits_found": 0.990335,
+   "star_pixels_flagged": 6868,
+   "false_groups_per_million_pixels": 67.473095,
+   "pure_at_90_found": 0.951786,
+   "found_at_90_pure": 0.916647,
+   "pure_at_95_found": 0.721757,
+   "found_at_95_pure": 0.903819
+  },
+  {
+   "tool": "deepcr-uvis",
+   "camera": "lco-2m0",
+   "seconds": 10.318118,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.988064,
+   "pure": 0.589518,
+   "hits_found": 0.99633,
+   "star_pixels_flagged": 2066,
+   "false_groups_per_million_pixels": 85.128199,
+   "pure_at_90_found": 0.991441,
+   "found_at_90_pure": 0.971652,
+   "pure_at_95_found": 0.969547,
+   "found_at_95_pure": 0.959903
+  },
+  {
+   "tool": "deepcr-uvis",
+   "camera": "darks-fors2-thin",
+   "seconds": 5.283556,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 9,
+   "judged_pixels": 11571066,
+   "hit_pixels": 9370,
+   "hits": 5378,
+   "star_pixels": 216584,
+   "found": 0.939274,
+   "pure": 0.851985,
+   "hits_found": 0.922462,
+   "star_pixels_flagged": 1426,
+   "false_groups_per_million_pixels": 17.370915,
+   "pure_at_90_found": 0.942981,
+   "found_at_90_pure": 0.921025,
+   "pure_at_95_found": 0.775661,
+   "found_at_95_pure": 0.889114
+  },
+  {
+   "tool": "deepcr-uvis",
+   "camera": "darks-fors2-thick",
+   "seconds": 5.366417,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 8,
+   "judged_pixels": 8720873,
+   "hit_pixels": 12466,
+   "hits": 4068,
+   "star_pixels": 18334,
+   "found": 0.877266,
+   "pure": 0.973387,
+   "hits_found": 0.997296,
+   "star_pixels_flagged": 309,
+   "false_groups_per_million_pixels": 2.293348,
+   "pure_at_90_found": 0.965473,
+   "found_at_90_pure": 0.954356,
+   "pure_at_95_found": 0.910702,
+   "found_at_95_pure": 0.923953
+  },
+  {
+   "tool": "deepcr-uvis",
+   "camera": "darks-vimos",
+   "seconds": 13.130414,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 14,
+   "judged_pixels": 60078610,
+   "hit_pixels": 45217,
+   "hits": 6121,
+   "star_pixels": 440471,
+   "found": 0.917664,
+   "pure": 0.837451,
+   "hits_found": 0.960464,
+   "star_pixels_flagged": 2866,
+   "false_groups_per_million_pixels": 50.883334,
+   "pure_at_90_found": 0.915079,
+   "found_at_90_pure": 0.905345,
+   "pure_at_95_found": 0.353558,
+   "found_at_95_pure": 0.880333
+  },
+  {
+   "tool": "deepcr-uvis",
+   "camera": "darks-wfi",
+   "seconds": 21.984616,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 8,
+   "judged_pixels": 53671952,
+   "hit_pixels": 27818,
+   "hits": 7462,
+   "star_pixels": 40218,
+   "found": 0.980552,
+   "pure": 0.931592,
+   "hits_found": 0.980836,
+   "star_pixels_flagged": 166,
+   "false_groups_per_million_pixels": 17.923701,
+   "pure_at_90_found": 0.992971,
+   "found_at_90_pure": 0.982817,
+   "pure_at_95_found": 0.975262,
+   "found_at_95_pure": 0.975627
+  },
+  {
+   "tool": "deepcr-uvis",
+   "camera": "acs",
+   "seconds": 3.81588,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.16.0+cpu"
+   },
+   "frames": 12,
+   "judged_pixels": 22377854,
+   "hit_pixels": 309085,
+   "hits": 47326,
+   "star_pixels": 466817,
+   "found": 0.943925,
+   "pure": 0.83482,
+   "hits_found": 0.966424,
+   "star_pixels_flagged": 46062,
+   "false_groups_per_million_pixels": 259.721062,
+   "pure_at_90_found": 0.880791,
+   "found_at_90_pure": 0.869987,
+   "pure_at_95_found": 0.812176,
+   "found_at_95_pure": 0.528081
+  },
+  {
+   "tool": "deepcr-uvis",
+   "camera": "uvis",
+   "seconds": 3.797306,
+   "late": 0,
+   "versions": {
+    "deepCR": "0.3.1",
+    "torch": "2.16.0+cpu"
+   },
+   "frames": 12,
+   "judged_pixels": 22089027,
+   "hit_pixels": 475919,
+   "hits": 56168,
+   "star_pixels": 32268,
+   "found": 0.946512,
+   "pure": 0.993671,
+   "hits_found": 0.990475,
+   "star_pixels_flagged": 452,
+   "false_groups_per_million_pixels": 58.128409,
+   "pure_at_90_found": 0.997405,
+   "found_at_90_pure": 0.982367,
+   "pure_at_95_found": 0.992496,
+   "found_at_95_pure": 0.978166
+  },
+  {
+   "tool": "cosmic-conn-acs",
+   "camera": "megacam",
+   "seconds": 48.502242,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 19,
+   "judged_pixels": 146304705,
+   "hit_pixels": 71337,
+   "hits": 15632,
+   "star_pixels": 343123,
+   "found": 0.72037,
+   "pure": 0.999981,
+   "hits_found": 0.812948,
+   "star_pixels_flagged": 0,
+   "false_groups_per_million_pixels": 0.0,
+   "pure_at_90_found": 0.998339,
+   "found_at_90_pure": 0.973128,
+   "pure_at_95_found": 0.987089,
+   "found_at_95_pure": 0.967969
+  },
+  {
+   "tool": "cosmic-conn-acs",
+   "camera": "omegacam",
+   "seconds": 37.896013,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 35,
+   "judged_pixels": 167297441,
+   "hit_pixels": 14701,
+   "hits": 4169,
+   "star_pixels": 559826,
+   "found": 0.666553,
+   "pure": 0.997862,
+   "hits_found": 0.704246,
+   "star_pixels_flagged": 3,
+   "false_groups_per_million_pixels": 0.071729,
+   "pure_at_90_found": 0.88037,
+   "found_at_90_pure": 0.892592,
+   "pure_at_95_found": 8.8e-05,
+   "found_at_95_pure": 0.855316
+  },
+  {
+   "tool": "cosmic-conn-acs",
+   "camera": "lco-0m4",
+   "seconds": 26.010102,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 77869249,
+   "hit_pixels": 11397,
+   "hits": 1623,
+   "star_pixels": 182867,
+   "found": 0.852856,
+   "pure": 0.997025,
+   "hits_found": 0.92976,
+   "star_pixels_flagged": 0,
+   "false_groups_per_million_pixels": 0.166947,
+   "pure_at_90_found": 0.99496,
+   "found_at_90_pure": 0.990436,
+   "pure_at_95_found": 0.990676,
+   "found_at_95_pure": 0.985698
+  },
+  {
+   "tool": "cosmic-conn-acs",
+   "camera": "lco-1m0",
+   "seconds": 73.071611,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 15,
+   "judged_pixels": 224830357,
+   "hit_pixels": 20815,
+   "hits": 3518,
+   "star_pixels": 994505,
+   "found": 0.944896,
+   "pure": 0.999086,
+   "hits_found": 0.993746,
+   "star_pixels_flagged": 2,
+   "false_groups_per_million_pixels": 0.026687,
+   "pure_at_90_found": 0.99936,
+   "found_at_90_pure": 0.998415,
+   "pure_at_95_found": 0.998992,
+   "found_at_95_pure": 0.99827
+  },
+  {
+   "tool": "cosmic-conn-acs",
+   "camera": "lco-2m0",
+   "seconds": 16.462053,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 13,
+   "judged_pixels": 41760545,
+   "hit_pixels": 5362,
+   "hits": 1635,
+   "star_pixels": 373519,
+   "found": 0.930623,
+   "pure": 0.998599,
+   "hits_found": 0.979205,
+   "star_pixels_flagged": 0,
+   "false_groups_per_million_pixels": 0.047892,
+   "pure_at_90_found": 0.998759,
+   "found_at_90_pure": 0.994965,
+   "pure_at_95_found": 0.998433,
+   "found_at_95_pure": 0.9931
+  },
+  {
+   "tool": "cosmic-conn-acs",
+   "camera": "darks-fors2-thin",
+   "seconds": 8.708204,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 9,
+   "judged_pixels": 11571066,
+   "hit_pixels": 9370,
+   "hits": 5378,
+   "star_pixels": 216584,
+   "found": 0.468837,
+   "pure": 0.737947,
+   "hits_found": 0.428412,
+   "star_pixels_flagged": 1161,
+   "false_groups_per_million_pixels": 28.000877,
+   "pure_at_90_found": 0.264794,
+   "found_at_90_pure": 0.103308,
+   "pure_at_95_found": 0.00081,
+   "found_at_95_pure": 0.043436
+  },
+  {
+   "tool": "cosmic-conn-acs",
+   "camera": "darks-fors2-thick",
+   "seconds": 9.07035,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 8,
+   "judged_pixels": 8720873,
+   "hit_pixels": 12466,
+   "hits": 4068,
+   "star_pixels": 18334,
+   "found": 0.829456,
+   "pure": 0.999807,
+   "hits_found": 0.810472,
+   "star_pixels_flagged": 1,
+   "false_groups_per_million_pixels": 0.114667,
+   "pure_at_90_found": 0.99698,
+   "found_at_90_pure": 0.978502,
+   "pure_at_95_found": 0.979172,
+   "found_at_95_pure": 0.965987
+  },
+  {
+   "tool": "cosmic-conn-acs",
+   "camera": "darks-vimos",
+   "seconds": 20.862548,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 14,
+   "judged_pixels": 60078610,
+   "hit_pixels": 45217,
+   "hits": 6121,
+   "star_pixels": 440471,
+   "found": 0.72214,
+   "pure": 0.982518,
+   "hits_found": 0.917824,
+   "star_pixels_flagged": 232,
+   "false_groups_per_million_pixels": 3.562,
+   "pure_at_90_found": 0.845511,
+   "found_at_90_pure": 0.870248,
+   "pure_at_95_found": 0.616676,
+   "found_at_95_pure": 0.810403
+  },
+  {
+   "tool": "cosmic-conn-acs",
+   "camera": "darks-wfi",
+   "seconds": 33.848697,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.14.0+cpu"
+   },
+   "frames": 8,
+   "judged_pixels": 53671952,
+   "hit_pixels": 27818,
+   "hits": 7462,
+   "star_pixels": 40218,
+   "found": 0.718707,
+   "pure": 0.9993,
+   "hits_found": 0.785848,
+   "star_pixels_flagged": 0,
+   "false_groups_per_million_pixels": 0.0,
+   "pure_at_90_found": 0.992158,
+   "found_at_90_pure": 0.985765,
+   "pure_at_95_found": 0.975478,
+   "found_at_95_pure": 0.97232
+  },
+  {
+   "tool": "cosmic-conn-acs",
+   "camera": "acs",
+   "seconds": 5.374956,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.16.0+cpu"
+   },
+   "frames": 12,
+   "judged_pixels": 22377854,
+   "hit_pixels": 309085,
+   "hits": 47326,
+   "star_pixels": 466817,
+   "found": 0.718301,
+   "pure": 0.721959,
+   "hits_found": 0.911803,
+   "star_pixels_flagged": 99612,
+   "false_groups_per_million_pixels": 13.27205,
+   "pure_at_90_found": 0.611468,
+   "found_at_90_pure": 0.312419,
+   "pure_at_95_found": 0.532568,
+   "found_at_95_pure": null
+  },
+  {
+   "tool": "cosmic-conn-acs",
+   "camera": "uvis",
+   "seconds": 6.65884,
+   "late": 0,
+   "versions": {
+    "cosmic-conn": "0.6.1",
+    "torch": "2.16.0+cpu"
+   },
+   "frames": 12,
+   "judged_pixels": 22089027,
+   "hit_pixels": 475919,
+   "hits": 56168,
+   "star_pixels": 32268,
+   "found": 0.686505,
+   "pure": 0.998481,
+   "hits_found": 0.970642,
+   "star_pixels_flagged": 3442,
+   "false_groups_per_million_pixels": 0.226357,
+   "pure_at_90_found": 0.986921,
+   "found_at_90_pure": 0.981356,
+   "pure_at_95_found": 0.972786,
+   "found_at_95_pure": 0.96935
+  }
+ ],
+ "trails": [
+  {
+   "tool": "torchsky",
+   "camera": "trails-known",
+   "seconds": 8.765121,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 60,
+   "unmatched_lines": 2,
+   "frames_with_unmatched_lines": 2,
+   "masked_off_trails": 8e-06,
+   "trails_found_strict": null,
+   "unmatched": {
+    "trails-known/2785842p_27": [
+     [
+      236.19320746998216,
+      0.0,
+      162.29620538831745,
+      4611.0,
+      17.088423869794177
+     ]
+    ],
+    "trails-known/831147p_04": [
+     [
+      1.5,
+      2803.272779642212,
+      2045.5,
+      1685.3083035615919,
+      10.701125351509221
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "torchsky",
+   "camera": "trails-random",
+   "seconds": 7.644927,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 15,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 1e-06,
+   "trails_found_strict": null,
+   "unmatched": {}
+  },
+  {
+   "tool": "torchsky",
+   "camera": "trails-omegacam",
+   "seconds": 8.674539,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 50,
+   "unmatched_lines": 5,
+   "frames_with_unmatched_lines": 5,
+   "masked_off_trails": 0.000497,
+   "trails_found_strict": null,
+   "unmatched": {
+    "trails-omegacam/2016-11-10T01:22:53_32": [
+     [
+      271.30528250208965,
+      0.0,
+      0.011106296856837616,
+      603.0,
+      17.550216189073776
+     ]
+    ],
+    "trails-omegacam/2019-03-17T05:22:32_31": [
+     [
+      0.0,
+      1324.13712481836,
+      1887.0,
+      2515.914757687394,
+      7.185703389863244
+     ]
+    ],
+    "trails-omegacam/2021-09-08T09:06:43_07": [
+     [
+      1702.0708848805625,
+      225.5,
+      2044.6682645395554,
+      1293.5,
+      16.014420330224144
+     ]
+    ],
+    "trails-omegacam/2021-09-08T09:06:43_11": [
+     [
+      1605.4614972110326,
+      1.5,
+      1.9334121237177442,
+      1781.5,
+      15.00312836888391
+     ]
+    ],
+    "trails-omegacam/2021-09-08T09:06:43_27": [
+     [
+      2045.180413996898,
+      1213.5,
+      3.5180928307613613,
+      3413.5,
+      10.064440340285307
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "torchsky",
+   "camera": "trails-omegacam-2",
+   "seconds": 7.883208,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 44,
+   "unmatched_lines": 1,
+   "frames_with_unmatched_lines": 1,
+   "masked_off_trails": 3e-06,
+   "trails_found_strict": null,
+   "unmatched": {
+    "trails-omegacam-2/2017-05-02T04:48:33_06": [
+     [
+      1656.646407841389,
+      1.5,
+      2.171697729803782,
+      3929.5,
+      19.412489978920924
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "torchsky",
+   "camera": "trails-meerlicht",
+   "seconds": 6.390626,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 64,
+   "unmatched_lines": 8,
+   "frames_with_unmatched_lines": 7,
+   "masked_off_trails": 0.000113,
+   "trails_found_strict": null,
+   "unmatched": {
+    "trails-meerlicht/20170902_022840": [
+     [
+      581.3239297819212,
+      1184.0,
+      1700.374218576896,
+      2303.0,
+      27.706780148916685
+     ]
+    ],
+    "trails-meerlicht/20191016_181148": [
+     [
+      0.6197940305446252,
+      1856.0,
+      447.3933962121746,
+      2303.0,
+      25.20673608812246
+     ]
+    ],
+    "trails-meerlicht/20200617_174808": [
+     [
+      0.0,
+      987.9681640908639,
+      993.0,
+      0.8182899890605313,
+      12.5626626967734
+     ]
+    ],
+    "trails-meerlicht/20210709_180009": [
+     [
+      0.0,
+      337.31708234510654,
+      336.0,
+      0.20650432415618525,
+      14.84470693463625
+     ]
+    ],
+    "trails-meerlicht/20211211_005626": [
+     [
+      1618.1304997622372,
+      3040.0,
+      1617.573373839096,
+      3519.0,
+      70.9711643309439
+     ],
+     [
+      2046.2722891285198,
+      3269.0,
+      1223.0699484753534,
+      4095.0,
+      54.41240076836481
+     ]
+    ],
+    "trails-meerlicht/20220525_172514": [
+     [
+      0.14875488151551508,
+      3635.0,
+      457.4891878864396,
+      4095.0,
+      9.205376084913746
+     ]
+    ],
+    "trails-meerlicht/20220601_195233": [
+     [
+      1437.0,
+      0.9624092308017111,
+      2047.0,
+      612.867368115888,
+      17.061326937661143
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "torchsky",
+   "camera": "trails-orbits",
+   "seconds": 8.134357,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 123,
+   "trails": 127,
+   "trails_found": 123,
+   "unmatched_lines": 4,
+   "frames_with_unmatched_lines": 4,
+   "masked_off_trails": 0.000448,
+   "trails_found_strict": null,
+   "unmatched": {
+    "trails-orbits/2463028p_32": [
+     [
+      1087.997698167454,
+      1.5,
+      1131.4015252849706,
+      3837.5,
+      16.50091127543547
+     ]
+    ],
+    "trails-orbits/2616043p_11": [
+     [
+      0.3690349860952864,
+      2437.0,
+      1874.0345762584825,
+      4611.0,
+      11.786142569876665
+     ]
+    ],
+    "trails-orbits/2760377p_28": [
+     [
+      1.5,
+      3471.6135280589788,
+      1885.5,
+      4058.1142511032094,
+      10.760567097289936
+     ]
+    ],
+    "trails-orbits/2781438p_16": [
+     [
+      1415.0131038876218,
+      1440.0,
+      807.396914246031,
+      4611.0,
+      11.717272365631674
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "torchsky",
+   "camera": "trails-acs",
+   "seconds": 6.683336,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 60,
+   "trails": 47,
+   "trails_found": 47,
+   "unmatched_lines": 6,
+   "frames_with_unmatched_lines": 5,
+   "masked_off_trails": 0.000887,
+   "trails_found_strict": null,
+   "unmatched": {
+    "trails-acs/j92c51skq_1": [
+     [
+      3949.395435303876,
+      0.0,
+      3840.6908818655475,
+      703.0,
+      46.14280456692151
+     ]
+    ],
+    "trails-acs/j92c51skq_4": [
+     [
+      1088.0,
+      495.2731678208125,
+      1407.0,
+      382.10975151739746,
+      51.70889214258591
+     ]
+    ],
+    "trails-acs/jboe3be4q_1": [
+     [
+      3649.086234694622,
+      0.0,
+      3588.188179376844,
+      2047.0,
+      37.21500064277007
+     ]
+    ],
+    "trails-acs/jc7y03xtq_4": [
+     [
+      3657.0,
+      2046.9696957326662,
+      4095.0,
+      2027.2495404176257,
+      67.1204327380599
+     ],
+     [
+      3275.0,
+      2046.913209015985,
+      4095.0,
+      1714.2683044963374,
+      25.457336992319046
+     ]
+    ],
+    "trails-acs/jcat07byq_1": [
+     [
+      1269.4629723244245,
+      128.0,
+      874.842780462545,
+      2047.0,
+      17.622116307590872
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "torchsky",
+   "camera": "trails-uvis",
+   "seconds": 6.326989,
+   "late": 0,
+   "versions": {
+    "torchsky": "0.7.0"
+   },
+   "frames": 34,
+   "trails": 28,
+   "trails_found": 28,
+   "unmatched_lines": 4,
+   "frames_with_unmatched_lines": 4,
+   "masked_off_trails": 8e-05,
+   "trails_found_strict": null,
+   "unmatched": {
+    "trails-uvis/ibhf04pjq_1": [
+     [
+      2.6927008378479513,
+      1801.5,
+      264.96636931707485,
+      2045.5,
+      4.674070205859537
+     ]
+    ],
+    "trails-uvis/ic1344gmq_1": [
+     [
+      2101.5,
+      2045.2849677215256,
+      4093.5,
+      1675.6681775160203,
+      16.553620413875976
+     ]
+    ],
+    "trails-uvis/ic1344gmq_4": [
+     [
+      0.0,
+      346.1067417799449,
+      1904.0,
+      0.13565114560844904,
+      12.98773147234073
+     ]
+    ],
+    "trails-uvis/ie7v03y5q_1": [
+     [
+      341.9828857086288,
+      0.0,
+      0.012952243630365956,
+      355.0,
+      8.015488211084637
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "odle",
+   "camera": "trails-known",
+   "seconds": 212.430529,
+   "late": 0,
+   "versions": {
+    "torch": "2.16.0+cpu",
+    "tensorboardX": "2.6.5",
+    "odle": "fed58b721fa7d60940a4f692b880f9993ff71ee6"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 50,
+   "unmatched_lines": 2,
+   "frames_with_unmatched_lines": 2,
+   "masked_off_trails": 0.00014,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "odle",
+   "camera": "trails-random",
+   "seconds": 190.599284,
+   "late": 0,
+   "versions": {
+    "torch": "2.16.0+cpu",
+    "tensorboardX": "2.6.5",
+    "odle": "fed58b721fa7d60940a4f692b880f9993ff71ee6"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 8,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.0,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "odle",
+   "camera": "trails-omegacam",
+   "seconds": 174.855159,
+   "late": 0,
+   "versions": {
+    "torch": "2.16.0+cpu",
+    "tensorboardX": "2.6.5",
+    "odle": "fed58b721fa7d60940a4f692b880f9993ff71ee6"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 39,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 2e-06,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "odle",
+   "camera": "trails-omegacam-2",
+   "seconds": 176.005902,
+   "late": 0,
+   "versions": {
+    "torch": "2.16.0+cpu",
+    "tensorboardX": "2.6.5",
+    "odle": "fed58b721fa7d60940a4f692b880f9993ff71ee6"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 36,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 1e-06,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "odle",
+   "camera": "trails-meerlicht",
+   "seconds": 165.395539,
+   "late": 0,
+   "versions": {
+    "torch": "2.16.0+cpu",
+    "tensorboardX": "2.6.5",
+    "odle": "fed58b721fa7d60940a4f692b880f9993ff71ee6"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 61,
+   "unmatched_lines": 3,
+   "frames_with_unmatched_lines": 2,
+   "masked_off_trails": 9.8e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "odle",
+   "camera": "trails-orbits",
+   "seconds": 209.836837,
+   "late": 0,
+   "versions": {
+    "torch": "2.16.0+cpu",
+    "tensorboardX": "2.6.5",
+    "odle": "fed58b721fa7d60940a4f692b880f9993ff71ee6"
+   },
+   "frames": 123,
+   "trails": 127,
+   "trails_found": 105,
+   "unmatched_lines": 1,
+   "frames_with_unmatched_lines": 1,
+   "masked_off_trails": 8e-06,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "odle",
+   "camera": "trails-acs",
+   "seconds": 157.044026,
+   "late": 0,
+   "versions": {
+    "torch": "2.16.0+cpu",
+    "tensorboardX": "2.6.5",
+    "odle": "fed58b721fa7d60940a4f692b880f9993ff71ee6"
+   },
+   "frames": 60,
+   "trails": 47,
+   "trails_found": 29,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 3e-06,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "odle",
+   "camera": "trails-uvis",
+   "seconds": 201.187605,
+   "late": 0,
+   "versions": {
+    "torch": "2.16.0+cpu",
+    "tensorboardX": "2.6.5",
+    "odle": "fed58b721fa7d60940a4f692b880f9993ff71ee6"
+   },
+   "frames": 34,
+   "trails": 28,
+   "trails_found": 23,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.0,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "findsat-mrt",
+   "camera": "trails-known",
+   "seconds": 119.615679,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2",
+    "ccdproc": "2.5.1"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 50,
+   "unmatched_lines": 12,
+   "frames_with_unmatched_lines": 9,
+   "masked_off_trails": 0.00352,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "findsat-mrt",
+   "camera": "trails-random",
+   "seconds": 117.173862,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2",
+    "ccdproc": "2.5.1"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 5,
+   "unmatched_lines": 8,
+   "frames_with_unmatched_lines": 5,
+   "masked_off_trails": 0.002307,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "findsat-mrt",
+   "camera": "trails-omegacam",
+   "seconds": 97.457225,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2",
+    "ccdproc": "2.5.1"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 34,
+   "unmatched_lines": 3,
+   "frames_with_unmatched_lines": 3,
+   "masked_off_trails": 0.001657,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "findsat-mrt",
+   "camera": "trails-omegacam-2",
+   "seconds": 99.309193,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2",
+    "ccdproc": "2.5.1"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 32,
+   "unmatched_lines": 6,
+   "frames_with_unmatched_lines": 4,
+   "masked_off_trails": 0.002768,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "findsat-mrt",
+   "camera": "trails-meerlicht",
+   "seconds": 145.788615,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2",
+    "ccdproc": "2.5.1"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 43,
+   "unmatched_lines": 15,
+   "frames_with_unmatched_lines": 10,
+   "masked_off_trails": 0.005363,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "findsat-mrt",
+   "camera": "trails-orbits",
+   "seconds": 147.984653,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2",
+    "ccdproc": "2.5.1"
+   },
+   "frames": 123,
+   "trails": 127,
+   "trails_found": 105,
+   "unmatched_lines": 26,
+   "frames_with_unmatched_lines": 21,
+   "masked_off_trails": 0.003696,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "findsat-mrt",
+   "camera": "trails-acs",
+   "seconds": 115.337994,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2",
+    "ccdproc": "2.5.1"
+   },
+   "frames": 60,
+   "trails": 47,
+   "trails_found": 43,
+   "unmatched_lines": 13,
+   "frames_with_unmatched_lines": 6,
+   "masked_off_trails": 0.001607,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "findsat-mrt",
+   "camera": "trails-uvis",
+   "seconds": 118.597937,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2",
+    "ccdproc": "2.5.1"
+   },
+   "frames": 34,
+   "trails": 28,
+   "trails_found": 25,
+   "unmatched_lines": 2,
+   "frames_with_unmatched_lines": 2,
+   "masked_off_trails": 0.000124,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "satdet",
+   "camera": "trails-known",
+   "seconds": 1.778253,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 28,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.0,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "satdet",
+   "camera": "trails-random",
+   "seconds": 1.820581,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 2,
+   "unmatched_lines": 37,
+   "frames_with_unmatched_lines": 1,
+   "masked_off_trails": 0.000305,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "satdet",
+   "camera": "trails-omegacam",
+   "seconds": 1.452268,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 6,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.0,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "satdet",
+   "camera": "trails-omegacam-2",
+   "seconds": 1.46739,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 14,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.0,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "satdet",
+   "camera": "trails-meerlicht",
+   "seconds": 2.555099,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 30,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 5e-06,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "satdet",
+   "camera": "trails-orbits",
+   "seconds": 2.416899,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2"
+   },
+   "frames": 123,
+   "trails": 127,
+   "trails_found": 51,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 2.7e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "satdet",
+   "camera": "trails-acs",
+   "seconds": 1.72412,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2"
+   },
+   "frames": 60,
+   "trails": 47,
+   "trails_found": 28,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 1.1e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "satdet",
+   "camera": "trails-uvis",
+   "seconds": 1.682579,
+   "late": 0,
+   "versions": {
+    "acstools": "3.8.2"
+   },
+   "frames": 34,
+   "trails": 28,
+   "trails_found": 21,
+   "unmatched_lines": 36,
+   "frames_with_unmatched_lines": 1,
+   "masked_off_trails": 0.000566,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "rubin-kht",
+   "camera": "trails-known",
+   "seconds": 4.385719,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "kht": "af53c9a03438aac7f343f6e182f859d2c8c4f9c2",
+    "meas_algorithms": "0b2f5f379837250f1b70acfd897e44d616a05b9f"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 19,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.0,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "rubin-kht",
+   "camera": "trails-random",
+   "seconds": 2.544302,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "kht": "af53c9a03438aac7f343f6e182f859d2c8c4f9c2",
+    "meas_algorithms": "0b2f5f379837250f1b70acfd897e44d616a05b9f"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 1,
+   "unmatched_lines": 1,
+   "frames_with_unmatched_lines": 1,
+   "masked_off_trails": 0.000158,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "rubin-kht",
+   "camera": "trails-omegacam",
+   "seconds": 2.968617,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "kht": "af53c9a03438aac7f343f6e182f859d2c8c4f9c2",
+    "meas_algorithms": "0b2f5f379837250f1b70acfd897e44d616a05b9f"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 22,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.000443,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "rubin-kht",
+   "camera": "trails-omegacam-2",
+   "seconds": 2.884887,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "kht": "af53c9a03438aac7f343f6e182f859d2c8c4f9c2",
+    "meas_algorithms": "0b2f5f379837250f1b70acfd897e44d616a05b9f"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 19,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 3e-06,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "rubin-kht",
+   "camera": "trails-meerlicht",
+   "seconds": 3.799581,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "kht": "af53c9a03438aac7f343f6e182f859d2c8c4f9c2",
+    "meas_algorithms": "0b2f5f379837250f1b70acfd897e44d616a05b9f"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 47,
+   "unmatched_lines": 23,
+   "frames_with_unmatched_lines": 18,
+   "masked_off_trails": 0.002607,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "rubin-kht",
+   "camera": "trails-orbits",
+   "seconds": 6.641379,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "kht": "af53c9a03438aac7f343f6e182f859d2c8c4f9c2",
+    "meas_algorithms": "0b2f5f379837250f1b70acfd897e44d616a05b9f"
+   },
+   "frames": 123,
+   "trails": 127,
+   "trails_found": 42,
+   "unmatched_lines": 2,
+   "frames_with_unmatched_lines": 2,
+   "masked_off_trails": 0.000174,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "rubin-kht",
+   "camera": "trails-acs",
+   "seconds": 5.942079,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "kht": "af53c9a03438aac7f343f6e182f859d2c8c4f9c2",
+    "meas_algorithms": "0b2f5f379837250f1b70acfd897e44d616a05b9f"
+   },
+   "frames": 60,
+   "trails": 47,
+   "trails_found": 8,
+   "unmatched_lines": 4,
+   "frames_with_unmatched_lines": 4,
+   "masked_off_trails": 0.000304,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "rubin-kht",
+   "camera": "trails-uvis",
+   "seconds": 6.089648,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "kht": "af53c9a03438aac7f343f6e182f859d2c8c4f9c2",
+    "meas_algorithms": "0b2f5f379837250f1b70acfd897e44d616a05b9f"
+   },
+   "frames": 34,
+   "trails": 28,
+   "trails_found": 2,
+   "unmatched_lines": 2,
+   "frames_with_unmatched_lines": 2,
+   "masked_off_trails": 0.001507,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "pyradon",
+   "camera": "trails-known",
+   "seconds": 196.391847,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "pyradon": "6a1a43096b30ba99cdfea5593dc5cad0f35d36a3"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 60,
+   "unmatched_lines": 2268,
+   "frames_with_unmatched_lines": 57,
+   "masked_off_trails": 0.083619,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "pyradon",
+   "camera": "trails-random",
+   "seconds": 200.18467,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "pyradon": "6a1a43096b30ba99cdfea5593dc5cad0f35d36a3"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 13,
+   "unmatched_lines": 2512,
+   "frames_with_unmatched_lines": 59,
+   "masked_off_trails": 0.091751,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "pyradon",
+   "camera": "trails-omegacam",
+   "seconds": 166.301868,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "pyradon": "6a1a43096b30ba99cdfea5593dc5cad0f35d36a3"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 52,
+   "unmatched_lines": 1895,
+   "frames_with_unmatched_lines": 52,
+   "masked_off_trails": 0.079477,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "pyradon",
+   "camera": "trails-omegacam-2",
+   "seconds": 121.617071,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "pyradon": "6a1a43096b30ba99cdfea5593dc5cad0f35d36a3"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 44,
+   "unmatched_lines": 1293,
+   "frames_with_unmatched_lines": 47,
+   "masked_off_trails": 0.072813,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "pyradon",
+   "camera": "trails-meerlicht",
+   "seconds": 29.03429,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "pyradon": "6a1a43096b30ba99cdfea5593dc5cad0f35d36a3"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 67,
+   "unmatched_lines": 373,
+   "frames_with_unmatched_lines": 58,
+   "masked_off_trails": 0.011194,
+   "trails_found_strict": 46
+  },
+  {
+   "tool": "pyradon",
+   "camera": "trails-orbits",
+   "seconds": 242.488129,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "pyradon": "6a1a43096b30ba99cdfea5593dc5cad0f35d36a3"
+   },
+   "frames": 123,
+   "trails": 127,
+   "trails_found": 122,
+   "unmatched_lines": 5650,
+   "frames_with_unmatched_lines": 123,
+   "masked_off_trails": 0.101467,
+   "trails_found_strict": 31
+  },
+  {
+   "tool": "pyradon",
+   "camera": "trails-acs",
+   "seconds": 64.241873,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "pyradon": "6a1a43096b30ba99cdfea5593dc5cad0f35d36a3"
+   },
+   "frames": 60,
+   "trails": 47,
+   "trails_found": 46,
+   "unmatched_lines": 663,
+   "frames_with_unmatched_lines": 59,
+   "masked_off_trails": 0.022539,
+   "trails_found_strict": 19
+  },
+  {
+   "tool": "pyradon",
+   "camera": "trails-uvis",
+   "seconds": 93.567445,
+   "late": 0,
+   "versions": {
+    "sep": "1.4.1",
+    "pyradon": "6a1a43096b30ba99cdfea5593dc5cad0f35d36a3"
+   },
+   "frames": 34,
+   "trails": 28,
+   "trails_found": 27,
+   "unmatched_lines": 772,
+   "frames_with_unmatched_lines": 34,
+   "masked_off_trails": 0.054991,
+   "trails_found_strict": 6
+  },
+  {
+   "tool": "asta",
+   "camera": "trails-known",
+   "seconds": 3.792283,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 42,
+   "unmatched_lines": 9,
+   "frames_with_unmatched_lines": 8,
+   "masked_off_trails": 0.000125,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta",
+   "camera": "trails-random",
+   "seconds": 3.629927,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 4,
+   "unmatched_lines": 9,
+   "frames_with_unmatched_lines": 8,
+   "masked_off_trails": 0.000124,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta",
+   "camera": "trails-omegacam",
+   "seconds": 3.266913,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 24,
+   "unmatched_lines": 79,
+   "frames_with_unmatched_lines": 19,
+   "masked_off_trails": 0.001736,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta",
+   "camera": "trails-omegacam-2",
+   "seconds": 3.287864,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 31,
+   "unmatched_lines": 1,
+   "frames_with_unmatched_lines": 1,
+   "masked_off_trails": 1.7e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta",
+   "camera": "trails-meerlicht",
+   "seconds": 3.352618,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 31,
+   "unmatched_lines": 82,
+   "frames_with_unmatched_lines": 36,
+   "masked_off_trails": 0.000901,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta",
+   "camera": "trails-orbits",
+   "seconds": 4.986648,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 123,
+   "trails": 127,
+   "trails_found": 88,
+   "unmatched_lines": 42,
+   "frames_with_unmatched_lines": 29,
+   "masked_off_trails": 0.00027,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta",
+   "camera": "trails-acs",
+   "seconds": 3.366218,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 60,
+   "trails": 47,
+   "trails_found": 38,
+   "unmatched_lines": 3,
+   "frames_with_unmatched_lines": 2,
+   "masked_off_trails": 4e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta",
+   "camera": "trails-uvis",
+   "seconds": 3.234616,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 34,
+   "trails": 28,
+   "trails_found": 24,
+   "unmatched_lines": 4,
+   "frames_with_unmatched_lines": 2,
+   "masked_off_trails": 0.000328,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta-network",
+   "camera": "trails-known",
+   "seconds": 6.175969,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 52,
+   "unmatched_lines": 21,
+   "frames_with_unmatched_lines": 8,
+   "masked_off_trails": 0.0004,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta-network",
+   "camera": "trails-random",
+   "seconds": 5.936783,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 5,
+   "unmatched_lines": 16,
+   "frames_with_unmatched_lines": 9,
+   "masked_off_trails": 0.000402,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta-network",
+   "camera": "trails-omegacam",
+   "seconds": 3.133107,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 34,
+   "unmatched_lines": 51,
+   "frames_with_unmatched_lines": 15,
+   "masked_off_trails": 0.002176,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta-network",
+   "camera": "trails-omegacam-2",
+   "seconds": 3.211543,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 32,
+   "unmatched_lines": 3,
+   "frames_with_unmatched_lines": 3,
+   "masked_off_trails": 0.000226,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta-network",
+   "camera": "trails-meerlicht",
+   "seconds": 4.67048,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 54,
+   "unmatched_lines": 19,
+   "frames_with_unmatched_lines": 13,
+   "masked_off_trails": 0.0029,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta-network",
+   "camera": "trails-orbits",
+   "seconds": 4.510855,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 123,
+   "trails": 127,
+   "trails_found": 95,
+   "unmatched_lines": 43,
+   "frames_with_unmatched_lines": 20,
+   "masked_off_trails": 0.000552,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta-network",
+   "camera": "trails-acs",
+   "seconds": 3.21322,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 60,
+   "trails": 47,
+   "trails_found": 42,
+   "unmatched_lines": 5,
+   "frames_with_unmatched_lines": 3,
+   "masked_off_trails": 0.000231,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "asta-network",
+   "camera": "trails-uvis",
+   "seconds": 3.110275,
+   "late": 0,
+   "versions": {
+    "tensorflow": "2.22.1",
+    "ASTA": "6fb5becdc8b85f33cb61b7e81e50be36c6a31c2d"
+   },
+   "frames": 34,
+   "trails": 28,
+   "trails_found": 27,
+   "unmatched_lines": 4,
+   "frames_with_unmatched_lines": 3,
+   "masked_off_trails": 0.000294,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "trails-known",
+   "seconds": 12.114183,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 48,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.0,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "trails-random",
+   "seconds": 11.306842,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 4,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 0.0,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "trails-omegacam",
+   "seconds": 10.888524,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 31,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 5.1e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "trails-omegacam-2",
+   "seconds": 10.373214,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 32,
+   "unmatched_lines": 10,
+   "frames_with_unmatched_lines": 3,
+   "masked_off_trails": 0.000279,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "trails-meerlicht",
+   "seconds": 13.344704,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 55,
+   "unmatched_lines": 5,
+   "frames_with_unmatched_lines": 2,
+   "masked_off_trails": 9.6e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "trails-orbits",
+   "seconds": 16.37267,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 123,
+   "trails": 127,
+   "trails_found": 84,
+   "unmatched_lines": 6,
+   "frames_with_unmatched_lines": 3,
+   "masked_off_trails": 7.2e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "trails-acs",
+   "seconds": 20.708892,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 60,
+   "trails": 47,
+   "trails_found": 39,
+   "unmatched_lines": 2,
+   "frames_with_unmatched_lines": 1,
+   "masked_off_trails": 0.000182,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "weightmask",
+   "camera": "trails-uvis",
+   "seconds": 20.362443,
+   "late": 0,
+   "versions": {
+    "weightmask": "0.4.1"
+   },
+   "frames": 34,
+   "trails": 28,
+   "trails_found": 26,
+   "unmatched_lines": 4,
+   "frames_with_unmatched_lines": 1,
+   "masked_off_trails": 0.000104,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "maximask",
+   "camera": "trails-known",
+   "seconds": 247.330018,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 36,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 1.7e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "maximask",
+   "camera": "trails-random",
+   "seconds": 260.147356,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 1,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 2.1e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "maximask",
+   "camera": "trails-omegacam",
+   "seconds": 152.903123,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 19,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 1.4e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "maximask",
+   "camera": "trails-omegacam-2",
+   "seconds": 144.046638,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 12,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 2.3e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "maximask",
+   "camera": "trails-meerlicht",
+   "seconds": 144.181329,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 31,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 2.5e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "maximask",
+   "camera": "trails-orbits",
+   "seconds": 288.675096,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 123,
+   "trails": 127,
+   "trails_found": 67,
+   "unmatched_lines": 1,
+   "frames_with_unmatched_lines": 1,
+   "masked_off_trails": 4.8e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "maximask",
+   "camera": "trails-acs",
+   "seconds": 151.0803,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 60,
+   "trails": 47,
+   "trails_found": 26,
+   "unmatched_lines": 1,
+   "frames_with_unmatched_lines": 1,
+   "masked_off_trails": 0.000108,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "maximask",
+   "camera": "trails-uvis",
+   "seconds": 130.864632,
+   "late": 0,
+   "versions": {
+    "MaxiMask": "1.4.1",
+    "tensorflow": "2.22.1"
+   },
+   "frames": 34,
+   "trails": 28,
+   "trails_found": 21,
+   "unmatched_lines": 0,
+   "frames_with_unmatched_lines": 0,
+   "masked_off_trails": 6e-06,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "astride",
+   "camera": "trails-known",
+   "seconds": 2.448462,
+   "late": 1,
+   "versions": {
+    "scikit-image": "0.26.0",
+    "ASTRiDE": "8774e413419aec03c4a7bce4b6dd62921e81e158"
+   },
+   "frames": 57,
+   "trails": 61,
+   "trails_found": 25,
+   "unmatched_lines": 138,
+   "frames_with_unmatched_lines": 46,
+   "masked_off_trails": 0.001175,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "astride",
+   "camera": "trails-random",
+   "seconds": 1.647503,
+   "late": 0,
+   "versions": {
+    "scikit-image": "0.26.0",
+    "ASTRiDE": "8774e413419aec03c4a7bce4b6dd62921e81e158"
+   },
+   "frames": 59,
+   "trails": 16,
+   "trails_found": 2,
+   "unmatched_lines": 250,
+   "frames_with_unmatched_lines": 44,
+   "masked_off_trails": 0.001963,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "astride",
+   "camera": "trails-omegacam",
+   "seconds": 2.104261,
+   "late": 0,
+   "versions": {
+    "scikit-image": "0.26.0",
+    "ASTRiDE": "8774e413419aec03c4a7bce4b6dd62921e81e158"
+   },
+   "frames": 52,
+   "trails": 55,
+   "trails_found": 27,
+   "unmatched_lines": 51,
+   "frames_with_unmatched_lines": 22,
+   "masked_off_trails": 0.000298,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "astride",
+   "camera": "trails-omegacam-2",
+   "seconds": 1.673741,
+   "late": 0,
+   "versions": {
+    "scikit-image": "0.26.0",
+    "ASTRiDE": "8774e413419aec03c4a7bce4b6dd62921e81e158"
+   },
+   "frames": 47,
+   "trails": 48,
+   "trails_found": 21,
+   "unmatched_lines": 33,
+   "frames_with_unmatched_lines": 15,
+   "masked_off_trails": 0.000364,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "astride",
+   "camera": "trails-meerlicht",
+   "seconds": 2.44914,
+   "late": 0,
+   "versions": {
+    "scikit-image": "0.26.0",
+    "ASTRiDE": "8774e413419aec03c4a7bce4b6dd62921e81e158"
+   },
+   "frames": 60,
+   "trails": 68,
+   "trails_found": 43,
+   "unmatched_lines": 77,
+   "frames_with_unmatched_lines": 29,
+   "masked_off_trails": 9.1e-05,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "astride",
+   "camera": "trails-orbits",
+   "seconds": 7.368101,
+   "late": 1,
+   "versions": {
+    "scikit-image": "0.26.0",
+    "ASTRiDE": "8774e413419aec03c4a7bce4b6dd62921e81e158"
+   },
+   "frames": 123,
+   "trails": 127,
+   "trails_found": 74,
+   "unmatched_lines": 646,
+   "frames_with_unmatched_lines": 99,
+   "masked_off_trails": 0.002749,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "astride",
+   "camera": "trails-acs",
+   "seconds": 5.402486,
+   "late": 0,
+   "versions": {
+    "scikit-image": "0.26.0",
+    "ASTRiDE": "8774e413419aec03c4a7bce4b6dd62921e81e158"
+   },
+   "frames": 60,
+   "trails": 47,
+   "trails_found": 35,
+   "unmatched_lines": 1059,
+   "frames_with_unmatched_lines": 60,
+   "masked_off_trails": 0.00057,
+   "trails_found_strict": null
+  },
+  {
+   "tool": "astride",
+   "camera": "trails-uvis",
+   "seconds": 14.709768,
+   "late": 1,
+   "versions": {
+    "scikit-image": "0.26.0",
+    "ASTRiDE": "8774e413419aec03c4a7bce4b6dd62921e81e158"
+   },
+   "frames": 34,
+   "trails": 28,
+   "trails_found": 23,
+   "unmatched_lines": 2508,
+   "frames_with_unmatched_lines": 33,
+   "masked_off_trails": 0.003188,
+   "trails_found_strict": null
+  }
+ ],
+ "missing": {
+  "rays": [],
+  "trails": []
+ },
+ "seconds_alone": {
+  "torchsky, 26 December": {
+   "megacam": 3.49,
+   "omegacam": 3.55,
+   "lco-0m4": 2.29,
+   "lco-1m0": 5.57,
+   "lco-2m0": 1.38,
+   "trails-random": 4.98,
+   "trails-omegacam": 4.34
+  },
+  "astroscrappy": {
+   "megacam": 15.13,
+   "omegacam": 12.77,
+   "lco-0m4": 9.32,
+   "lco-1m0": 25.73,
+   "lco-2m0": 6.19
+  },
+  "lacosmic": {
+   "megacam": 67.07,
+   "omegacam": 52.77,
+   "lco-0m4": 40.32,
+   "lco-1m0": 107.24,
+   "lco-2m0": 26.91
+  },
+  "deepcr-acs": {
+   "megacam": 16.79,
+   "omegacam": 14.26,
+   "lco-0m4": 10.54,
+   "lco-1m0": 28.17,
+   "lco-2m0": 6.93
+  },
+  "deepcr-decam": {
+   "megacam": 16.14,
+   "omegacam": 13.95,
+   "lco-0m4": 10.39,
+   "lco-1m0": 27.67,
+   "lco-2m0": 6.79
+  },
+  "cosmic-conn": {
+   "megacam": 25.25,
+   "omegacam": 22.1,
+   "lco-0m4": 15.92,
+   "lco-1m0": 43.1,
+   "lco-2m0": 10.39
+  },
+  "maximask": {
+   "megacam": 243.23,
+   "omegacam": 121.04,
+   "lco-0m4": 155.26,
+   "lco-1m0": 240.64,
+   "lco-2m0": 89.2,
+   "trails-random": 239.48,
+   "trails-omegacam": 121.56
+  },
+  "pyradon": {
+   "trails-random": 186.81,
+   "trails-omegacam": 191.65
+  },
+  "astride": {
+   "trails-random": 9.97,
+   "trails-omegacam": 1.53
+  },
+  "findsat-mrt": {
+   "trails-random": 124.15,
+   "trails-omegacam": 92.75
+  },
+  "satdet": {
+   "trails-random": 1.56,
+   "trails-omegacam": 1.22
+  },
+  "rubin-kht": {
+   "trails-random": 2.73,
+   "trails-omegacam": 2.05
+  },
+  "asta": {
+   "trails-random": 3.98,
+   "trails-omegacam": 3.32
+  },
+  "weightmask": {
+   "trails-random": 14.7,
+   "trails-omegacam": 9.05
+  }
+ },
+ "earlier": {
+  "subject": {
+   "install_record": null,
+   "distribution": "torchsky",
+   "version": "0.7.0",
+   "import_path": "torchsky/__init__.py",
+   "package_content_sha256": "2a85343f11799f17b67c02ea98e958e795cf8aece8b2714fe8df8f3f7bf3f538",
+   "source": {
+    "kind": "source_tree",
+    "url": "https://github.com/sfabbro/torchsky",
+    "revision": "60cd1f952e514ab1e2475878469bde68071833fa",
+    "dirty": false
+   },
+   "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+   "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+  },
+  "rays": [
+   {
+    "tool": "torchsky",
+    "camera": "megacam",
+    "seconds": 3.781934,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 19,
+    "judged_pixels": 146304705,
+    "hit_pixels": 71337,
+    "hits": 15632,
+    "star_pixels": 343123,
+    "found": 0.970478,
+    "pure": 0.99467,
+    "hits_found": 0.983367,
+    "star_pixels_flagged": 0,
+    "false_groups_per_million_pixels": 0.02734,
+    "pure_at_90_found": 0.999315,
+    "found_at_90_pure": 0.980753,
+    "pure_at_95_found": 0.99739,
+    "found_at_95_pure": 0.978538
+   },
+   {
+    "tool": "torchsky",
+    "camera": "omegacam",
+    "seconds": 3.01883,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 35,
+    "judged_pixels": 167297441,
+    "hit_pixels": 14701,
+    "hits": 4169,
+    "star_pixels": 559826,
+    "found": 0.933202,
+    "pure": 0.997963,
+    "hits_found": 0.956105,
+    "star_pixels_flagged": 0,
+    "false_groups_per_million_pixels": 0.0,
+    "pure_at_90_found": 0.998896,
+    "found_at_90_pure": 0.948099,
+    "pure_at_95_found": 0.833343,
+    "found_at_95_pure": 0.945174
+   },
+   {
+    "tool": "torchsky",
+    "camera": "lco-0m4",
+    "seconds": 2.055194,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 15,
+    "judged_pixels": 77869249,
+    "hit_pixels": 11397,
+    "hits": 1623,
+    "star_pixels": 182867,
+    "found": 0.957094,
+    "pure": 0.974451,
+    "hits_found": 0.961799,
+    "star_pixels_flagged": 51,
+    "false_groups_per_million_pixels": 1.040205,
+    "pure_at_90_found": 0.987153,
+    "found_at_90_pure": 0.967886,
+    "pure_at_95_found": 0.974451,
+    "found_at_95_pure": 0.962973
+   },
+   {
+    "tool": "torchsky",
+    "camera": "lco-1m0",
+    "seconds": 7.065755,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 15,
+    "judged_pixels": 224830357,
+    "hit_pixels": 20815,
+    "hits": 3518,
+    "star_pixels": 994505,
+    "found": 0.997838,
+    "pure": 0.991882,
+    "hits_found": 0.998863,
+    "star_pixels_flagged": 24,
+    "false_groups_per_million_pixels": 0.097852,
+    "pure_at_90_found": 0.998534,
+    "found_at_90_pure": 0.998559,
+    "pure_at_95_found": 0.998534,
+    "found_at_95_pure": 0.998319
+   },
+   {
+    "tool": "torchsky",
+    "camera": "lco-2m0",
+    "seconds": 1.195637,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 13,
+    "judged_pixels": 41760545,
+    "hit_pixels": 5362,
+    "hits": 1635,
+    "star_pixels": 373519,
+    "found": 0.992167,
+    "pure": 0.993464,
+    "hits_found": 0.998777,
+    "star_pixels_flagged": 34,
+    "false_groups_per_million_pixels": 0.191568,
+    "pure_at_90_found": 0.99638,
+    "found_at_90_pure": 0.9931,
+    "pure_at_95_found": 0.99638,
+    "found_at_95_pure": 0.9931
+   },
+   {
+    "tool": "torchsky",
+    "camera": "darks-fors2-thin",
+    "seconds": 0.955261,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 9,
+    "judged_pixels": 11571066,
+    "hit_pixels": 9370,
+    "hits": 5378,
+    "star_pixels": 216584,
+    "found": 0.830096,
+    "pure": 0.992978,
+    "hits_found": 0.857196,
+    "star_pixels_flagged": 54,
+    "false_groups_per_million_pixels": 1.469182,
+    "pure_at_90_found": 0.00081,
+    "found_at_90_pure": 0.865528,
+    "pure_at_95_found": 0.00081,
+    "found_at_95_pure": 0.865528
+   },
+   {
+    "tool": "torchsky",
+    "camera": "darks-fors2-thick",
+    "seconds": 0.815772,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 8,
+    "judged_pixels": 8720873,
+    "hit_pixels": 12466,
+    "hits": 4068,
+    "star_pixels": 18334,
+    "found": 0.949463,
+    "pure": 0.997472,
+    "hits_found": 0.973206,
+    "star_pixels_flagged": 38,
+    "false_groups_per_million_pixels": 0.45867,
+    "pure_at_90_found": 0.999208,
+    "found_at_90_pure": 0.966228,
+    "pure_at_95_found": 0.996404,
+    "found_at_95_pure": 0.966228
+   },
+   {
+    "tool": "torchsky",
+    "camera": "darks-vimos",
+    "seconds": 1.725021,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 14,
+    "judged_pixels": 60078610,
+    "hit_pixels": 45217,
+    "hits": 6121,
+    "star_pixels": 440471,
+    "found": 0.949643,
+    "pure": 0.997097,
+    "hits_found": 0.979905,
+    "star_pixels_flagged": 55,
+    "false_groups_per_million_pixels": 0.58257,
+    "pure_at_90_found": 0.99826,
+    "found_at_90_pure": 0.983391,
+    "pure_at_95_found": 0.994938,
+    "found_at_95_pure": 0.97742
+   },
+   {
+    "tool": "torchsky",
+    "camera": "darks-wfi",
+    "seconds": 3.208078,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 8,
+    "judged_pixels": 53671952,
+    "hit_pixels": 27818,
+    "hits": 7462,
+    "star_pixels": 40218,
+    "found": 0.984003,
+    "pure": 0.988588,
+    "hits_found": 0.99665,
+    "star_pixels_flagged": 2,
+    "false_groups_per_million_pixels": 1.825907,
+    "pure_at_90_found": 0.998677,
+    "found_at_90_pure": 0.993889,
+    "pure_at_95_found": 0.994724,
+    "found_at_95_pure": 0.989647
+   },
+   {
+    "tool": "torchsky",
+    "camera": "acs",
+    "seconds": 0.866551,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 12,
+    "judged_pixels": 22377854,
+    "hit_pixels": 309085,
+    "hits": 47326,
+    "star_pixels": 466817,
+    "found": 0.924189,
+    "pure": 0.978763,
+    "hits_found": 0.952626,
+    "star_pixels_flagged": 146,
+    "false_groups_per_million_pixels": 66.941182,
+    "pure_at_90_found": 0.985581,
+    "found_at_90_pure": 0.94826,
+    "pure_at_95_found": 0.873451,
+    "found_at_95_pure": 0.935526
+   },
+   {
+    "tool": "torchsky",
+    "camera": "uvis",
+    "seconds": 0.737952,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 12,
+    "judged_pixels": 22089027,
+    "hit_pixels": 475919,
+    "hits": 56168,
+    "star_pixels": 32268,
+    "found": 0.910323,
+    "pure": 0.996023,
+    "hits_found": 0.977211,
+    "star_pixels_flagged": 162,
+    "false_groups_per_million_pixels": 21.911332,
+    "pure_at_90_found": 0.996023,
+    "found_at_90_pure": 0.940412,
+    "pure_at_95_found": 0.757957,
+    "found_at_95_pure": 0.940412
+   }
+  ],
+  "trails": [
+   {
+    "tool": "torchsky",
+    "camera": "trails-known",
+    "seconds": 5.840344,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 57,
+    "trails": 61,
+    "trails_found": 60,
+    "unmatched_lines": 2,
+    "frames_with_unmatched_lines": 2,
+    "masked_off_trails": 9e-06,
+    "trails_found_strict": null,
+    "unmatched": {
+     "trails-known/2785842p_26": [
+      [
+       2046.9467315324862,
+       3001.0,
+       1893.4321179011417,
+       4415.0,
+       7.2825103560179425
+      ]
+     ],
+     "trails-known/2785842p_27": [
+      [
+       236.1582546117764,
+       0.0,
+       162.5550733375772,
+       4611.0,
+       16.545658439815956
+      ]
+     ]
+    }
+   },
+   {
+    "tool": "torchsky",
+    "camera": "trails-random",
+    "seconds": 5.391459,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 59,
+    "trails": 16,
+    "trails_found": 15,
+    "unmatched_lines": 0,
+    "frames_with_unmatched_lines": 0,
+    "masked_off_trails": 1e-06,
+    "trails_found_strict": null,
+    "unmatched": {}
+   },
+   {
+    "tool": "torchsky",
+    "camera": "trails-omegacam",
+    "seconds": 5.997337,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 52,
+    "trails": 55,
+    "trails_found": 50,
+    "unmatched_lines": 2,
+    "frames_with_unmatched_lines": 2,
+    "masked_off_trails": 0.000563,
+    "trails_found_strict": null,
+    "unmatched": {
+     "trails-omegacam/2016-11-10T01:22:53_32": [
+      [
+       274.3322269833561,
+       0.0,
+       0.04672179777571728,
+       597.0,
+       15.582870948887905
+      ]
+     ],
+     "trails-omegacam/2021-09-08T09:06:43_11": [
+      [
+       1605.7942123624796,
+       1.5,
+       3.6053781178327426,
+       1777.5,
+       16.61587263767349
+      ]
+     ]
+    }
+   },
+   {
+    "tool": "torchsky",
+    "camera": "trails-omegacam-2",
+    "seconds": 11.77305,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 47,
+    "trails": 48,
+    "trails_found": 42,
+    "unmatched_lines": 1,
+    "frames_with_unmatched_lines": 1,
+    "masked_off_trails": 4e-06,
+    "trails_found_strict": null,
+    "unmatched": {
+     "trails-omegacam-2/2017-05-02T04:48:33_06": [
+      [
+       1656.5029305212024,
+       1.5,
+       2.164665487525326,
+       3929.5,
+       18.39121974965423
+      ]
+     ]
+    }
+   },
+   {
+    "tool": "torchsky",
+    "camera": "trails-meerlicht",
+    "seconds": 11.356939,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 60,
+    "trails": 68,
+    "trails_found": 64,
+    "unmatched_lines": 7,
+    "frames_with_unmatched_lines": 6,
+    "masked_off_trails": 9.7e-05,
+    "trails_found_strict": null,
+    "unmatched": {
+     "trails-meerlicht/20170902_022840": [
+      [
+       581.7663977595785,
+       1184.0,
+       1698.9487943548284,
+       2303.0,
+       26.374284305150486
+      ]
+     ],
+     "trails-meerlicht/20200617_174808": [
+      [
+       0.0,
+       988.01824308322,
+       993.0,
+       0.786521322843555,
+       14.605635131461286
+      ]
+     ],
+     "trails-meerlicht/20210709_180009": [
+      [
+       0.0,
+       337.7850145903311,
+       335.0,
+       0.20001578120366048,
+       17.331240278886668
+      ]
+     ],
+     "trails-meerlicht/20211211_005626": [
+      [
+       1618.305584630259,
+       3040.0,
+       1617.5360415313503,
+       3519.0,
+       75.10927123940988
+      ],
+      [
+       2046.2726015884305,
+       3269.0,
+       1223.0536259408534,
+       4095.0,
+       58.579159427335796
+      ]
+     ],
+     "trails-meerlicht/20220525_172514": [
+      [
+       0.4852176257422798,
+       3635.0,
+       457.39948426315823,
+       4095.0,
+       9.821669925544116
+      ]
+     ],
+     "trails-meerlicht/20220601_195233": [
+      [
+       1437.0,
+       0.9446331056332724,
+       2047.0,
+       612.8710883491358,
+       17.23784016016061
+      ]
+     ]
+    }
+   },
+   {
+    "tool": "torchsky",
+    "camera": "trails-orbits",
+    "seconds": 9.024431,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 123,
+    "trails": 127,
+    "trails_found": 116,
+    "unmatched_lines": 4,
+    "frames_with_unmatched_lines": 4,
+    "masked_off_trails": 0.000453,
+    "trails_found_strict": null,
+    "unmatched": {
+     "trails-orbits/2463028p_32": [
+      [
+       1088.0841647465215,
+       1.5,
+       1131.3715065329422,
+       3837.5,
+       16.402751440001715
+      ]
+     ],
+     "trails-orbits/2622253p_08": [
+      [
+       1.5,
+       4358.64718353792,
+       2045.5,
+       4596.290958831703,
+       17.99777674352584
+      ]
+     ],
+     "trails-orbits/2760377p_28": [
+      [
+       1.5,
+       3471.3862600015987,
+       1885.5,
+       4057.203360262029,
+       11.038940577876312
+      ]
+     ],
+     "trails-orbits/2765063p_28": [
+      [
+       1.5,
+       4351.923783387008,
+       1693.5,
+       3943.3278847417705,
+       11.993623373087008
+      ]
+     ]
+    }
+   },
+   {
+    "tool": "torchsky",
+    "camera": "trails-acs",
+    "seconds": 6.06336,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 60,
+    "trails": 47,
+    "trails_found": 47,
+    "unmatched_lines": 4,
+    "frames_with_unmatched_lines": 3,
+    "masked_off_trails": 0.000896,
+    "trails_found_strict": null,
+    "unmatched": {
+     "trails-acs/jboe3be4q_1": [
+      [
+       3650.356616863379,
+       0.0,
+       3587.907212529462,
+       2047.0,
+       32.28786240120896
+      ]
+     ],
+     "trails-acs/jc7y03xtq_4": [
+      [
+       3654.0,
+       2046.9849132556437,
+       4095.0,
+       2027.3250359194485,
+       68.19388734035984
+      ],
+      [
+       3275.0,
+       2046.9031918751448,
+       4095.0,
+       1714.3148244769934,
+       24.37389509303136
+      ]
+     ],
+     "trails-acs/jcat07byq_1": [
+      [
+       1295.6934033123111,
+       0.0,
+       874.5981328602277,
+       2047.0,
+       14.117899021906194
+      ]
+     ]
+    }
+   },
+   {
+    "tool": "torchsky",
+    "camera": "trails-uvis",
+    "seconds": 5.704401,
+    "late": 0,
+    "versions": {
+     "torchsky": "0.7.0"
+    },
+    "frames": 34,
+    "trails": 28,
+    "trails_found": 28,
+    "unmatched_lines": 3,
+    "frames_with_unmatched_lines": 3,
+    "masked_off_trails": 9.3e-05,
+    "trails_found_strict": null,
+    "unmatched": {
+     "trails-uvis/ibhf04pjq_1": [
+      [
+       0.0,
+       1520.5267928135434,
+       415.0,
+       1910.3167556375477,
+       25.074977580927406
+      ]
+     ],
+     "trails-uvis/ic1344gmq_1": [
+      [
+       2101.5,
+       2045.418470630847,
+       4093.5,
+       1675.886527513387,
+       15.600467420352102
+      ]
+     ],
+     "trails-uvis/ie7v03y5q_1": [
+      [
+       342.15024425708305,
+       0.0,
+       0.039594062638116156,
+       355.0,
+       6.450086000803698
+      ]
+     ]
+    }
+   }
+  ]
+ }
+}

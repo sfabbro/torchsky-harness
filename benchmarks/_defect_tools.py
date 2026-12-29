@@ -564,6 +564,8 @@ def _in_noise(frame: Frame) -> np.ndarray:
     import sep
 
     sep.set_extract_pixstack(10**7)
+    # a nebula or a galaxy can fall into thousands of parts
+    sep.set_sub_object_limit(10**5)
     image = np.ascontiguousarray(np.nan_to_num(frame.image))
     sky = sep.Background(image, bw=128, bh=128)
     return (image - sky.back()) / sky.rms()
