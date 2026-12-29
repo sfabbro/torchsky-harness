@@ -1,0 +1,441 @@
+[
+ {
+  "name": "r0034001001001001001_0001_wfi01_f062",
+  "telescope": "roman",
+  "asked": "first",
+  "program": "r00340",
+  "detector": "WFI01",
+  "filter": "F062",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2, 3],
+   [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+   [17, 18, 19, 20],
+   [21]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0022.asdf",
+   "readnoise": "roman_wfi_readnoise_0024.asdf",
+   "saturation": "roman_wfi_saturation_0031.asdf",
+   "linearity": "roman_wfi_linearity_0039.asdf"
+  }
+ },
+ {
+  "name": "r0034001002001001001_0001_wfi01_f146",
+  "telescope": "roman",
+  "asked": "first",
+  "program": "r00340",
+  "detector": "WFI01",
+  "filter": "F146",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2, 3],
+   [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+   [17, 18, 19, 20],
+   [21]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0022.asdf",
+   "readnoise": "roman_wfi_readnoise_0024.asdf",
+   "saturation": "roman_wfi_saturation_0031.asdf",
+   "linearity": "roman_wfi_linearity_0039.asdf"
+  }
+ },
+ {
+  "name": "r0034001002001004001_0001_wfi01_f213",
+  "telescope": "roman",
+  "asked": "first",
+  "program": "r00340",
+  "detector": "WFI01",
+  "filter": "F213",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2, 3],
+   [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+   [17, 18, 19, 20],
+   [21]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0022.asdf",
+   "readnoise": "roman_wfi_readnoise_0024.asdf",
+   "saturation": "roman_wfi_saturation_0031.asdf",
+   "linearity": "roman_wfi_linearity_0039.asdf"
+  }
+ },
+ {
+  "name": "r0034201001001005001_0001_wfi01_f158",
+  "telescope": "roman",
+  "asked": "first",
+  "program": "r00342",
+  "detector": "WFI01",
+  "filter": "F158",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2],
+   [3, 4],
+   [5, 6, 7, 8],
+   [9, 10, 11, 12, 13, 14],
+   [15, 16, 17, 18, 19, 20, 21, 22],
+   [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+   [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46],
+   [47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58],
+   [59, 60, 61, 62, 63, 64, 65, 66, 67, 68],
+   [69, 70, 71, 72, 73, 74, 75, 76, 77, 78],
+   [79, 80, 81, 82, 83, 84, 85, 86],
+   [87, 88, 89, 90],
+   [91, 92],
+   [93]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0022.asdf",
+   "readnoise": "roman_wfi_readnoise_0024.asdf",
+   "saturation": "roman_wfi_saturation_0031.asdf",
+   "linearity": "roman_wfi_linearity_0039.asdf"
+  }
+ },
+ {
+  "name": "r0034201001001007001_0001_wfi01_f213",
+  "telescope": "roman",
+  "asked": "first",
+  "program": "r00342",
+  "detector": "WFI01",
+  "filter": "F213",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2],
+   [3, 4],
+   [5, 6, 7, 8],
+   [9, 10, 11, 12, 13, 14],
+   [15, 16, 17, 18, 19, 20, 21, 22],
+   [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+   [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46],
+   [47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58],
+   [59, 60, 61, 62, 63, 64, 65, 66, 67, 68],
+   [69, 70, 71, 72, 73, 74, 75, 76, 77, 78],
+   [79, 80, 81, 82, 83, 84, 85, 86],
+   [87, 88, 89, 90],
+   [91, 92],
+   [93]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0022.asdf",
+   "readnoise": "roman_wfi_readnoise_0024.asdf",
+   "saturation": "roman_wfi_saturation_0031.asdf",
+   "linearity": "roman_wfi_linearity_0039.asdf"
+  }
+ },
+ {
+  "name": "r0034201012001001001_0001_wfi01_f158",
+  "telescope": "roman",
+  "asked": "first",
+  "program": "r00342",
+  "detector": "WFI01",
+  "filter": "F158",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2, 3],
+   [4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+   [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+   [30, 31, 32, 33],
+   [34]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0022.asdf",
+   "readnoise": "roman_wfi_readnoise_0024.asdf",
+   "saturation": "roman_wfi_saturation_0031.asdf",
+   "linearity": "roman_wfi_linearity_0039.asdf"
+  }
+ },
+ {
+  "name": "r0034001001001002001_0001_wfi02_f106",
+  "telescope": "roman",
+  "asked": "second",
+  "program": "r00340",
+  "detector": "WFI02",
+  "filter": "F106",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2, 3],
+   [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+   [17, 18, 19, 20],
+   [21]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0021.asdf",
+   "readnoise": "roman_wfi_readnoise_0019.asdf",
+   "saturation": "roman_wfi_saturation_0022.asdf",
+   "linearity": "roman_wfi_linearity_0042.asdf"
+  }
+ },
+ {
+  "name": "r0034001001001003001_0001_wfi03_f129",
+  "telescope": "roman",
+  "asked": "second",
+  "program": "r00340",
+  "detector": "WFI03",
+  "filter": "F129",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2, 3],
+   [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+   [17, 18, 19, 20],
+   [21]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0023.asdf",
+   "readnoise": "roman_wfi_readnoise_0035.asdf",
+   "saturation": "roman_wfi_saturation_0032.asdf",
+   "linearity": "roman_wfi_linearity_0038.asdf"
+  }
+ },
+ {
+  "name": "r0034001001001004001_0001_wfi04_f158",
+  "telescope": "roman",
+  "asked": "second",
+  "program": "r00340",
+  "detector": "WFI04",
+  "filter": "F158",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2, 3],
+   [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+   [17, 18, 19, 20],
+   [21]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0033.asdf",
+   "readnoise": "roman_wfi_readnoise_0027.asdf",
+   "saturation": "roman_wfi_saturation_0027.asdf",
+   "linearity": "roman_wfi_linearity_0041.asdf"
+  }
+ },
+ {
+  "name": "r0034001001001005001_0001_wfi05_f184",
+  "telescope": "roman",
+  "asked": "second",
+  "program": "r00340",
+  "detector": "WFI05",
+  "filter": "F184",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2, 3],
+   [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+   [17, 18, 19, 20],
+   [21]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0031.asdf",
+   "readnoise": "roman_wfi_readnoise_0022.asdf",
+   "saturation": "roman_wfi_saturation_0033.asdf",
+   "linearity": "roman_wfi_linearity_0037.asdf"
+  }
+ },
+ {
+  "name": "r0034001002001002001_0001_wfi06_f087",
+  "telescope": "roman",
+  "asked": "second",
+  "program": "r00340",
+  "detector": "WFI06",
+  "filter": "F087",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2, 3],
+   [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+   [17, 18, 19, 20],
+   [21]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0024.asdf",
+   "readnoise": "roman_wfi_readnoise_0025.asdf",
+   "saturation": "roman_wfi_saturation_0020.asdf",
+   "linearity": "roman_wfi_linearity_0045.asdf"
+  }
+ },
+ {
+  "name": "r0034201001001001001_0001_wfi07_f087",
+  "telescope": "roman",
+  "asked": "second",
+  "program": "r00342",
+  "detector": "WFI07",
+  "filter": "F087",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2],
+   [3, 4],
+   [5, 6, 7, 8],
+   [9, 10, 11, 12, 13, 14],
+   [15, 16, 17, 18, 19, 20, 21, 22],
+   [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+   [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46],
+   [47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58],
+   [59, 60, 61, 62, 63, 64, 65, 66, 67, 68],
+   [69, 70, 71, 72, 73, 74, 75, 76, 77, 78],
+   [79, 80, 81, 82, 83, 84, 85, 86],
+   [87, 88, 89, 90],
+   [91, 92],
+   [93]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0035.asdf",
+   "readnoise": "roman_wfi_readnoise_0021.asdf",
+   "saturation": "roman_wfi_saturation_0036.asdf",
+   "linearity": "roman_wfi_linearity_0043.asdf"
+  }
+ },
+ {
+  "name": "r0034201001001002001_0001_wfi08_f106",
+  "telescope": "roman",
+  "asked": "second",
+  "program": "r00342",
+  "detector": "WFI08",
+  "filter": "F106",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2],
+   [3, 4],
+   [5, 6, 7, 8],
+   [9, 10, 11, 12, 13, 14],
+   [15, 16, 17, 18, 19, 20, 21, 22],
+   [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+   [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46],
+   [47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58],
+   [59, 60, 61, 62, 63, 64, 65, 66, 67, 68],
+   [69, 70, 71, 72, 73, 74, 75, 76, 77, 78],
+   [79, 80, 81, 82, 83, 84, 85, 86],
+   [87, 88, 89, 90],
+   [91, 92],
+   [93]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0028.asdf",
+   "readnoise": "roman_wfi_readnoise_0030.asdf",
+   "saturation": "roman_wfi_saturation_0026.asdf",
+   "linearity": "roman_wfi_linearity_0047.asdf"
+  }
+ },
+ {
+  "name": "r0034201001001003001_0001_wfi09_f129",
+  "telescope": "roman",
+  "asked": "second",
+  "program": "r00342",
+  "detector": "WFI09",
+  "filter": "F129",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2],
+   [3, 4],
+   [5, 6, 7, 8],
+   [9, 10, 11, 12, 13, 14],
+   [15, 16, 17, 18, 19, 20, 21, 22],
+   [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+   [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46],
+   [47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58],
+   [59, 60, 61, 62, 63, 64, 65, 66, 67, 68],
+   [69, 70, 71, 72, 73, 74, 75, 76, 77, 78],
+   [79, 80, 81, 82, 83, 84, 85, 86],
+   [87, 88, 89, 90],
+   [91, 92],
+   [93]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0020.asdf",
+   "readnoise": "roman_wfi_readnoise_0034.asdf",
+   "saturation": "roman_wfi_saturation_0028.asdf",
+   "linearity": "roman_wfi_linearity_0044.asdf"
+  }
+ },
+ {
+  "name": "r0034201001001004001_0001_wfi10_f146",
+  "telescope": "roman",
+  "asked": "second",
+  "program": "r00342",
+  "detector": "WFI10",
+  "filter": "F146",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2],
+   [3, 4],
+   [5, 6, 7, 8],
+   [9, 10, 11, 12, 13, 14],
+   [15, 16, 17, 18, 19, 20, 21, 22],
+   [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+   [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46],
+   [47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58],
+   [59, 60, 61, 62, 63, 64, 65, 66, 67, 68],
+   [69, 70, 71, 72, 73, 74, 75, 76, 77, 78],
+   [79, 80, 81, 82, 83, 84, 85, 86],
+   [87, 88, 89, 90],
+   [91, 92],
+   [93]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0036.asdf",
+   "readnoise": "roman_wfi_readnoise_0033.asdf",
+   "saturation": "roman_wfi_saturation_0021.asdf",
+   "linearity": "roman_wfi_linearity_0048.asdf"
+  }
+ },
+ {
+  "name": "r0034201001001006001_0001_wfi11_f184",
+  "telescope": "roman",
+  "asked": "second",
+  "program": "r00342",
+  "detector": "WFI11",
+  "filter": "F184",
+  "rows": [1028, 2052],
+  "frame_time": 3.16247,
+  "read_pattern": [
+   [1],
+   [2],
+   [3, 4],
+   [5, 6, 7, 8],
+   [9, 10, 11, 12, 13, 14],
+   [15, 16, 17, 18, 19, 20, 21, 22],
+   [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+   [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46],
+   [47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58],
+   [59, 60, 61, 62, 63, 64, 65, 66, 67, 68],
+   [69, 70, 71, 72, 73, 74, 75, 76, 77, 78],
+   [79, 80, 81, 82, 83, 84, 85, 86],
+   [87, 88, 89, 90],
+   [91, 92],
+   [93]
+  ],
+  "references": {
+   "gain": "roman_wfi_gain_0029.asdf",
+   "readnoise": "roman_wfi_readnoise_0031.asdf",
+   "saturation": "roman_wfi_saturation_0030.asdf",
+   "linearity": "roman_wfi_linearity_0054.asdf"
+  }
+ }
+]

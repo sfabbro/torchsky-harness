@@ -3,9 +3,11 @@
 Each gets a :class:`benchmarks._ramp_data.Ramp` and returns ``(K, N - 1, H, W)``, the steps
 between groups that it would use for the rate.
 
-The two public ones are those of the pipeline of JWST in ``stcal``. They run with the settings
-that the pipeline takes for the instrument from CRDS (``pars-jumpstep`` of NIRCam 0003, NIRISS
-0083 to 0097 and MIRI 0005), and its snowballs, showers and neighbours are on.
+Three public ones come from ``stcal``, which the pipelines of JWST and Roman share. On JWST the
+two of them that its pipeline has run with the settings that it takes for the instrument from CRDS
+(``pars-jumpstep`` of NIRCam 0003, NIRISS 0083 to 0097 and MIRI 0005), and its snowballs, showers
+and neighbours are on. Hubble's pipeline has its own method. It has run already when the files are
+made.
 """
 
 from __future__ import annotations
@@ -149,7 +151,10 @@ def stcal_twopoint(ramp: Ramp) -> torch.Tensor:
 
 
 def stcal_likelihood(ramp: Ramp) -> torch.Tensor:
-    """The jumps of the pipeline's likelihood fit (Brandt 2024), with its snowballs."""
+    """The jumps of the pipeline's likelihood fit (Brandt 2024), on JWST with its snowballs.
+
+    Its thresholds are the same for JWST and for Roman, where it is the method of the pipeline.
+    """
     from stcal.jump.jump import flag_large_events
     from stcal.ramp_fitting.likely_algo_classes import Covar
     from stcal.ramp_fitting.likely_fit import mask_jumps
@@ -170,8 +175,8 @@ def stcal_likelihood(ramp: Ramp) -> torch.Tensor:
                 diffs2use=use.astype(np.uint8),
             )
             out[k][:, y] = keep > 0
-    data = _jump_data(ramp)
-    if data.expand_large_events:
+    data = _jump_data(ramp) if ramp.telescope == "jwst" else None
+    if data is not None and data.expand_large_events:
         flags = np.where(ramp.usable.numpy(), 0, FLAGS["SATURATED"]).astype(np.uint8)
         flags[:, 1:][usable & ~out] |= FLAGS["JUMP_DET"]
         flags, _ = flag_large_events(flags, FLAGS["JUMP_DET"], FLAGS["SATURATED"], data)
@@ -179,15 +184,91 @@ def stcal_likelihood(ramp: Ramp) -> torch.Tensor:
     return torch.from_numpy(out & usable)
 
 
+def stcal_cas22(ramp: Ramp) -> torch.Tensor:
+    """The jumps of the fit that Roman's pipeline had before (Casertano et al. 2022)."""
+    from stcal.ramp_fitting.ols_cas22_fit import fit_ramps_casertano
+
+    out = []
+    for groups, usable in zip(ramp.groups.numpy(), ramp.usable.numpy()):
+        flags = np.where(usable, 0, FLAGS["SATURATED"]).astype(np.int32)
+        fit = fit_ramps_casertano(
+            groups.copy(),
+            flags,
+            ramp.read_noise.numpy(),
+            ramp.entry["frame_time"],
+            ramp.entry["read_pattern"],
+            use_jump=True,
+        )
+        out.append(torch.from_numpy(np.asarray(fit.dq) == 0))
+    fine = torch.stack(out)
+    return fine[:, 1:] & fine[:, :-1] & ramp.steps
+
+
+def _pieces(groups, times, usable, cut) -> torch.Tensor:
+    """For each step the slope of a straight line through the reads between two cuts."""
+    piece = torch.cat([torch.zeros_like(cut[:1]), cut]).long().cumsum(0)
+    t, w = times[:, None].expand_as(groups), usable.float()
+
+    def total(x):
+        out = torch.zeros(int(piece.max()) + 1, groups.shape[1])
+        return out.scatter_add_(0, piece, x * w)
+
+    n, x, y = total(torch.ones_like(t)), total(t), total(groups)
+    slope = (n * total(t * groups) - x * y) / (n * total(t * t) - x * x).clamp_min(1e-6)
+    return torch.where(n > 1, slope, 0.0).gather(0, piece[1:])
+
+
+def calwf3(ramp: Ramp) -> torch.Tensor:
+    """The hits that Hubble's pipeline has found (``CRCORR``), as far as its files say them.
+
+    They show the first hit of a pixel only, since all later reads carry the same flag. Later
+    ones follow here from the rule that the handbook gives: the step that is furthest above the
+    line through its piece of the ramp, if by more than four standard deviations, cuts the piece
+    in two, until there is none.
+    https://hst-docs.stsci.edu/wfc3dhb/chapter-3-wfc3-data-calibration/3-3-ir-data-calibration-steps
+    """
+    assert ramp.hits is not None
+    times = torch.tensor([reads[0] for reads in ramp.reads])
+    seconds = times.diff()[:, None]
+    out = ramp.steps.clone()
+    for k, (groups, usable) in enumerate(zip(ramp.groups, ramp.usable)):
+        y, ok, flag = (x.flatten(1) for x in (groups, usable, ramp.hits[k]))
+        hit = flag[1:] & ~flag[:-1]
+        later = hit.long().cumsum(0) > 0
+        d, use = y.diff(dim=0), ok[1:] & ok[:-1]
+        for _ in range(12):
+            light = _pieces(y, times, ok, hit) * seconds
+            noise = (2 * ramp.read_noise.flatten() ** 2 + light.clamp_min(0)).sqrt()
+            z = torch.where(use & later & ~hit, (d - light) / noise, -torch.inf)
+            top, at = z.max(0)
+            new = (top > 4.0).nonzero()[:, 0]
+            if not len(new):
+                break
+            hit[at[new], new] = True
+        out[k] &= ~hit.view_as(out[k])
+    return out
+
+
 TOOLS = {
     "nothing": nothing,
     "torchsky": torchsky,
     "stcal-twopoint": stcal_twopoint,
     "stcal-likelihood": stcal_likelihood,
+    "stcal-cas22": stcal_cas22,
+    "calwf3": calwf3,
+}
+# The two-point method takes all steps for equally long, and the fits of Roman's pipeline need the
+# numbers of its reads.
+FOR = {
+    "jwst": ("nothing", "torchsky", "stcal-twopoint", "stcal-likelihood"),
+    "hubble": ("nothing", "torchsky", "calwf3", "stcal-likelihood"),
+    "roman": ("nothing", "torchsky", "stcal-likelihood", "stcal-cas22"),
 }
 
 
 def versions(tool: str) -> dict[str, str]:
     """What gave the answer."""
+    if tool == "calwf3":
+        return {"torch": metadata.version("torch")}  # the files say which calwf3 it was
     package = "torchsky" if tool in ("torchsky", "nothing") else "stcal"
     return {package: metadata.version(package), "torch": metadata.version("torch")}

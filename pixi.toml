@@ -227,7 +227,7 @@ sphere-bench-bootstrap-harmonics = "pixi run -e sphere-bench python -m torchsky_
 # Public finders of cosmic rays and trails, in an environment of their own (docs/defect-benchmarks.md).
 defects-bench-bootstrap = "pixi run -e bench python -m scripts.bootstrap_defect_bench"
 defects-bench = "pixi run -e bench python -m torchsky_harness.cli run bench_defects --"
-# Jumps in the ramps of JWST (docs/ramp-benchmarks.md).
+# Jumps in the ramps of JWST, Hubble and Roman (docs/ramp-benchmarks.md).
 ramps-bench = "pixi run -e ramps-bench python -m torchsky_harness.cli run bench_ramps --"
 sht-bench-bootstrap = "pixi run -e sht-bench python -m torchsky_harness.scripts.bootstrap_sphere_bench --installer pip --with-s2fft"
 sht-bench-spectral = "pixi run -e sht-bench python -m torchsky_harness.cli run bench_sphere_spectral -- --nside 32 --lmax 32 --runs 5 --json-out benchmark_results/sphere_spectral_s2fft.json"
@@ -304,7 +304,7 @@ reproject = ">=0.14"
 drizzle = "==2.2.0"
 dfreproject = "==1.3.1"
 
-# The jump step of JWST's pipeline, for bench_ramps. It needs a newer drizzle than `bench`.
+# The jumps of the pipelines of JWST and Roman, for bench_ramps. It needs a newer drizzle than `bench`.
 [feature.ramps-bench.pypi-dependencies]
 stcal = ">=1.22"
 

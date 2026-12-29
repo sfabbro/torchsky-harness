@@ -1,9 +1,13 @@
 from __future__ import annotations
 
+import dataclasses
+import struct
+
 import numpy as np
 import pytest
 import torch
 
+from benchmarks import _asdf_rows as asdf_rows
 from benchmarks import _ramp_data as data
 from benchmarks import _ramp_tools as tools
 from benchmarks import bench_ramps as bench
@@ -128,8 +132,84 @@ def test_torchsky_is_asked_as_all_others(tmp_path):
     assert tools.versions("torchsky")["torchsky"]
 
 
+def test_a_method_is_judged_by_the_hits_of_the_simulator():
+    ramp, struck = _ramp(hits=300, integrations=1)
+    hits = torch.zeros_like(ramp.usable)
+    hits[:, 1:] = struck
+    ramp = dataclasses.replace(ramp, hits=hits)
+    answers = {"nothing": ramp.steps, "truth": ramp.steps & ~struck}
+    answers["timid"] = ramp.steps & ~struck.any(1, keepdim=True)
+    result = bench.judge_by_truth(ramp, answers)
+    pixels = int(struck.any(1).sum())
+    assert result["struck"] == pixels
+    out = result["tools"]
+    at = bench.TRUE_LEVELS.index(5)
+    assert out["nothing"]["above"]["sky"][at] > 0.9 * pixels
+    assert out["nothing"]["variance"] < 1.0  # it kept steps that it should not
+    assert out["truth"]["above"]["sky"] == out["truth"]["below"]["sky"] == [0, 0, 0]
+    assert out["truth"]["variance"] == pytest.approx(1.0)
+    assert out["truth"]["information"] == pytest.approx(1.0)
+    assert out["timid"]["without_rate"] == pixels
+    assert out["timid"]["variance"] == pytest.approx(1.0)
+    lost = pixels / ramp.read_noise.numel()
+    assert out["timid"]["information"] == pytest.approx(1.0 - lost)
+
+
+def test_a_hit_in_an_average_is_in_the_step_before_it():
+    ramp, _ = _ramp(integrations=1, side=16)
+    hits = torch.zeros_like(ramp.usable)
+    hits[0, 3, 4, 4] = True
+    ramp = dataclasses.replace(ramp, hits=hits, reads=_reads(8, 2, 0))
+    answers = {}
+    for name, left_out in (("one", [2]), ("both", [2, 3])):
+        answers[name] = ramp.steps.clone()
+        answers[name][0, left_out, 4, 4] = False
+    out = bench.judge_by_truth(ramp, answers)["tools"]
+    assert out["both"]["variance"] == pytest.approx(1.0)
+    assert out["one"]["variance"] < 1.0
+
+
+def test_hubble_shows_the_first_hit_and_its_rule_finds_the_next():
+    ramp, struck = _ramp(integrations=1, side=64)
+    groups, hits = ramp.groups.clone(), torch.zeros_like(ramp.usable)
+    groups[0, 3:, 5, 5] += 900.0
+    groups[0, 6:, 5, 5] += 900.0
+    groups[0, 6:, 9, 9] += 900.0  # the pipeline has not seen this one
+    hits[0, 3:, 5, 5] = True
+    ramp = dataclasses.replace(ramp, groups=groups, hits=hits)
+    keep = tools.calwf3(ramp)
+    assert (~keep[0, :, 5, 5]).nonzero().flatten().tolist() == [2, 5]
+    assert keep[0, :, 9, 9].all()
+    assert int((~keep).sum()) == 2
+
+
+@pytest.mark.parametrize("order", ["rows", "turned", "columns"])
+def test_rows_of_a_remote_file(order, monkeypatch):
+    image = np.arange(2 * 7 * 5, dtype=">u2").reshape(2, 7, 5)
+    stored, strides, offset = image, None, 0
+    if order == "turned":
+        stored, strides, offset = image[:, ::-1, ::-1], [70, -10, -2], 68
+    if order == "columns":
+        stored, strides = image.transpose(0, 2, 1), [70, 2, 14]
+    first = b"\0" * 10
+    tree = (
+        "#ASDF 1.0.0\n--- !core/asdf-1.1.0\nroman: !<asdf://somewhere/tags/raw-1.0>\n"
+        "  data: !core/ndarray-1.1.0\n    source: 1\n    datatype: uint16\n"
+        f"    byteorder: big\n    shape: [2, 7, 5]\n    offset: {offset}\n"
+    )
+    tree += f"    strides: {strides}\n" if strides else ""
+    whole = tree.encode() + b"...\n"
+    for content in (first, stored.tobytes()):
+        sizes = (0, b"\0" * 4, len(content), len(content), len(content))
+        whole += b"\xd3BLK" + struct.pack(">HI4sQQQ", 48, *sizes) + b"\0" * 16 + content
+    monkeypatch.setattr(asdf_rows, "_part", lambda url, a, b: whole[a:b])
+    remote = asdf_rows.RemoteAsdf("somewhere")
+    rows = remote.rows(remote.tree["roman"]["data"], 2, 6)
+    assert np.array_equal(rows, image[:, 2:6])
+
+
 def test_every_exposure_can_be_judged():
-    listed = data.manifest()
+    listed = data.manifest(("jwst",))
     assert len(listed) == 16
     for name, entry in listed.items():
         assert entry["integrations"] >= 3, name
@@ -138,3 +218,42 @@ def test_every_exposure_can_be_judged():
         assert {"mask", "linear", "satura", "gain", "readno"} <= set(
             entry["references"]
         )
+    listed = data.manifest(("hubble",))
+    assert len(listed) == 27
+    for name, entry in listed.items():
+        assert len(set(entry["exposures"])) == 3, name
+        assert entry["reads"] >= 6, name
+    assert len({e for entry in listed.values() for e in entry["exposures"]}) == 81
+    listed = data.manifest(("roman",))
+    assert len(listed) == 16
+    for name, entry in listed.items():
+        reads = [n for group in entry["read_pattern"] for n in group]
+        assert reads == sorted(set(reads)), name
+        assert set(entry["references"]) == {
+            "gain",
+            "readnoise",
+            "saturation",
+            "linearity",
+        }
+    assert set(tools.FOR) == set(data.TELESCOPES)
+    assert {tool for some in tools.FOR.values() for tool in some} == set(tools.TOOLS)
+
+
+def test_table_has_means_without_the_exposures_set_apart():
+    tool = dict(
+        above={"sky": [0, 5, 0, 0, 0], "bright": [0] * 5},
+        below={"sky": [0] * 5, "bright": [0] * 5},
+        pixels={"sky": 10**6, "bright": 0},
+        variance=1.0,
+        without_rate=0,
+        seconds=2.0,
+    )
+    one = dict(shape=[1, 2, 10, 10], levels=list(bench.LEVELS), telescope="hubble")
+    results = {
+        "a": one | dict(asked="first", apart="", tools={"torchsky": tool}),
+        "b": one | dict(asked="second", apart="", tools={"torchsky": tool}),
+        "c": one | dict(asked="second", apart="it moved", tools={"torchsky": tool}),
+    }
+    text = bench.table(results)
+    assert text.count("\n") == 5
+    assert "| mean of 2 | torchsky | 5 | 0 | 0 | 0 | 0 | 1.000 | 2.0 |" in text

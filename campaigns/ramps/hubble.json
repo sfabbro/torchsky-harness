@@ -1,0 +1,465 @@
+[
+ {
+  "name": "idnck2_g102",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "idnck2owq",
+   "idnck2p6q",
+   "idnck2pcq"
+  ],
+  "filter": "G102",
+  "sequence": "SPARS100",
+  "reads": 12,
+  "seconds": 1002.9,
+  "target": "ANY",
+  "program": 15163,
+  "flat": "u4m1335li_pfl.fits",
+  "apart": "The telescope lost its guide star in one of the exposures, and the whole field moves."
+ },
+ {
+  "name": "idncm2_g141",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "idncm2cuq",
+   "idncm2d3q",
+   "idncm2d8q"
+  ],
+  "filter": "G141",
+  "sequence": "SPARS100",
+  "reads": 11,
+  "seconds": 902.9,
+  "target": "ANY",
+  "program": 15163,
+  "flat": "u4m1335mi_pfl.fits"
+ },
+ {
+  "name": "id1k29_g141",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "id1k29huq",
+   "id1k29hwq",
+   "id1k29hxq"
+  ],
+  "filter": "G141",
+  "sequence": "SPARS100",
+  "reads": 10,
+  "seconds": 802.9,
+  "target": "ANY",
+  "program": 14178,
+  "flat": "u4m1335mi_pfl.fits"
+ },
+ {
+  "name": "ibce11_dark",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "ibce11b9q",
+   "ibce11c6q",
+   "ibce11dkq"
+  ],
+  "filter": "BLANK",
+  "sequence": "SPARS50",
+  "reads": 16,
+  "seconds": 702.9,
+  "target": "DARK",
+  "program": 11927,
+  "flat": null
+ },
+ {
+  "name": "iev104_g102",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "iev104d1q",
+   "iev104d3q",
+   "iev104d5q"
+  ],
+  "filter": "G102",
+  "sequence": "SPARS50",
+  "reads": 15,
+  "seconds": 652.9,
+  "target": "RXJ1347.5-1145",
+  "program": 17228,
+  "flat": "u4m1335li_pfl.fits"
+ },
+ {
+  "name": "ic6c01_dark",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "ic6c01q2q",
+   "ic6c01q3q",
+   "ic6c01q5q"
+  ],
+  "filter": "BLANK",
+  "sequence": "STEP50",
+  "reads": 16,
+  "seconds": 499.2,
+  "target": "DARK",
+  "program": 13087,
+  "flat": null
+ },
+ {
+  "name": "iabz34_f098m",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "iabz34siq",
+   "iabz34soq",
+   "iabz34suq"
+  ],
+  "filter": "F098M",
+  "sequence": "SPARS50",
+  "reads": 11,
+  "seconds": 452.9,
+  "target": "ORBIT-POLE",
+  "program": 11447,
+  "flat": "4ac1921ji_pfl.fits"
+ },
+ {
+  "name": "iabz34_f139m",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "iabz34slq",
+   "iabz34srq",
+   "iabz34sxq"
+  ],
+  "filter": "F139M",
+  "sequence": "SPARS50",
+  "reads": 11,
+  "seconds": 452.9,
+  "target": "ORBIT-POLE",
+  "program": 11447,
+  "flat": "4ac1921qi_pfl.fits"
+ },
+ {
+  "name": "icrq02_dark",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "icrq02ktq",
+   "icrq02kvq",
+   "icrq02kzq"
+  ],
+  "filter": "BLANK",
+  "sequence": "SPARS25",
+  "reads": 16,
+  "seconds": 352.9,
+  "target": "DARK",
+  "program": 14015,
+  "flat": null
+ },
+ {
+  "name": "iabz34_f105w",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "iabz34rpq",
+   "iabz34ryq",
+   "iabz34s8q"
+  ],
+  "filter": "F105W",
+  "sequence": "SPARS25",
+  "reads": 16,
+  "seconds": 352.9,
+  "target": "ORBIT-POLE",
+  "program": 11447,
+  "flat": "4ac19225i_pfl.fits"
+ },
+ {
+  "name": "iabz34_f160w",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "iabz34rwq",
+   "iabz34s6q",
+   "iabz34sgq"
+  ],
+  "filter": "F160W",
+  "sequence": "SPARS25",
+  "reads": 16,
+  "seconds": 352.9,
+  "target": "ORBIT-POLE",
+  "program": 11447,
+  "flat": "4ac1921li_pfl.fits"
+ },
+ {
+  "name": "ie6404_f153m",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "ie6404puq",
+   "ie6404qrq",
+   "ie6404qzq"
+  ],
+  "filter": "F153M",
+  "sequence": "SPARS50",
+  "reads": 9,
+  "seconds": 352.9,
+  "target": "ANY",
+  "program": 15764,
+  "flat": "4ac1921ti_pfl.fits"
+ },
+ {
+  "name": "ibda01_f140w",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "ibda01q2q",
+   "ibda01q3q",
+   "ibda01q6q"
+  ],
+  "filter": "F140W",
+  "sequence": "SPARS50",
+  "reads": 8,
+  "seconds": 302.9,
+  "target": "NGC-7318B",
+  "program": 12006,
+  "flat": "4ac19224i_pfl.fits"
+ },
+ {
+  "name": "icv301_g141",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "icv301s2q",
+   "icv301s4q",
+   "icv301s6q"
+  ],
+  "filter": "G141",
+  "sequence": "SPARS25",
+  "reads": 13,
+  "seconds": 277.9,
+  "target": "PSO318-22",
+  "program": 14188,
+  "flat": "u4m1335mi_pfl.fits"
+ },
+ {
+  "name": "ifkt62_dark",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "ifkt62wcq",
+   "ifkt62weq",
+   "ifkt62wgq"
+  ],
+  "filter": "BLANK",
+  "sequence": "STEP25",
+  "reads": 16,
+  "seconds": 274.2,
+  "target": "DARK",
+  "program": 17956,
+  "flat": null
+ },
+ {
+  "name": "ibaq02_f160w",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "ibaq02ylq",
+   "ibaq02ymq",
+   "ibaq02yoq"
+  ],
+  "filter": "F160W",
+  "sequence": "SPARS50",
+  "reads": 7,
+  "seconds": 252.9,
+  "target": "NGC-1850",
+  "program": 11933,
+  "flat": "4ac1921li_pfl.fits"
+ },
+ {
+  "name": "ibaq01_f110w",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "ibaq01kgq",
+   "ibaq01kiq",
+   "ibaq01kkq"
+  ],
+  "filter": "F110W",
+  "sequence": "SPARS50",
+  "reads": 7,
+  "seconds": 252.9,
+  "target": "NGC-1850",
+  "program": 11933,
+  "flat": "4ac1921ri_pfl.fits"
+ },
+ {
+  "name": "ibm502_f160w",
+  "telescope": "hubble",
+  "asked": "first",
+  "exposures": [
+   "ibm502hkq",
+   "ibm502hrq",
+   "ibm502hxq"
+  ],
+  "filter": "F160W",
+  "sequence": "SPARS25",
+  "reads": 12,
+  "seconds": 252.9,
+  "target": "OMEGACEN",
+  "program": 12353,
+  "flat": "4ac1921li_pfl.fits",
+  "apart": "The field moves by 0.02 to 0.04 pixels between the exposures. It is full of bright stars."
+ },
+ {
+  "name": "ic5j01_dark",
+  "telescope": "hubble",
+  "asked": "second",
+  "exposures": [
+   "ic5j01k2q",
+   "ic5j01kcq",
+   "ic5j01keq"
+  ],
+  "filter": "BLANK",
+  "sequence": "SPARS50",
+  "reads": 16,
+  "seconds": 702.9,
+  "target": "DARK",
+  "program": 13086,
+  "flat": null
+ },
+ {
+  "name": "ibmfa4_dark",
+  "telescope": "hubble",
+  "asked": "second",
+  "exposures": [
+   "ibmfa4cgq",
+   "ibmfa4ciq",
+   "ibmfa4ckq"
+  ],
+  "filter": "BLANK",
+  "sequence": "SPARS25",
+  "reads": 16,
+  "seconds": 352.9,
+  "target": "DARK",
+  "program": 12351,
+  "flat": null
+ },
+ {
+  "name": "id1p22_dark",
+  "telescope": "hubble",
+  "asked": "second",
+  "exposures": [
+   "id1p22xeq",
+   "id1p22xfq",
+   "id1p22xhq"
+  ],
+  "filter": "BLANK",
+  "sequence": "SPARS50",
+  "reads": 9,
+  "seconds": 352.9,
+  "target": "DARK",
+  "program": 14380,
+  "flat": null
+ },
+ {
+  "name": "idvx01_dark",
+  "telescope": "hubble",
+  "asked": "second",
+  "exposures": [
+   "idvx01giq",
+   "idvx01gkq",
+   "idvx01gmq"
+  ],
+  "filter": "BLANK",
+  "sequence": "SPARS25",
+  "reads": 13,
+  "seconds": 277.9,
+  "target": "DARK",
+  "program": 15581,
+  "flat": null
+ },
+ {
+  "name": "ibaq03_f110w",
+  "telescope": "hubble",
+  "asked": "second",
+  "exposures": [
+   "ibaq03juq",
+   "ibaq03jvq",
+   "ibaq03jxq"
+  ],
+  "filter": "F110W",
+  "sequence": "SPARS50",
+  "reads": 7,
+  "seconds": 252.9,
+  "target": "NGC-3603",
+  "program": 11933,
+  "flat": "4ac1921ri_pfl.fits"
+ },
+ {
+  "name": "ibaq06_f160w",
+  "telescope": "hubble",
+  "asked": "second",
+  "exposures": [
+   "ibaq06u7q",
+   "ibaq06u8q",
+   "ibaq06uaq"
+  ],
+  "filter": "F160W",
+  "sequence": "SPARS50",
+  "reads": 7,
+  "seconds": 252.9,
+  "target": "NGC-1850",
+  "program": 11933,
+  "flat": "4ac1921li_pfl.fits"
+ },
+ {
+  "name": "ibaq04_f160w",
+  "telescope": "hubble",
+  "asked": "second",
+  "apart": "The field moves by five pixels between the exposures.",
+  "exposures": [
+   "ibaq04dyq",
+   "ibaq04e2q",
+   "ibaq04e3q"
+  ],
+  "filter": "F160W",
+  "sequence": "SPARS50",
+  "reads": 7,
+  "seconds": 252.9,
+  "target": "NGC-3603",
+  "program": 11933,
+  "flat": "4ac1921li_pfl.fits"
+ },
+ {
+  "name": "ibm515_f160w",
+  "telescope": "hubble",
+  "asked": "second",
+  "apart": "The field moves by 0.07 to 0.14 pixels between the exposures. It is full of bright stars.",
+  "exposures": [
+   "ibm515etq",
+   "ibm515f0q",
+   "ibm515f6q"
+  ],
+  "filter": "F160W",
+  "sequence": "SPARS25",
+  "reads": 12,
+  "seconds": 252.9,
+  "target": "OMEGACEN",
+  "program": 12353,
+  "flat": "4ac1921li_pfl.fits"
+ },
+ {
+  "name": "ibvi03_dark",
+  "telescope": "hubble",
+  "asked": "second",
+  "exposures": [
+   "ibvi03jhq",
+   "ibvi03jiq",
+   "ibvi03jjq"
+  ],
+  "filter": "BLANK",
+  "sequence": "STEP50",
+  "reads": 10,
+  "seconds": 199.2,
+  "target": "DARK",
+  "program": 12695,
+  "flat": null
+ }
+]

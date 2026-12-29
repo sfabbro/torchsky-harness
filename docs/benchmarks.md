@@ -8,7 +8,7 @@ torchsky is benchmarked for both **correctness** and **throughput** against upst
 
 The [PSF benchmark guide](psf-benchmarks.md) lists the science cases, comparison software, measured fixtures and commands for scoring coverage.
 
-The [guide to the defect finders](defect-benchmarks.md) compares the search for cosmic rays and trails with thirteen public tools on labelled public frames. [Jumps in ramps](ramp-benchmarks.md) does so for cosmic rays in the ramps of JWST, with the two methods of its pipeline.
+The [guide to the defect finders](defect-benchmarks.md) compares the search for cosmic rays and trails with thirteen public tools on labelled public frames. [Jumps in ramps](ramp-benchmarks.md) does so for cosmic rays in the ramps of JWST, Hubble and Roman, with the methods of their pipelines.
 
 ## Optimization evidence program
 

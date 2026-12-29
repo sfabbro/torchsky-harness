@@ -1,6 +1,7 @@
 [
  {
   "name": "jw01079004001_02101_00001_nis",
+  "apart": "The telescope still moved when the exposure began.",
   "filter": "CLEAR",
   "pupil": "F158M",
   "pattern": "NISRAPID",
@@ -79,6 +80,7 @@
  },
  {
   "name": "jw01335009001_03101_00003_mirimage",
+  "apart": "The detector drifts after a reset, and the integrations differ by more than their noise whatever is done.",
   "filter": "F1000W",
   "pupil": null,
   "pattern": "SLOWR1",
@@ -182,6 +184,7 @@
  },
  {
   "name": "jw01764021001_06101_00001_mirimage",
+  "apart": "The detector drifts after a reset, and the integrations differ by more than their noise whatever is done.",
   "filter": "F560W",
   "pupil": null,
   "pattern": "FASTR1",
@@ -207,6 +210,7 @@
  },
  {
   "name": "jw02302127001_02103_00002_mirimage",
+  "apart": "The detector drifts after a reset, and the integrations differ by more than their noise whatever is done.",
   "filter": "F1800W",
   "pupil": null,
   "pattern": "FASTR1",
@@ -310,6 +314,7 @@
  },
  {
   "name": "jw04586004001_04101_00001_mirimage",
+  "apart": "The detector drifts after a reset, and the integrations differ by more than their noise whatever is done.",
   "filter": "F560W",
   "pupil": null,
   "pattern": "SLOWR1",

@@ -1,10 +1,11 @@
-"""Compare torchsky's search for jumps in ramps with the methods of the pipeline of JWST.
+"""Compare torchsky's search for jumps in ramps with those of the pipelines of JWST, Hubble and Roman.
 
     pixi run ramps-bench --json-out benchmark_results/ramps.json
 
-Every exposure has three integrations or more of the same sky. The rate that a method gives one
-integration is judged by the others, see ``docs/ramp-benchmarks.md``. Every answer is kept in a
-file, so that a run can go on where it stopped, and ``--part 0/2`` and ``--part 1/2`` share the work.
+Every exposure of JWST and Hubble has three integrations or more of the same sky. The rate that a
+method gives one integration is judged by the others. The exposures of Roman are simulated, and
+their files say where the hits are. See ``docs/ramp-benchmarks.md``. Every answer is kept in a file,
+so that a run can go on where it stopped, and ``--part 0/2`` and ``--part 1/2`` share the work.
 """
 
 from __future__ import annotations
@@ -21,11 +22,12 @@ import numpy as np
 import torch
 
 from benchmarks import _ramp_data as data
-from benchmarks._ramp_tools import TOOLS, versions
+from benchmarks._ramp_tools import FOR, TOOLS, versions
 from torchsky_harness.subject import identify_subject, sha256
 
 # How far off a rate is, in standard deviations.
 LEVELS = (4, 5, 7, 10, 20)
+TRUE_LEVELS = (1, 3, 5)  # from the rate without the hits, which has the same noise
 CHUNK = 1 << 16
 
 
@@ -178,6 +180,52 @@ def judge(ramp: data.Ramp, answers: dict[str, torch.Tensor]) -> dict:
     )
 
 
+def judge_by_truth(ramp: data.Ramp, answers: dict[str, torch.Tensor]) -> dict:
+    """How far each method's rates are from those that all steps without a hit give.
+
+    Both have the same noise where a method keeps the same steps. So even one standard deviation
+    is far off.
+    """
+    assert ramp.hits is not None
+    many = torch.tensor([len(reads) > 1 for reads in ramp.reads])[:, None, None]
+    # a hit in the middle of an average is in the step before it and in the one after
+    clean = ~ramp.hits[:, 1:] & ~(ramp.hits & many)[:, :-1] & ramp.steps
+    terms = covariance(ramp.reads)
+    noise2 = ramp.read_noise.flatten() ** 2
+    out: dict[str, dict] = {}
+    whole = struck = 0
+    for k, groups in enumerate(ramp.groups):
+        d = (torch.diff(groups, dim=0) / terms[0][..., None]).flatten(1)
+        ok, light = clean[k].flatten(1), torch.zeros_like(noise2)
+        for _ in range(3):
+            light = fit(d, ok, noise2, light, terms)[0].clamp_min(0)
+        true, best = fit(d, ok, noise2, light, terms)
+        there = ok.any(0)
+        whole += int(there.sum())
+        struck += int((there & (ramp.steps[k].flatten(1) & ~ok).any(0)).sum())
+        for tool, keep in answers.items():
+            use = keep[k].flatten(1)
+            rate, variance = fit(d, use, noise2, light, terms)
+            has = there & use.any(0)
+            off = ((rate - true) / best.sqrt())[has]
+            zero = dict(above=0, below=0, variance=0.0, information=0.0, lost=0)
+            r = out.setdefault(tool, zero)
+            r["above"] += np.array([int((off > level).sum()) for level in TRUE_LEVELS])
+            r["below"] += np.array([int((off < -level).sum()) for level in TRUE_LEVELS])
+            r["variance"] += float((variance / best)[has].double().sum())
+            r["information"] += float((best / variance)[there].double().sum())
+            r["lost"] += int((there & ~has).sum())
+    for r in out.values():
+        r["pixels"] = {"sky": whole}
+        r["above"], r["below"] = (
+            {"sky": r[side].tolist()} for side in ("above", "below")
+        )
+        r["without_rate"] = r.pop("lost")
+        r["variance"] /= whole - r["without_rate"]
+        r["information"] /= whole
+    return dict(shape=list(ramp.groups.shape), struck=struck, tools=out)
+
+
 def ask(tool: str, ramp: data.Ramp, folder: Path) -> tuple[torch.Tensor, float]:
     """The steps that a tool keeps, from the file of an earlier run or from the tool."""
     path = folder / tool / f"{ramp.name}.npz"
@@ -200,65 +248,110 @@ def ask(tool: str, ramp: data.Ramp, folder: Path) -> tuple[torch.Tensor, float]:
     return torch.from_numpy(keep.astype(bool)), float(kept["seconds"])
 
 
-def table(results: dict) -> str:
-    """For each exposure and tool: rates that are 5 standard deviations off, and their price."""
-    out = [
-        "| exposure | tool | sky above 5 | below 5 | bright above 5 | below 5 | variance | no rate | s |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
-    ]
-    at = LEVELS.index(5)
-    for name, result in results.items():
+def _cells(results: list[dict], tool: str, levels: tuple[int, ...], kinds) -> list[str]:
+    """Rates of a million that are off, and their price. Over several exposures the mean."""
+    rows = []
+    for result in results:
+        r = result["tools"][tool]
         whole = np.prod(result["shape"][-2:]) * result["shape"][0]
-        for tool, r in result["tools"].items():
-            share = [
-                f"{1e6 * r[side][kind][at] / max(r['pixels'][kind], 1):.0f}"
-                for kind in ("sky", "bright")
-                for side in ("above", "below")
-            ]
-            cells = [name, tool, *share, f"{r['variance']:.3f}"]
-            cells += [f"{1e6 * r['without_rate'] / whole:.0f}", f"{r['seconds']:.1f}"]
-            out.append(f"| {' | '.join(cells)} |")
-    return "\n".join(out)
+        at = [result["levels"].index(level) for level in levels]
+        row = [
+            1e6 * r[side][kind][i] / max(r["pixels"][kind], 1)
+            for kind in kinds
+            for side in ("above", "below")
+            for i in at
+        ]
+        rows.append(
+            [*row, 1e6 * r["without_rate"] / whole, r["variance"], r["seconds"]]
+        )
+    *rates, variance, seconds = np.mean(rows, 0)
+    return [*(f"{r:.0f}" for r in rates), f"{variance:.3f}", f"{seconds:.1f}"]
+
+
+def table(results: dict[str, dict]) -> str:
+    """For each telescope: how each tool did on each exposure, and the means."""
+    out = []
+    for telescope in dict.fromkeys(r["telescope"] for r in results.values()):
+        some = {k: r for k, r in results.items() if r["telescope"] == telescope}
+        if telescope == "roman":
+            levels, kinds = TRUE_LEVELS, ("sky",)
+            head = [f"{side} {n}" for side in ("above", "below") for n in levels]
+        else:
+            levels, kinds = (5,), ("sky", "bright")
+            head = ["sky above 5", "below 5", "bright above 5", "below 5"]
+        head = ["exposure", "tool", *head, "no rate", "variance", "s"]
+        lines = [head, ["---", "---", *["---:"] * (len(head) - 2)]]
+        rows = {name: [result] for name, result in some.items()}
+        fair = [r for r in some.values() if not r["apart"]]
+        for asked in ("first", "second"):
+            part = [r for r in fair if r["asked"] == asked]
+            if len(part) > 1:
+                rows[f"mean of {len(part)}, asked {asked}"] = part
+        if len(fair) > 1:
+            rows[f"mean of {len(fair)}"] = fair
+        for name, group in rows.items():
+            tools = [t for t in TOOLS if all(t in r["tools"] for r in group)]
+            lines += [[name, t, *_cells(group, t, levels, kinds)] for t in tools]
+        out.append("\n".join(f"| {' | '.join(line)} |" for line in lines))
+    return "\n\n".join(out)
 
 
 def main(argv: list[str] | None = None) -> int:
     cache = Path.home() / ".cache" / "torchsky-harness" / "ramps"
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--telescopes", default="jwst,hubble,roman")
     parser.add_argument("--exposures", nargs="*", default=None)
-    parser.add_argument("--tools", default=",".join(TOOLS))
+    parser.add_argument("--tools", default=None, help="those of the pipelines and ours")
     parser.add_argument("--part", default="0/1")
     parser.add_argument(
         "--frames", type=Path, default=os.environ.get("TORCHSKY_RAMP_FRAMES", cache)
+    )
+    parser.add_argument(
+        "--discard",
+        action="store_true",
+        help="delete the raw files of an exposure once it is judged",
     )
     parser.add_argument("--out", type=Path, default=Path("benchmark_results/ramps"))
     parser.add_argument("--json-out", type=Path)
     args = parser.parse_args(argv)
     torch.set_num_threads(1)
     part, parts = map(int, args.part.split("/"))
-    results, failed = {}, []
-    for name in (args.exposures or list(data.manifest()))[part::parts]:
+    entries = data.manifest(tuple(args.telescopes.split(",")))
+    frames, results, failed, asked = Path(args.frames), {}, [], set()
+    for name in (args.exposures or list(entries))[part::parts]:
+        entry = data.manifest()[name]
+        telescope = entry.get("telescope", "jwst")
+        tools = args.tools.split(",") if args.tools else FOR[telescope]
         try:
-            files = data.stage(name, Path(args.frames))
-            ramp = data.load(name, Path(args.frames))
+            files = data.stage(name, frames)
+            ramp = data.load(name, frames)
             answers, seconds = {}, {}
-            for tool in args.tools.split(","):
+            for tool in tools:
                 answers[tool], seconds[tool] = ask(tool, ramp, args.out)
-            result = judge(ramp, answers)
+            true = telescope == "roman"
+            result = (judge_by_truth if true else judge)(ramp, answers)
         except (OSError, ImportError, RuntimeError, ValueError) as error:
             failed.append(name)
             print(f"{name}: {type(error).__name__}: {error}", file=sys.stderr)
             continue
+        asked |= set(tools)
         for tool, value in seconds.items():
             result["tools"][tool]["seconds"] = value
+        result["levels"] = list(TRUE_LEVELS if true else LEVELS)
+        result["telescope"] = telescope
+        result["asked"] = entry.get("asked", "in development")
+        result["apart"] = entry.get("apart", "")
         result["files"] = {path.name: sha256(path) for path in files}
         results[name] = result
         print(table({name: result}).split("\n", 2)[2], flush=True)
+        if args.discard:
+            for path in data.raw_files(name, frames):
+                path.unlink()
     if args.json_out:
         report = dict(
             subject=identify_subject(),
             machine=platform.machine(),
-            versions={tool: versions(tool) for tool in args.tools.split(",")},
-            levels=LEVELS,
+            versions={tool: versions(tool) for tool in sorted(asked)},
             missing=failed,
             exposures=results,
         )
