@@ -1,0 +1,10402 @@
+{
+ "subject": {
+  "install_record": null,
+  "distribution": "torchsky",
+  "version": "0.7.0",
+  "import_path": "/home/user/work/ramps/ts6/torchsky/__init__.py",
+  "package_content_sha256": "ab337df46f90103adbe51238e451f438efd13a1b32469543a656b95e6998cff1",
+  "direct_url": {
+   "url": "file:///home/user/torchsky",
+   "dir_info": {}
+  },
+  "source": {
+   "kind": "source_tree",
+   "url": "file:///home/user/torchsky",
+   "revision": "f5edafba70ff938d2024e195685eb3a6a077a58b",
+   "dirty": true,
+   "tracked_diff_sha256": "cbdbcec2b502e2fca05fec8c1cf688d19b9ca7b2059688bfc6875234b5efb054"
+  },
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+ },
+ "machine": "x86_64",
+ "versions": {
+  "nothing": {
+   "torchsky": "0.7.0",
+   "torch": "2.14.0+cpu"
+  },
+  "torchsky": {
+   "torchsky": "0.7.0",
+   "torch": "2.14.0+cpu"
+  },
+  "stcal-twopoint": {
+   "stcal": "1.22.1",
+   "torch": "2.14.0+cpu"
+  },
+  "stcal-likelihood": {
+   "stcal": "1.22.1",
+   "torch": "2.14.0+cpu"
+  },
+  "calwf3": {
+   "torch": "2.14.0+cpu"
+  },
+  "stcal-cas22": {
+   "stcal": "1.22.1",
+   "torch": "2.14.0+cpu"
+  }
+ },
+ "missing": [],
+ "exposures": {
+  "jw01079004001_02101_00001_nis": {
+   "shape": [
+    3,
+    5,
+    512,
+    2048
+   ],
+   "unsteady": 8066,
+   "bright": 0.007717132568359375,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3060690,
+      "bright": 12402
+     },
+     "above": {
+      "sky": [
+       24355,
+       18471,
+       12538,
+       8604,
+       4874
+      ],
+      "bright": [
+       2335,
+       1789,
+       995,
+       359,
+       13
+      ]
+     },
+     "below": {
+      "sky": [
+       10904,
+       6635,
+       2781,
+       743,
+       1
+      ],
+      "bright": [
+       2607,
+       2044,
+       1253,
+       551,
+       1
+      ]
+     },
+     "variance": 1.00023353099823,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.003160767999361269
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3060690,
+      "bright": 12402
+     },
+     "above": {
+      "sky": [
+       13955,
+       8936,
+       4151,
+       1452,
+       27
+      ],
+      "bright": [
+       2309,
+       1757,
+       964,
+       319,
+       2
+      ]
+     },
+     "below": {
+      "sky": [
+       11046,
+       6727,
+       2837,
+       769,
+       5
+      ],
+      "bright": [
+       2627,
+       2063,
+       1273,
+       579,
+       7
+      ]
+     },
+     "variance": 1.0056943893432617,
+     "without_rate": 2,
+     "steps_left_out": 0.0027559995651245117,
+     "seconds": 12.515901300000223
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3060690,
+      "bright": 12402
+     },
+     "above": {
+      "sky": [
+       12719,
+       7684,
+       3016,
+       612,
+       0
+      ],
+      "bright": [
+       1921,
+       1313,
+       493,
+       41,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       10015,
+       5926,
+       2332,
+       529,
+       0
+      ],
+      "bright": [
+       1872,
+       1295,
+       528,
+       69,
+       0
+      ]
+     },
+     "variance": 1.0249605178833008,
+     "without_rate": 24381,
+     "steps_left_out": 0.01671600341796875,
+     "seconds": 8.554553898999075
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3060690,
+      "bright": 12402
+     },
+     "above": {
+      "sky": [
+       13674,
+       8544,
+       3739,
+       1199,
+       18
+      ],
+      "bright": [
+       2228,
+       1662,
+       847,
+       222,
+       2
+      ]
+     },
+     "below": {
+      "sky": [
+       10763,
+       6531,
+       2754,
+       752,
+       4
+      ],
+      "bright": [
+       2576,
+       1992,
+       1168,
+       497,
+       5
+      ]
+     },
+     "variance": 1.0665621757507324,
+     "without_rate": 6670,
+     "steps_left_out": 0.03531813621520996,
+     "seconds": 13.269685219000166
+    }
+   },
+   "files": {
+    "jw01079004001_02101_00001_nis_uncal.fits": "4da5b54891c54237eca58fc2820defb5bcc3d3d8ee7092fd7f4977955933678d",
+    "jwst_niriss_superbias_0183.fits": "ac962839bd474fd341f115db6bbcb39aea3eaea98227f6b0b7d504882f44ff2d",
+    "jwst_niriss_linearity_0016.fits": "651a2a4d847a2051c79894a4d1e8cbac27295d1e2d8ae6001b060346ddc71fd9",
+    "jwst_niriss_saturation_0014.fits": "37c1eb2651ebe6c3c179c65c83bfe49ccc38786b6ae3fb0d4d1f3ebe1cfec29c",
+    "jwst_niriss_readnoise_0005.fits": "d1e80ef9a9a26d22e60a3a885cb8da4295635ebe2f898a2ac0ab24e9e28913e3",
+    "jwst_niriss_gain_0006.fits": "9e84f65727e77635569401424a55c0ff80c758be83353ae17601fae653cfb9b8",
+    "jwst_niriss_mask_0016.fits": "188c8874e0f37beae2cab40cbdf918834e11f94df560d0d576d4271e4f4b61bf"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": "The telescope still moved when the exposure began."
+  },
+  "jw01159002001_02104_00001_nrcalong": {
+   "shape": [
+    3,
+    4,
+    512,
+    2048
+   ],
+   "unsteady": 149,
+   "bright": 0.0042629241943359375,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3111578,
+      "bright": 13168
+     },
+     "above": {
+      "sky": [
+       10514,
+       9598,
+       8566,
+       7646,
+       6132
+      ],
+      "bright": [
+       35,
+       29,
+       28,
+       25,
+       19
+      ]
+     },
+     "below": {
+      "sky": [
+       241,
+       77,
+       19,
+       7,
+       3
+      ],
+      "bright": [
+       13,
+       6,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0001801252365112,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0019508570003381465
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3111578,
+      "bright": 13168
+     },
+     "above": {
+      "sky": [
+       314,
+       103,
+       16,
+       1,
+       1
+      ],
+      "bright": [
+       9,
+       3,
+       1,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       290,
+       94,
+       19,
+       2,
+       0
+      ],
+      "bright": [
+       16,
+       7,
+       1,
+       0,
+       0
+      ]
+     },
+     "variance": 1.012843370437622,
+     "without_rate": 0,
+     "steps_left_out": 0.0018884539604187012,
+     "seconds": 6.906483384999774
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3111578,
+      "bright": 13168
+     },
+     "above": {
+      "sky": [
+       235,
+       52,
+       6,
+       0,
+       0
+      ],
+      "bright": [
+       3,
+       1,
+       1,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       226,
+       58,
+       7,
+       0,
+       0
+      ],
+      "bright": [
+       14,
+       6,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0320117473602295,
+     "without_rate": 747,
+     "steps_left_out": 0.005160391330718994,
+     "seconds": 7.456199666999964
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3111578,
+      "bright": 13168
+     },
+     "above": {
+      "sky": [
+       1303,
+       636,
+       192,
+       31,
+       5
+      ],
+      "bright": [
+       11,
+       2,
+       1,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       365,
+       103,
+       23,
+       1,
+       0
+      ],
+      "bright": [
+       16,
+       6,
+       1,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0413838624954224,
+     "without_rate": 725,
+     "steps_left_out": 0.008351266384124756,
+     "seconds": 8.235941363000165
+    }
+   },
+   "files": {
+    "jw01159002001_02104_00001_nrcalong_uncal.fits": "160cf34aba7afa7af40ee0088a420c9849ba5e1e07aea7c67093f8316a659648",
+    "jwst_nircam_superbias_0022.fits": "6b2264ddca0dba57040841be0952330d6bd1adaa9d52285d97253b945b36de4f",
+    "jwst_nircam_linearity_0052.fits": "3a55e85c0b837b34b96e7c1bc4f46f06faf0e244a53c796ffce5aaabbbbb9d9a",
+    "jwst_nircam_saturation_0097.fits": "72ca0696874af47a630a3f56c946517883cb0729cef69361980d6b5445109e72",
+    "jwst_nircam_readnoise_0042.fits": "d2b1f17e6b976f7e3f25442db5619e79aee8c2d53bb6f589acf39a3bd3e802b5",
+    "jwst_nircam_gain_0097.fits": "a6e7d0927e3c6a8b64bf9c3812e0abe5e2d821dce06fd80e699e4a3e6cbe6dac",
+    "jwst_nircam_mask_0052.fits": "d9785f429e4f3245b42b8a14bb236ce85d7b827474e87f1a2272e16e15c2e1d7"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": ""
+  },
+  "jw01334003001_04201_00004_nis": {
+   "shape": [
+    3,
+    10,
+    512,
+    2048
+   ],
+   "unsteady": 1774,
+   "bright": 0.0008392333984375,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3104943,
+      "bright": 2589
+     },
+     "above": {
+      "sky": [
+       109559,
+       100789,
+       89568,
+       79266,
+       61494
+      ],
+      "bright": [
+       89,
+       81,
+       71,
+       60,
+       43
+      ]
+     },
+     "below": {
+      "sky": [
+       618,
+       114,
+       69,
+       47,
+       18
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.000421404838562,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0056272780002473155
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3104943,
+      "bright": 2589
+     },
+     "above": {
+      "sky": [
+       782,
+       142,
+       23,
+       3,
+       0
+      ],
+      "bright": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       755,
+       193,
+       67,
+       21,
+       0
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0299921035766602,
+     "without_rate": 10,
+     "steps_left_out": 0.013557791709899902,
+     "seconds": 26.110581126999932
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3104943,
+      "bright": 2589
+     },
+     "above": {
+      "sky": [
+       2230,
+       705,
+       87,
+       2,
+       0
+      ],
+      "bright": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       599,
+       124,
+       43,
+       9,
+       0
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.043099284172058,
+     "without_rate": 191,
+     "steps_left_out": 0.018610239028930664,
+     "seconds": 21.517053743998986
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3104943,
+      "bright": 2589
+     },
+     "above": {
+      "sky": [
+       2034,
+       502,
+       92,
+       40,
+       34
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       738,
+       162,
+       47,
+       11,
+       0
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2264326810836792,
+     "without_rate": 150,
+     "steps_left_out": 0.08782589435577393,
+     "seconds": 47.542170626998995
+    }
+   },
+   "files": {
+    "jw01334003001_04201_00004_nis_uncal.fits": "a42688ab2202a4d184955b223d545fc2d9ccaf92f252a7899ccde60d73ceb3e3",
+    "jwst_niriss_superbias_0183.fits": "ac962839bd474fd341f115db6bbcb39aea3eaea98227f6b0b7d504882f44ff2d",
+    "jwst_niriss_linearity_0017.fits": "c719e058dc17f3c7e7c9b06b4dd8904d2b46167ceed964939ce8925325923ede",
+    "jwst_niriss_saturation_0015.fits": "3ee30ccc9742e9a896961f86ee773db9196a9bc5c2f6566d62510d0d855def4b",
+    "jwst_niriss_readnoise_0005.fits": "d1e80ef9a9a26d22e60a3a885cb8da4295635ebe2f898a2ac0ab24e9e28913e3",
+    "jwst_niriss_gain_0006.fits": "9e84f65727e77635569401424a55c0ff80c758be83353ae17601fae653cfb9b8",
+    "jwst_niriss_mask_0017.fits": "7b7733dae8c8180a52c9c3cb0b8f813ab7662b69e0e9172d177cec87b8407053"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": ""
+  },
+  "jw01335009001_03101_00003_mirimage": {
+   "shape": [
+    3,
+    38,
+    512,
+    1032
+   ],
+   "unsteady": 3304,
+   "bright": 0.0,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 1528914,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       83776,
+       68953,
+       47794,
+       30471,
+       14892
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       58733,
+       44530,
+       23068,
+       6030,
+       340
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.1261305809020996,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.030654715999844484
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 1528914,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       27084,
+       19353,
+       9592,
+       3292,
+       93
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       48032,
+       33160,
+       14235,
+       2851,
+       116
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2174077033996582,
+     "without_rate": 8,
+     "steps_left_out": 0.020746707916259766,
+     "seconds": 76.37881543399999
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 1528914,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       24403,
+       17087,
+       8111,
+       2557,
+       67
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       46378,
+       32787,
+       14326,
+       2632,
+       15
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2570867538452148,
+     "without_rate": 1293,
+     "steps_left_out": 0.016081154346466064,
+     "seconds": 15.508489408999594
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 1528914,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       30293,
+       21989,
+       11044,
+       3362,
+       57
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       34756,
+       22509,
+       9508,
+       2717,
+       116
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2433207035064697,
+     "without_rate": 0,
+     "steps_left_out": 0.017085671424865723,
+     "seconds": 40.35949860599976
+    }
+   },
+   "files": {
+    "jw01335009001_03101_00003_mirimage_uncal.fits": "fe89f456f78cd758f22a2eead10d227c0300288b36b7bd65408fb825a8ec9c1f",
+    "jwst_miri_linearity_0032.fits": "ef9d329fc56aa76b7723fa3ea42e7a411be919c6e3f5125cd188fe1db364c9bd",
+    "jwst_miri_saturation_0034.fits": "5780f26eb605106a4acb5cf86756895fe0d6a7273ae028a05a90f8c29b0c6199",
+    "jwst_miri_readnoise_0059.fits": "b40bf0db1c58a87d1f58ed02e4fb8b86a7969767d0e95766cfc544c29b00be7c",
+    "jwst_miri_gain_0040.fits": "dc5d248331910d50dfc2bd5ba28ea5537da92d3e9d659970366ec66cfdddb0ba",
+    "jwst_miri_mask_0036.fits": "ce42fc468f155a4fb3ae114c0a6881be3973fb438a2e29a7959950d012c72235"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": "The detector drifts after a reset, and the integrations differ by more than their noise whatever is done."
+  },
+  "jw01446003001_02201_00001_nis": {
+   "shape": [
+    3,
+    4,
+    512,
+    2048
+   ],
+   "unsteady": 858,
+   "bright": 0.02196025848388672,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3042244,
+      "bright": 66757
+     },
+     "above": {
+      "sky": [
+       9540,
+       8271,
+       7164,
+       6184,
+       4524
+      ],
+      "bright": [
+       172,
+       153,
+       128,
+       102,
+       66
+      ]
+     },
+     "below": {
+      "sky": [
+       385,
+       41,
+       16,
+       7,
+       3
+      ],
+      "bright": [
+       7,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0003970861434937,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.002037386999290902
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3042244,
+      "bright": 66757
+     },
+     "above": {
+      "sky": [
+       570,
+       66,
+       14,
+       5,
+       1
+      ],
+      "bright": [
+       9,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       375,
+       40,
+       11,
+       4,
+       1
+      ],
+      "bright": [
+       6,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.011783242225647,
+     "without_rate": 0,
+     "steps_left_out": 0.002121269702911377,
+     "seconds": 7.23950938400003
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3042244,
+      "bright": 66757
+     },
+     "above": {
+      "sky": [
+       512,
+       62,
+       7,
+       0,
+       0
+      ],
+      "bright": [
+       5,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       364,
+       31,
+       5,
+       0,
+       0
+      ],
+      "bright": [
+       4,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.4319401979446411,
+     "without_rate": 2412,
+     "steps_left_out": 0.08461689949035645,
+     "seconds": 10.496466433000023
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3042244,
+      "bright": 66757
+     },
+     "above": {
+      "sky": [
+       1650,
+       742,
+       281,
+       83,
+       13
+      ],
+      "bright": [
+       21,
+       8,
+       1,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       399,
+       38,
+       8,
+       3,
+       0
+      ],
+      "bright": [
+       7,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.233062982559204,
+     "without_rate": 381,
+     "steps_left_out": 0.04626941680908203,
+     "seconds": 11.775505964000331
+    }
+   },
+   "files": {
+    "jw01446003001_02201_00001_nis_uncal.fits": "14fcb8ac9834e99cdc1f1012d6570a43e8abf7fb1988c84b5fc8d04306f451a2",
+    "jwst_niriss_superbias_0183.fits": "ac962839bd474fd341f115db6bbcb39aea3eaea98227f6b0b7d504882f44ff2d",
+    "jwst_niriss_linearity_0017.fits": "c719e058dc17f3c7e7c9b06b4dd8904d2b46167ceed964939ce8925325923ede",
+    "jwst_niriss_saturation_0015.fits": "3ee30ccc9742e9a896961f86ee773db9196a9bc5c2f6566d62510d0d855def4b",
+    "jwst_niriss_readnoise_0005.fits": "d1e80ef9a9a26d22e60a3a885cb8da4295635ebe2f898a2ac0ab24e9e28913e3",
+    "jwst_niriss_gain_0006.fits": "9e84f65727e77635569401424a55c0ff80c758be83353ae17601fae653cfb9b8",
+    "jwst_niriss_mask_0016.fits": "188c8874e0f37beae2cab40cbdf918834e11f94df560d0d576d4271e4f4b61bf"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": ""
+  },
+  "jw01464003001_02101_00006_nrca1": {
+   "shape": [
+    5,
+    10,
+    512,
+    2048
+   ],
+   "unsteady": 220,
+   "bright": 0.018648147583007812,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 5103916,
+      "bright": 97465
+     },
+     "above": {
+      "sky": [
+       65917,
+       60636,
+       53861,
+       47544,
+       36949
+      ],
+      "bright": [
+       987,
+       900,
+       807,
+       720,
+       563
+      ]
+     },
+     "below": {
+      "sky": [
+       467,
+       210,
+       123,
+       81,
+       39
+      ],
+      "bright": [
+       24,
+       5,
+       3,
+       2,
+       1
+      ]
+     },
+     "variance": 1.001200556755066,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.022774750999815296
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 5103916,
+      "bright": 97465
+     },
+     "above": {
+      "sky": [
+       498,
+       124,
+       18,
+       1,
+       0
+      ],
+      "bright": [
+       23,
+       6,
+       2,
+       2,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       363,
+       108,
+       24,
+       5,
+       0
+      ],
+      "bright": [
+       24,
+       5,
+       2,
+       1,
+       0
+      ]
+     },
+     "variance": 1.0435552597045898,
+     "without_rate": 0,
+     "steps_left_out": 0.00306624174118042,
+     "seconds": 37.08136795600012
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 5103916,
+      "bright": 97465
+     },
+     "above": {
+      "sky": [
+       896,
+       437,
+       146,
+       15,
+       0
+      ],
+      "bright": [
+       21,
+       7,
+       2,
+       1,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       362,
+       111,
+       27,
+       4,
+       0
+      ],
+      "bright": [
+       21,
+       3,
+       2,
+       1,
+       0
+      ]
+     },
+     "variance": 1.0610653162002563,
+     "without_rate": 3089,
+     "steps_left_out": 0.004880845546722412,
+     "seconds": 26.804023413000323
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 5103916,
+      "bright": 97465
+     },
+     "above": {
+      "sky": [
+       5559,
+       2807,
+       660,
+       35,
+       0
+      ],
+      "bright": [
+       60,
+       17,
+       3,
+       2,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       405,
+       96,
+       19,
+       3,
+       0
+      ],
+      "bright": [
+       23,
+       4,
+       2,
+       1,
+       0
+      ]
+     },
+     "variance": 1.0339093208312988,
+     "without_rate": 3068,
+     "steps_left_out": 0.002755880355834961,
+     "seconds": 20.5409052720006
+    }
+   },
+   "files": {
+    "jw01464003001_02101_00006_nrca1_uncal.fits": "96f44272a38070358ac426073c3910f4781a7dcabae054bcbd357d2cc17b6ed1",
+    "jwst_nircam_superbias_0237.fits": "9006cd7d3430f44022c0c990e4f2b92761b8840c14b178a49c718f4070847dfb",
+    "jwst_nircam_linearity_0056.fits": "cbf60d39fa99825db0c9d0ace04ece02ef2a4bcbd1e60c0d5933b7d78fc9faff",
+    "jwst_nircam_saturation_0101.fits": "d7fd42c0af728ef9421f37da8b05a48f1a5116ef978f499ce6fae231302cec1c",
+    "jwst_nircam_readnoise_0287.fits": "1097d7d44ab2646baf0429d55d2d9936e96057cd982ecd8e520f7a16886efb27",
+    "jwst_nircam_gain_0092.fits": "73cbd705a69ada509dfb5a0fba03c4ba6dc5b6e912ebdbbe3d8c27f4e499f18d",
+    "jwst_nircam_mask_0062.fits": "14bf642ccbd222c85b19a7f0bdcfd484e1e0fa21a0e454c06c814cbdbf6283d7"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": ""
+  },
+  "jw01465001001_02101_00001_nrcalong": {
+   "shape": [
+    3,
+    4,
+    512,
+    2048
+   ],
+   "unsteady": 113,
+   "bright": 0.0018014907836914062,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3113706,
+      "bright": 5543
+     },
+     "above": {
+      "sky": [
+       20424,
+       18937,
+       16910,
+       15096,
+       12016
+      ],
+      "bright": [
+       36,
+       32,
+       29,
+       27,
+       21
+      ]
+     },
+     "below": {
+      "sky": [
+       145,
+       52,
+       26,
+       16,
+       4
+      ],
+      "bright": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "variance": 1.0002562999725342,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0024450830005662283
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3113706,
+      "bright": 5543
+     },
+     "above": {
+      "sky": [
+       175,
+       50,
+       13,
+       1,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       139,
+       44,
+       9,
+       2,
+       0
+      ],
+      "bright": [
+       1,
+       1,
+       1,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0253053903579712,
+     "without_rate": 0,
+     "steps_left_out": 0.0036914944648742676,
+     "seconds": 5.340911388999757
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3113706,
+      "bright": 5543
+     },
+     "above": {
+      "sky": [
+       113,
+       22,
+       0,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       110,
+       24,
+       1,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0455797910690308,
+     "without_rate": 1420,
+     "steps_left_out": 0.006951689720153809,
+     "seconds": 10.65476466600012
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3113706,
+      "bright": 5543
+     },
+     "above": {
+      "sky": [
+       2003,
+       1047,
+       281,
+       46,
+       16
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       166,
+       39,
+       7,
+       0,
+       0
+      ],
+      "bright": [
+       2,
+       1,
+       1,
+       0,
+       0
+      ]
+     },
+     "variance": 1.021472692489624,
+     "without_rate": 1418,
+     "steps_left_out": 0.003478527069091797,
+     "seconds": 11.048851215999093
+    }
+   },
+   "files": {
+    "jw01465001001_02101_00001_nrcalong_uncal.fits": "0608ff028af208f754b2ee917fb819da127e148167ca826d15325cca6ad54c3c",
+    "jwst_nircam_superbias_0152.fits": "d48b4f397ac892e6468c45dac581eae1fedcc4cefa6386e69738558746574709",
+    "jwst_nircam_linearity_0052.fits": "3a55e85c0b837b34b96e7c1bc4f46f06faf0e244a53c796ffce5aaabbbbb9d9a",
+    "jwst_nircam_saturation_0097.fits": "72ca0696874af47a630a3f56c946517883cb0729cef69361980d6b5445109e72",
+    "jwst_nircam_readnoise_0184.fits": "c44d00730ae698d18fe1a9ee7277c7ee3e3261271ba353182219760a5717118f",
+    "jwst_nircam_gain_0097.fits": "a6e7d0927e3c6a8b64bf9c3812e0abe5e2d821dce06fd80e699e4a3e6cbe6dac",
+    "jwst_nircam_mask_0063.fits": "5e453d448e45df1d9f4f8a8b52da85b3ea6b34903e0ac636eae601e016413aaa"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": ""
+  },
+  "jw01764021001_06101_00001_mirimage": {
+   "shape": [
+    4,
+    55,
+    512,
+    1032
+   ],
+   "unsteady": 175,
+   "bright": 0.00034633901668712497,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2080188,
+      "bright": 684
+     },
+     "above": {
+      "sky": [
+       40652,
+       34698,
+       28822,
+       24536,
+       19012
+      ],
+      "bright": [
+       110,
+       83,
+       55,
+       30,
+       2
+      ]
+     },
+     "below": {
+      "sky": [
+       7336,
+       5035,
+       3069,
+       1736,
+       525
+      ],
+      "bright": [
+       45,
+       31,
+       15,
+       11,
+       4
+      ]
+     },
+     "variance": 1.1426479816436768,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.049851020999994944
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2080188,
+      "bright": 684
+     },
+     "above": {
+      "sky": [
+       5309,
+       2890,
+       1450,
+       780,
+       270
+      ],
+      "bright": [
+       100,
+       73,
+       45,
+       14,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       5312,
+       3161,
+       1595,
+       715,
+       146
+      ],
+      "bright": [
+       48,
+       31,
+       17,
+       13,
+       5
+      ]
+     },
+     "variance": 1.1590361595153809,
+     "without_rate": 0,
+     "steps_left_out": 0.0016849040985107422,
+     "seconds": 118.01043099900016
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 2080188,
+      "bright": 684
+     },
+     "above": {
+      "sky": [
+       6155,
+       3316,
+       1597,
+       835,
+       287
+      ],
+      "bright": [
+       105,
+       78,
+       48,
+       24,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       5928,
+       3869,
+       2092,
+       974,
+       148
+      ],
+      "bright": [
+       43,
+       31,
+       14,
+       11,
+       4
+      ]
+     },
+     "variance": 1.3107588291168213,
+     "without_rate": 194,
+     "steps_left_out": 0.0033299922943115234,
+     "seconds": 35.421462692000205
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2080188,
+      "bright": 684
+     },
+     "above": {
+      "sky": [
+       5691,
+       2851,
+       1373,
+       757,
+       276
+      ],
+      "bright": [
+       75,
+       53,
+       30,
+       13,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       5629,
+       3381,
+       1701,
+       731,
+       143
+      ],
+      "bright": [
+       72,
+       55,
+       18,
+       10,
+       2
+      ]
+     },
+     "variance": 1.1613285541534424,
+     "without_rate": 0,
+     "steps_left_out": 0.0037245750427246094,
+     "seconds": 48.760150638001505
+    }
+   },
+   "files": {
+    "jw01764021001_06101_00001_mirimage_uncal.fits": "2ba88d3949c9a90116419baf659b600ce87eab667c03373c8c7ed11646884a3d",
+    "jwst_miri_linearity_0032.fits": "ef9d329fc56aa76b7723fa3ea42e7a411be919c6e3f5125cd188fe1db364c9bd",
+    "jwst_miri_saturation_0034.fits": "5780f26eb605106a4acb5cf86756895fe0d6a7273ae028a05a90f8c29b0c6199",
+    "jwst_miri_readnoise_0093.fits": "5f699f694351e13e4d113f014b1f8c791fa2465baf838afff014d32f3f0ac70e",
+    "jwst_miri_gain_0039.fits": "171feb49f74c200788260bd378875bc3d311cf41dfea9612f1455570facb8e0a",
+    "jwst_miri_mask_0036.fits": "ce42fc468f155a4fb3ae114c0a6881be3973fb438a2e29a7959950d012c72235"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": "The detector drifts after a reset, and the integrations differ by more than their noise whatever is done."
+  },
+  "jw02302127001_02103_00002_mirimage": {
+   "shape": [
+    3,
+    22,
+    512,
+    1032
+   ],
+   "unsteady": 57,
+   "bright": 0.0,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 1561043,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       8336,
+       6676,
+       5575,
+       4653,
+       2524
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1200,
+       497,
+       265,
+       144,
+       65
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.265986680984497,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.015702665999924648
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 1561043,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       1731,
+       532,
+       128,
+       51,
+       18
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1090,
+       395,
+       150,
+       43,
+       6
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2742512226104736,
+     "without_rate": 8,
+     "steps_left_out": 0.002876102924346924,
+     "seconds": 27.890594785999838
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 1561043,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       1543,
+       374,
+       102,
+       48,
+       13
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       942,
+       307,
+       114,
+       32,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2796627283096313,
+     "without_rate": 171,
+     "steps_left_out": 0.0024827122688293457,
+     "seconds": 2.982363201001135
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 1561043,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       1493,
+       379,
+       112,
+       55,
+       17
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1099,
+       384,
+       138,
+       44,
+       6
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2715349197387695,
+     "without_rate": 0,
+     "steps_left_out": 0.0019642114639282227,
+     "seconds": 10.372404035999352
+    }
+   },
+   "files": {
+    "jw02302127001_02103_00002_mirimage_uncal.fits": "2d348c245bd25f7888974f41adf6ec3efa6348b21187667eb4ee5ffb750ba723",
+    "jwst_miri_linearity_0041.fits": "8325a7fd1718a386f9a6c80a17dc5408f66f8813a308b9e30114c1f6e3ccb55c",
+    "jwst_miri_saturation_0034.fits": "5780f26eb605106a4acb5cf86756895fe0d6a7273ae028a05a90f8c29b0c6199",
+    "jwst_miri_readnoise_0093.fits": "5f699f694351e13e4d113f014b1f8c791fa2465baf838afff014d32f3f0ac70e",
+    "jwst_miri_gain_0046.fits": "1ed29453c9eb28e1c5d528796962fe186a6be142cdd484d4d203f76766b76026",
+    "jwst_miri_mask_0036.fits": "ce42fc468f155a4fb3ae114c0a6881be3973fb438a2e29a7959950d012c72235"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": "The detector drifts after a reset, and the integrations differ by more than their noise whatever is done."
+  },
+  "jw04471001001_18101_00002_nis": {
+   "shape": [
+    3,
+    5,
+    512,
+    2048
+   ],
+   "unsteady": 4466,
+   "bright": 0.07700061798095703,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2869998,
+      "bright": 229908
+     },
+     "above": {
+      "sky": [
+       7086,
+       6437,
+       5691,
+       4973,
+       3743
+      ],
+      "bright": [
+       431,
+       364,
+       318,
+       270,
+       189
+      ]
+     },
+     "below": {
+      "sky": [
+       80,
+       14,
+       7,
+       6,
+       2
+      ],
+      "bright": [
+       24,
+       5,
+       2,
+       1,
+       0
+      ]
+     },
+     "variance": 1.0017800331115723,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0025949900009436533
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2869998,
+      "bright": 229908
+     },
+     "above": {
+      "sky": [
+       97,
+       9,
+       2,
+       0,
+       0
+      ],
+      "bright": [
+       39,
+       6,
+       5,
+       3,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       90,
+       16,
+       4,
+       2,
+       0
+      ],
+      "bright": [
+       24,
+       4,
+       2,
+       1,
+       0
+      ]
+     },
+     "variance": 1.007474660873413,
+     "without_rate": 2,
+     "steps_left_out": 0.0014513134956359863,
+     "seconds": 10.610471017999771
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 2869998,
+      "bright": 229908
+     },
+     "above": {
+      "sky": [
+       392,
+       184,
+       45,
+       0,
+       0
+      ],
+      "bright": [
+       38,
+       4,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       70,
+       8,
+       1,
+       1,
+       0
+      ],
+      "bright": [
+       36,
+       4,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0178627967834473,
+     "without_rate": 3391,
+     "steps_left_out": 0.005923211574554443,
+     "seconds": 8.607515570998657
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2869998,
+      "bright": 229908
+     },
+     "above": {
+      "sky": [
+       769,
+       391,
+       148,
+       35,
+       1
+      ],
+      "bright": [
+       106,
+       18,
+       8,
+       3,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       93,
+       17,
+       3,
+       1,
+       0
+      ],
+      "bright": [
+       56,
+       6,
+       2,
+       1,
+       0
+      ]
+     },
+     "variance": 1.2817195653915405,
+     "without_rate": 1229,
+     "steps_left_out": 0.07917666435241699,
+     "seconds": 22.15268294499947
+    }
+   },
+   "files": {
+    "jw04471001001_18101_00002_nis_uncal.fits": "4495cb6a0b6bbf37485334b2a72db80c26e831f511d71510d4da1b5cc79a4d90",
+    "jwst_niriss_superbias_0237.fits": "372543502a1de759f5b508eef5a57e777d7729004d1298fb63e2c40533b0445c",
+    "jwst_niriss_linearity_0017.fits": "c719e058dc17f3c7e7c9b06b4dd8904d2b46167ceed964939ce8925325923ede",
+    "jwst_niriss_saturation_0015.fits": "3ee30ccc9742e9a896961f86ee773db9196a9bc5c2f6566d62510d0d855def4b",
+    "jwst_niriss_readnoise_0005.fits": "d1e80ef9a9a26d22e60a3a885cb8da4295635ebe2f898a2ac0ab24e9e28913e3",
+    "jwst_niriss_gain_0006.fits": "9e84f65727e77635569401424a55c0ff80c758be83353ae17601fae653cfb9b8",
+    "jwst_niriss_mask_0038.fits": "485965c4145a316ec38cd080beefae75c272923de0a8ad83adb0afc30fdf467f"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": ""
+  },
+  "jw04519003001_02101_00002_nrcblong": {
+   "shape": [
+    3,
+    5,
+    512,
+    2048
+   ],
+   "unsteady": 478,
+   "bright": 0.006786346435546875,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3069488,
+      "bright": 20556
+     },
+     "above": {
+      "sky": [
+       14439,
+       13258,
+       11847,
+       10539,
+       8326
+      ],
+      "bright": [
+       81,
+       73,
+       68,
+       62,
+       50
+      ]
+     },
+     "below": {
+      "sky": [
+       176,
+       43,
+       10,
+       4,
+       3
+      ],
+      "bright": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0000641345977783,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0026733510003396077
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3069488,
+      "bright": 20556
+     },
+     "above": {
+      "sky": [
+       275,
+       49,
+       7,
+       2,
+       1
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       189,
+       51,
+       10,
+       4,
+       1
+      ],
+      "bright": [
+       2,
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0120280981063843,
+     "without_rate": 1,
+     "steps_left_out": 0.002748548984527588,
+     "seconds": 8.66244547000042
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3069488,
+      "bright": 20556
+     },
+     "above": {
+      "sky": [
+       206,
+       34,
+       1,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       202,
+       47,
+       8,
+       1,
+       0
+      ],
+      "bright": [
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0287293195724487,
+     "without_rate": 2105,
+     "steps_left_out": 0.007448792457580566,
+     "seconds": 20.558572891999574
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3069488,
+      "bright": 20556
+     },
+     "above": {
+      "sky": [
+       2384,
+       1697,
+       1217,
+       993,
+       767
+      ],
+      "bright": [
+       20,
+       15,
+       12,
+       9,
+       7
+      ]
+     },
+     "below": {
+      "sky": [
+       211,
+       43,
+       8,
+       3,
+       1
+      ],
+      "bright": [
+       4,
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0126341581344604,
+     "without_rate": 2219,
+     "steps_left_out": 0.003467738628387451,
+     "seconds": 20.22151457899963
+    }
+   },
+   "files": {
+    "jw04519003001_02101_00002_nrcblong_uncal.fits": "11587487fd138cdf00b860f39cd646a9bdce1ad244091d9a7e26fdae64429a54",
+    "jwst_nircam_superbias_0284.fits": "09344b992fa776d8572b6c41b49a30c00e11b5308807d4b34a59ea6443a49403",
+    "jwst_nircam_linearity_0049.fits": "f53cc8ef31956452435ec394ada47a1b658434aa37ff7784579b5a13aca8f8f5",
+    "jwst_nircam_saturation_0115.fits": "f0cd4618151f7959b66e5e3b365bc8a639417bb646657fedf049df0de1d267da",
+    "jwst_nircam_readnoise_0320.fits": "b8b6815d1b73ac518672084b0bb6aaceb543af2e80bbb3520dd9d475c8f1ae58",
+    "jwst_nircam_gain_0089.fits": "e0b537be98336049b63f40720420e33723533426a672aebb0503c06b0afa996a",
+    "jwst_nircam_mask_0087.fits": "aa452f5ffa0aa3d079bcd65769d9f098d317e9e51e3408fa778329dd7b23eceb"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": ""
+  },
+  "jw04552001001_05201_00003_nrcblong": {
+   "shape": [
+    5,
+    8,
+    512,
+    2048
+   ],
+   "unsteady": 13840,
+   "bright": 0.004689216613769531,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 4944673,
+      "bright": 24330
+     },
+     "above": {
+      "sky": [
+       249412,
+       231438,
+       207607,
+       184977,
+       145353
+      ],
+      "bright": [
+       954,
+       873,
+       768,
+       664,
+       515
+      ]
+     },
+     "below": {
+      "sky": [
+       344,
+       184,
+       126,
+       79,
+       30
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.000877857208252,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.017672227000730345
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 4944673,
+      "bright": 24330
+     },
+     "above": {
+      "sky": [
+       463,
+       103,
+       21,
+       5,
+       0
+      ],
+      "bright": [
+       2,
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       582,
+       268,
+       121,
+       50,
+       0
+      ],
+      "bright": [
+       5,
+       3,
+       1,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0306017398834229,
+     "without_rate": 33,
+     "steps_left_out": 0.021119117736816406,
+     "seconds": 30.880628500000057
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 4944673,
+      "bright": 24330
+     },
+     "above": {
+      "sky": [
+       302,
+       35,
+       0,
+       0,
+       0
+      ],
+      "bright": [
+       2,
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       437,
+       123,
+       24,
+       2,
+       0
+      ],
+      "bright": [
+       3,
+       2,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0518027544021606,
+     "without_rate": 10357,
+     "steps_left_out": 0.03668224811553955,
+     "seconds": 122.7413063389995
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 4944673,
+      "bright": 24330
+     },
+     "above": {
+      "sky": [
+       1676,
+       429,
+       155,
+       128,
+       101
+      ],
+      "bright": [
+       5,
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       489,
+       189,
+       72,
+       25,
+       0
+      ],
+      "bright": [
+       3,
+       2,
+       1,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0301707983016968,
+     "without_rate": 10300,
+     "steps_left_out": 0.02208554744720459,
+     "seconds": 117.00569288899896
+    }
+   },
+   "files": {
+    "jw04552001001_05201_00003_nrcblong_uncal.fits": "2211d86f952f6282b81502d7bad191fd915993033feab26ca71f1b80eb33ebc1",
+    "jwst_nircam_superbias_0354.fits": "13e5ccd30b42ed73652772c32c5785a91ceb6afeccfd62fcc1e7107d0fb67729",
+    "jwst_nircam_linearity_0049.fits": "f53cc8ef31956452435ec394ada47a1b658434aa37ff7784579b5a13aca8f8f5",
+    "jwst_nircam_saturation_0115.fits": "f0cd4618151f7959b66e5e3b365bc8a639417bb646657fedf049df0de1d267da",
+    "jwst_nircam_readnoise_0320.fits": "b8b6815d1b73ac518672084b0bb6aaceb543af2e80bbb3520dd9d475c8f1ae58",
+    "jwst_nircam_gain_0089.fits": "e0b537be98336049b63f40720420e33723533426a672aebb0503c06b0afa996a",
+    "jwst_nircam_mask_0097.fits": "ad6cbddbc3ee4856908a2b68b0fa6b9cbbf6649381faeac18bcfe397ca01b36e"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": ""
+  },
+  "jw04586004001_04101_00001_mirimage": {
+   "shape": [
+    4,
+    11,
+    512,
+    1032
+   ],
+   "unsteady": 722,
+   "bright": 0.0012793726054951549,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2075851,
+      "bright": 1769
+     },
+     "above": {
+      "sky": [
+       38601,
+       28694,
+       21466,
+       17867,
+       13699
+      ],
+      "bright": [
+       202,
+       143,
+       71,
+       27,
+       7
+      ]
+     },
+     "below": {
+      "sky": [
+       27470,
+       15195,
+       5081,
+       1481,
+       372
+      ],
+      "bright": [
+       69,
+       30,
+       8,
+       1,
+       1
+      ]
+     },
+     "variance": 2.2816758155822754,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0038580870004807366
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2075851,
+      "bright": 1769
+     },
+     "above": {
+      "sky": [
+       10587,
+       3521,
+       430,
+       66,
+       0
+      ],
+      "bright": [
+       163,
+       106,
+       35,
+       6,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       24854,
+       12995,
+       3843,
+       688,
+       5
+      ],
+      "bright": [
+       75,
+       41,
+       10,
+       0,
+       0
+      ]
+     },
+     "variance": 2.345203161239624,
+     "without_rate": 0,
+     "steps_left_out": 0.007315337657928467,
+     "seconds": 17.710663548999946
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 2075851,
+      "bright": 1769
+     },
+     "above": {
+      "sky": [
+       10533,
+       3393,
+       327,
+       19,
+       0
+      ],
+      "bright": [
+       75,
+       24,
+       3,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       24190,
+       12614,
+       3614,
+       625,
+       1
+      ],
+      "bright": [
+       42,
+       12,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 2.3583827018737793,
+     "without_rate": 931,
+     "steps_left_out": 0.007672548294067383,
+     "seconds": 5.672353220999867
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2075851,
+      "bright": 1769
+     },
+     "above": {
+      "sky": [
+       12016,
+       4181,
+       604,
+       95,
+       5
+      ],
+      "bright": [
+       146,
+       101,
+       40,
+       11,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       25554,
+       13377,
+       3766,
+       671,
+       3
+      ],
+      "bright": [
+       86,
+       43,
+       6,
+       0,
+       0
+      ]
+     },
+     "variance": 2.3225488662719727,
+     "without_rate": 0,
+     "steps_left_out": 0.004941046237945557,
+     "seconds": 8.39188019500034
+    }
+   },
+   "files": {
+    "jw04586004001_04101_00001_mirimage_uncal.fits": "87bf8d2a294b3fdba03765703f0dd2c04cc27371b4b39978e1402ba4af0132e6",
+    "jwst_miri_linearity_0032.fits": "ef9d329fc56aa76b7723fa3ea42e7a411be919c6e3f5125cd188fe1db364c9bd",
+    "jwst_miri_saturation_0034.fits": "5780f26eb605106a4acb5cf86756895fe0d6a7273ae028a05a90f8c29b0c6199",
+    "jwst_miri_readnoise_0059.fits": "b40bf0db1c58a87d1f58ed02e4fb8b86a7969767d0e95766cfc544c29b00be7c",
+    "jwst_miri_gain_0039.fits": "171feb49f74c200788260bd378875bc3d311cf41dfea9612f1455570facb8e0a",
+    "jwst_miri_mask_0036.fits": "ce42fc468f155a4fb3ae114c0a6881be3973fb438a2e29a7959950d012c72235"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": "The detector drifts after a reset, and the integrations differ by more than their noise whatever is done."
+  },
+  "jw05409001001_05201_00003_nrcb3": {
+   "shape": [
+    4,
+    8,
+    512,
+    2048
+   ],
+   "unsteady": 670,
+   "bright": 9.632110595703125e-05,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 4132833,
+      "bright": 404
+     },
+     "above": {
+      "sky": [
+       42474,
+       39464,
+       35325,
+       31269,
+       23829
+      ],
+      "bright": [
+       4,
+       4,
+       3,
+       3,
+       2
+      ]
+     },
+     "below": {
+      "sky": [
+       99,
+       50,
+       33,
+       20,
+       10
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.000138282775879,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.014281461999416933
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 4132833,
+      "bright": 404
+     },
+     "above": {
+      "sky": [
+       100,
+       20,
+       1,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       54,
+       13,
+       1,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0111902952194214,
+     "without_rate": 0,
+     "steps_left_out": 0.004037380218505859,
+     "seconds": 22.136414759000218
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 4132833,
+      "bright": 404
+     },
+     "above": {
+      "sky": [
+       107,
+       11,
+       0,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       69,
+       21,
+       4,
+       1,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0232689380645752,
+     "without_rate": 1997,
+     "steps_left_out": 0.009783446788787842,
+     "seconds": 43.69274297099946
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 4132833,
+      "bright": 404
+     },
+     "above": {
+      "sky": [
+       706,
+       180,
+       22,
+       3,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       60,
+       12,
+       0,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0094902515411377,
+     "without_rate": 1997,
+     "steps_left_out": 0.004229366779327393,
+     "seconds": 34.307786094999756
+    }
+   },
+   "files": {
+    "jw05409001001_05201_00003_nrcb3_uncal.fits": "65e73443c87fbe1a02dc449af3959cd272794b77536db40f3195e126ed75245a",
+    "jwst_nircam_superbias_0303.fits": "374c09129bdf4165110ee02ad0b8e9a57e909a6aac769d1f01cb3a542bd5ab8c",
+    "jwst_nircam_linearity_0054.fits": "e21ec1577441b7c581903dcc6b3630c9f02d1085b280245076b5271b73ff69c0",
+    "jwst_nircam_saturation_0109.fits": "482450645843d340fee62c50bdc5aa3b028a9b313900361f444b265ffacd5db3",
+    "jwst_nircam_readnoise_0323.fits": "a2f9ea1bbc96dcba3e415f07afd022e2ddc76b96d79929b75780e6200b91a4ce",
+    "jwst_nircam_gain_0094.fits": "6fdf5a66751d5eab49d771c6e5be7ff63b9e759cdcb9422f65c53f26dfcdffc0",
+    "jwst_nircam_mask_0080.fits": "76dd33de6443f13ad2597b4c19120a763094bec752597a9b7bd3ef6b5ef8d928"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": ""
+  },
+  "jw06434382001_02201_00013_nrcb1": {
+   "shape": [
+    3,
+    6,
+    512,
+    2048
+   ],
+   "unsteady": 2566,
+   "bright": 0.0002117156982421875,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3091187,
+      "bright": 666
+     },
+     "above": {
+      "sky": [
+       118416,
+       109059,
+       97419,
+       86776,
+       68728
+      ],
+      "bright": [
+       20,
+       19,
+       18,
+       14,
+       11
+      ]
+     },
+     "below": {
+      "sky": [
+       528,
+       259,
+       168,
+       115,
+       55
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0001627206802368,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.003601184000217472
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3091187,
+      "bright": 666
+     },
+     "above": {
+      "sky": [
+       614,
+       109,
+       11,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       385,
+       104,
+       18,
+       4,
+       1
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0621355772018433,
+     "without_rate": 35,
+     "steps_left_out": 0.0210263729095459,
+     "seconds": 12.058098986999994
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3091187,
+      "bright": 666
+     },
+     "above": {
+      "sky": [
+       338,
+       46,
+       6,
+       0,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       423,
+       108,
+       21,
+       6,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.1413332223892212,
+     "without_rate": 2461,
+     "steps_left_out": 0.04489123821258545,
+     "seconds": 42.76250990900007
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3091187,
+      "bright": 666
+     },
+     "above": {
+      "sky": [
+       4794,
+       2029,
+       633,
+       246,
+       121
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       469,
+       94,
+       12,
+       3,
+       1
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0788594484329224,
+     "without_rate": 2465,
+     "steps_left_out": 0.027026891708374023,
+     "seconds": 34.54823407599906
+    }
+   },
+   "files": {
+    "jw06434382001_02201_00013_nrcb1_uncal.fits": "9d973f4feed285720aa7a1e75b7b915672c8fad286eb913dca29521c8c2ae2c6",
+    "jwst_nircam_superbias_0317.fits": "01578f6a3112deacb998e82922e1fa56b8112c60efcd624d78824c8c35f5dea1",
+    "jwst_nircam_linearity_0057.fits": "4ff7bb26e3e35d18bdff3526397793f1d40da2902d6de97c50495b069f232a56",
+    "jwst_nircam_saturation_0106.fits": "460ce4e8acded2e5bea0aa9c964b731b56f2e2f8e12c2bca3a9a1f98bf51ddac",
+    "jwst_nircam_readnoise_0315.fits": "d43627533dab114fe4feacaddaa7145674a9d9f665f85f831a5f0ca4320c6def",
+    "jwst_nircam_gain_0090.fits": "dc2dc2e05ac42a0199df1baa81d9cec7c20687813ddcb9bb0830f5a117c7d78d",
+    "jwst_nircam_mask_0096.fits": "9f00847d679bd75d56f88379ea47d3133188deff78c772035907cd2c609c4f1b"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": ""
+  },
+  "jw06584005001_03101_00001_nrcb4": {
+   "shape": [
+    3,
+    5,
+    512,
+    2048
+   ],
+   "unsteady": 8,
+   "bright": 0.00037384033203125,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3083593,
+      "bright": 1176
+     },
+     "above": {
+      "sky": [
+       9442,
+       8648,
+       7736,
+       6866,
+       5464
+      ],
+      "bright": [
+       15,
+       11,
+       10,
+       8,
+       7
+      ]
+     },
+     "below": {
+      "sky": [
+       150,
+       45,
+       13,
+       8,
+       5
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0000231266021729,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0025973649990191916
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3083593,
+      "bright": 1176
+     },
+     "above": {
+      "sky": [
+       245,
+       66,
+       10,
+       3,
+       0
+      ],
+      "bright": [
+       5,
+       3,
+       2,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       141,
+       33,
+       4,
+       2,
+       0
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0132182836532593,
+     "without_rate": 0,
+     "steps_left_out": 0.0017037391662597656,
+     "seconds": 8.470011655000235
+    },
+    "stcal-twopoint": {
+     "pixels": {
+      "sky": 3083593,
+      "bright": 1176
+     },
+     "above": {
+      "sky": [
+       249,
+       68,
+       11,
+       3,
+       0
+      ],
+      "bright": [
+       5,
+       2,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       134,
+       24,
+       2,
+       1,
+       0
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.041556477546692,
+     "without_rate": 1914,
+     "steps_left_out": 0.00814586877822876,
+     "seconds": 28.14209130100062
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3083593,
+      "bright": 1176
+     },
+     "above": {
+      "sky": [
+       2587,
+       1958,
+       1483,
+       1189,
+       899
+      ],
+      "bright": [
+       8,
+       5,
+       1,
+       1,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       151,
+       42,
+       13,
+       8,
+       5
+      ],
+      "bright": [
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0718058347702026,
+     "without_rate": 2040,
+     "steps_left_out": 0.01160198450088501,
+     "seconds": 33.039910952000355
+    }
+   },
+   "files": {
+    "jw06584005001_03101_00001_nrcb4_uncal.fits": "02513afbb1afd2f1afe83abb9ff170248c8d6d4a3edda4b8ae98a568ec673672",
+    "jwst_nircam_superbias_0358.fits": "b6f9c1d74438f51999b1c6c80a4c661da8f44a2ceac23ae5a5621cbdfa1f5f97",
+    "jwst_nircam_linearity_0050.fits": "45b9c572ac2f29608fee8f81eccd26d7d01d7cdd2e8d71d089aaadc52b9fecbd",
+    "jwst_nircam_saturation_0112.fits": "cd0850cf2698a73b9fc9ac30f3b7676fbe912eacecab9f7fb5f9b8ed82a1539b",
+    "jwst_nircam_readnoise_0324.fits": "31390f041a036b3164a5d5815ff9c550d94b6d5369a91d49ef3459f82076767f",
+    "jwst_nircam_gain_0095.fits": "ab2483be677912060026fd1e36f8686f948dcb89c0589acae88a100ca9a13f20",
+    "jwst_nircam_mask_0099.fits": "7461230ca72a3dd5af18c44c1878f42dfc40202d57c1f1efdce90b84fe891b7b"
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "jwst",
+   "asked": "in development",
+   "apart": ""
+  },
+  "idnck2_g102": {
+   "shape": [
+    3,
+    12,
+    1014,
+    1014
+   ],
+   "unsteady": 18009,
+   "bright": 0.00028691027546301484,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2970455,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       204590,
+       173332,
+       135085,
+       92629,
+       35088
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       39418,
+       18884,
+       5503,
+       1112,
+       9
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.1349289417266846,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.019637249999505002
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2970455,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       24209,
+       7543,
+       1038,
+       83,
+       9
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       23469,
+       9354,
+       2249,
+       525,
+       9
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.383201241493225,
+     "without_rate": 0,
+     "steps_left_out": 0.019230008125305176,
+     "seconds": 36.17427851299999
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 2970455,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       43995,
+       20617,
+       6938,
+       2166,
+       476
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       25831,
+       10207,
+       2289,
+       528,
+       9
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.313255786895752,
+     "without_rate": 0,
+     "steps_left_out": 0.009981334209442139,
+     "seconds": 22.981552325000052
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2970455,
+      "bright": 0
+     },
+     "above": {
+      "sky": [
+       33070,
+       12355,
+       2551,
+       384,
+       38
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       24363,
+       9516,
+       2179,
+       520,
+       5
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.190098762512207,
+     "without_rate": 0,
+     "steps_left_out": 0.013348042964935303,
+     "seconds": 16.804607281000017
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "The telescope lost its guide star in one of the exposures, and the whole field moves.",
+   "files": {
+    "idnck2owq_ima.fits": "388ba6047e23ce76a2ce6b97362273ada78706161eba18bfc1b645c594be2327",
+    "idnck2p6q_ima.fits": "3c49be65470ebcce4eb4d9b3e966493466bf3923ed1a9dd084a795ccccbf0b0b",
+    "idnck2pcq_ima.fits": "700da25406654108672bbb3b4ad16a85a103d6631a53051bc3007e7f63c3e837",
+    "u4m1335li_pfl.fits": "f736bc718dd01f55882d49ada950de454e837e49eaa9c2ed41751d0bcad993af"
+   }
+  },
+  "idncm2_g141": {
+   "shape": [
+    3,
+    11,
+    1014,
+    1014
+   ],
+   "unsteady": 73,
+   "bright": 0.0026852856390178204,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3016706,
+      "bright": 7728
+     },
+     "above": {
+      "sky": [
+       23894,
+       21585,
+       18486,
+       15335,
+       9477
+      ],
+      "bright": [
+       291,
+       140,
+       44,
+       33,
+       17
+      ]
+     },
+     "below": {
+      "sky": [
+       312,
+       93,
+       45,
+       22,
+       6
+      ],
+      "bright": [
+       200,
+       87,
+       5,
+       0,
+       0
+      ]
+     },
+     "variance": 1.208720088005066,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.01614746599989303
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3016706,
+      "bright": 7728
+     },
+     "above": {
+      "sky": [
+       269,
+       54,
+       16,
+       3,
+       1
+      ],
+      "bright": [
+       236,
+       92,
+       1,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       291,
+       89,
+       32,
+       6,
+       1
+      ],
+      "bright": [
+       201,
+       89,
+       5,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2165378332138062,
+     "without_rate": 0,
+     "steps_left_out": 0.0022068023681640625,
+     "seconds": 31.92744500000026
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 3016706,
+      "bright": 7728
+     },
+     "above": {
+      "sky": [
+       1124,
+       318,
+       73,
+       47,
+       21
+      ],
+      "bright": [
+       236,
+       92,
+       4,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       306,
+       89,
+       33,
+       8,
+       2
+      ],
+      "bright": [
+       202,
+       80,
+       3,
+       0,
+       0
+      ]
+     },
+     "variance": 1.212050199508667,
+     "without_rate": 0,
+     "steps_left_out": 0.0009648799896240234,
+     "seconds": 20.551226638000003
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3016706,
+      "bright": 7728
+     },
+     "above": {
+      "sky": [
+       482,
+       77,
+       19,
+       2,
+       1
+      ],
+      "bright": [
+       236,
+       91,
+       1,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       314,
+       78,
+       28,
+       6,
+       1
+      ],
+      "bright": [
+       202,
+       89,
+       5,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2128145694732666,
+     "without_rate": 0,
+     "steps_left_out": 0.0012016892433166504,
+     "seconds": 15.21705022599997
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "idncm2cuq_ima.fits": "5c6e5b297dc39cd845f015a4a2601c533f6a3035e529e9401bbc35af88d684ad",
+    "idncm2d3q_ima.fits": "30f4d50149091424450bc518edcfefbf037e7583759b013a03b44cb75b1cbb8f",
+    "idncm2d8q_ima.fits": "d04aa6bb8e05d3a2f6d1fdb6ffb8fda04d029599c5bebad4751b6e2091cd34e8",
+    "u4m1335mi_pfl.fits": "c1a997e166ba0a2ee5b3a217d69c9e8f16babe982caa2e830e039f3d455babe7"
+   }
+  },
+  "id1k29_g141": {
+   "shape": [
+    3,
+    10,
+    1014,
+    1014
+   ],
+   "unsteady": 91,
+   "bright": 0.0034273620694875717,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3019027,
+      "bright": 9852
+     },
+     "above": {
+      "sky": [
+       22044,
+       19870,
+       17106,
+       14351,
+       9295
+      ],
+      "bright": [
+       941,
+       682,
+       303,
+       58,
+       18
+      ]
+     },
+     "below": {
+      "sky": [
+       354,
+       94,
+       32,
+       16,
+       2
+      ],
+      "bright": [
+       795,
+       568,
+       256,
+       50,
+       0
+      ]
+     },
+     "variance": 1.3577643632888794,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.005357211999580613
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3019027,
+      "bright": 9852
+     },
+     "above": {
+      "sky": [
+       352,
+       83,
+       21,
+       2,
+       0
+      ],
+      "bright": [
+       886,
+       643,
+       269,
+       31,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       360,
+       104,
+       32,
+       10,
+       0
+      ],
+      "bright": [
+       796,
+       570,
+       257,
+       50,
+       0
+      ]
+     },
+     "variance": 1.366688847541809,
+     "without_rate": 0,
+     "steps_left_out": 0.0020882487297058105,
+     "seconds": 25.0881538069998
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 3019027,
+      "bright": 9852
+     },
+     "above": {
+      "sky": [
+       1345,
+       418,
+       85,
+       49,
+       27
+      ],
+      "bright": [
+       868,
+       606,
+       209,
+       7,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       372,
+       102,
+       31,
+       12,
+       2
+      ],
+      "bright": [
+       798,
+       584,
+       254,
+       48,
+       0
+      ]
+     },
+     "variance": 1.3617277145385742,
+     "without_rate": 0,
+     "steps_left_out": 0.000972747802734375,
+     "seconds": 13.334382226999992
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3019027,
+      "bright": 9852
+     },
+     "above": {
+      "sky": [
+       675,
+       142,
+       24,
+       2,
+       0
+      ],
+      "bright": [
+       892,
+       644,
+       269,
+       31,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       372,
+       101,
+       25,
+       9,
+       0
+      ],
+      "bright": [
+       797,
+       569,
+       257,
+       50,
+       0
+      ]
+     },
+     "variance": 1.3621786832809448,
+     "without_rate": 0,
+     "steps_left_out": 0.0010445713996887207,
+     "seconds": 13.156378606999965
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "id1k29huq_ima.fits": "68e6c2071c3bb882cd9b6412d0e3bd665078c9dea87a430b8590bb80fd125cf4",
+    "id1k29hwq_ima.fits": "f49834f770920dd4d0587cdc5d377a98c5b1ed5ffbcddde8f415f4a83f4da336",
+    "id1k29hxq_ima.fits": "2988313931d52d4c8f65af93d620d8e9f4c9443e807cfbd0d85de0dc1f023c6e",
+    "u4m1335mi_pfl.fits": "c1a997e166ba0a2ee5b3a217d69c9e8f16babe982caa2e830e039f3d455babe7"
+   }
+  },
+  "ibce11_dark": {
+   "shape": [
+    3,
+    16,
+    1014,
+    1014
+   ],
+   "unsteady": 77,
+   "bright": 0.007092033047229052,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3005504,
+      "bright": 19917
+     },
+     "above": {
+      "sky": [
+       29726,
+       25154,
+       21399,
+       18426,
+       13514
+      ],
+      "bright": [
+       186,
+       138,
+       113,
+       91,
+       59
+      ]
+     },
+     "below": {
+      "sky": [
+       2359,
+       450,
+       154,
+       68,
+       19
+      ],
+      "bright": [
+       34,
+       22,
+       6,
+       2,
+       0
+      ]
+     },
+     "variance": 1.8629143238067627,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.019285020999632252
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3005504,
+      "bright": 19917
+     },
+     "above": {
+      "sky": [
+       2729,
+       532,
+       99,
+       20,
+       0
+      ],
+      "bright": [
+       48,
+       20,
+       8,
+       3,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       2213,
+       344,
+       59,
+       15,
+       2
+      ],
+      "bright": [
+       36,
+       23,
+       8,
+       3,
+       0
+      ]
+     },
+     "variance": 1.8891146183013916,
+     "without_rate": 0,
+     "steps_left_out": 0.001240372657775879,
+     "seconds": 49.04684840900063
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 3005504,
+      "bright": 19917
+     },
+     "above": {
+      "sky": [
+       7891,
+       3714,
+       1203,
+       236,
+       36
+      ],
+      "bright": [
+       65,
+       24,
+       9,
+       4,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       2349,
+       400,
+       82,
+       24,
+       4
+      ],
+      "bright": [
+       35,
+       22,
+       7,
+       3,
+       0
+      ]
+     },
+     "variance": 1.8756171464920044,
+     "without_rate": 0,
+     "steps_left_out": 0.0006088018417358398,
+     "seconds": 32.53113433200008
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3005504,
+      "bright": 19917
+     },
+     "above": {
+      "sky": [
+       5140,
+       1603,
+       230,
+       23,
+       0
+      ],
+      "bright": [
+       55,
+       21,
+       9,
+       3,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       2458,
+       356,
+       50,
+       12,
+       3
+      ],
+      "bright": [
+       36,
+       22,
+       8,
+       3,
+       0
+      ]
+     },
+     "variance": 1.8771425485610962,
+     "without_rate": 0,
+     "steps_left_out": 0.0006833672523498535,
+     "seconds": 11.795202872999994
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "ibce11b9q_ima.fits": "b23e7f1942e5da4c5b9ee63d0f3d39060813536a3848d32cf98919c2ac03433e",
+    "ibce11c6q_ima.fits": "b1d80ac97d0f60ae7c2749e98bfdbcab45f0e77c5968b5e751f147b2bfbdfca3",
+    "ibce11dkq_ima.fits": "f4ac39d34c445037d130faffbda0254b405b3ffe859d1ee1962196c02bc3d58b"
+   }
+  },
+  "iev104_g102": {
+   "shape": [
+    3,
+    15,
+    1014,
+    1014
+   ],
+   "unsteady": 80,
+   "bright": 0.005426981020718813,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3005882,
+      "bright": 15073
+     },
+     "above": {
+      "sky": [
+       13993,
+       12466,
+       10763,
+       9056,
+       5883
+      ],
+      "bright": [
+       445,
+       216,
+       71,
+       19,
+       6
+      ]
+     },
+     "below": {
+      "sky": [
+       455,
+       122,
+       38,
+       17,
+       6
+      ],
+      "bright": [
+       357,
+       165,
+       22,
+       2,
+       0
+      ]
+     },
+     "variance": 1.2012685537338257,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.022731243000635004
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3005882,
+      "bright": 15073
+     },
+     "above": {
+      "sky": [
+       447,
+       138,
+       41,
+       6,
+       0
+      ],
+      "bright": [
+       406,
+       183,
+       44,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       463,
+       113,
+       24,
+       5,
+       1
+      ],
+      "bright": [
+       355,
+       166,
+       22,
+       2,
+       0
+      ]
+     },
+     "variance": 1.2057905197143555,
+     "without_rate": 0,
+     "steps_left_out": 0.0009019970893859863,
+     "seconds": 48.48262928800068
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 3005882,
+      "bright": 15073
+     },
+     "above": {
+      "sky": [
+       1084,
+       350,
+       118,
+       58,
+       8
+      ],
+      "bright": [
+       402,
+       190,
+       45,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       464,
+       114,
+       27,
+       8,
+       2
+      ],
+      "bright": [
+       354,
+       162,
+       21,
+       2,
+       0
+      ]
+     },
+     "variance": 1.2032923698425293,
+     "without_rate": 0,
+     "steps_left_out": 0.00041610002517700195,
+     "seconds": 40.00583407600004
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3005882,
+      "bright": 15073
+     },
+     "above": {
+      "sky": [
+       595,
+       176,
+       71,
+       27,
+       0
+      ],
+      "bright": [
+       404,
+       176,
+       43,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       473,
+       111,
+       24,
+       6,
+       1
+      ],
+      "bright": [
+       357,
+       165,
+       19,
+       1,
+       0
+      ]
+     },
+     "variance": 1.203708291053772,
+     "without_rate": 0,
+     "steps_left_out": 0.0004723668098449707,
+     "seconds": 12.54034341199997
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "iev104d1q_ima.fits": "78bf795d480853d97564a1be0f394bebf48e9f141c60d2e5cc95d326543384bc",
+    "iev104d3q_ima.fits": "b34d736623d85909c4e86585f0ef993508d4217671881f571e93a411a9419234",
+    "iev104d5q_ima.fits": "3390091dec31a51a94d7669c223c69c765e7cf5f4c858436755bf36eb3c20214",
+    "u4m1335li_pfl.fits": "f736bc718dd01f55882d49ada950de454e837e49eaa9c2ed41751d0bcad993af"
+   }
+  },
+  "ic6c01_dark": {
+   "shape": [
+    3,
+    16,
+    1014,
+    1014
+   ],
+   "unsteady": 67,
+   "bright": 0.014500153250992298,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2992843,
+      "bright": 42575
+     },
+     "above": {
+      "sky": [
+       16085,
+       11861,
+       10173,
+       8813,
+       6606
+      ],
+      "bright": [
+       666,
+       332,
+       150,
+       112,
+       80
+      ]
+     },
+     "below": {
+      "sky": [
+       3208,
+       271,
+       56,
+       33,
+       10
+      ],
+      "bright": [
+       281,
+       54,
+       6,
+       1,
+       0
+      ]
+     },
+     "variance": 1.0449060201644897,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.029243044999930135
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2992843,
+      "bright": 42575
+     },
+     "above": {
+      "sky": [
+       3482,
+       312,
+       29,
+       7,
+       0
+      ],
+      "bright": [
+       497,
+       179,
+       19,
+       5,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       3189,
+       269,
+       35,
+       15,
+       5
+      ],
+      "bright": [
+       279,
+       57,
+       7,
+       2,
+       1
+      ]
+     },
+     "variance": 1.0634595155715942,
+     "without_rate": 0,
+     "steps_left_out": 0.0005881786346435547,
+     "seconds": 53.78673391299981
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 2992843,
+      "bright": 42575
+     },
+     "above": {
+      "sky": [
+       6303,
+       2122,
+       787,
+       191,
+       7
+      ],
+      "bright": [
+       525,
+       195,
+       27,
+       7,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       3288,
+       277,
+       38,
+       15,
+       5
+      ],
+      "bright": [
+       285,
+       56,
+       7,
+       2,
+       1
+      ]
+     },
+     "variance": 1.0542062520980835,
+     "without_rate": 0,
+     "steps_left_out": 0.0003021359443664551,
+     "seconds": 34.950842952000016
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2992843,
+      "bright": 42575
+     },
+     "above": {
+      "sky": [
+       5488,
+       1321,
+       285,
+       34,
+       0
+      ],
+      "bright": [
+       513,
+       181,
+       18,
+       3,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       3469,
+       298,
+       32,
+       12,
+       5
+      ],
+      "bright": [
+       285,
+       58,
+       8,
+       2,
+       0
+      ]
+     },
+     "variance": 1.0549359321594238,
+     "without_rate": 0,
+     "steps_left_out": 0.0003485679626464844,
+     "seconds": 15.927820867000037
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "ic6c01q2q_ima.fits": "dc813536e6adf2d257292c0a6235faf486af72f4a538f3394cfeebfb0355a3e4",
+    "ic6c01q3q_ima.fits": "823172afdcdb50c2acdb158f852ff66fecde5a4993dbfedf29e1d8d4866e2b43",
+    "ic6c01q5q_ima.fits": "4c630882aaff70ab3fe4d43f3afed4967b8e255c7da65599cfc5b2850f503ac8"
+   }
+  },
+  "iabz34_f098m": {
+   "shape": [
+    3,
+    11,
+    1014,
+    1014
+   ],
+   "unsteady": 56,
+   "bright": 0.00019646059081424028,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3025677,
+      "bright": 12
+     },
+     "above": {
+      "sky": [
+       27432,
+       22826,
+       18193,
+       14342,
+       8812
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       803,
+       127,
+       44,
+       22,
+       9
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0657694339752197,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.01572020799994789
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3025677,
+      "bright": 12
+     },
+     "above": {
+      "sky": [
+       2133,
+       468,
+       47,
+       7,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       769,
+       112,
+       22,
+       12,
+       3
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.083081841468811,
+     "without_rate": 0,
+     "steps_left_out": 0.0023131370544433594,
+     "seconds": 32.76073445699967
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 3025677,
+      "bright": 12
+     },
+     "above": {
+      "sky": [
+       8794,
+       4667,
+       1839,
+       539,
+       38
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       811,
+       115,
+       26,
+       12,
+       5
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0719218254089355,
+     "without_rate": 0,
+     "steps_left_out": 0.0007671117782592773,
+     "seconds": 14.53395591900005
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3025677,
+      "bright": 12
+     },
+     "above": {
+      "sky": [
+       5854,
+       2418,
+       645,
+       102,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       820,
+       108,
+       21,
+       9,
+       3
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0734519958496094,
+     "without_rate": 0,
+     "steps_left_out": 0.0009836554527282715,
+     "seconds": 11.592357704000051
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "iabz34siq_ima.fits": "575fc4cc66eee893a545cba9b1b30c67e31e90c204b78e7255e6b746858f731d",
+    "iabz34soq_ima.fits": "1be435a61b33bbe0189bfbd53892e0e00dfbcafa8f0a8e8fd778fe55db1f8a84",
+    "iabz34suq_ima.fits": "fce1fae3fbf5fad0eb927d777e6915434e22690502f31afed5e4fbcb7d6a9ccd",
+    "4ac1921ji_pfl.fits": "17a151999306e152bcfede44fc53dd155aa169a236fbc49a6c1dc035006e5ecd"
+   }
+  },
+  "iabz34_f139m": {
+   "shape": [
+    3,
+    11,
+    1014,
+    1014
+   ],
+   "unsteady": 34,
+   "bright": 0.0002723216312006116,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3025606,
+      "bright": 58
+     },
+     "above": {
+      "sky": [
+       23325,
+       19239,
+       15708,
+       13044,
+       8798
+      ],
+      "bright": [
+       8,
+       6,
+       2,
+       1,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       1373,
+       230,
+       80,
+       35,
+       15
+      ],
+      "bright": [
+       3,
+       2,
+       2,
+       1,
+       0
+      ]
+     },
+     "variance": 1.1333694458007812,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.015617063999343372
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3025606,
+      "bright": 58
+     },
+     "above": {
+      "sky": [
+       2380,
+       515,
+       62,
+       4,
+       0
+      ],
+      "bright": [
+       7,
+       6,
+       2,
+       1,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       1326,
+       209,
+       48,
+       10,
+       1
+      ],
+      "bright": [
+       5,
+       3,
+       3,
+       1,
+       0
+      ]
+     },
+     "variance": 1.15187406539917,
+     "without_rate": 0,
+     "steps_left_out": 0.0015708208084106445,
+     "seconds": 30.099926326999594
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 3025606,
+      "bright": 58
+     },
+     "above": {
+      "sky": [
+       7553,
+       3770,
+       1354,
+       377,
+       46
+      ],
+      "bright": [
+       3,
+       2,
+       1,
+       1,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       1370,
+       213,
+       50,
+       16,
+       1
+      ],
+      "bright": [
+       5,
+       3,
+       3,
+       1,
+       0
+      ]
+     },
+     "variance": 1.1414165496826172,
+     "without_rate": 0,
+     "steps_left_out": 0.0006445050239562988,
+     "seconds": 12.592372286
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3025606,
+      "bright": 58
+     },
+     "above": {
+      "sky": [
+       5429,
+       2082,
+       461,
+       60,
+       0
+      ],
+      "bright": [
+       8,
+       7,
+       2,
+       1,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       1420,
+       209,
+       41,
+       11,
+       1
+      ],
+      "bright": [
+       5,
+       3,
+       3,
+       1,
+       0
+      ]
+     },
+     "variance": 1.1423394680023193,
+     "without_rate": 0,
+     "steps_left_out": 0.000744163990020752,
+     "seconds": 8.578352820999953
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "iabz34slq_ima.fits": "6b60f19ad1d6407b2200273d8d4a217ce46cf1983375a010bd9b421bc4ecfa04",
+    "iabz34srq_ima.fits": "1f2144e41102a1691a0c11d27dd8b4b509d36bb65e9cbe9a5d7b151e0dbf86b1",
+    "iabz34sxq_ima.fits": "4edf886acb3099369c1920a841742f3cddd92943dbea8e96e6fac7bef438ea80",
+    "4ac1921qi_pfl.fits": "c2f6c03b6982216d69ff534f1ab11dd7d52ee3e7ea877d2a89a99e1708df5adc"
+   }
+  },
+  "icrq02_dark": {
+   "shape": [
+    3,
+    16,
+    1014,
+    1014
+   ],
+   "unsteady": 53,
+   "bright": 0.031077731400728226,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2939009,
+      "bright": 94075
+     },
+     "above": {
+      "sky": [
+       17860,
+       12965,
+       10114,
+       8751,
+       6464
+      ],
+      "bright": [
+       21952,
+       16591,
+       4235,
+       337,
+       187
+      ]
+     },
+     "below": {
+      "sky": [
+       3432,
+       602,
+       54,
+       33,
+       13
+      ],
+      "bright": [
+       18218,
+       10837,
+       1157,
+       10,
+       0
+      ]
+     },
+     "variance": 1.0018757581710815,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.019431128000178433
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2939009,
+      "bright": 94075
+     },
+     "above": {
+      "sky": [
+       5245,
+       1420,
+       33,
+       6,
+       3
+      ],
+      "bright": [
+       21676,
+       16303,
+       3922,
+       80,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       3393,
+       572,
+       20,
+       7,
+       1
+      ],
+      "bright": [
+       18222,
+       10772,
+       1142,
+       9,
+       0
+      ]
+     },
+     "variance": 1.0151667594909668,
+     "without_rate": 0,
+     "steps_left_out": 0.0006135702133178711,
+     "seconds": 38.748707060000015
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 2939009,
+      "bright": 94075
+     },
+     "above": {
+      "sky": [
+       7667,
+       2923,
+       570,
+       95,
+       23
+      ],
+      "bright": [
+       21704,
+       16346,
+       3969,
+       89,
+       2
+      ]
+     },
+     "below": {
+      "sky": [
+       3463,
+       593,
+       24,
+       7,
+       2
+      ],
+      "bright": [
+       18231,
+       10814,
+       1152,
+       9,
+       0
+      ]
+     },
+     "variance": 1.0086345672607422,
+     "without_rate": 0,
+     "steps_left_out": 0.00031638145446777344,
+     "seconds": 18.871026586000085
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2939009,
+      "bright": 94075
+     },
+     "above": {
+      "sky": [
+       6567,
+       2039,
+       122,
+       9,
+       0
+      ],
+      "bright": [
+       21674,
+       16321,
+       3955,
+       81,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       3572,
+       589,
+       19,
+       5,
+       1
+      ],
+      "bright": [
+       18241,
+       10806,
+       1149,
+       9,
+       0
+      ]
+     },
+     "variance": 1.0090017318725586,
+     "without_rate": 0,
+     "steps_left_out": 0.00033861398696899414,
+     "seconds": 10.810596572999998
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "icrq02ktq_ima.fits": "8591e25ead1b5f7975b625e2b30836133edc03cddb9e564ccc7b667b37753ce7",
+    "icrq02kvq_ima.fits": "0e11a44b744949912c751556081cdb780bf882bc8e24b128ada8941ae1e0fd60",
+    "icrq02kzq_ima.fits": "ff5e1b634d5bc657ed7b35167e81c18a24f31aca6d8fa44683ba31cd406fce7b"
+   }
+  },
+  "iabz34_f105w": {
+   "shape": [
+    3,
+    16,
+    1014,
+    1014
+   ],
+   "unsteady": 57,
+   "bright": 0.0001196269950014539,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3025885,
+      "bright": 3
+     },
+     "above": {
+      "sky": [
+       28748,
+       23444,
+       17948,
+       13960,
+       8477
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1010,
+       154,
+       33,
+       14,
+       7
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0058960914611816,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.01913617999980488
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3025885,
+      "bright": 3
+     },
+     "above": {
+      "sky": [
+       1840,
+       456,
+       49,
+       9,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       974,
+       155,
+       18,
+       6,
+       1
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0209003686904907,
+     "without_rate": 0,
+     "steps_left_out": 0.002674698829650879,
+     "seconds": 47.41421971799991
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 3025885,
+      "bright": 3
+     },
+     "above": {
+      "sky": [
+       13192,
+       8124,
+       3871,
+       1741,
+       487
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1002,
+       145,
+       19,
+       5,
+       1
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0095475912094116,
+     "without_rate": 0,
+     "steps_left_out": 0.0005654692649841309,
+     "seconds": 30.359358606999876
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3025885,
+      "bright": 3
+     },
+     "above": {
+      "sky": [
+       6616,
+       3128,
+       996,
+       240,
+       0
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1028,
+       154,
+       18,
+       5,
+       1
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.012154221534729,
+     "without_rate": 0,
+     "steps_left_out": 0.0009772181510925293,
+     "seconds": 11.70617871699983
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "iabz34rpq_ima.fits": "86dedd6870bf7cda05c4e64abf8a6de17317ebf8eb5d6e1690b5b4938968e963",
+    "iabz34ryq_ima.fits": "04dedc08d5feec01cbdbd070ecb096fd3235e666104573767375d5ef1f67776f",
+    "iabz34s8q_ima.fits": "54326de06d3474e92353b2aad0576f063c603d4cfe50b4883701c5b5d2649f91",
+    "4ac19225i_pfl.fits": "dae71b831218a55f39fc5a28dcb6740e61d7463ec80607eb49d449e21219120c"
+   }
+  },
+  "iabz34_f160w": {
+   "shape": [
+    3,
+    16,
+    1014,
+    1014
+   ],
+   "unsteady": 40,
+   "bright": 0.0001400511246174574,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3025914,
+      "bright": 6
+     },
+     "above": {
+      "sky": [
+       33215,
+       26769,
+       20060,
+       15045,
+       9271
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       642,
+       106,
+       40,
+       31,
+       9
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0009952783584595,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.019650711999929626
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3025914,
+      "bright": 6
+     },
+     "above": {
+      "sky": [
+       2277,
+       435,
+       30,
+       6,
+       1
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       636,
+       90,
+       22,
+       8,
+       3
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0194447040557861,
+     "without_rate": 0,
+     "steps_left_out": 0.0027486681938171387,
+     "seconds": 45.81583249800042
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 3025914,
+      "bright": 6
+     },
+     "above": {
+      "sky": [
+       15634,
+       9488,
+       4079,
+       1285,
+       187
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       647,
+       91,
+       25,
+       14,
+       3
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0054969787597656,
+     "without_rate": 0,
+     "steps_left_out": 0.0005910396575927734,
+     "seconds": 24.52585169400004
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3025914,
+      "bright": 6
+     },
+     "above": {
+      "sky": [
+       7643,
+       3168,
+       720,
+       111,
+       1
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       678,
+       85,
+       18,
+       7,
+       1
+      ],
+      "bright": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0084844827651978,
+     "without_rate": 0,
+     "steps_left_out": 0.0009855031967163086,
+     "seconds": 13.721001903000115
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "iabz34rwq_ima.fits": "d21b66cb3b28e7e0a38e6d23f322744674785a5945aee2620d4cd3bf7c04d9e0",
+    "iabz34s6q_ima.fits": "4596b8ee0b5bbd15bc1736798bce03116379a9ae5538cbaf0e29d987b0de833e",
+    "iabz34sgq_ima.fits": "5f6a5139f6e34594ef202484ce876798cada5546b0923d518f2fecbee4f2536e",
+    "4ac1921li_pfl.fits": "6933d6e45e2a312b25ac908553f0831e1577d668aea3f497b163c090464c6e5e"
+   }
+  },
+  "ie6404_f153m": {
+   "shape": [
+    3,
+    9,
+    1014,
+    1014
+   ],
+   "unsteady": 547,
+   "bright": 0.16690397262573242,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2503111,
+      "bright": 507753
+     },
+     "above": {
+      "sky": [
+       7086,
+       6155,
+       5326,
+       4540,
+       3121
+      ],
+      "bright": [
+       4378,
+       1968,
+       861,
+       619,
+       364
+      ]
+     },
+     "below": {
+      "sky": [
+       422,
+       83,
+       29,
+       12,
+       7
+      ],
+      "bright": [
+       5050,
+       2610,
+       808,
+       54,
+       0
+      ]
+     },
+     "variance": 1.0782034397125244,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.004839899999751651
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2503111,
+      "bright": 507753
+     },
+     "above": {
+      "sky": [
+       425,
+       70,
+       10,
+       3,
+       1
+      ],
+      "bright": [
+       3365,
+       1054,
+       90,
+       6,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       418,
+       79,
+       19,
+       7,
+       0
+      ],
+      "bright": [
+       5052,
+       2612,
+       808,
+       52,
+       0
+      ]
+     },
+     "variance": 1.08559250831604,
+     "without_rate": 0,
+     "steps_left_out": 0.0007741451263427734,
+     "seconds": 19.30151540499992
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 2503111,
+      "bright": 507753
+     },
+     "above": {
+      "sky": [
+       1071,
+       379,
+       75,
+       23,
+       15
+      ],
+      "bright": [
+       2962,
+       893,
+       81,
+       5,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       434,
+       81,
+       18,
+       7,
+       0
+      ],
+      "bright": [
+       5129,
+       2621,
+       821,
+       54,
+       0
+      ]
+     },
+     "variance": 1.0955368280410767,
+     "without_rate": 0,
+     "steps_left_out": 0.000953376293182373,
+     "seconds": 11.282041041999946
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2503111,
+      "bright": 507753
+     },
+     "above": {
+      "sky": [
+       786,
+       177,
+       15,
+       3,
+       1
+      ],
+      "bright": [
+       3346,
+       1049,
+       92,
+       6,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       454,
+       81,
+       18,
+       7,
+       0
+      ],
+      "bright": [
+       5041,
+       2605,
+       805,
+       54,
+       0
+      ]
+     },
+     "variance": 1.0815831422805786,
+     "without_rate": 0,
+     "steps_left_out": 0.0004545450210571289,
+     "seconds": 6.671590834000199
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "ie6404puq_ima.fits": "c3fbb5a5885e9d49b9ac87b7233857bab5217fc33802ffaef54399ec1a21e7cb",
+    "ie6404qrq_ima.fits": "152bf604ea5ed67de0129c0a836f53355661e1085043fab4a1f0e628cd2f95ce",
+    "ie6404qzq_ima.fits": "e03f65b838bd45343c6107c0d36fa4c35b1fa9efca577edd9151045f7fb52246",
+    "4ac1921ti_pfl.fits": "12836c260516e4917f48704dc5dbc77799c7dbd6452e5b391610f3220d8eca4a"
+   }
+  },
+  "ibda01_f140w": {
+   "shape": [
+    3,
+    8,
+    1014,
+    1014
+   ],
+   "unsteady": 52,
+   "bright": 0.09330030530691147,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2738838,
+      "bright": 286368
+     },
+     "above": {
+      "sky": [
+       11277,
+       9998,
+       8704,
+       7435,
+       5086
+      ],
+      "bright": [
+       1171,
+       933,
+       704,
+       544,
+       301
+      ]
+     },
+     "below": {
+      "sky": [
+       313,
+       74,
+       22,
+       12,
+       8
+      ],
+      "bright": [
+       343,
+       199,
+       73,
+       38,
+       7
+      ]
+     },
+     "variance": 1.062343955039978,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.004644640000151412
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2738838,
+      "bright": 286368
+     },
+     "above": {
+      "sky": [
+       343,
+       46,
+       11,
+       4,
+       1
+      ],
+      "bright": [
+       342,
+       200,
+       83,
+       31,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       309,
+       57,
+       8,
+       3,
+       0
+      ],
+      "bright": [
+       345,
+       199,
+       72,
+       37,
+       6
+      ]
+     },
+     "variance": 1.0708452463150024,
+     "without_rate": 15,
+     "steps_left_out": 0.0015498995780944824,
+     "seconds": 15.46076699599962
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 2738838,
+      "bright": 286368
+     },
+     "above": {
+      "sky": [
+       1246,
+       434,
+       104,
+       45,
+       18
+      ],
+      "bright": [
+       376,
+       209,
+       85,
+       34,
+       3
+      ]
+     },
+     "below": {
+      "sky": [
+       326,
+       57,
+       9,
+       5,
+       1
+      ],
+      "bright": [
+       340,
+       194,
+       71,
+       37,
+       6
+      ]
+     },
+     "variance": 1.069831132888794,
+     "without_rate": 0,
+     "steps_left_out": 0.0006672143936157227,
+     "seconds": 5.680900278999843
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2738838,
+      "bright": 286368
+     },
+     "above": {
+      "sky": [
+       834,
+       188,
+       21,
+       6,
+       1
+      ],
+      "bright": [
+       363,
+       201,
+       83,
+       31,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       336,
+       50,
+       5,
+       2,
+       0
+      ],
+      "bright": [
+       342,
+       199,
+       72,
+       37,
+       6
+      ]
+     },
+     "variance": 1.0663567781448364,
+     "without_rate": 0,
+     "steps_left_out": 0.0006471872329711914,
+     "seconds": 5.450056657999994
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "ibda01q2q_ima.fits": "113ff83003786963ac66ae0d743b5536e14247782541aa07276deb9db2f24823",
+    "ibda01q3q_ima.fits": "e0edfe51f9d09cd0801a2855f5fc63fc7121de645d4711ba6108ea738f867773",
+    "ibda01q6q_ima.fits": "9657a792476cedc2b06a4db695eeb3384cc1dff8c3f91c09322ba1199746f28b",
+    "4ac19224i_pfl.fits": "ad113330a9a3313c84ffe2091385e03c0524dfea9a93e9b89e7066b82199fb40"
+   }
+  },
+  "icv301_g141": {
+   "shape": [
+    3,
+    13,
+    1014,
+    1014
+   ],
+   "unsteady": 40,
+   "bright": 0.004326995927840471,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3016802,
+      "bright": 13018
+     },
+     "above": {
+      "sky": [
+       7270,
+       6470,
+       5644,
+       4774,
+       3268
+      ],
+      "bright": [
+       21,
+       9,
+       8,
+       7,
+       5
+      ]
+     },
+     "below": {
+      "sky": [
+       244,
+       40,
+       20,
+       10,
+       1
+      ],
+      "bright": [
+       9,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.01847505569458,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.021080350000374892
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3016802,
+      "bright": 13018
+     },
+     "above": {
+      "sky": [
+       286,
+       42,
+       12,
+       6,
+       0
+      ],
+      "bright": [
+       11,
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       244,
+       37,
+       14,
+       5,
+       0
+      ],
+      "bright": [
+       9,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0217877626419067,
+     "without_rate": 0,
+     "steps_left_out": 0.0004971623420715332,
+     "seconds": 33.01332150899998
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 3016802,
+      "bright": 13018
+     },
+     "above": {
+      "sky": [
+       720,
+       219,
+       48,
+       23,
+       8
+      ],
+      "bright": [
+       13,
+       3,
+       2,
+       2,
+       2
+      ]
+     },
+     "below": {
+      "sky": [
+       240,
+       28,
+       13,
+       7,
+       0
+      ],
+      "bright": [
+       9,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0199863910675049,
+     "without_rate": 0,
+     "steps_left_out": 0.00023424625396728516,
+     "seconds": 16.659768662000033
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3016802,
+      "bright": 13018
+     },
+     "above": {
+      "sky": [
+       401,
+       63,
+       16,
+       4,
+       1
+      ],
+      "bright": [
+       11,
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       264,
+       33,
+       10,
+       4,
+       0
+      ],
+      "bright": [
+       9,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0202378034591675,
+     "without_rate": 0,
+     "steps_left_out": 0.0002688765525817871,
+     "seconds": 11.293489681999972
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "icv301s2q_ima.fits": "77857b9c4e0fba141f7f8f5d52a82f1f3b6abba74f24666dc8fcc5c395db8e2d",
+    "icv301s4q_ima.fits": "393fad0b2edf774fa8bf6a4b3647e71c23beeeb2a52be0835fc185dde193e850",
+    "icv301s6q_ima.fits": "ed04787e728f63ff44c741838c0f8689b7d2fc2c4737df6defea4aa1f574240e",
+    "u4m1335mi_pfl.fits": "c1a997e166ba0a2ee5b3a217d69c9e8f16babe982caa2e830e039f3d455babe7"
+   }
+  },
+  "ifkt62_dark": {
+   "shape": [
+    3,
+    16,
+    1014,
+    1014
+   ],
+   "unsteady": 52,
+   "bright": 0.008613144047558308,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2999509,
+      "bright": 24919
+     },
+     "above": {
+      "sky": [
+       9892,
+       7448,
+       6426,
+       5604,
+       4196
+      ],
+      "bright": [
+       106,
+       72,
+       42,
+       28,
+       20
+      ]
+     },
+     "below": {
+      "sky": [
+       1886,
+       169,
+       52,
+       23,
+       7
+      ],
+      "bright": [
+       56,
+       28,
+       8,
+       3,
+       0
+      ]
+     },
+     "variance": 1.0382250547409058,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.021073775000331807
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2999509,
+      "bright": 24919
+     },
+     "above": {
+      "sky": [
+       1973,
+       157,
+       17,
+       2,
+       0
+      ],
+      "bright": [
+       65,
+       34,
+       14,
+       1,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1885,
+       154,
+       21,
+       2,
+       1
+      ],
+      "bright": [
+       57,
+       29,
+       9,
+       4,
+       1
+      ]
+     },
+     "variance": 1.0491342544555664,
+     "without_rate": 0,
+     "steps_left_out": 0.0003674626350402832,
+     "seconds": 41.94381030100067
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 2999509,
+      "bright": 24919
+     },
+     "above": {
+      "sky": [
+       3719,
+       1285,
+       489,
+       112,
+       9
+      ],
+      "bright": [
+       73,
+       38,
+       12,
+       1,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1926,
+       164,
+       31,
+       7,
+       1
+      ],
+      "bright": [
+       59,
+       29,
+       9,
+       4,
+       1
+      ]
+     },
+     "variance": 1.0444092750549316,
+     "without_rate": 0,
+     "steps_left_out": 0.00021260976791381836,
+     "seconds": 30.267169097000078
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2999509,
+      "bright": 24919
+     },
+     "above": {
+      "sky": [
+       3129,
+       716,
+       149,
+       14,
+       0
+      ],
+      "bright": [
+       67,
+       35,
+       17,
+       2,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       2080,
+       178,
+       19,
+       2,
+       1
+      ],
+      "bright": [
+       60,
+       30,
+       11,
+       4,
+       1
+      ]
+     },
+     "variance": 1.044440746307373,
+     "without_rate": 0,
+     "steps_left_out": 0.0002237558364868164,
+     "seconds": 10.213489428000003
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "ifkt62wcq_ima.fits": "9e5d3475eb76f98438bba27e8513ccc4376d259fdc8454d942767ae58b9283d7",
+    "ifkt62weq_ima.fits": "4eebdb4bbe44ca866f4b686a27aeae8cea3e9e3e5b0be28bb25ab507d9f6a91c",
+    "ifkt62wgq_ima.fits": "277a24263a6e4a61e864ac9de5b21b0a0a6d795369a2f30ba14cdcaa5aa60b37"
+   }
+  },
+  "ibaq02_f160w": {
+   "shape": [
+    3,
+    7,
+    1014,
+    1014
+   ],
+   "unsteady": 222,
+   "bright": 0.06912203878164291,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2813326,
+      "bright": 209405
+     },
+     "above": {
+      "sky": [
+       5508,
+       4715,
+       4032,
+       3414,
+       2315
+      ],
+      "bright": [
+       1002,
+       574,
+       256,
+       198,
+       129
+      ]
+     },
+     "below": {
+      "sky": [
+       323,
+       64,
+       20,
+       13,
+       5
+      ],
+      "bright": [
+       758,
+       330,
+       52,
+       3,
+       0
+      ]
+     },
+     "variance": 1.0241985321044922,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.003948730000047362
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2813326,
+      "bright": 209405
+     },
+     "above": {
+      "sky": [
+       442,
+       74,
+       13,
+       2,
+       1
+      ],
+      "bright": [
+       705,
+       308,
+       34,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       291,
+       35,
+       5,
+       2,
+       1
+      ],
+      "bright": [
+       755,
+       327,
+       51,
+       3,
+       0
+      ]
+     },
+     "variance": 1.0285640954971313,
+     "without_rate": 0,
+     "steps_left_out": 0.0006647706031799316,
+     "seconds": 14.43367814300018
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 2813326,
+      "bright": 209405
+     },
+     "above": {
+      "sky": [
+       913,
+       296,
+       83,
+       40,
+       14
+      ],
+      "bright": [
+       666,
+       260,
+       26,
+       2,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       322,
+       37,
+       6,
+       4,
+       1
+      ],
+      "bright": [
+       723,
+       313,
+       49,
+       3,
+       0
+      ]
+     },
+     "variance": 1.0314444303512573,
+     "without_rate": 0,
+     "steps_left_out": 0.0005560517311096191,
+     "seconds": 4.774935243000073
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2813326,
+      "bright": 209405
+     },
+     "above": {
+      "sky": [
+       718,
+       160,
+       21,
+       3,
+       0
+      ],
+      "bright": [
+       720,
+       310,
+       34,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       324,
+       33,
+       5,
+       3,
+       2
+      ],
+      "bright": [
+       755,
+       328,
+       51,
+       3,
+       0
+      ]
+     },
+     "variance": 1.0265650749206543,
+     "without_rate": 0,
+     "steps_left_out": 0.00037151575088500977,
+     "seconds": 4.831049516999883
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "ibaq02ylq_ima.fits": "568dbb40e40ae8a3494878c193d3a1608653bbb9e788315f72c65f46b1eaf8cc",
+    "ibaq02ymq_ima.fits": "6e35cf1605c41a8f315a935092d1f5d865d88c6690ae26d4c75fd3f2e862b7d8",
+    "ibaq02yoq_ima.fits": "376368cf486d5f75de48602e5781dc565a7c503e4c05b0df9754325027c23a12",
+    "4ac1921li_pfl.fits": "6933d6e45e2a312b25ac908553f0831e1577d668aea3f497b163c090464c6e5e"
+   }
+  },
+  "ibaq01_f110w": {
+   "shape": [
+    3,
+    7,
+    1014,
+    1014
+   ],
+   "unsteady": 378,
+   "bright": 0.08013161271810532,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2778927,
+      "bright": 240211
+     },
+     "above": {
+      "sky": [
+       7109,
+       6261,
+       5409,
+       4542,
+       2969
+      ],
+      "bright": [
+       1591,
+       832,
+       414,
+       295,
+       157
+      ]
+     },
+     "below": {
+      "sky": [
+       176,
+       23,
+       13,
+       10,
+       3
+      ],
+      "bright": [
+       1015,
+       379,
+       49,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0119094848632812,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0042093740003110725
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2778927,
+      "bright": 240211
+     },
+     "above": {
+      "sky": [
+       237,
+       20,
+       4,
+       0,
+       0
+      ],
+      "bright": [
+       1108,
+       409,
+       43,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       162,
+       19,
+       3,
+       1,
+       0
+      ],
+      "bright": [
+       1009,
+       379,
+       50,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0206161737442017,
+     "without_rate": 0,
+     "steps_left_out": 0.0023505687713623047,
+     "seconds": 15.631561557000168
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 2778927,
+      "bright": 240211
+     },
+     "above": {
+      "sky": [
+       638,
+       162,
+       28,
+       13,
+       7
+      ],
+      "bright": [
+       1054,
+       354,
+       38,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       174,
+       20,
+       4,
+       2,
+       0
+      ],
+      "bright": [
+       1018,
+       367,
+       32,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0293091535568237,
+     "without_rate": 0,
+     "steps_left_out": 0.000891268253326416,
+     "seconds": 5.930971193999994
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2778927,
+      "bright": 240211
+     },
+     "above": {
+      "sky": [
+       469,
+       83,
+       4,
+       0,
+       0
+      ],
+      "bright": [
+       1120,
+       413,
+       42,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       176,
+       20,
+       3,
+       1,
+       0
+      ],
+      "bright": [
+       1023,
+       384,
+       51,
+       0,
+       0
+      ]
+     },
+     "variance": 1.014087200164795,
+     "without_rate": 0,
+     "steps_left_out": 0.000541388988494873,
+     "seconds": 6.891983636999839
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "ibaq01kgq_ima.fits": "6209f81caad1c781cd89ecaa8e99aee8a5826a351e38b744521427f3a76bb2c5",
+    "ibaq01kiq_ima.fits": "bcbc218ad931ea9f81fb8e666eacd5cbe7dfc4aacd256faaaa5b3be99ab0a8c9",
+    "ibaq01kkq_ima.fits": "10d251c949e3ebc3bbb359d3c0a21ae2acde5e5a9559e1f28ce62881676e32c5",
+    "4ac1921ri_pfl.fits": "e583854bed1a6de3f6bb0de5a7e187512671250b9bd1df6c339bfa367512f383"
+   }
+  },
+  "ibm502_f160w": {
+   "shape": [
+    3,
+    12,
+    1014,
+    1014
+   ],
+   "unsteady": 1984,
+   "bright": 0.13747087121009827,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2580196,
+      "bright": 325657
+     },
+     "above": {
+      "sky": [
+       40275,
+       19284,
+       5529,
+       1605,
+       600
+      ],
+      "bright": [
+       42226,
+       27391,
+       11872,
+       2896,
+       27
+      ]
+     },
+     "below": {
+      "sky": [
+       36070,
+       15527,
+       2873,
+       290,
+       0
+      ],
+      "bright": [
+       45744,
+       32257,
+       13981,
+       3038,
+       13
+      ]
+     },
+     "variance": 1.1343085765838623,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.015871837000304367
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2580196,
+      "bright": 325657
+     },
+     "above": {
+      "sky": [
+       37789,
+       17073,
+       3801,
+       380,
+       0
+      ],
+      "bright": [
+       42100,
+       27280,
+       11786,
+       2846,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       36060,
+       15515,
+       2869,
+       290,
+       0
+      ],
+      "bright": [
+       45766,
+       32264,
+       13981,
+       3039,
+       13
+      ]
+     },
+     "variance": 1.1348540782928467,
+     "without_rate": 0,
+     "steps_left_out": 0.0003064274787902832,
+     "seconds": 32.41213047600013
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 2580196,
+      "bright": 325657
+     },
+     "above": {
+      "sky": [
+       37951,
+       17143,
+       3790,
+       376,
+       2
+      ],
+      "bright": [
+       39418,
+       25377,
+       10797,
+       2541,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       35228,
+       14931,
+       2661,
+       257,
+       0
+      ],
+      "bright": [
+       46258,
+       32515,
+       13999,
+       3040,
+       10
+      ]
+     },
+     "variance": 1.16515052318573,
+     "without_rate": 0,
+     "steps_left_out": 0.005372226238250732,
+     "seconds": 17.412452210000083
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2580196,
+      "bright": 325657
+     },
+     "above": {
+      "sky": [
+       37807,
+       17055,
+       3783,
+       378,
+       0
+      ],
+      "bright": [
+       41365,
+       26609,
+       11276,
+       2635,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       36048,
+       15512,
+       2857,
+       290,
+       0
+      ],
+      "bright": [
+       45079,
+       31573,
+       13521,
+       2902,
+       11
+      ]
+     },
+     "variance": 1.1670324802398682,
+     "without_rate": 0,
+     "steps_left_out": 0.0023776888847351074,
+     "seconds": 9.949779744999887
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "first",
+   "apart": "The field moves by 0.02 to 0.04 pixels between the exposures. It is full of bright stars.",
+   "files": {
+    "ibm502hkq_ima.fits": "7b6764eda76d29cc51426b8d5cb8c8393c68e7acb1c5048a7ca5537b651431b8",
+    "ibm502hrq_ima.fits": "0ebe8add8a26c156e3d2ef50a2f543601fdebfc915c92a7e82146d766a08858b",
+    "ibm502hxq_ima.fits": "0a0ddf4abb827d0b329c2c82036bd1462c56cf159eecebfce540678f5771570e",
+    "4ac1921li_pfl.fits": "6933d6e45e2a312b25ac908553f0831e1577d668aea3f497b163c090464c6e5e"
+   }
+  },
+  "ic5j01_dark": {
+   "shape": [
+    3,
+    16,
+    1014,
+    1014
+   ],
+   "unsteady": 121,
+   "bright": 0.009814276359975338,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3006956,
+      "bright": 28179
+     },
+     "above": {
+      "sky": [
+       26425,
+       22801,
+       19807,
+       17239,
+       12936
+      ],
+      "bright": [
+       238,
+       194,
+       156,
+       124,
+       79
+      ]
+     },
+     "below": {
+      "sky": [
+       1814,
+       301,
+       117,
+       66,
+       29
+      ],
+      "bright": [
+       69,
+       45,
+       16,
+       5,
+       0
+      ]
+     },
+     "variance": 2.2151522636413574,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.02389733299969521
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3006956,
+      "bright": 28179
+     },
+     "above": {
+      "sky": [
+       1805,
+       213,
+       34,
+       14,
+       0
+      ],
+      "bright": [
+       72,
+       43,
+       19,
+       12,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       1764,
+       257,
+       52,
+       15,
+       3
+      ],
+      "bright": [
+       72,
+       45,
+       20,
+       5,
+       0
+      ]
+     },
+     "variance": 2.239989757537842,
+     "without_rate": 0,
+     "steps_left_out": 0.0011782050132751465,
+     "seconds": 46.45150264999984
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 3006956,
+      "bright": 28179
+     },
+     "above": {
+      "sky": [
+       6258,
+       2953,
+       1015,
+       187,
+       29
+      ],
+      "bright": [
+       81,
+       46,
+       21,
+       12,
+       2
+      ]
+     },
+     "below": {
+      "sky": [
+       1871,
+       301,
+       78,
+       25,
+       6
+      ],
+      "bright": [
+       70,
+       45,
+       17,
+       5,
+       0
+      ]
+     },
+     "variance": 2.226736545562744,
+     "without_rate": 0,
+     "steps_left_out": 0.0005648136138916016,
+     "seconds": 35.30769050899971
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3006956,
+      "bright": 28179
+     },
+     "above": {
+      "sky": [
+       4099,
+       1227,
+       196,
+       17,
+       0
+      ],
+      "bright": [
+       71,
+       40,
+       20,
+       13,
+       1
+      ]
+     },
+     "below": {
+      "sky": [
+       2004,
+       263,
+       46,
+       14,
+       1
+      ],
+      "bright": [
+       72,
+       47,
+       18,
+       5,
+       0
+      ]
+     },
+     "variance": 2.2281618118286133,
+     "without_rate": 0,
+     "steps_left_out": 0.0006402134895324707,
+     "seconds": 12.284394371999952
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "ic5j01k2q_ima.fits": "1166d94c1d83af268459a7a206034ce87479bb5fab3b7590f120dec2a05623dd",
+    "ic5j01kcq_ima.fits": "bacadf24680f0249cb27bd3ba2c30080924eab794fd545bda4c77ccf72073467",
+    "ic5j01keq_ima.fits": "768177ea6d435dda63ee7c1fd712f51b5577ac601f3ccba891280653e5241e96"
+   }
+  },
+  "ibmfa4_dark": {
+   "shape": [
+    3,
+    16,
+    1014,
+    1014
+   ],
+   "unsteady": 41,
+   "bright": 0.0013849498936906457,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3022059,
+      "bright": 3022
+     },
+     "above": {
+      "sky": [
+       13789,
+       12500,
+       10899,
+       9371,
+       6698
+      ],
+      "bright": [
+       20,
+       14,
+       11,
+       9,
+       5
+      ]
+     },
+     "below": {
+      "sky": [
+       200,
+       93,
+       45,
+       18,
+       4
+      ],
+      "bright": [
+       11,
+       7,
+       4,
+       1,
+       0
+      ]
+     },
+     "variance": 1.097741723060608,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.0223714639996615
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3022059,
+      "bright": 3022
+     },
+     "above": {
+      "sky": [
+       211,
+       63,
+       27,
+       6,
+       1
+      ],
+      "bright": [
+       10,
+       6,
+       4,
+       3,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       172,
+       56,
+       21,
+       4,
+       0
+      ],
+      "bright": [
+       11,
+       7,
+       4,
+       1,
+       0
+      ]
+     },
+     "variance": 1.105180025100708,
+     "without_rate": 0,
+     "steps_left_out": 0.0007612705230712891,
+     "seconds": 39.98975824599984
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 3022059,
+      "bright": 3022
+     },
+     "above": {
+      "sky": [
+       1423,
+       621,
+       145,
+       54,
+       25
+      ],
+      "bright": [
+       10,
+       6,
+       4,
+       3,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       190,
+       67,
+       21,
+       6,
+       0
+      ],
+      "bright": [
+       11,
+       6,
+       4,
+       1,
+       0
+      ]
+     },
+     "variance": 1.1010205745697021,
+     "without_rate": 0,
+     "steps_left_out": 0.0003414750099182129,
+     "seconds": 17.168783832999907
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3022059,
+      "bright": 3022
+     },
+     "above": {
+      "sky": [
+       524,
+       129,
+       27,
+       5,
+       1
+      ],
+      "bright": [
+       12,
+       7,
+       4,
+       2,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       208,
+       56,
+       19,
+       4,
+       0
+      ],
+      "bright": [
+       11,
+       7,
+       4,
+       1,
+       0
+      ]
+     },
+     "variance": 1.1016004085540771,
+     "without_rate": 0,
+     "steps_left_out": 0.00040268898010253906,
+     "seconds": 14.408831392999673
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "ibmfa4cgq_ima.fits": "1b8b53e28a1e93a5f8eddfe30f0f021f3dbe06081654df64c7bb927174a650f3",
+    "ibmfa4ciq_ima.fits": "6526a39e7440ffdae1a1e1b6dee46e0850294b2e77221f893f2223bb933c4377",
+    "ibmfa4ckq_ima.fits": "271974d721dcf6948a03dc71e327fc8b7e71d806dc72e642a545589bea390b59"
+   }
+  },
+  "id1p22_dark": {
+   "shape": [
+    3,
+    9,
+    1014,
+    1014
+   ],
+   "unsteady": 61,
+   "bright": 0.006454994902014732,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3011327,
+      "bright": 18212
+     },
+     "above": {
+      "sky": [
+       10308,
+       8851,
+       7676,
+       6634,
+       4853
+      ],
+      "bright": [
+       56,
+       46,
+       37,
+       27,
+       17
+      ]
+     },
+     "below": {
+      "sky": [
+       694,
+       65,
+       20,
+       12,
+       4
+      ],
+      "bright": [
+       11,
+       3,
+       3,
+       0,
+       0
+      ]
+     },
+     "variance": 1.1925404071807861,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.005586278999544447
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3011327,
+      "bright": 18212
+     },
+     "above": {
+      "sky": [
+       716,
+       92,
+       17,
+       2,
+       0
+      ],
+      "bright": [
+       10,
+       8,
+       2,
+       1,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       716,
+       68,
+       16,
+       5,
+       0
+      ],
+      "bright": [
+       11,
+       3,
+       3,
+       0,
+       0
+      ]
+     },
+     "variance": 1.2043688297271729,
+     "without_rate": 0,
+     "steps_left_out": 0.000836491584777832,
+     "seconds": 17.634328417000233
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 3011327,
+      "bright": 18212
+     },
+     "above": {
+      "sky": [
+       2256,
+       945,
+       274,
+       61,
+       21
+      ],
+      "bright": [
+       15,
+       9,
+       2,
+       1,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       757,
+       78,
+       23,
+       9,
+       2
+      ],
+      "bright": [
+       12,
+       3,
+       3,
+       0,
+       0
+      ]
+     },
+     "variance": 1.1985763311386108,
+     "without_rate": 0,
+     "steps_left_out": 0.0004341602325439453,
+     "seconds": 9.34542804800003
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3011327,
+      "bright": 18212
+     },
+     "above": {
+      "sky": [
+       1826,
+       609,
+       95,
+       5,
+       0
+      ],
+      "bright": [
+       13,
+       7,
+       2,
+       1,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       823,
+       72,
+       17,
+       4,
+       0
+      ],
+      "bright": [
+       14,
+       3,
+       3,
+       0,
+       0
+      ]
+     },
+     "variance": 1.1985387802124023,
+     "without_rate": 0,
+     "steps_left_out": 0.00043773651123046875,
+     "seconds": 9.65690129900031
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "id1p22xeq_ima.fits": "6b21416ee8c010df0fdc9a6f6b0899c4c4b2311d7c723a9e388a12f0dff389e7",
+    "id1p22xfq_ima.fits": "705e4306ba3b57802cbf7df2554e795d3bb3664d055e5a734b2bef16e19cdf62",
+    "id1p22xhq_ima.fits": "76ab55f122fdfba59fd65bbdc0e14797ea931fa044f0ade4c496dbc53a0ac361"
+   }
+  },
+  "idvx01_dark": {
+   "shape": [
+    3,
+    13,
+    1014,
+    1014
+   ],
+   "unsteady": 43,
+   "bright": 0.009155841544270515,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2996790,
+      "bright": 26677
+     },
+     "above": {
+      "sky": [
+       9782,
+       7919,
+       6843,
+       5955,
+       4464
+      ],
+      "bright": [
+       1262,
+       1013,
+       910,
+       840,
+       31
+      ]
+     },
+     "below": {
+      "sky": [
+       1096,
+       90,
+       38,
+       19,
+       3
+      ],
+      "bright": [
+       1002,
+       787,
+       288,
+       3,
+       0
+      ]
+     },
+     "variance": 1.0007898807525635,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.020019505999698595
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2996790,
+      "bright": 26677
+     },
+     "above": {
+      "sky": [
+       1205,
+       89,
+       12,
+       0,
+       0
+      ],
+      "bright": [
+       1202,
+       949,
+       769,
+       311,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1109,
+       81,
+       19,
+       6,
+       1
+      ],
+      "bright": [
+       1002,
+       789,
+       290,
+       3,
+       0
+      ]
+     },
+     "variance": 1.010740041732788,
+     "without_rate": 0,
+     "steps_left_out": 0.000534355640411377,
+     "seconds": 33.478143031999934
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 2996790,
+      "bright": 26677
+     },
+     "above": {
+      "sky": [
+       2816,
+       1044,
+       316,
+       46,
+       15
+      ],
+      "bright": [
+       1209,
+       959,
+       863,
+       794,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1148,
+       96,
+       25,
+       11,
+       1
+      ],
+      "bright": [
+       1005,
+       788,
+       290,
+       3,
+       0
+      ]
+     },
+     "variance": 1.006081461906433,
+     "without_rate": 0,
+     "steps_left_out": 0.00027364492416381836,
+     "seconds": 20.277688449999914
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2996790,
+      "bright": 26677
+     },
+     "above": {
+      "sky": [
+       2185,
+       546,
+       74,
+       4,
+       0
+      ],
+      "bright": [
+       1208,
+       961,
+       844,
+       614,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1261,
+       97,
+       15,
+       4,
+       1
+      ],
+      "bright": [
+       1002,
+       790,
+       290,
+       3,
+       0
+      ]
+     },
+     "variance": 1.0061314105987549,
+     "without_rate": 0,
+     "steps_left_out": 0.0002917051315307617,
+     "seconds": 11.765833854999983
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "idvx01giq_ima.fits": "9b317961d02c8453c88b9eebb20c43e60a40152ee2bc3ddc687b406ee2d8277a",
+    "idvx01gkq_ima.fits": "aa71b3d3d9535abc03482cf2d15a1cde8f4cbc60ce0670eb303e9a438450ec24",
+    "idvx01gmq_ima.fits": "f2455bf063da148734df38802e343fd265d2e752beef68594180f8702153ccfc"
+   }
+  },
+  "ibaq03_f110w": {
+   "shape": [
+    3,
+    7,
+    1014,
+    1014
+   ],
+   "unsteady": 1386,
+   "bright": 0.09022598713636398,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2725876,
+      "bright": 222319
+     },
+     "above": {
+      "sky": [
+       6730,
+       3522,
+       1856,
+       1288,
+       608
+      ],
+      "bright": [
+       5430,
+       3080,
+       1085,
+       212,
+       13
+      ]
+     },
+     "below": {
+      "sky": [
+       4796,
+       1618,
+       184,
+       0,
+       0
+      ],
+      "bright": [
+       5322,
+       3026,
+       1043,
+       215,
+       0
+      ]
+     },
+     "variance": 1.1589607000350952,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.004610273000253073
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2725876,
+      "bright": 222319
+     },
+     "above": {
+      "sky": [
+       4105,
+       1245,
+       90,
+       0,
+       0
+      ],
+      "bright": [
+       5306,
+       2988,
+       1026,
+       177,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       4786,
+       1613,
+       185,
+       1,
+       0
+      ],
+      "bright": [
+       5339,
+       3039,
+       1045,
+       213,
+       0
+      ]
+     },
+     "variance": 1.1617013216018677,
+     "without_rate": 2,
+     "steps_left_out": 0.0007624030113220215,
+     "seconds": 14.845215064000058
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 2725876,
+      "bright": 222319
+     },
+     "above": {
+      "sky": [
+       4278,
+       1333,
+       113,
+       9,
+       3
+      ],
+      "bright": [
+       4648,
+       2571,
+       862,
+       140,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       4680,
+       1554,
+       159,
+       1,
+       0
+      ],
+      "bright": [
+       5348,
+       3045,
+       1043,
+       202,
+       0
+      ]
+     },
+     "variance": 1.2984507083892822,
+     "without_rate": 0,
+     "steps_left_out": 0.007373511791229248,
+     "seconds": 6.151687913999922
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2725876,
+      "bright": 222319
+     },
+     "above": {
+      "sky": [
+       4117,
+       1250,
+       90,
+       0,
+       0
+      ],
+      "bright": [
+       5337,
+       2989,
+       1033,
+       175,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       4795,
+       1614,
+       185,
+       0,
+       0
+      ],
+      "bright": [
+       5346,
+       3049,
+       1062,
+       213,
+       0
+      ]
+     },
+     "variance": 1.1600531339645386,
+     "without_rate": 0,
+     "steps_left_out": 0.00042051076889038086,
+     "seconds": 7.635282572000051
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "ibaq03juq_ima.fits": "2509cc08bc9fd3e11b88d74d307a8e30515de873c2ba355aae6197d60762bb39",
+    "ibaq03jvq_ima.fits": "9adca3aab6c52ecc1f8e47450aef612295df70596dd331b52a0b8914c21f3a5d",
+    "ibaq03jxq_ima.fits": "c2446a84a0f5f0a9885b80b386926eefd6ad39d18cb686eef57c3b5e434aaaf0",
+    "4ac1921ri_pfl.fits": "e583854bed1a6de3f6bb0de5a7e187512671250b9bd1df6c339bfa367512f383"
+   }
+  },
+  "ibaq06_f160w": {
+   "shape": [
+    3,
+    7,
+    1014,
+    1014
+   ],
+   "unsteady": 1243,
+   "bright": 0.07098840922117233,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2806694,
+      "bright": 212414
+     },
+     "above": {
+      "sky": [
+       8784,
+       7641,
+       6589,
+       5613,
+       3901
+      ],
+      "bright": [
+       3023,
+       1614,
+       658,
+       335,
+       181
+      ]
+     },
+     "below": {
+      "sky": [
+       435,
+       94,
+       21,
+       9,
+       3
+      ],
+      "bright": [
+       2405,
+       1169,
+       369,
+       62,
+       0
+      ]
+     },
+     "variance": 1.0036683082580566,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.005146904999492108
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2806694,
+      "bright": 212414
+     },
+     "above": {
+      "sky": [
+       552,
+       102,
+       7,
+       0,
+       0
+      ],
+      "bright": [
+       2595,
+       1228,
+       305,
+       42,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       393,
+       58,
+       8,
+       2,
+       0
+      ],
+      "bright": [
+       2453,
+       1194,
+       383,
+       63,
+       0
+      ]
+     },
+     "variance": 1.010909080505371,
+     "without_rate": 0,
+     "steps_left_out": 0.0010614395141601562,
+     "seconds": 15.45612655900004
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 2806694,
+      "bright": 212414
+     },
+     "above": {
+      "sky": [
+       1350,
+       478,
+       100,
+       35,
+       21
+      ],
+      "bright": [
+       2461,
+       1181,
+       297,
+       39,
+       3
+      ]
+     },
+     "below": {
+      "sky": [
+       402,
+       51,
+       6,
+       1,
+       0
+      ],
+      "bright": [
+       2617,
+       1347,
+       464,
+       92,
+       0
+      ]
+     },
+     "variance": 1.0143585205078125,
+     "without_rate": 0,
+     "steps_left_out": 0.0010792016983032227,
+     "seconds": 4.108067732000109
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2806694,
+      "bright": 212414
+     },
+     "above": {
+      "sky": [
+       1034,
+       275,
+       26,
+       1,
+       0
+      ],
+      "bright": [
+       2847,
+       1418,
+       390,
+       51,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       428,
+       55,
+       7,
+       0,
+       0
+      ],
+      "bright": [
+       2741,
+       1379,
+       444,
+       82,
+       0
+      ]
+     },
+     "variance": 1.007864236831665,
+     "without_rate": 0,
+     "steps_left_out": 0.0008665919303894043,
+     "seconds": 6.416042777999792
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "ibaq06u7q_ima.fits": "5c91ea49ed459cd06fa13be7c789f673057c7df38cdd71a4ceeba8c052c66506",
+    "ibaq06u8q_ima.fits": "51b0f9dcd7a9ae38d92e96b356379581f9da14490911bed0229351a0d28e9f87",
+    "ibaq06uaq_ima.fits": "e6f0faeec69e452d2fda7dc4e373b95d8335fda730f3feb7ae2bbaf9e73cf003",
+    "4ac1921li_pfl.fits": "6933d6e45e2a312b25ac908553f0831e1577d668aea3f497b163c090464c6e5e"
+   }
+  },
+  "ibaq04_f160w": {
+   "shape": [
+    3,
+    7,
+    1014,
+    1014
+   ],
+   "unsteady": 226765,
+   "bright": 0.08542340248823166,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2237218,
+      "bright": 78577
+     },
+     "above": {
+      "sky": [
+       456627,
+       388123,
+       293803,
+       208568,
+       103797
+      ],
+      "bright": [
+       28900,
+       25940,
+       21234,
+       16410,
+       9792
+      ]
+     },
+     "below": {
+      "sky": [
+       350264,
+       258988,
+       147743,
+       68000,
+       6349
+      ],
+      "bright": [
+       20440,
+       17777,
+       13257,
+       8567,
+       2521
+      ]
+     },
+     "variance": 1.9943569898605347,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.003967399999964982
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2237218,
+      "bright": 78577
+     },
+     "above": {
+      "sky": [
+       380632,
+       300318,
+       195662,
+       111874,
+       30754
+      ],
+      "bright": [
+       28658,
+       25576,
+       20710,
+       15718,
+       8904
+      ]
+     },
+     "below": {
+      "sky": [
+       324577,
+       239144,
+       134469,
+       59611,
+       5151
+      ],
+      "bright": [
+       20275,
+       17588,
+       13109,
+       8418,
+       2549
+      ]
+     },
+     "variance": 2.3622372150421143,
+     "without_rate": 136,
+     "steps_left_out": 0.07056355476379395,
+     "seconds": 18.931291889000022
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 2237218,
+      "bright": 78577
+     },
+     "above": {
+      "sky": [
+       422715,
+       343432,
+       234441,
+       140125,
+       41585
+      ],
+      "bright": [
+       25672,
+       22607,
+       17648,
+       12648,
+       6351
+      ]
+     },
+     "below": {
+      "sky": [
+       330710,
+       245624,
+       140682,
+       64614,
+       6112
+      ],
+      "bright": [
+       22227,
+       19495,
+       14809,
+       9861,
+       2905
+      ]
+     },
+     "variance": 2.869915246963501,
+     "without_rate": 0,
+     "steps_left_out": 0.08073383569717407,
+     "seconds": 5.750961812999776
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2237218,
+      "bright": 78577
+     },
+     "above": {
+      "sky": [
+       399701,
+       318644,
+       209688,
+       120829,
+       34216
+      ],
+      "bright": [
+       26252,
+       23017,
+       17747,
+       12596,
+       6256
+      ]
+     },
+     "below": {
+      "sky": [
+       325651,
+       240110,
+       135494,
+       60589,
+       5314
+      ],
+      "bright": [
+       20865,
+       18007,
+       13287,
+       8418,
+       2196
+      ]
+     },
+     "variance": 2.1341590881347656,
+     "without_rate": 0,
+     "steps_left_out": 0.08158522844314575,
+     "seconds": 10.951834513999984
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "second",
+   "apart": "The field moves by five pixels between the exposures.",
+   "files": {
+    "ibaq04dyq_ima.fits": "3c68a1eace825525239cafb7b1db018fc2d10dba3e07b35aad6ff05d7c4b2b4b",
+    "ibaq04e2q_ima.fits": "04feedc643823ddf040a72e5c8f82cd052efe72a550c2bf85ebfb8ab91f89a53",
+    "ibaq04e3q_ima.fits": "1752254a83ddaa36d923d2acaea539e65ce79c1fde8e2d39d64c02a456fc8b6a",
+    "4ac1921li_pfl.fits": "6933d6e45e2a312b25ac908553f0831e1577d668aea3f497b163c090464c6e5e"
+   }
+  },
+  "ibm515_f160w": {
+   "shape": [
+    3,
+    12,
+    1014,
+    1014
+   ],
+   "unsteady": 9749,
+   "bright": 0.1378803253173828,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 2578558,
+      "bright": 311938
+     },
+     "above": {
+      "sky": [
+       268111,
+       192337,
+       104249,
+       44551,
+       2232
+      ],
+      "bright": [
+       98592,
+       85018,
+       62383,
+       38701,
+       7060
+      ]
+     },
+     "below": {
+      "sky": [
+       255700,
+       181535,
+       98095,
+       41596,
+       1303
+      ],
+      "bright": [
+       88571,
+       77247,
+       59252,
+       40730,
+       8542
+      ]
+     },
+     "variance": 1.1271052360534668,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.01855204599996796
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 2578558,
+      "bright": 311938
+     },
+     "above": {
+      "sky": [
+       265409,
+       189741,
+       101995,
+       42709,
+       1370
+      ],
+      "bright": [
+       98528,
+       84944,
+       62316,
+       38646,
+       7019
+      ]
+     },
+     "below": {
+      "sky": [
+       255609,
+       181512,
+       98052,
+       41580,
+       1298
+      ],
+      "bright": [
+       88592,
+       77262,
+       59254,
+       40735,
+       8537
+      ]
+     },
+     "variance": 1.1279542446136475,
+     "without_rate": 0,
+     "steps_left_out": 0.0004017949104309082,
+     "seconds": 31.828901057000166
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 2578558,
+      "bright": 311938
+     },
+     "above": {
+      "sky": [
+       265935,
+       189882,
+       101868,
+       42497,
+       1336
+      ],
+      "bright": [
+       96544,
+       82942,
+       60460,
+       36983,
+       6193
+      ]
+     },
+     "below": {
+      "sky": [
+       254859,
+       180782,
+       97448,
+       41038,
+       1151
+      ],
+      "bright": [
+       88578,
+       77101,
+       58762,
+       40094,
+       7850
+      ]
+     },
+     "variance": 1.1662126779556274,
+     "without_rate": 0,
+     "steps_left_out": 0.005546212196350098,
+     "seconds": 25.966172475999883
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 2578558,
+      "bright": 311938
+     },
+     "above": {
+      "sky": [
+       265426,
+       189676,
+       101921,
+       42633,
+       1356
+      ],
+      "bright": [
+       97781,
+       84039,
+       61355,
+       37766,
+       6596
+      ]
+     },
+     "below": {
+      "sky": [
+       255530,
+       181471,
+       98005,
+       41546,
+       1296
+      ],
+      "bright": [
+       87985,
+       76569,
+       58495,
+       39991,
+       8107
+      ]
+     },
+     "variance": 1.1546359062194824,
+     "without_rate": 0,
+     "steps_left_out": 0.00239640474319458,
+     "seconds": 10.638206357999934
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "second",
+   "apart": "The field moves by 0.07 to 0.14 pixels between the exposures. It is full of bright stars.",
+   "files": {
+    "ibm515etq_ima.fits": "7c956106cd2a74e4dabae0a83ab09385cd77ac5f3964633b0a10e69b68d203c3",
+    "ibm515f0q_ima.fits": "7d11c02d9b3b528e64cfa2be2a2c6ea457689dff8d5543a0a740ac3a03c4ba4c",
+    "ibm515f6q_ima.fits": "51be19fc46c8898ab35f726c01c7d2bee2bde18ef619a84d626415da00e059e6",
+    "4ac1921li_pfl.fits": "6933d6e45e2a312b25ac908553f0831e1577d668aea3f497b163c090464c6e5e"
+   }
+  },
+  "ibvi03_dark": {
+   "shape": [
+    3,
+    10,
+    1014,
+    1014
+   ],
+   "unsteady": 16,
+   "bright": 0.0038387621752917767,
+   "tools": {
+    "nothing": {
+     "pixels": {
+      "sky": 3015116,
+      "bright": 10330
+     },
+     "above": {
+      "sky": [
+       6411,
+       5009,
+       4370,
+       3758,
+       2766
+      ],
+      "bright": [
+       50,
+       37,
+       26,
+       20,
+       15
+      ]
+     },
+     "below": {
+      "sky": [
+       980,
+       80,
+       25,
+       10,
+       4
+      ],
+      "bright": [
+       9,
+       3,
+       2,
+       1,
+       0
+      ]
+     },
+     "variance": 1.0020583868026733,
+     "without_rate": 0,
+     "steps_left_out": 0.0,
+     "seconds": 0.006580690999726357
+    },
+    "torchsky": {
+     "pixels": {
+      "sky": 3015116,
+      "bright": 10330
+     },
+     "above": {
+      "sky": [
+       1082,
+       95,
+       22,
+       2,
+       0
+      ],
+      "bright": [
+       9,
+       2,
+       0,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       989,
+       82,
+       13,
+       1,
+       0
+      ],
+      "bright": [
+       8,
+       3,
+       1,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0152593851089478,
+     "without_rate": 0,
+     "steps_left_out": 0.0006006956100463867,
+     "seconds": 26.063853887999812
+    },
+    "calwf3": {
+     "pixels": {
+      "sky": 3015116,
+      "bright": 10330
+     },
+     "above": {
+      "sky": [
+       2127,
+       726,
+       292,
+       65,
+       21
+      ],
+      "bright": [
+       25,
+       14,
+       7,
+       0,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1055,
+       92,
+       20,
+       3,
+       1
+      ],
+      "bright": [
+       7,
+       2,
+       1,
+       0,
+       0
+      ]
+     },
+     "variance": 1.007449746131897,
+     "without_rate": 0,
+     "steps_left_out": 0.0002276301383972168,
+     "seconds": 8.51219101100014
+    },
+    "stcal-likelihood": {
+     "pixels": {
+      "sky": 3015116,
+      "bright": 10330
+     },
+     "above": {
+      "sky": [
+       1951,
+       556,
+       179,
+       17,
+       0
+      ],
+      "bright": [
+       17,
+       9,
+       5,
+       3,
+       0
+      ]
+     },
+     "below": {
+      "sky": [
+       1085,
+       89,
+       11,
+       0,
+       0
+      ],
+      "bright": [
+       8,
+       2,
+       1,
+       0,
+       0
+      ]
+     },
+     "variance": 1.0072468519210815,
+     "without_rate": 0,
+     "steps_left_out": 0.00022715330123901367,
+     "seconds": 7.67265986700022
+    }
+   },
+   "levels": [
+    4,
+    5,
+    7,
+    10,
+    20
+   ],
+   "telescope": "hubble",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "ibvi03jhq_ima.fits": "749519e9994acc6376762d291d665e5dd3d97e01c17ddc09ec2921eda2a71ad5",
+    "ibvi03jiq_ima.fits": "2592243d44761f90cbfc237367d455323d66f6b544aebb478aacae51b952c165",
+    "ibvi03jjq_ima.fits": "0e86c00b7d5b3c7a8900e3c633c4e7439360a7ce03e22d7704b39e4e443a19f2"
+   }
+  },
+  "r0034001001001001001_0001_wfi01_f062": {
+   "shape": [
+    1,
+    5,
+    1024,
+    4096
+   ],
+   "struck": 5892,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       5886,
+       5865,
+       5822
+      ]
+     },
+     "below": {
+      "sky": [
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 0.9988856415878512,
+     "information": 1.0445920108259217,
+     "pixels": {
+      "sky": 4170901
+     },
+     "without_rate": 0,
+     "seconds": 0.004206253000120341
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       311,
+       106,
+       23
+      ]
+     },
+     "below": {
+      "sky": [
+       74,
+       27,
+       18
+      ]
+     },
+     "variance": 1.0005921006199838,
+     "information": 1.0035948569323747,
+     "pixels": {
+      "sky": 4170901
+     },
+     "without_rate": 0,
+     "seconds": 17.397828651000054
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       307,
+       90,
+       53
+      ]
+     },
+     "below": {
+      "sky": [
+       203,
+       127,
+       82
+      ]
+     },
+     "variance": 1.0004153241249103,
+     "information": 1.0029405830269071,
+     "pixels": {
+      "sky": 4170901
+     },
+     "without_rate": 0,
+     "seconds": 5.865712357999655
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       907,
+       378,
+       231
+      ]
+     },
+     "below": {
+      "sky": [
+       980,
+       422,
+       273
+      ]
+     },
+     "variance": 1.017398346208571,
+     "information": 0.999679335277917,
+     "pixels": {
+      "sky": 4170901
+     },
+     "without_rate": 8,
+     "seconds": 2.0922813519991905
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "r0034001001001001001_0001_wfi01_f062_uncal.asdf.npz": "7f7f18b298139bd5ec99bae6daf01c7a13f59163b896302d2c275c6ea5952090",
+    "roman_wfi_gain_0022.asdf.npz": "70a0367ee08d745ade5d1cd709b7924e6043d9fd5762f8d9aeb75d47b2ab7ab2",
+    "roman_wfi_readnoise_0024.asdf.npz": "86a07a5f84def362e07baed9cf9d008d6af3cfb3d7bde207479ce95d1c4ff93a",
+    "roman_wfi_saturation_0031.asdf.npz": "1fd02bdea1a1ffb4966272e0944d3295c8d4608d23c2edadff594b98499b9acf",
+    "roman_wfi_linearity_0039.asdf.npz": "1ffae751b3adda2e1c250b909fde10c526be8613470243d6b5c575bcdf0e781b"
+   }
+  },
+  "r0034001002001001001_0001_wfi01_f146": {
+   "shape": [
+    1,
+    5,
+    1024,
+    4096
+   ],
+   "struck": 5991,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       5979,
+       5893,
+       5708
+      ]
+     },
+     "below": {
+      "sky": [
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 0.9990268959476422,
+     "information": 1.0065158129186689,
+     "pixels": {
+      "sky": 4140948
+     },
+     "without_rate": 0,
+     "seconds": 0.003779335000217543
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       421,
+       118,
+       9
+      ]
+     },
+     "below": {
+      "sky": [
+       97,
+       18,
+       13
+      ]
+     },
+     "variance": 1.0001846918124244,
+     "information": 1.000866133399681,
+     "pixels": {
+      "sky": 4140948
+     },
+     "without_rate": 0,
+     "seconds": 17.07881700100006
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       470,
+       146,
+       74
+      ]
+     },
+     "below": {
+      "sky": [
+       202,
+       61,
+       24
+      ]
+     },
+     "variance": 0.9999699951036477,
+     "information": 1.0007447286311622,
+     "pixels": {
+      "sky": 4140948
+     },
+     "without_rate": 0,
+     "seconds": 5.113192537000032
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       930,
+       240,
+       94
+      ]
+     },
+     "below": {
+      "sky": [
+       907,
+       253,
+       114
+      ]
+     },
+     "variance": 1.004951579790608,
+     "information": 0.9994937649675636,
+     "pixels": {
+      "sky": 4140948
+     },
+     "without_rate": 26,
+     "seconds": 1.8328539090007325
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "r0034001002001001001_0001_wfi01_f146_uncal.asdf.npz": "0d1475d24318b7f8bdbb9badcee7c82b643d989b217c4b5e02d6674e63c02c6a",
+    "roman_wfi_gain_0022.asdf.npz": "70a0367ee08d745ade5d1cd709b7924e6043d9fd5762f8d9aeb75d47b2ab7ab2",
+    "roman_wfi_readnoise_0024.asdf.npz": "86a07a5f84def362e07baed9cf9d008d6af3cfb3d7bde207479ce95d1c4ff93a",
+    "roman_wfi_saturation_0031.asdf.npz": "1fd02bdea1a1ffb4966272e0944d3295c8d4608d23c2edadff594b98499b9acf",
+    "roman_wfi_linearity_0039.asdf.npz": "1ffae751b3adda2e1c250b909fde10c526be8613470243d6b5c575bcdf0e781b"
+   }
+  },
+  "r0034001002001004001_0001_wfi01_f213": {
+   "shape": [
+    1,
+    5,
+    1024,
+    4096
+   ],
+   "struck": 6179,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       6165,
+       6113,
+       5994
+      ]
+     },
+     "below": {
+      "sky": [
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 0.9989437880643182,
+     "information": 1.010520482933657,
+     "pixels": {
+      "sky": 4170884
+     },
+     "without_rate": 0,
+     "seconds": 0.004055667000102403
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       392,
+       118,
+       12
+      ]
+     },
+     "below": {
+      "sky": [
+       98,
+       23,
+       17
+      ]
+     },
+     "variance": 1.0005360595919697,
+     "information": 1.0013176753867004,
+     "pixels": {
+      "sky": 4170884
+     },
+     "without_rate": 0,
+     "seconds": 18.291154901000482
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       428,
+       133,
+       67
+      ]
+     },
+     "below": {
+      "sky": [
+       180,
+       65,
+       33
+      ]
+     },
+     "variance": 1.0000219594459174,
+     "information": 1.0011377724501176,
+     "pixels": {
+      "sky": 4170884
+     },
+     "without_rate": 0,
+     "seconds": 5.745801297000071
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       947,
+       319,
+       119
+      ]
+     },
+     "below": {
+      "sky": [
+       954,
+       322,
+       163
+      ]
+     },
+     "variance": 1.0066465289774094,
+     "information": 0.9994654689428161,
+     "pixels": {
+      "sky": 4170884
+     },
+     "without_rate": 45,
+     "seconds": 2.285711911999897
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "r0034001002001004001_0001_wfi01_f213_uncal.asdf.npz": "ad11ee66045eedc3786807cab82afba0ac32d99a250fce873d38ac74787db52d",
+    "roman_wfi_gain_0022.asdf.npz": "70a0367ee08d745ade5d1cd709b7924e6043d9fd5762f8d9aeb75d47b2ab7ab2",
+    "roman_wfi_readnoise_0024.asdf.npz": "86a07a5f84def362e07baed9cf9d008d6af3cfb3d7bde207479ce95d1c4ff93a",
+    "roman_wfi_saturation_0031.asdf.npz": "1fd02bdea1a1ffb4966272e0944d3295c8d4608d23c2edadff594b98499b9acf",
+    "roman_wfi_linearity_0039.asdf.npz": "1ffae751b3adda2e1c250b909fde10c526be8613470243d6b5c575bcdf0e781b"
+   }
+  },
+  "r0034201001001005001_0001_wfi01_f158": {
+   "shape": [
+    1,
+    15,
+    1024,
+    4096
+   ],
+   "struck": 27401,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       27401,
+       27398,
+       27386
+      ]
+     },
+     "below": {
+      "sky": [
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 0.9979730928007565,
+     "information": 1.0032636875691558,
+     "pixels": {
+      "sky": 4170907
+     },
+     "without_rate": 0,
+     "seconds": 0.01648824699987017
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       57,
+       8,
+       6
+      ]
+     },
+     "below": {
+      "sky": [
+       62,
+       23,
+       15
+      ]
+     },
+     "variance": 1.0777017785829999,
+     "information": 1.0001014655124292,
+     "pixels": {
+      "sky": 4170907
+     },
+     "without_rate": 0,
+     "seconds": 69.7923346359994
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       169,
+       32,
+       11
+      ]
+     },
+     "below": {
+      "sky": [
+       665,
+       150,
+       12
+      ]
+     },
+     "variance": 1.008488243222442,
+     "information": 1.0000348871787283,
+     "pixels": {
+      "sky": 4170907
+     },
+     "without_rate": 0,
+     "seconds": 20.672557877000145
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       546,
+       4,
+       4
+      ]
+     },
+     "below": {
+      "sky": [
+       613,
+       14,
+       13
+      ]
+     },
+     "variance": 1.0333126889142283,
+     "information": 0.9990152051889554,
+     "pixels": {
+      "sky": 4170907
+     },
+     "without_rate": 3,
+     "seconds": 4.806661301000531
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "r0034201001001005001_0001_wfi01_f158_uncal.asdf.npz": "cc3cfa1974d95e36bdbefa8636a08fafa2805a28da667635f455da3b3bdf7885",
+    "roman_wfi_gain_0022.asdf.npz": "70a0367ee08d745ade5d1cd709b7924e6043d9fd5762f8d9aeb75d47b2ab7ab2",
+    "roman_wfi_readnoise_0024.asdf.npz": "86a07a5f84def362e07baed9cf9d008d6af3cfb3d7bde207479ce95d1c4ff93a",
+    "roman_wfi_saturation_0031.asdf.npz": "1fd02bdea1a1ffb4966272e0944d3295c8d4608d23c2edadff594b98499b9acf",
+    "roman_wfi_linearity_0039.asdf.npz": "1ffae751b3adda2e1c250b909fde10c526be8613470243d6b5c575bcdf0e781b"
+   }
+  },
+  "r0034201001001007001_0001_wfi01_f213": {
+   "shape": [
+    1,
+    15,
+    1024,
+    4096
+   ],
+   "struck": 27310,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       27310,
+       27292,
+       27178
+      ]
+     },
+     "below": {
+      "sky": [
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 0.9987314065033052,
+     "information": 1.0016241608275525,
+     "pixels": {
+      "sky": 4170934
+     },
+     "without_rate": 0,
+     "seconds": 0.013240330999906291
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       88,
+       12,
+       10
+      ]
+     },
+     "below": {
+      "sky": [
+       46,
+       11,
+       10
+      ]
+     },
+     "variance": 1.011270888609724,
+     "information": 1.0000785023497658,
+     "pixels": {
+      "sky": 4170934
+     },
+     "without_rate": 0,
+     "seconds": 68.1415073600001
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       133,
+       14,
+       10
+      ]
+     },
+     "below": {
+      "sky": [
+       453,
+       14,
+       10
+      ]
+     },
+     "variance": 1.0006485675395638,
+     "information": 1.0000506277414782,
+     "pixels": {
+      "sky": 4170934
+     },
+     "without_rate": 0,
+     "seconds": 16.505163713
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       219,
+       9,
+       8
+      ]
+     },
+     "below": {
+      "sky": [
+       248,
+       11,
+       11
+      ]
+     },
+     "variance": 1.0658473123064138,
+     "information": 0.9991970891750003,
+     "pixels": {
+      "sky": 4170934
+     },
+     "without_rate": 2,
+     "seconds": 3.3361681850001332
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "r0034201001001007001_0001_wfi01_f213_uncal.asdf.npz": "ad9282bdc18a2452eab9ecc72a2c9875f30b5c69d6fa3de763f34b06473c9f8a",
+    "roman_wfi_gain_0022.asdf.npz": "70a0367ee08d745ade5d1cd709b7924e6043d9fd5762f8d9aeb75d47b2ab7ab2",
+    "roman_wfi_readnoise_0024.asdf.npz": "86a07a5f84def362e07baed9cf9d008d6af3cfb3d7bde207479ce95d1c4ff93a",
+    "roman_wfi_saturation_0031.asdf.npz": "1fd02bdea1a1ffb4966272e0944d3295c8d4608d23c2edadff594b98499b9acf",
+    "roman_wfi_linearity_0039.asdf.npz": "1ffae751b3adda2e1c250b909fde10c526be8613470243d6b5c575bcdf0e781b"
+   }
+  },
+  "r0034201012001001001_0001_wfi01_f158": {
+   "shape": [
+    1,
+    6,
+    1024,
+    4096
+   ],
+   "struck": 9861,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       9861,
+       9858,
+       9840
+      ]
+     },
+     "below": {
+      "sky": [
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 0.9982412606632508,
+     "information": 1.0207329594715722,
+     "pixels": {
+      "sky": 4170861
+     },
+     "without_rate": 0,
+     "seconds": 0.004100582999853941
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       196,
+       59,
+       15
+      ]
+     },
+     "below": {
+      "sky": [
+       98,
+       18,
+       14
+      ]
+     },
+     "variance": 1.0014329500841221,
+     "information": 1.0006424954543842,
+     "pixels": {
+      "sky": 4170861
+     },
+     "without_rate": 0,
+     "seconds": 16.71641993799949
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       296,
+       105,
+       71
+      ]
+     },
+     "below": {
+      "sky": [
+       262,
+       128,
+       87
+      ]
+     },
+     "variance": 1.0002401154417935,
+     "information": 1.0005253508263219,
+     "pixels": {
+      "sky": 4170861
+     },
+     "without_rate": 0,
+     "seconds": 4.9834279810002045
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       1622,
+       903,
+       445
+      ]
+     },
+     "below": {
+      "sky": [
+       1735,
+       961,
+       451
+      ]
+     },
+     "variance": 1.0195433658921838,
+     "information": 0.9990635489215349,
+     "pixels": {
+      "sky": 4170861
+     },
+     "without_rate": 6,
+     "seconds": 1.3035414910000327
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "first",
+   "apart": "",
+   "files": {
+    "r0034201012001001001_0001_wfi01_f158_uncal.asdf.npz": "111d37f2d26b5e09a672038b39689eff360eacce4e49f0dc1ce263ced223bfb9",
+    "roman_wfi_gain_0022.asdf.npz": "70a0367ee08d745ade5d1cd709b7924e6043d9fd5762f8d9aeb75d47b2ab7ab2",
+    "roman_wfi_readnoise_0024.asdf.npz": "86a07a5f84def362e07baed9cf9d008d6af3cfb3d7bde207479ce95d1c4ff93a",
+    "roman_wfi_saturation_0031.asdf.npz": "1fd02bdea1a1ffb4966272e0944d3295c8d4608d23c2edadff594b98499b9acf",
+    "roman_wfi_linearity_0039.asdf.npz": "1ffae751b3adda2e1c250b909fde10c526be8613470243d6b5c575bcdf0e781b"
+   }
+  },
+  "r0034001001001002001_0001_wfi02_f106": {
+   "shape": [
+    1,
+    5,
+    1024,
+    4096
+   ],
+   "struck": 5922,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       5919,
+       5894,
+       5829
+      ]
+     },
+     "below": {
+      "sky": [
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 0.9989601440179718,
+     "information": 1.0218809465995085,
+     "pixels": {
+      "sky": 4178506
+     },
+     "without_rate": 0,
+     "seconds": 0.004652561000511923
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       256,
+       106,
+       19
+      ]
+     },
+     "below": {
+      "sky": [
+       98,
+       24,
+       22
+      ]
+     },
+     "variance": 1.0002373778028382,
+     "information": 1.001968639081716,
+     "pixels": {
+      "sky": 4178506
+     },
+     "without_rate": 0,
+     "seconds": 16.795819504000065
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       273,
+       96,
+       49
+      ]
+     },
+     "below": {
+      "sky": [
+       220,
+       116,
+       59
+      ]
+     },
+     "variance": 1.0002028511557217,
+     "information": 1.0016866581541182,
+     "pixels": {
+      "sky": 4178506
+     },
+     "without_rate": 0,
+     "seconds": 5.031558384000164
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       921,
+       331,
+       179
+      ]
+     },
+     "below": {
+      "sky": [
+       859,
+       318,
+       174
+      ]
+     },
+     "variance": 1.0100247212742606,
+     "information": 0.9994938180400993,
+     "pixels": {
+      "sky": 4178506
+     },
+     "without_rate": 10,
+     "seconds": 1.556573725999442
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "r0034001001001002001_0001_wfi02_f106_uncal.asdf.npz": "61321d3b7123bd2d82a1ea1477a0d2cac60386e5ce75428f79569a2f0d7745bb",
+    "roman_wfi_gain_0021.asdf.npz": "a3aac5d92b4e281465ff123987c9668dbc902c6d22a224c149a841d8147dc75d",
+    "roman_wfi_readnoise_0019.asdf.npz": "7e6dc7a88fabd73f21116fd381c3e5339104d5055121f4e238816d6fc57bbb00",
+    "roman_wfi_saturation_0022.asdf.npz": "5201466e667729f1e58cf7dc733e64a382e5af9caf9dcfdaf79063cb484c9f1b",
+    "roman_wfi_linearity_0042.asdf.npz": "8ba7f75fa053db7a92ec36196b4d05bb8fa580c628d19a4822312f3f367ae88a"
+   }
+  },
+  "r0034001001001003001_0001_wfi03_f129": {
+   "shape": [
+    1,
+    5,
+    1024,
+    4096
+   ],
+   "struck": 6176,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       6172,
+       6148,
+       6072
+      ]
+     },
+     "below": {
+      "sky": [
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 0.9989321106401452,
+     "information": 1.014184055705483,
+     "pixels": {
+      "sky": 4171760
+     },
+     "without_rate": 0,
+     "seconds": 0.005086078000203997
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       307,
+       101,
+       21
+      ]
+     },
+     "below": {
+      "sky": [
+       121,
+       43,
+       37
+      ]
+     },
+     "variance": 1.0012853193509252,
+     "information": 1.0013260593507325,
+     "pixels": {
+      "sky": 4171760
+     },
+     "without_rate": 0,
+     "seconds": 18.018664648000595
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       310,
+       115,
+       67
+      ]
+     },
+     "below": {
+      "sky": [
+       229,
+       109,
+       58
+      ]
+     },
+     "variance": 1.0002825247151872,
+     "information": 1.0010804464304002,
+     "pixels": {
+      "sky": 4171760
+     },
+     "without_rate": 0,
+     "seconds": 5.579360470999745
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       1003,
+       351,
+       173
+      ]
+     },
+     "below": {
+      "sky": [
+       958,
+       319,
+       181
+      ]
+     },
+     "variance": 1.0090804955440613,
+     "information": 0.9994346282518998,
+     "pixels": {
+      "sky": 4171760
+     },
+     "without_rate": 30,
+     "seconds": 1.678696494000178
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "r0034001001001003001_0001_wfi03_f129_uncal.asdf.npz": "7bf4a1c55392a0d73508851151403109341964d2f35e8f31552d88cd38c0c7e2",
+    "roman_wfi_gain_0023.asdf.npz": "395c1ae4be709a1a609ab7d6488620084c473bce35a1d2384eb91f7884f85c9b",
+    "roman_wfi_readnoise_0035.asdf.npz": "4cf3789198bff60be1de7ffca80fba9b36ab3a4e9870f30cdffc3f5e68fb1b98",
+    "roman_wfi_saturation_0032.asdf.npz": "2077588fe20a502ed42bb5a1ee520e269cc8fad3cf7cd7f39613524839bbe108",
+    "roman_wfi_linearity_0038.asdf.npz": "8b241d1c29c639a44d3f85a0f04195a236952c8b695a55381dd0c486e58cd2ea"
+   }
+  },
+  "r0034001001001004001_0001_wfi04_f158": {
+   "shape": [
+    1,
+    5,
+    1024,
+    4096
+   ],
+   "struck": 6126,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       6117,
+       6081,
+       5959
+      ]
+     },
+     "below": {
+      "sky": [
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 0.9989755525561775,
+     "information": 1.0094308025339864,
+     "pixels": {
+      "sky": 4172313
+     },
+     "without_rate": 0,
+     "seconds": 0.004430322000189335
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       399,
+       162,
+       45
+      ]
+     },
+     "below": {
+      "sky": [
+       154,
+       87,
+       79
+      ]
+     },
+     "variance": 1.0021264248029835,
+     "information": 1.0010225135873438,
+     "pixels": {
+      "sky": 4172313
+     },
+     "without_rate": 0,
+     "seconds": 20.26056819200039
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       439,
+       200,
+       121
+      ]
+     },
+     "below": {
+      "sky": [
+       244,
+       120,
+       77
+      ]
+     },
+     "variance": 1.0006302238982503,
+     "information": 1.0008626038552726,
+     "pixels": {
+      "sky": 4172313
+     },
+     "without_rate": 0,
+     "seconds": 4.852400238999962
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       1030,
+       330,
+       160
+      ]
+     },
+     "below": {
+      "sky": [
+       974,
+       311,
+       181
+      ]
+     },
+     "variance": 1.0098384258774789,
+     "information": 0.9994709045684296,
+     "pixels": {
+      "sky": 4172313
+     },
+     "without_rate": 82,
+     "seconds": 1.4656109349998587
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "r0034001001001004001_0001_wfi04_f158_uncal.asdf.npz": "d6fdcab4a720f44e8efe4ec74714f1f059d7fe3d9dd3401c3d716dbe801121f3",
+    "roman_wfi_gain_0033.asdf.npz": "856aa37d88ea6ea0ad051b5993e619aa4b4779b820519b42160e6c6f3c294219",
+    "roman_wfi_readnoise_0027.asdf.npz": "3f372f171064c5905fcc4992220dba1e62cf6b38cc2ab3271764c0a99b800769",
+    "roman_wfi_saturation_0027.asdf.npz": "ac17f8b216744f530110e1128bae324270a97db059c71376d616359b306b605d",
+    "roman_wfi_linearity_0041.asdf.npz": "7dd357e442b5365883c10206a72d8210dae13926b635f72c9f83ca05da896749"
+   }
+  },
+  "r0034001001001005001_0001_wfi05_f184": {
+   "shape": [
+    1,
+    5,
+    1024,
+    4096
+   ],
+   "struck": 5980,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       5973,
+       5935,
+       5845
+      ]
+     },
+     "below": {
+      "sky": [
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 0.9989725175235481,
+     "information": 1.0103720164000756,
+     "pixels": {
+      "sky": 4173876
+     },
+     "without_rate": 0,
+     "seconds": 0.004076961000464507
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       349,
+       111,
+       23
+      ]
+     },
+     "below": {
+      "sky": [
+       114,
+       48,
+       41
+      ]
+     },
+     "variance": 1.0017162338332222,
+     "information": 1.001012881259901,
+     "pixels": {
+      "sky": 4173876
+     },
+     "without_rate": 0,
+     "seconds": 14.078556797000147
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       358,
+       137,
+       80
+      ]
+     },
+     "below": {
+      "sky": [
+       199,
+       104,
+       61
+      ]
+     },
+     "variance": 1.000191421632046,
+     "information": 1.0008871732615892,
+     "pixels": {
+      "sky": 4173876
+     },
+     "without_rate": 0,
+     "seconds": 6.538224337999964
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       928,
+       298,
+       138
+      ]
+     },
+     "below": {
+      "sky": [
+       882,
+       253,
+       135
+      ]
+     },
+     "variance": 1.0069186835320383,
+     "information": 0.9994979937311695,
+     "pixels": {
+      "sky": 4173876
+     },
+     "without_rate": 35,
+     "seconds": 2.0266702710000573
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "r0034001001001005001_0001_wfi05_f184_uncal.asdf.npz": "cf2721c4ed9bb8305e0acb23d61dedc42521768bab463acba8381d095a95ba67",
+    "roman_wfi_gain_0031.asdf.npz": "c76aafd46c67f6ac24780c9aade6e616dd0ecfe4fb0401d7dc8b17c62099d4d9",
+    "roman_wfi_readnoise_0022.asdf.npz": "87c71361b9f3c09204676173435a6e1de5faf8744a14d69a2252e5613a9262f2",
+    "roman_wfi_saturation_0033.asdf.npz": "35f67985ce6e02e7353d58658078b7d5a1df16db1353904ebc56f9247887bc30",
+    "roman_wfi_linearity_0037.asdf.npz": "5ec14f7ab8f47ca7589cf1139bf313453bca1dfdc1f1c28e3e55be7d04585552"
+   }
+  },
+  "r0034001002001002001_0001_wfi06_f087": {
+   "shape": [
+    1,
+    5,
+    1024,
+    4096
+   ],
+   "struck": 5934,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       5931,
+       5916,
+       5884
+      ]
+     },
+     "below": {
+      "sky": [
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 0.9988722053035267,
+     "information": 1.0383558004731441,
+     "pixels": {
+      "sky": 4181504
+     },
+     "without_rate": 0,
+     "seconds": 0.0039114920000429265
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       244,
+       93,
+       16
+      ]
+     },
+     "below": {
+      "sky": [
+       68,
+       17,
+       12
+      ]
+     },
+     "variance": 1.0000213504167397,
+     "information": 1.002727924544009,
+     "pixels": {
+      "sky": 4181504
+     },
+     "without_rate": 0,
+     "seconds": 14.752419441999791
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       251,
+       75,
+       41
+      ]
+     },
+     "below": {
+      "sky": [
+       225,
+       130,
+       58
+      ]
+     },
+     "variance": 1.0002342814788092,
+     "information": 1.0021563243764828,
+     "pixels": {
+      "sky": 4181504
+     },
+     "without_rate": 0,
+     "seconds": 8.059156724999866
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       938,
+       374,
+       222
+      ]
+     },
+     "below": {
+      "sky": [
+       871,
+       331,
+       191
+      ]
+     },
+     "variance": 1.0136244255834115,
+     "information": 0.9994603574800988,
+     "pixels": {
+      "sky": 4181504
+     },
+     "without_rate": 3,
+     "seconds": 1.4477987340001164
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "r0034001002001002001_0001_wfi06_f087_uncal.asdf.npz": "605896264aef74209e181d7f3f37ba98650bf91d321ecf0890172f3d79555016",
+    "roman_wfi_gain_0024.asdf.npz": "e2dbf8d5e5527011c932d5e14e9c066deebb5886f80d9712374545d9535320eb",
+    "roman_wfi_readnoise_0025.asdf.npz": "e9d03fc3385669742225722fb599e7922d6a79fc7c03b6ecc5f060fe6ab2085c",
+    "roman_wfi_saturation_0020.asdf.npz": "6f6d4550ebd826f164c49d68027cc7b8a449191db3b0535ddbe1ed63c726397a",
+    "roman_wfi_linearity_0045.asdf.npz": "d37af05068c1318c3534b5bdfca1c50ae5f289fc6917ec598789b6899fb06231"
+   }
+  },
+  "r0034201001001001001_0001_wfi07_f087": {
+   "shape": [
+    1,
+    15,
+    1024,
+    4096
+   ],
+   "struck": 27767,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       27765,
+       27759,
+       27747
+      ]
+     },
+     "below": {
+      "sky": [
+       1,
+       1,
+       1
+      ]
+     },
+     "variance": 0.9980551107190322,
+     "information": 1.0030116885378093,
+     "pixels": {
+      "sky": 4151119
+     },
+     "without_rate": 0,
+     "seconds": 0.028096366000681883
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       69,
+       16,
+       9
+      ]
+     },
+     "below": {
+      "sky": [
+       141,
+       83,
+       71
+      ]
+     },
+     "variance": 1.4560904864417572,
+     "information": 1.0000858679108817,
+     "pixels": {
+      "sky": 4151119
+     },
+     "without_rate": 0,
+     "seconds": 62.15356229899999
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       194,
+       57,
+       41
+      ]
+     },
+     "below": {
+      "sky": [
+       894,
+       253,
+       40
+      ]
+     },
+     "variance": 1.0220607011026672,
+     "information": 1.0000122703296805,
+     "pixels": {
+      "sky": 4151119
+     },
+     "without_rate": 0,
+     "seconds": 14.810975778999818
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       523,
+       17,
+       13
+      ]
+     },
+     "below": {
+      "sky": [
+       611,
+       38,
+       31
+      ]
+     },
+     "variance": 1.060405147003331,
+     "information": 0.9990249906896421,
+     "pixels": {
+      "sky": 4151119
+     },
+     "without_rate": 0,
+     "seconds": 3.0536854209999547
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "r0034201001001001001_0001_wfi07_f087_uncal.asdf.npz": "d80af224757539e80bd785641bfea0bf5978c5476d2594e9a3a4c2587f3b6023",
+    "roman_wfi_gain_0035.asdf.npz": "d7089e65f3b725a8aac0b5510df27edec427880c236efab5187c14ee09a2eeb6",
+    "roman_wfi_readnoise_0021.asdf.npz": "3f1e12aefaef3f7c36b6dc32792b26e0c1aab96585f3523ff0df76ccc025cd7f",
+    "roman_wfi_saturation_0036.asdf.npz": "a79dbe205ee2dd6273c62a637c325dd483739c2cb2f35ba2d98e0da0418306d8",
+    "roman_wfi_linearity_0043.asdf.npz": "6e58cbda3228a46320af8ef79ef2489584e223d92aebd7253a2c50d1da462f50"
+   }
+  },
+  "r0034201001001002001_0001_wfi08_f106": {
+   "shape": [
+    1,
+    15,
+    1024,
+    4096
+   ],
+   "struck": 28312,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       28312,
+       28299,
+       28293
+      ]
+     },
+     "below": {
+      "sky": [
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 0.9981089821874448,
+     "information": 1.0028445246737736,
+     "pixels": {
+      "sky": 4183249
+     },
+     "without_rate": 0,
+     "seconds": 0.01716496900007769
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       80,
+       15,
+       14
+      ]
+     },
+     "below": {
+      "sky": [
+       75,
+       24,
+       15
+      ]
+     },
+     "variance": 1.0839476188215478,
+     "information": 1.0000926551171052,
+     "pixels": {
+      "sky": 4183249
+     },
+     "without_rate": 0,
+     "seconds": 55.20722103599974
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       178,
+       30,
+       14
+      ]
+     },
+     "below": {
+      "sky": [
+       921,
+       182,
+       15
+      ]
+     },
+     "variance": 1.0119532540878993,
+     "information": 1.0000111067493462,
+     "pixels": {
+      "sky": 4183249
+     },
+     "without_rate": 0,
+     "seconds": 15.295249108000007
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       448,
+       4,
+       4
+      ]
+     },
+     "below": {
+      "sky": [
+       519,
+       20,
+       19
+      ]
+     },
+     "variance": 1.0446240557210615,
+     "information": 0.999029134756093,
+     "pixels": {
+      "sky": 4183249
+     },
+     "without_rate": 5,
+     "seconds": 3.0116431020001073
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "r0034201001001002001_0001_wfi08_f106_uncal.asdf.npz": "7cd8933e1920eff37aa8cc142c0dfa0ed00a600ee9e68caaf9c1e071dce29614",
+    "roman_wfi_gain_0028.asdf.npz": "93337cf9a417b2e3bec8a6c9ce781453da92bbe2944c938efb0605a009185ad8",
+    "roman_wfi_readnoise_0030.asdf.npz": "ff8773f46176fc0eb7c866d14bfd7179df6c143bfd85e75f1257a89620e212af",
+    "roman_wfi_saturation_0026.asdf.npz": "a76e682e811ae0cae3109c349bfc69a46725afcb977132029aff10765f791f25",
+    "roman_wfi_linearity_0047.asdf.npz": "61a8e4aae2ab6da1b1657ade72d12954557d05d3128334aa3cc686be90fb0a8d"
+   }
+  },
+  "r0034201001001003001_0001_wfi09_f129": {
+   "shape": [
+    1,
+    15,
+    1024,
+    4096
+   ],
+   "struck": 27637,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       27636,
+       27636,
+       27631
+      ]
+     },
+     "below": {
+      "sky": [
+       1,
+       1,
+       1
+      ]
+     },
+     "variance": 0.9981311915970038,
+     "information": 1.0028294011036671,
+     "pixels": {
+      "sky": 4171350
+     },
+     "without_rate": 0,
+     "seconds": 0.011252847000832844
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       66,
+       10,
+       6
+      ]
+     },
+     "below": {
+      "sky": [
+       64,
+       24,
+       19
+      ]
+     },
+     "variance": 1.013563755054079,
+     "information": 1.0000894717395112,
+     "pixels": {
+      "sky": 4171350
+     },
+     "without_rate": 0,
+     "seconds": 66.58004318099984
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       175,
+       28,
+       13
+      ]
+     },
+     "below": {
+      "sky": [
+       841,
+       181,
+       16
+      ]
+     },
+     "variance": 1.0007909178538923,
+     "information": 1.0000185846330913,
+     "pixels": {
+      "sky": 4171350
+     },
+     "without_rate": 0,
+     "seconds": 14.05170099299994
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       456,
+       5,
+       5
+      ]
+     },
+     "below": {
+      "sky": [
+       528,
+       14,
+       12
+      ]
+     },
+     "variance": 1.0028242656279063,
+     "information": 0.9990575238907824,
+     "pixels": {
+      "sky": 4171350
+     },
+     "without_rate": 1,
+     "seconds": 3.1290586019999864
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "r0034201001001003001_0001_wfi09_f129_uncal.asdf.npz": "b1663e5fc78b79fa5443508ca5756243ae762d5a6dc4458574bd564ff08d9e53",
+    "roman_wfi_gain_0020.asdf.npz": "5be16253cce888f5a6cbb20321bb5a9352a48267b13faeb4d9422af462f940d8",
+    "roman_wfi_readnoise_0034.asdf.npz": "a952a82f3abdb01d0da6d371d8b130e40bbf5b22050de3964db84eaa781880f7",
+    "roman_wfi_saturation_0028.asdf.npz": "48cb6f6172e7a317bf627ab25b47c99dfbe90042bee207b31d4a5d69c53aa574",
+    "roman_wfi_linearity_0044.asdf.npz": "c5fd3634f03801954b1a343ee6cbf77ea5127d40bbacc28e8423a4fdd89f8064"
+   }
+  },
+  "r0034201001001004001_0001_wfi10_f146": {
+   "shape": [
+    1,
+    15,
+    1024,
+    4096
+   ],
+   "struck": 27580,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       27580,
+       27574,
+       27530
+      ]
+     },
+     "below": {
+      "sky": [
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 0.9985901744998003,
+     "information": 1.0018651680000032,
+     "pixels": {
+      "sky": 4182397
+     },
+     "without_rate": 0,
+     "seconds": 0.013275385000270035
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       59,
+       6,
+       5
+      ]
+     },
+     "below": {
+      "sky": [
+       59,
+       10,
+       10
+      ]
+     },
+     "variance": 1.000410317054492,
+     "information": 1.000085765870271,
+     "pixels": {
+      "sky": 4182397
+     },
+     "without_rate": 0,
+     "seconds": 62.71904594000034
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       141,
+       11,
+       8
+      ]
+     },
+     "below": {
+      "sky": [
+       542,
+       22,
+       8
+      ]
+     },
+     "variance": 1.0003691578517673,
+     "information": 1.0000456090924237,
+     "pixels": {
+      "sky": 4182397
+     },
+     "without_rate": 0,
+     "seconds": 16.289356899999802
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       276,
+       3,
+       3
+      ]
+     },
+     "below": {
+      "sky": [
+       317,
+       7,
+       5
+      ]
+     },
+     "variance": 1.0391458569673353,
+     "information": 0.9991563690426106,
+     "pixels": {
+      "sky": 4182397
+     },
+     "without_rate": 2,
+     "seconds": 3.124112428999979
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "r0034201001001004001_0001_wfi10_f146_uncal.asdf.npz": "e6ac8805818e76a7937e4f4514e29c3734eb7a4172d3cd773c2d21e012ac3ded",
+    "roman_wfi_gain_0036.asdf.npz": "b0c8a658dac8335989f00b73224d734c5426472f26b3c74419410c30364f7674",
+    "roman_wfi_readnoise_0033.asdf.npz": "9b4ae12428bce1e0b702be84cc670c97adc984435587066d890bb9b92c5bc80d",
+    "roman_wfi_saturation_0021.asdf.npz": "1a70246bb42154a6effff326419cba0487690ce2eeafc3f86384e92ad7d99795",
+    "roman_wfi_linearity_0048.asdf.npz": "c17d7baf77c180d3d62656f2be41a63c5e2dc50c759038115a3731579bedcd1f"
+   }
+  },
+  "r0034201001001006001_0001_wfi11_f184": {
+   "shape": [
+    1,
+    15,
+    1024,
+    4096
+   ],
+   "struck": 27517,
+   "tools": {
+    "nothing": {
+     "above": {
+      "sky": [
+       27516,
+       27514,
+       27503
+      ]
+     },
+     "below": {
+      "sky": [
+       0,
+       0,
+       0
+      ]
+     },
+     "variance": 0.9980368483337914,
+     "information": 1.0030678237871025,
+     "pixels": {
+      "sky": 4179697
+     },
+     "without_rate": 0,
+     "seconds": 0.011067411999647447
+    },
+    "torchsky": {
+     "above": {
+      "sky": [
+       80,
+       10,
+       7
+      ]
+     },
+     "below": {
+      "sky": [
+       77,
+       37,
+       26
+      ]
+     },
+     "variance": 1.1746216284757718,
+     "information": 1.0000932074276683,
+     "pixels": {
+      "sky": 4179697
+     },
+     "without_rate": 0,
+     "seconds": 59.75884847499992
+    },
+    "stcal-likelihood": {
+     "above": {
+      "sky": [
+       152,
+       32,
+       15
+      ]
+     },
+     "below": {
+      "sky": [
+       771,
+       189,
+       21
+      ]
+     },
+     "variance": 1.0117521805802314,
+     "information": 1.0000243915236244,
+     "pixels": {
+      "sky": 4179697
+     },
+     "without_rate": 0,
+     "seconds": 14.350577078000242
+    },
+    "stcal-cas22": {
+     "above": {
+      "sky": [
+       489,
+       6,
+       6
+      ]
+     },
+     "below": {
+      "sky": [
+       585,
+       26,
+       23
+      ]
+     },
+     "variance": 1.058530387781411,
+     "information": 0.9990327603051951,
+     "pixels": {
+      "sky": 4179697
+     },
+     "without_rate": 3,
+     "seconds": 3.3256947119998586
+    }
+   },
+   "levels": [
+    1,
+    3,
+    5
+   ],
+   "telescope": "roman",
+   "asked": "second",
+   "apart": "",
+   "files": {
+    "r0034201001001006001_0001_wfi11_f184_uncal.asdf.npz": "7716da86449a1edf7e48c4d3fbbb0d347beaec6753eaa087ff1f52d258c9ab4c",
+    "roman_wfi_gain_0029.asdf.npz": "5063bb5a5ff32cb913ee7f1d666cc10820350533a34926a3a9539434f73c796a",
+    "roman_wfi_readnoise_0031.asdf.npz": "6051ef08572da64748c217399c03a6bfb1e35333c219238a2bd4afda7a650ca9",
+    "roman_wfi_saturation_0030.asdf.npz": "9fd2cbb01b1b502e5398293b4cf118847f3edde30b9b173f99353e26b3aed8b0",
+    "roman_wfi_linearity_0054.asdf.npz": "a1f5c188b45e2c75dea15cf38d95036f52054d77fca62c159084dafc8cf4d4a3"
+   }
+  }
+ }
+}

@@ -227,6 +227,8 @@ sphere-bench-bootstrap-harmonics = "pixi run -e sphere-bench python -m torchsky_
 # Public finders of cosmic rays and trails, in an environment of their own (docs/defect-benchmarks.md).
 defects-bench-bootstrap = "pixi run -e bench python -m scripts.bootstrap_defect_bench"
 defects-bench = "pixi run -e bench python -m torchsky_harness.cli run bench_defects --"
+# Jumps in the ramps of JWST, Hubble and Roman (docs/ramp-benchmarks.md).
+ramps-bench = "pixi run -e ramps-bench python -m torchsky_harness.cli run bench_ramps --"
 sht-bench-bootstrap = "pixi run -e sht-bench python -m torchsky_harness.scripts.bootstrap_sphere_bench --installer pip --with-s2fft"
 sht-bench-spectral = "pixi run -e sht-bench python -m torchsky_harness.cli run bench_sphere_spectral -- --nside 32 --lmax 32 --runs 5 --json-out benchmark_results/sphere_spectral_s2fft.json"
 sphere-upstream-sync = "pixi run -e sphere-bench python -m torchsky_harness.scripts.sync_upstream_sphere_sources --prefer-sdist --include healpy,astropy-healpix,healpix,mhealpy,spherical-geometry --output-dir benchmark_results/upstream_fixtures"
@@ -301,6 +303,10 @@ reproject = ">=0.14"
 [feature.bench.pypi-dependencies]
 drizzle = "==2.2.0"
 dfreproject = "==1.3.1"
+
+# The jumps of the pipelines of JWST and Roman, for bench_ramps. It needs a newer drizzle than `bench`.
+[feature.ramps-bench.pypi-dependencies]
+stcal = ">=1.22"
 
 # Comparators for the bounded cosmology / extinction / spectrophotometry /
 # redshift / transforms parity suites (all on conda-forge).
@@ -630,6 +636,7 @@ default = { features = ["prod"], solve-group = "default" }
 test = { features = ["prod", "test", "psf-injection"], solve-group = "default" }
 bench = { features = ["prod", "bench"], solve-group = "default" }
 sphere-bench = { features = ["prod", "bench", "sphere-bench"], solve-group = "default" }
+ramps-bench = { features = ["prod", "ramps-bench"], solve-group = "ramps-bench" }
 # Optional s2fft peer. JAX is not locked here; run `pixi run sht-bench-bootstrap`.
 sht-bench = { features = ["prod", "test", "sphere-bench"], solve-group = "default" }
 cuda-bench = { features = ["cuda"], no-default-feature = true, solve-group = "cuda" }
